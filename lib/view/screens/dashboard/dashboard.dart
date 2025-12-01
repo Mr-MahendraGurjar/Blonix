@@ -1,0 +1,705 @@
+import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit.dart';
+import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
+import 'package:blonix/view/screens/dashboard/send/payout.dart';
+import 'package:blonix/view/screens/profile/profile.dart';
+import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/view/widgets/rich_texts.dart';
+import 'package:flutter/material.dart';
+
+import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
+import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
+import 'package:blonix/view/widgets/my_button.dart';
+import '../../../generated/assets.dart';
+
+class Dashboard extends StatefulWidget {
+  const Dashboard({super.key});
+
+  @override
+  State<Dashboard> createState() => _DashboardState();
+}
+
+class _DashboardState extends State<Dashboard> {
+  late PageController _pageController;
+  int _currentPage = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: kAppBGColor,
+        leading: IconButton(
+          icon: CommonImageView(svgPath: Assets.iconsPer),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Profile()),
+            );
+          },
+        ),
+        centerTitle: true,
+        title: MyText(
+          text: "My Dashboard",
+          size: 17,
+          weight: FontWeight.w700,
+          fontFamily: "SFPRODISPLAY",
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: CommonImageView(svgPath: Assets.iconsNotification),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Total Balance Section
+              Row(
+                children: [
+                  MyText(
+                    text: "TOTAL BALANCE",
+                    size: 13,
+                    weight: FontWeight.w600,
+                    color: kAppGreyColor,
+                    fontFamily: "SFPRODISPLAY",
+                    letterSpacing: 1,
+                  ),
+                  SizedBox(width: 8),
+                  CommonImageView(svgPath: Assets.iconsHide),
+                ],
+              ),
+              SizedBox(height: 12),
+              Texts(
+                children: [
+                  TextSpan(
+                    text: "\$ ",
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: kAppGreyColor,
+                      fontFamily: "Raleway",
+                    ),
+                  ),
+                  TextSpan(
+                    text: "44,346.",
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: kAppTextColor,
+                      fontFamily: "Raleway",
+                    ),
+                  ),
+                  TextSpan(
+                    text: "95",
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: kAppGreyColor,
+                      fontFamily: "Raleway",
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 36),
+
+              // Action Buttons Row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildActionButton(
+                    icon: Assets.iconsAdd,
+                    label: "Deposit",
+                    color: kAppPrimaryColor,
+                    onTapped: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => SelectCurrency(),
+                        ),
+                      );
+                    },
+                  ),
+                  _buildActionButton(
+                    icon: Assets.iconsSend,
+                    label: "Send",
+                    color: Colors.grey[800]!,
+                    onTapped: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Payout()),
+                      );
+                    },
+                  ),
+                  _buildActionButton(
+                    icon: Assets.iconsScan,
+                    label: "Scan",
+                    color: Colors.grey[800]!,
+                    onTapped: () {
+                      // Get.to();
+                    },
+                  ),
+                  _buildActionButton(
+                    icon: Assets.iconsEarn,
+                    label: "Earn",
+                    color: Colors.grey[800]!,
+                    onTapped: () {},
+                  ),
+                  _buildActionButton(
+                    icon: Assets.iconsMore,
+                    label: "More",
+                    color: Colors.grey[800]!,
+                    onTapped: () {},
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 32),
+
+              // Currency Cards
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildCurrencyCard(
+                      currency: "USD",
+                      amount: "\$5.00",
+                      subtitle: "≈ 5.00 USD",
+                      icon: Assets.iconsCryptocurrency,
+                    ),
+                  ),
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: _buildCurrencyCard(
+                      currency: "USDT",
+                      amount: "0.00",
+                      subtitle: "≈ 0.00 USD",
+                      icon: Assets.iconsUsdt,
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 24),
+
+              Stack(
+                children: [
+                  Container(
+                    height: 120,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                      color: Color(0xff8C8C8C).withValues(alpha: 0.15),
+                    ),
+                    child: Row(
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            CommonImageView(
+                              height: 110,
+                              imagePath: Assets
+                                  .imagesCardBg, // Add your gradient card image
+                              fit: BoxFit.contain,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 13.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          MyText(text: "Apply for", weight: FontWeight.w500),
+                          SizedBox(height: 3),
+                          CommonImageView(
+                            imagePath: Assets.imagesAppName,
+                            height: 14,
+                          ),
+                          SizedBox(height: 3),
+                          MyText(text: "Card Today", weight: FontWeight.w500),
+                          MyText(
+                            text: "Start your crypto spending Journey Today",
+                            size: 6,
+                            fontFamily: "SFPRODISPLAY",
+                            color: kAppGreyColor,
+                          ),
+                          SizedBox(height: 3),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: kWhiteColor,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: MyText(
+                              text: "Apply Now",
+                              size: 10,
+                              weight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 32),
+
+              // Transaction History Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MyText(
+                    text: "Transaction History",
+                    size: 14,
+                    weight: FontWeight.w500,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                  Row(
+                    children: [
+                      MyText(
+                        text: "Monthly",
+                        size: 10,
+                        weight: FontWeight.w500,
+                        color: kAppGreyColor,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                      SizedBox(width: 4),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Colors.grey[600],
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 20),
+
+              // Transaction List
+              _buildTransactionItem(
+                name: "Steven Ricardo",
+                date: "Sunday, 12 Jan 22",
+                amount: "+ \$29.00",
+                isPositive: true,
+              ),
+              _buildTransactionItem(
+                name: "Idlix",
+                date: "Sunday, 8 Jan 22",
+                amount: "+ \$29.00",
+                subtitle: "Subscribe",
+                isPositive: true,
+              ),
+              _buildTransactionItem(
+                name: "Melia Purwanti",
+                date: "Friday, 26 Dec 21",
+                amount: "- \$14.37",
+                isPositive: false,
+              ),
+              _buildTransactionItem(
+                name: "Robin Swan",
+                date: "Friday, 16 Dec 21",
+                amount: "- \$71.57",
+                isPositive: false,
+              ),
+
+              SizedBox(height: 24),
+
+              SizedBox(
+                height: 120,
+                child: PageView.builder(
+                  controller: _pageController,
+                  onPageChanged: (index) {
+                    setState(() {
+                      _currentPage = index;
+                    });
+                  },
+                  itemCount: 3, // Change this to your number of cards
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Stack(
+                        children: [
+                          Container(
+                            clipBehavior: Clip.hardEdge,
+                            height: 120,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Row(
+                              children: [
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    CommonImageView(
+                                      height: 120,
+                                      imagePath: Assets.imagesCardTwo,
+                                      fit: BoxFit.fill,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Positioned.fill(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      MyText(text: "Team Up Deal", size: 8),
+                                      SizedBox(height: 3),
+                                      MyText(
+                                        text: "Team Up for\n30% off",
+                                        size: 15,
+                                        weight: FontWeight.w600,
+                                      ),
+                                      SizedBox(height: 3),
+                                      MyText(
+                                        text:
+                                            "Join with you friends and enjoy discounts together",
+                                        size: 6,
+                                        fontFamily: "SFPRODISPLAY",
+                                        color: kAppGreyColor,
+                                      ),
+                                      SizedBox(height: 3),
+                                    ],
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: kWhiteColor,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: MyText(
+                                      text: "Apply Now",
+                                      size: 10,
+                                      weight: FontWeight.w600,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SentToBlonixUser(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        height: 48,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: kAppPrimaryColor,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CommonImageView(svgPath: Assets.iconsSend),
+                            SizedBox(width: 8),
+                            MyText(
+                              text: "Send",
+                              color: kWhiteColor,
+                              size: 14,
+                              weight: FontWeight.w700,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 15),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Deposit()),
+                        );
+                      },
+                      child: Container(
+                        height: 48,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: kWhiteColor,
+                          border: Border.all(color: kAppPrimaryColor, width: 1),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CommonImageView(svgPath: Assets.iconsDep),
+                            SizedBox(width: 8),
+                            MyText(
+                              text: "Deposit",
+                              color: kAppPrimaryColor,
+                              size: 14,
+                              weight: FontWeight.w700,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              Container(
+                width: MediaQuery.of(context).size.width,
+                padding: EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: kWhiteColor,
+                  boxShadow: [
+                    BoxShadow(
+                      offset: Offset(0, 4),
+                      blurRadius: 20,
+                      spreadRadius: 0,
+                      color: Colors.black.withValues(alpha: 0.06),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    MyText(
+                      text: "Get your physical card now!",
+                      size: 14,
+                      weight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                    SizedBox(height: 5),
+                    MyText(
+                      text:
+                          "We have 20+ cards for you to choose from. Select your card now!",
+                      size: 10,
+                      weight: FontWeight.w400,
+                      color: kAppGreyColor,
+                    ),
+                    SizedBox(height: 15),
+                    MyButton.filled(
+                      height: 35,
+                      buttonText: "Apply Now",
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => ChooseCard()),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  3, // Change this to your number of cards
+                  (index) => Container(
+                    margin: EdgeInsets.symmetric(horizontal: 2),
+                    width: _currentPage == index ? 16 : 4,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: _currentPage == index
+                          ? kAppTextColor
+                          : kAppGreyColor,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 150),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required String icon,
+    required String label,
+    required VoidCallback onTapped,
+    Color? color,
+  }) {
+    return GestureDetector(
+      onTap: onTapped,
+      child: Column(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: color ?? kAppGreyColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [CommonImageView(svgPath: icon)],
+            ),
+          ),
+          SizedBox(height: 8),
+          MyText(
+            text: label,
+            size: 12,
+            weight: FontWeight.w500,
+            fontFamily: "SFPRODISPLAY",
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCurrencyCard({
+    required String currency,
+    required String amount,
+    required String subtitle,
+    required String icon,
+  }) {
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: kWhiteColor.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: kWhiteColor.withValues(alpha: 0.1), width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CommonImageView(svgPath: icon),
+              SizedBox(width: 8),
+              MyText(
+                text: currency,
+                size: 12,
+                weight: FontWeight.w500,
+                color: kAppGreyColor,
+              ),
+            ],
+          ),
+          SizedBox(height: 12),
+          MyText(
+            text: amount,
+            size: 16,
+            weight: FontWeight.w500,
+            fontFamily: "SFPRODISPLAY",
+          ),
+          SizedBox(height: 4),
+          MyText(
+            text: subtitle,
+            size: 12,
+            weight: FontWeight.w400,
+            color: kAppGreyColor,
+            fontFamily: "SFPRODISPLAY",
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTransactionItem({
+    required String name,
+    required String date,
+    required String amount,
+    String? subtitle,
+    required bool isPositive,
+  }) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyText(
+                text: name,
+                size: 12,
+                weight: FontWeight.w400,
+                fontFamily: "SFPRODISPLAY",
+              ),
+              SizedBox(height: 4),
+              MyText(
+                text: date,
+                size: 9,
+                color: kAppGreyColor,
+                fontFamily: "SFPRODISPLAY",
+              ),
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              MyText(
+                text: amount,
+                size: 12,
+                weight: FontWeight.w500,
+                fontFamily: "SFPRODISPLAY",
+                color: isPositive ? kAppGreenColor : kAppRedColor,
+              ),
+              if (subtitle != null) ...[
+                SizedBox(height: 4),
+                MyText(
+                  text: subtitle,
+                  fontFamily: "SFPRODISPLAY",
+                  size: 9,
+                  color: kAppGreyColor,
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

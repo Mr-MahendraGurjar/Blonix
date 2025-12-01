@@ -1,0 +1,280 @@
+import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/custom_appbar.dart';
+import 'package:blonix/view/widgets/my_button.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../generated/assets.dart';
+import '../../../widgets/my_text_widget.dart';
+
+class CardApplicationOrder extends StatefulWidget {
+  const CardApplicationOrder({super.key});
+
+  @override
+  State<CardApplicationOrder> createState() => _CardApplicationOrderState();
+}
+
+class _CardApplicationOrderState extends State<CardApplicationOrder> {
+  final TextEditingController promoController = TextEditingController();
+  bool isPromoExpanded = false;
+
+  @override
+  void dispose() {
+    promoController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: customAppbar(context: context, title: "Card Application Order"),
+      body: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(Assets.imagesPaymentBg),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  SizedBox(height: 18),
+
+                  // Card Image
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CommonImageView(
+                        height: 170,
+                        imagePath: Assets.imagesHorCard,
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 40),
+
+                  // Order Details Section
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Column(
+                          children: [
+                            // Type Row
+                            _buildDetailRow(
+                              label: "Type",
+                              value: "Virtual Card",
+                              hasAction: false,
+                            ),
+
+                            SizedBox(height: 12),
+
+                            // Billing Address Row
+                            _buildDetailRow(
+                              label: "Billing Address",
+                              value: "",
+                              hasAction: true,
+                            ),
+
+                            SizedBox(height: 24),
+
+                            // Subtotal Row
+                            _buildDetailRow(
+                              label: "Subtotal",
+                              value: "10 USD",
+                              hasAction: false,
+                            ),
+
+                            SizedBox(height: 16),
+
+                            // Promo Code Section
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  isPromoExpanded = !isPromoExpanded;
+                                });
+                              },
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  MyText(
+                                    text: "Promo Code",
+                                    size: 14,
+                                    weight: FontWeight.w400,
+                                    color: Colors.white.withValues(alpha: 0.7),
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                  Icon(
+                                    isPromoExpanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    color: Colors.white.withValues(alpha: 0.7),
+                                    size: 20,
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            // Promo Code Input
+                            AnimatedContainer(
+                              duration: Duration(milliseconds: 300),
+                              height: isPromoExpanded ? 70 : 0,
+                              child: isPromoExpanded
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(top: 16),
+                                      child: Container(
+                                        height: 54,
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: Colors.transparent,
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                          border: Border.all(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.2,
+                                            ),
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: TextField(
+                                          controller: promoController,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            fontFamily: "SFPRODISPLAY",
+                                          ),
+                                          decoration: InputDecoration(
+                                            border: InputBorder.none,
+                                            hintText: "Enter promo code",
+                                            hintStyle: TextStyle(
+                                              color: Colors.white.withValues(
+                                                alpha: 0.3,
+                                              ),
+                                              fontSize: 14,
+                                              fontFamily: "SFPRODISPLAY",
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  : SizedBox.shrink(),
+                            ),
+
+                            SizedBox(height: 24),
+
+                            // Discount Row
+                            _buildDetailRow(
+                              label: "Discount",
+                              value: "-0 USD",
+                              hasAction: false,
+                            ),
+
+                            SizedBox(height: 10),
+
+                            // Total Row
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                MyText(
+                                  text: "Total",
+                                  size: 14,
+                                  weight: FontWeight.w700,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                                MyText(
+                                  text: "10 USD",
+                                  size: 14,
+                                  weight: FontWeight.w700,
+                                  color: kAppRedColor,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                              ],
+                            ),
+
+                            SizedBox(height: 80),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(18.0),
+                child: MyButton.filled(
+                  buttonText: "Pay",
+                  onTap: () {},
+                  backgroundColor: kAppSecondaryColor,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+
+      // Pay Button (Bottom)
+    );
+  }
+
+  Widget _buildDetailRow({
+    required String label,
+    required String value,
+    required bool hasAction,
+  }) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            MyText(
+              text: label,
+              size: 10,
+              weight: FontWeight.w400,
+              color: kAppGreyColor,
+              fontFamily: "SFPRODISPLAY",
+            ),
+            Row(
+              children: [
+                if (value.isNotEmpty)
+                  MyText(
+                    text: value,
+                    size: 10,
+                    weight: FontWeight.w500,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                if (hasAction)
+                  GestureDetector(
+                    onTap: () {
+                      // Handle add billing address
+                    },
+                    child: Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.add, color: Colors.white, size: 18),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        SizedBox(height: 12),
+        Container(height: 1, color: Colors.white.withValues(alpha: 0.1)),
+      ],
+    );
+  }
+}
