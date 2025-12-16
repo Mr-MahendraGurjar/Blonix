@@ -23,10 +23,9 @@ class MyButton extends StatelessWidget {
   final IconData? iconData;
   final double iconSize;
   final bool hasIcon;
-
   final Gradient? gradient;
-
   final ButtonType _buttonType;
+  final bool isLoading;
 
   const MyButton.outline({
     super.key,
@@ -39,6 +38,7 @@ class MyButton extends StatelessWidget {
     this.fontSize = 14,
     this.fontWeight = FontWeight.w700,
     this.borderRadius = 8,
+    this.isLoading = false,
   }) : backgroundColor = Colors.transparent,
        gradient = null,
        svgPath = null,
@@ -59,6 +59,7 @@ class MyButton extends StatelessWidget {
     this.fontSize = 16,
     this.fontWeight = FontWeight.w700,
     this.borderRadius = 6,
+    this.isLoading = false,
   }) : backgroundColor = null,
        textColor = null,
        svgPath = null,
@@ -80,6 +81,7 @@ class MyButton extends StatelessWidget {
     this.textColor,
     this.fontWeight = FontWeight.w700,
     this.borderRadius = 30,
+    this.isLoading = false,
   }) : gradient = null,
        svgPath = null,
        imagePath = null,
@@ -103,6 +105,7 @@ class MyButton extends StatelessWidget {
     this.fontWeight = FontWeight.w600,
     this.borderRadius = 36,
     this.iconSize = 20,
+    this.isLoading = false,
   }) : gradient = null,
        textColor = null,
        hasIcon = true,
@@ -117,7 +120,7 @@ class MyButton extends StatelessWidget {
       ],
       child: Bounce(
         duration: Duration(milliseconds: 100),
-        onPressed: onTap,
+        onPressed: isLoading ? () {} : onTap,
         child: Container(
           height: height,
           width: width,
@@ -125,20 +128,32 @@ class MyButton extends StatelessWidget {
           child: Material(
             color: Colors.transparent,
             child: Center(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (hasIcon) ...[_buildIcon(), const SizedBox(width: 8)],
-                  MyText(
-                    text: buttonText,
-                    size: fontSize,
-                    fontFamily: "Raleway",
-                    color: _getTextColor(),
-                    weight: fontWeight,
-                  ),
-                ],
-              ),
+              child: isLoading
+                  ? SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        color: _getTextColor(),
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (hasIcon) ...[
+                          _buildIcon(),
+                          const SizedBox(width: 8),
+                        ],
+                        MyText(
+                          text: buttonText,
+                          size: fontSize,
+                          fontFamily: "Raleway",
+                          color: _getTextColor(),
+                          weight: fontWeight,
+                        ),
+                      ],
+                    ),
             ),
           ),
         ),

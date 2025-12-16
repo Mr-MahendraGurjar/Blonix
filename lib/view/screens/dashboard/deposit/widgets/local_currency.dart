@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -8,7 +9,7 @@ class LocalCurrencyCard extends StatelessWidget {
   final String currencyCode;
   final String description;
   final String icon;
-  final String buttonText;
+  final String? buttonText;
   final VoidCallback? onTap;
 
   const LocalCurrencyCard({
@@ -16,7 +17,7 @@ class LocalCurrencyCard extends StatelessWidget {
     required this.currencyCode,
     required this.description,
     required this.icon,
-    this.buttonText = 'Add',
+    this.buttonText,
     this.onTap,
   });
 
@@ -54,13 +55,14 @@ class LocalCurrencyCard extends StatelessWidget {
               glassColor: Colors.transparent,
             ),
             child: LiquidGlass(
-              shape: LiquidRoundedSuperellipse(
-                borderRadius: 16,
-              ),
+              shape: LiquidRoundedSuperellipse(borderRadius: 16),
               child: Container(
                 height: 80,
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 0,
+                ),
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.1),
@@ -74,12 +76,8 @@ class LocalCurrencyCard extends StatelessWidget {
                     Container(
                       width: 26,
                       height: 26,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                      ),
-                      child: CommonImageView(
-                        svgPath: icon,
-                      ),
+                      decoration: BoxDecoration(shape: BoxShape.circle),
+                      child: CommonImageView(svgPath: icon),
                     ),
 
                     SizedBox(width: 14),
@@ -104,7 +102,7 @@ class LocalCurrencyCard extends StatelessWidget {
                           Text(
                             description,
                             style: TextStyle(
-                              color:kAppGreyColor,
+                              color: kAppGreyColor,
                               fontSize: 10,
                               fontWeight: FontWeight.w400,
                             ),
@@ -118,13 +116,16 @@ class LocalCurrencyCard extends StatelessWidget {
                       height: 27,
                       padding: EdgeInsets.symmetric(horizontal: 18),
                       decoration: BoxDecoration(
-                        border:Border.all(color:kWhiteColor.withValues(alpha: 0.1),width:1.5),
+                        border: Border.all(
+                          color: kWhiteColor.withValues(alpha: 0.1),
+                          width: 1.5,
+                        ),
                         color: kWhiteColor.withValues(alpha: 0.33),
                         borderRadius: BorderRadius.circular(22),
                       ),
                       child: Center(
                         child: Text(
-                          buttonText,
+                          buttonText ?? t.deposit.coming_soon,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 11,

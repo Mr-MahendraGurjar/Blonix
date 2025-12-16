@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "791757823420",
+    "project_id": "blonix",
+    "storage_bucket": "blonix.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791757823420:android:8da89d4acd9e1a66149fb9",
+        "android_client_info": {
+          "package_name": "com.example.blonix"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXoNt7RDPvqnkI0YfRTao6ghtsiFcqe0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

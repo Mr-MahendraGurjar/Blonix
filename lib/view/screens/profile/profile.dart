@@ -1,15 +1,65 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/screens/profile/profile_details.dart';
+import 'package:blonix/providers/verification_provider.dart';
+import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lottie/lottie.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
 import '../../widgets/my_text_widget.dart';
+import '../../../i18n/strings.g.dart';
 
-class Profile extends StatelessWidget {
+class Profile extends ConsumerStatefulWidget {
   const Profile({super.key});
 
   @override
+  ConsumerState<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends ConsumerState<Profile> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(authProvider.notifier).fetchProfile(context);
+      ref
+          .read(verificationProvider.notifier)
+          .fetchVerificationStatusForProfile();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // Watch verification status
+    final verificationState = ref.watch(verificationProvider);
+    final verificationStatus = verificationState.verificationStatus ?? '';
+    final isLoading = verificationState.isLoading;
+
+    String statusText = "Required";
+    Color statusColor = kAppPrimaryColor;
+    Color statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
+
+    if (verificationStatus.toUpperCase().contains('NOT_SUBMITTED')) {
+      statusText = "Required";
+      statusColor = kAppPrimaryColor;
+      statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
+    } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
+        verificationStatus.toUpperCase().contains('APPROVED')) {
+      statusText = "Verified";
+      statusColor = Colors.green;
+      statusBgColor = Colors.green.withValues(alpha: 0.2);
+    } else if (verificationStatus.toUpperCase().contains('PENDING') ||
+        verificationStatus.toUpperCase().contains('IN_PROGRESS') ||
+        verificationStatus.toUpperCase().contains('UNDER_REVIEW')) {
+      statusText = "In Progress";
+      statusColor = Color(0xFFD482FF);
+      statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
+    }
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -20,211 +70,401 @@ class Profile extends StatelessWidget {
           },
           icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
         ),
-        title: MyText(text: "Profile", size: 15, weight: FontWeight.w500),
+        title: MyText(text: t.profile.title, size: 15, weight: FontWeight.w500),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Profile Header
-                Row(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(60),
-                          child: CommonImageView(
-                            imagePath: Assets.imagesProfile, // Your image
-                            height: 80,
-                            width: 80,
-                            fit: BoxFit.cover,
+                    // Profile Header
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfileDetails(),
                           ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: CommonImageView(
-                            imagePath: Assets.imagesIndiaFlag, // Your flag
-                            height: 20,
-                            width: 20,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        );
+                      },
+                      child: Row(
                         children: [
-                          MyText(
-                            text: "Cameron Williamson",
-                            size: 16,
-                            weight: FontWeight.w700,
-                            fontFamily: "SFPRODISPLAY",
+                          Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(60),
+                                child: CommonImageView(
+                                  imagePath: Assets.imagesProfile, // Your image
+                                  height: 80,
+                                  width: 80,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: CommonImageView(
+                                  imagePath:
+                                      Assets.imagesIndiaFlag, // Your flag
+                                  height: 20,
+                                  width: 20,
+                                ),
+                              ),
+                            ],
                           ),
-                          SizedBox(height: 4),
-                          MyText(
-                            text: "UID : 230482042",
-                            size: 11,
-                            color: kAppGreyColor,
-                            fontFamily: "SFPRODISPLAY",
+                          SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyText(
+                                  text:
+                                      ref
+                                          .watch(authProvider)
+                                          .userProfile?['email'] ??
+                                      t.profile.loading,
+                                  size: 16,
+                                  weight: FontWeight.w700,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                                SizedBox(height: 4),
+                                MyText(
+                                  text:
+                                      "UID : ${ref.watch(authProvider).userProfile?['uniqueId'] ?? '...'}",
+                                  size: 11,
+                                  color: kAppGreyColor,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_forward_ios,
+                            color: Colors.white,
+                            size: 16,
                           ),
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                      size: 16,
-                    ),
-                  ],
-                ),
 
-                SizedBox(height: 16),
+                    SizedBox(height: 16),
 
-                // Referral Card
-                Container(
-                  height: 56,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    image: DecorationImage(
-                      image: AssetImage(Assets.imagesGlass),
-                      fit: BoxFit.cover,
+                    // Referral Card
+                    Container(
+                      height: 56,
+                      width: MediaQuery.of(context).size.width,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        image: DecorationImage(
+                          image: AssetImage(Assets.imagesGlass),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  MyText(
+                                    text: t.profile.referral.title,
+                                    size: 11,
+                                    weight: FontWeight.w600,
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                  SizedBox(height: 4),
+                                  MyText(
+                                    text: t.profile.referral.subtitle,
+                                    size: 10,
+                                    color: kAppGreyColor,
+                                    maxLines: 2,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 12),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.white.withValues(alpha: 0.3),
+                                    blurRadius: 8,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: MyText(
+                                text: t.buttons.go_referral,
+                                size: 10,
+                                weight: FontWeight.w600,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              MyText(
-                                text: "Referral",
-                                size: 11,
+
+                    SizedBox(height: 24),
+
+                    // Identity Verification
+                    GestureDetector(
+                      onTap: () async {
+                        // Only allow opening if not verified, or allow anyway to see status?
+                        // Usually allow to see status.
+                        await showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (context) => VerificationBottomSheet(),
+                        );
+                        // Refresh status on close
+                        ref
+                            .read(verificationProvider.notifier)
+                            .fetchVerificationStatusForProfile();
+                      },
+                      child: Container(
+                        height: 56,
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: kLightBlockColor,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: kAppTextColor.withValues(alpha: 0.1),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.verified_user_outlined,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                            SizedBox(width: 16),
+                            Expanded(
+                              child: MyText(
+                                text: "Account Verification",
+                                size: 14,
                                 weight: FontWeight.w600,
                                 fontFamily: "SFPRODISPLAY",
                               ),
-                              SizedBox(height: 4),
-                              MyText(
-                                text: "Refer & Earn Up to 40% Commission.",
-                                size: 10,
-                                color: kAppGreyColor,
-                                maxLines: 2,
+                            ),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
                               ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 12),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.white.withValues(alpha: 0.3),
-                                blurRadius: 8,
-                                offset: Offset(0, 2),
+                              decoration: BoxDecoration(
+                                color: statusBgColor,
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                            ],
-                          ),
-                          child: MyText(
-                            text: "Go Referral",
-                            size: 10,
-                            weight: FontWeight.w600,
-                            color: Colors.black,
-                          ),
+                              child: isLoading
+                                  ? Shimmer.fromColors(
+                                      baseColor: statusColor.withValues(
+                                        alpha: 0.4,
+                                      ),
+                                      highlightColor: statusColor.withValues(
+                                        alpha: 0.1,
+                                      ),
+                                      child: Container(
+                                        width: 60,
+                                        height: 10,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : MyText(
+                                      text: statusText,
+                                      size: 10,
+                                      color: statusColor,
+                                      weight: FontWeight.w600,
+                                    ),
+                            ),
+                            SizedBox(width: 12),
+                            Icon(
+                              Icons.arrow_forward_ios,
+                              color: Colors.white,
+                              size: 14,
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
+
+                    SizedBox(height: 24),
+                    // Security Settings
+                    MyText(
+                      text: t.profile.security.header,
+                      size: 16,
+                      weight: FontWeight.w700,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                    SizedBox(height: 12),
+
+                    _buildMenuItem(
+                      icon: Assets.iconsSecurity,
+                      title: t.profile.security.title,
+                      trailing: t.profile.security.status,
+                      trailingColor: Color(0xFFFFC919),
+                    ),
+
+                    SizedBox(height: 24),
+
+                    MyText(
+                      text: t.profile.payment.header,
+                      size: 16,
+                      weight: FontWeight.w700,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                    SizedBox(height: 12),
+                    Divider(color: kAppTextColor.withValues(alpha: 0.17)),
+                    _buildMenuItem(
+                      icon: Assets.iconsPayment,
+                      title: t.profile.payment.priority,
+                    ),
+                    _buildMenuItem(
+                      icon: Assets.iconsAccount,
+                      title: t.profile.payment.account_priority,
+                    ),
+                    _buildMenuItem(
+                      icon: Assets.iconsLowBalance,
+                      title: t.profile.payment.low_balance,
+                    ),
+
+                    SizedBox(height: 24),
+
+                    // General
+                    MyText(
+                      text: t.profile.general.header,
+                      size: 18,
+                      weight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    SizedBox(height: 12),
+
+                    _buildMenuItem(
+                      icon: Assets.iconsSettingIc,
+                      title: t.profile.general.settings,
+                    ),
+                    _buildMenuItem(
+                      icon: Assets.iconsCenter,
+                      title: t.profile.general.support,
+                    ),
+                    _buildMenuItem(
+                      icon: Assets.iconsCommunity,
+                      title: t.profile.general.community,
+                    ),
+                    _buildMenuItem(
+                      icon: Assets.iconsShare,
+                      title: t.profile.general.share,
+                    ),
+
+                    SizedBox(height: 12),
+                    Divider(color: kAppTextColor.withValues(alpha: 0.17)),
+                    SizedBox(height: 12),
+                    _buildMenuItem(
+                      icon: Assets.iconsAbout,
+                      title: t.profile.general.about,
+                      trailing: "v 2.4.3.4",
+                      trailingColor: Colors.grey.shade400,
+                    ),
+                    SizedBox(height: 24),
+                    GestureDetector(
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (dialogContext) => AlertDialog(
+                            backgroundColor: kLightBlockColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            title: Text(
+                              t.auth.logout_dialog.title,
+                              style: TextStyle(color: kAppTextColor),
+                            ),
+                            content: Text(
+                              t.auth.logout_dialog.content,
+                              style: TextStyle(color: kAppTextColor),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(dialogContext),
+                                child: Text(
+                                  t.buttons.cancel,
+                                  style: TextStyle(color: kAppTextColor),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(dialogContext);
+                                  ref
+                                      .read(authProvider.notifier)
+                                      .logout(context);
+                                },
+                                child: Text(
+                                  t.buttons.logout,
+                                  style: TextStyle(color: Colors.red),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      child: SizedBox(
+                        height: 40,
+                        child: Row(
+                          children: [
+                            Icon(Icons.logout, color: Colors.red, size: 20),
+                            SizedBox(width: 16),
+                            Expanded(
+                              child: MyText(
+                                text: t.profile.action.logout,
+                                size: 13,
+                                fontFamily: "SFPRODISPLAY",
+                                color: Colors.red,
+                              ),
+                            ),
+                            Icon(
+                              Icons.arrow_forward_ios,
+                              color: Colors.white,
+                              size: 14,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 120),
+                  ],
+                ),
+              ),
+            ),
+            if (ref.watch(authProvider).isLoading ||
+                ref.watch(verificationProvider).isLoading)
+              Container(
+                color: Colors.black.withValues(alpha: 0.5),
+                child: Center(
+                  child: LottieBuilder.asset(
+                    'assets/lottie/loading_animation.json',
+                    width: 150,
+                    height: 150,
                   ),
                 ),
-
-                SizedBox(height: 24),
-
-                // Security Settings
-                MyText(
-                  text: "Security Settings",
-                  size: 16,
-                  weight: FontWeight.w700,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-                SizedBox(height: 12),
-
-                _buildMenuItem(
-                  icon: Assets.iconsSecurity,
-                  title: "Security",
-                  trailing: "Medium",
-                  trailingColor: Color(0xFFFFC919),
-                ),
-
-                SizedBox(height: 24),
-
-                MyText(
-                  text: "Payment Settings",
-                  size: 16,
-                  weight: FontWeight.w700,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-                SizedBox(height: 12),
-                Divider(color: kAppTextColor.withValues(alpha: 0.17)),
-                _buildMenuItem(
-                  icon: Assets.iconsPayment,
-                  title: "Payment Priority",
-                ),
-                _buildMenuItem(
-                  icon: Assets.iconsAccount,
-                  title: "Account Priority",
-                ),
-                _buildMenuItem(
-                  icon: Assets.iconsLowBalance,
-                  title: "Low Balance Alert",
-                ),
-
-                SizedBox(height: 24),
-
-                // General
-                MyText(
-                  text: "General",
-                  size: 18,
-                  weight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-                SizedBox(height: 12),
-
-                _buildMenuItem(icon: Assets.iconsSettingIc, title: "Settings"),
-                _buildMenuItem(
-                  icon: Assets.iconsCenter,
-                  title: "Support Center",
-                ),
-                _buildMenuItem(icon: Assets.iconsCommunity, title: "Community"),
-                _buildMenuItem(icon: Assets.iconsShare, title: "Share"),
-
-                SizedBox(height: 12),
-                Divider(color: kAppTextColor.withValues(alpha: 0.17)),
-                SizedBox(height: 12),
-                _buildMenuItem(
-                  icon: Assets.iconsAbout,
-                  title: "About Us",
-                  trailing: "v 2.4.3.4",
-                  trailingColor: Colors.grey.shade400,
-                ),
-
-                SizedBox(height: 120),
-              ],
-            ),
-          ),
+              ),
+          ],
         ),
       ),
     );

@@ -15,6 +15,7 @@ class MyTextField extends StatefulWidget {
     this.marginBottom = 16.0,
     this.marginTop = 0,
     this.maxLines,
+    this.maxLength,
     this.isFilled = false,
     this.filledColor,
     this.focusedFilledColor,
@@ -40,6 +41,8 @@ class MyTextField extends StatefulWidget {
     this.useCountryCodePicker = false,
     this.useOutlinedBorder = true,
     this.autovalidateMode,
+    this.onTap,
+    this.readOnly,
   });
 
   final String? hint, suffixtext, label;
@@ -55,6 +58,7 @@ class MyTextField extends StatefulWidget {
       useOutlinedBorder;
   final double? marginBottom, marginTop;
   final int? maxLines;
+  final int? maxLength;
   final double? radius;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
@@ -70,6 +74,8 @@ class MyTextField extends StatefulWidget {
   final FontWeight? labelWeight;
   final TextInputType? keyboardType;
   final VoidCallback? suffixTap;
+  final VoidCallback? onTap;
+  final bool? readOnly;
   final String? Function(String?)? validator;
 
   @override
@@ -114,14 +120,16 @@ class MyTextFieldState extends State<MyTextField> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            MyText(
-              text: widget.label ?? "",
-              weight: FontWeight.w500,
-              color: kAppGreyColor,
-              size: 12,
-              fontFamily: "Raleway",
-            ),
-            SizedBox(height: 4),
+            if (widget.label != null && widget.label!.isNotEmpty) ...[
+              MyText(
+                text: widget.label ?? "",
+                weight: FontWeight.w500,
+                color: kAppGreyColor,
+                size: 12,
+                fontFamily: "Raleway",
+              ),
+              SizedBox(height: 4),
+            ],
             ValueListenableBuilder(
               valueListenable: _focusNotifier,
               builder: (_, isFocused, child) {
@@ -130,10 +138,14 @@ class MyTextFieldState extends State<MyTextField> {
                   cursorColor: kAppPrimaryColor,
                   keyboardType: widget.keyboardType,
                   maxLines: widget.maxLines ?? 1,
+                  maxLength: widget.maxLength,
                   controller: widget.controller,
                   onChanged: widget.onChanged,
                   obscureText: widget.isObSecure!,
                   obscuringCharacter: '*',
+                  onTap: widget.onTap,
+                  readOnly: widget.readOnly ?? false,
+                  onTapOutside: (event) => _focusNode.unfocus(),
                   style: TextStyle(
                     fontSize: 14,
                     color: widget.textColor ?? kAppTextColor,

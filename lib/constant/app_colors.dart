@@ -12,4 +12,5 @@ const kAppTextColor = Color(0xffFFFFFF);
 const kAppBGColor = Color(0xff010102);
 const kLightBlockColor = Color(0xff1E1E1E);
 Color kAppBorderColor = Color(0xffEBECF0);
+Color kAppDescriptionColor = Color(0xff81878D);
 String kAppLogo = "assets/images/app_logo.png";

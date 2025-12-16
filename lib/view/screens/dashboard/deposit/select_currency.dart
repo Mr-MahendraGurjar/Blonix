@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'widgets/currency_widget.dart';
+import '../../../../i18n/strings.g.dart';
 
 class SelectCurrency extends StatefulWidget {
   const SelectCurrency({super.key});
@@ -16,22 +17,22 @@ class SelectCurrency extends StatefulWidget {
 }
 
 class _SelectCurrencyState extends State<SelectCurrency> {
-  int _selectedTabIndex = 0; // 0: All, 1: Local Currency, 2: Crypto
+  int _selectedTabIndex = 0; // 0: All, 1: Crypto, 2: Local Currency
 
   final List<CurrencyModel> _currencyList = [
-    CurrencyModel(
-      currencyCode: 'USD',
-      currencySymbol: 'USD®',
-      balance: '1.33',
-      usdValue: '≈ 5.00 USD',
-      icon: Assets.currencyCryptocurrencyColorUsd,
-    ),
     CurrencyModel(
       currencyCode: 'USDT',
       currencySymbol: 'USDT',
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyCryptocurrencyColorUsdt,
+    ),
+    CurrencyModel(
+      currencyCode: 'USD',
+      currencySymbol: 'USD®',
+      balance: '1.33',
+      usdValue: '≈ 5.00 USD',
+      icon: Assets.currencyCryptocurrencyColorUsd,
     ),
     CurrencyModel(
       currencyCode: 'USDC',
@@ -74,12 +75,12 @@ class _SelectCurrencyState extends State<SelectCurrency> {
   final List<Map<String, String>> _localCurrencyList = [
     {
       'currencyCode': 'GBP',
-      'description': 'Sort Code and Account Number',
+      'description': t.deposit.select_currency.local_desc.sort_code,
       'icon': Assets.imagesLocal,
     },
     {
       'currencyCode': 'EUR',
-      'description': 'IBAN and Swift/BIC',
+      'description': t.deposit.select_currency.local_desc.iban,
       'icon': Assets.imagesLocalOne,
     },
   ];
@@ -88,7 +89,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppbar(
-        title: "Select Currency",
+        title: t.deposit.select_currency.title,
         context: context,
         actions: [
           IconButton(
@@ -107,7 +108,11 @@ class _SelectCurrencyState extends State<SelectCurrency> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 42.0),
               child: LiquidGlassSegmentedControl(
-                tabs: ['All', 'Local Currency', 'Crypto'],
+                tabs: [
+                  t.deposit.select_currency.tabs.all,
+                  t.deposit.select_currency.tabs.crypto,
+                  t.deposit.select_currency.tabs.local,
+                ],
                 height: 45,
                 borderRadius: 28,
                 onTabChanged: (index) {
@@ -132,10 +137,10 @@ class _SelectCurrencyState extends State<SelectCurrency> {
     switch (_selectedTabIndex) {
       case 0: // All
         return _buildAllCurrencies();
-      case 1: // Local Currency
-        return _buildLocalCurrencies();
-      case 2: // Crypto
+      case 1: // Crypto
         return _buildCryptoCurrencies();
+      case 2: // Local Currency
+        return _buildLocalCurrencies();
       default:
         return _buildAllCurrencies();
     }

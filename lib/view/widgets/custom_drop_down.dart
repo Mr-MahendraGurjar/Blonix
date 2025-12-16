@@ -15,6 +15,7 @@ class CustomDropDown extends StatelessWidget {
     required this.onChanged,
     this.mBottom,
     this.showLabel = true,
+    this.validator,
   });
 
   final List<dynamic> items;
@@ -24,6 +25,7 @@ class CustomDropDown extends StatelessWidget {
   final String? label;
   final double? mBottom;
   final bool showLabel;
+  final FormFieldValidator<String>? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -37,71 +39,101 @@ class CustomDropDown extends StatelessWidget {
       ],
       child: Padding(
         padding: EdgeInsets.only(bottom: mBottom ?? 16),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton2(
-            autofocus: true,
-            items: items
-                .map(
-                  (item) => DropdownMenuItem<dynamic>(
-                    value: item,
-                    child: MyText(
-                      text: item,
-                      size: 12,
-                      color: kAppTextColor,
-                      weight: FontWeight.w500,
+        child: FormField<String>(
+          initialValue: selectedValue,
+          validator: validator,
+          builder: (FormFieldState<String> state) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DropdownButtonHideUnderline(
+                  child: DropdownButton2(
+                    autofocus: true,
+                    items: items
+                        .map(
+                          (item) => DropdownMenuItem<dynamic>(
+                            value: item,
+                            child: MyText(
+                              text: item,
+                              size: 12,
+                              color: kAppTextColor,
+                              weight: FontWeight.w500,
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    value: selectedValue == hint ? null : selectedValue,
+                    onChanged: (value) {
+                      state.didChange(value.toString());
+                      onChanged(value);
+                    },
+                    iconStyleData: IconStyleData(iconSize: 0),
+                    isDense: true,
+                    isExpanded: false,
+                    customButton: Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: state.hasError ? Colors.red : kAppGreyColor,
+                        ),
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 18, right: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            MyText(
+                              text: selectedValue == hint
+                                  ? hint
+                                  : selectedValue,
+                              size: 12,
+                              weight: FontWeight.w400,
+                              color: kAppTextColor,
+                            ),
+                            Icon(
+                              Icons.arrow_drop_down_outlined,
+                              color: kAppTextColor,
+                              size: 28,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    menuItemStyleData: MenuItemStyleData(
+                      height: 48,
+                      padding: EdgeInsets.symmetric(horizontal: 18),
+                    ),
+                    dropdownStyleData: DropdownStyleData(
+                      elevation: 1,
+                      maxHeight: 300,
+                      offset: Offset(0, -8),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: kAppPrimaryColor.withValues(alpha: 0.1),
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                        color: kAppBGColor,
+                      ),
                     ),
                   ),
-                )
-                .toList(),
-            value: selectedValue,
-            onChanged: onChanged,
-            iconStyleData: IconStyleData(iconSize: 0),
-            isDense: true,
-            isExpanded: false,
-            customButton: Container(
-              height: 48,
-              decoration: BoxDecoration(
-                border: Border.all(color: kAppBorderColor),
-                color: kWhiteColor,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 18, right: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    MyText(
-                      text: selectedValue == hint ? hint : selectedValue,
-                      size: 12,
-                      weight: FontWeight.w400,
-                      color: kAppTextColor,
-                    ),
-                    Icon(
-                      Icons.arrow_drop_down_outlined,
-                      color: kAppTextColor,
-                      size: 28,
-                    ),
-                  ],
                 ),
-              ),
-            ),
-            menuItemStyleData: MenuItemStyleData(
-              height: 48,
-              padding: EdgeInsets.symmetric(horizontal: 18),
-            ),
-            dropdownStyleData: DropdownStyleData(
-              elevation: 1,
-              maxHeight: 300,
-              offset: Offset(0, -8),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: kAppPrimaryColor.withValues(alpha: 0.1),
-                ),
-                borderRadius: BorderRadius.circular(12),
-                color: kWhiteColor,
-              ),
-            ),
-          ),
+                if (state.hasError)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 5, left: 16),
+                    child: Text(
+                      state.errorText!,
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -2,9 +2,11 @@ import 'package:blonix/view/screens/dashboard/send/add_recipient.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 
 import '../../../../constant/app_colors.dart';
 import '../../../../generated/assets.dart';
+import '../../../../i18n/strings.g.dart';
 import '../../../widgets/common_image.dart';
 import '../../../widgets/my_text_widget.dart';
 import '../../glass.dart';
@@ -73,7 +75,7 @@ class _PayoutState extends State<Payout> {
         ),
         centerTitle: true,
         title: MyText(
-          text: "Fiat Payout",
+          text: t.send.payout.title,
           size: 14,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -109,7 +111,7 @@ class _PayoutState extends State<Payout> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyText(
-                                  text: "Amount to Send",
+                                  text: t.send.payout.amount_label,
                                   size: 16,
                                   weight: FontWeight.w500,
                                   fontFamily: "SFPRODISPLAY",
@@ -179,7 +181,7 @@ class _PayoutState extends State<Payout> {
                         SizedBox(height: 18),
 
                         MyText(
-                          text: "Available 0 USDT",
+                          text: t.send.payout.available,
                           size: 10,
                           color: kAppGreyColor,
                         ),
@@ -193,7 +195,7 @@ class _PayoutState extends State<Payout> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyText(
-                                  text: "Recipient Gets",
+                                  text: t.send.payout.recipient_label,
                                   size: 16,
                                   weight: FontWeight.w500,
                                   fontFamily: "SFPRODISPLAY",
@@ -217,7 +219,7 @@ class _PayoutState extends State<Payout> {
                         SizedBox(height: 18),
 
                         MyText(
-                          text: "Receive with",
+                          text: t.send.payout.receive_with,
                           size: 10,
                           weight: FontWeight.w500,
                           color: kAppGreyColor,
@@ -246,7 +248,7 @@ class _PayoutState extends State<Payout> {
                                     ),
                                     SizedBox(width: 8),
                                     MyText(
-                                      text: "Select/add a recipient",
+                                      text: t.send.payout.select_recipient,
                                       size: 12,
                                       weight: FontWeight.w500,
                                     ),
@@ -269,7 +271,7 @@ class _PayoutState extends State<Payout> {
                         Row(
                           children: [
                             MyText(
-                              text: "Fee",
+                              text: t.send.payout.fee,
                               size: 8,
                               weight: FontWeight.w400,
                               color: kAppGreyColor,
@@ -290,7 +292,7 @@ class _PayoutState extends State<Payout> {
                         Row(
                           children: [
                             MyText(
-                              text: "Estimated Arrival ",
+                              text: t.send.payout.estimated_arrival,
                               size: 8,
                               weight: FontWeight.w400,
                               color: kAppGreyColor,
@@ -298,7 +300,7 @@ class _PayoutState extends State<Payout> {
                             ),
                             SizedBox(width: 4),
                             MyText(
-                              text: "Select recipient to check",
+                              text: t.send.payout.check_recipient,
                               size: 8,
                               weight: FontWeight.w400,
                               fontFamily: "SFPRODISPLAY",
@@ -310,7 +312,7 @@ class _PayoutState extends State<Payout> {
                   ),
                 ),
                 MyButton.filled(
-                  buttonText: "Send",
+                  buttonText: t.buttons.send,
                   onTap: () {
                     // Validate and send
                     if (amountToSend > 0 && recipientGets > 0) {
@@ -320,8 +322,9 @@ class _PayoutState extends State<Payout> {
                       );
                     } else {
                       // Show error
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Please enter a valid amount')),
+                      CustomSnackBar.showError(
+                        context,
+                        message: t.send.payout.error_amount,
                       );
                     }
                   },

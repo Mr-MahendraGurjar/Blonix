@@ -7,16 +7,30 @@ import 'package:flutter/material.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/my_text_widget.dart';
 
-class CardApplicationOrder extends StatefulWidget {
+import 'billing_address_bottom_sheet.dart';
+import 'package:blonix/data/repository/card_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:dio/dio.dart';
+import 'application_success_screen.dart';
+
+class CardApplicationOrder extends ConsumerStatefulWidget {
   const CardApplicationOrder({super.key});
 
   @override
-  State<CardApplicationOrder> createState() => _CardApplicationOrderState();
+  ConsumerState<CardApplicationOrder> createState() =>
+      _CardApplicationOrderState();
 }
 
-class _CardApplicationOrderState extends State<CardApplicationOrder> {
+class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
   final TextEditingController promoController = TextEditingController();
+  final CardRepository _cardRepository = CardRepository();
   bool isPromoExpanded = false;
+  String _billingAddress = "";
+  Map<String, dynamic>? _billingDaTa;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -74,7 +88,7 @@ class _CardApplicationOrderState extends State<CardApplicationOrder> {
                             // Billing Address Row
                             _buildDetailRow(
                               label: "Billing Address",
-                              value: "",
+                              value: _billingAddress,
                               hasAction: true,
                             ),
 
@@ -214,7 +228,85 @@ class _CardApplicationOrderState extends State<CardApplicationOrder> {
                 padding: const EdgeInsets.all(18.0),
                 child: MyButton.filled(
                   buttonText: "Pay",
-                  onTap: () {},
+                  isLoading: _isLoading,
+                  onTap: () async {
+                    if (_billingDaTa == null) {
+                      CustomSnackBar.showError(
+                        context,
+                        message: "Please add billing address",
+                      );
+                      return;
+                    }
+                    setState(() => _isLoading = true);
+
+                    try {
+                      final prefs = await SharedPreferences.getInstance();
+                      final token = prefs.getString('token');
+                      final userProfile = ref.read(authProvider).userProfile;
+                      // Use email from billing data, fallback to profile email
+                      final email =
+                          _billingDaTa!['email'] ?? userProfile?['email'];
+
+                      if (token == null) {
+                        throw Exception("Authentication token missing");
+                      }
+                      if (email == null || email.toString().isEmpty) {
+                        throw Exception(
+                          "User email missing. Please update profile or enter in billing address.",
+                        );
+                      }
+
+                      final response = await _cardRepository.applyCard(
+                        token: token,
+                        cardCode: 1100,
+                        dialCode: _billingDaTa!['dialCode'].toString().trim(),
+                        phoneNumber: _billingDaTa!['phoneNumber']
+                            .toString()
+                            .trim(),
+                        email: email.toString().trim(),
+                        billingAddress:
+                            _billingDaTa!['billingAddress']
+                                as Map<String, dynamic>,
+                      );
+
+                      if (context.mounted) {
+                        final status = response['status'];
+                        final message =
+                            response['message'] ??
+                            "Card application submitted successfully";
+
+                        if (status == 'success') {
+                          CustomSnackBar.showSuccess(context, message: message);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const ApplicationSuccessScreen(),
+                            ),
+                          );
+                        } else {
+                          throw Exception(message);
+                        }
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        String message = "Failed to apply for card";
+                        if (e is DioException) {
+                          message = e.response?.data?['message'] ?? message;
+                        } else {
+                          message = e.toString().replaceAll("Exception: ", "");
+                        }
+
+                        CustomSnackBar.showError(context, message: message);
+                      }
+                    } finally {
+                      if (mounted) {
+                        setState(() {
+                          _isLoading = false;
+                        });
+                      }
+                    }
+                  },
                   backgroundColor: kAppSecondaryColor,
                 ),
               ),
@@ -255,8 +347,23 @@ class _CardApplicationOrderState extends State<CardApplicationOrder> {
                   ),
                 if (hasAction)
                   GestureDetector(
-                    onTap: () {
-                      // Handle add billing address
+                    onTap: () async {
+                      final result = await showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) => BillingAddressBottomSheet(
+                          initialData: label == "Billing Address"
+                              ? _billingDaTa
+                              : null,
+                        ),
+                      );
+                      if (result != null && result is Map<String, dynamic>) {
+                        setState(() {
+                          _billingDaTa = result;
+                          _billingAddress = result['displayAddress'];
+                        });
+                      }
                     },
                     child: Container(
                       width: 20,

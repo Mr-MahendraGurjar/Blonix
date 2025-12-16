@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../constant/app_colors.dart';
 import '../../widgets/my_button.dart';
 import '../../widgets/my_text_widget.dart';
+import '../../../i18n/strings.g.dart';
 
 class Onboarding extends ConsumerWidget {
   const Onboarding({super.key});
@@ -112,7 +113,7 @@ class Onboarding extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 22.0),
             child: MyButton.filled(
-              buttonText: 'Get Started',
+              buttonText: t.buttons.get_started,
               onTap: () async {
                 await controller.completeOnboarding();
                 if (context.mounted) {

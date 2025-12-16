@@ -1,0 +1,220 @@
+import 'dart:ui'; // Add import for ImageFilter
+
+import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
+import 'package:blonix/providers/verification_provider.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lottie/lottie.dart';
+
+import 'steps/verification_form.dart';
+import 'steps/verification_intro.dart';
+import 'steps/verification_liveness.dart';
+import 'steps/verification_scan.dart';
+import 'steps/verification_status.dart';
+
+class VerificationBottomSheet extends ConsumerStatefulWidget {
+  const VerificationBottomSheet({super.key});
+
+  @override
+  ConsumerState<VerificationBottomSheet> createState() =>
+      _VerificationBottomSheetState();
+}
+
+class _VerificationBottomSheetState
+    extends ConsumerState<VerificationBottomSheet> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(verificationProvider.notifier).checkExistingStatus(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final verificationState = ref.watch(verificationProvider);
+    final currentStep = verificationState.currentStep;
+
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          ref.invalidate(verificationProvider);
+        }
+      },
+      child: ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.9,
+            decoration: BoxDecoration(
+              color: kAppBGColor.withValues(
+                alpha: 0.8,
+              ), // Semi-transparent for glass effect
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+              border: Border(
+                top: BorderSide(
+                  color: Colors.white.withValues(
+                    alpha: 0.5,
+                  ), // Black with 50% opacity
+                  width: 1.5,
+                ),
+              ),
+            ),
+            padding: EdgeInsets.only(top: 8),
+            child: Stack(
+              children: [
+                if (!verificationState.isLoading)
+                  Column(
+                    children: [
+                      // Handle Bar (Always visible or hide on step 5?)
+                      // User didn't explicitly say hide handle, but "In Progress" screen usually full.
+                      // Keeping handle for consistency as it's a bottom sheet.
+                      Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: kAppGreyColor.withValues(alpha: 0.3),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      SizedBox(height: 20),
+
+                      // Header
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                if (currentStep == 5 || currentStep == 4) {
+                                  Navigator.pop(context);
+                                } else {
+                                  ref
+                                      .read(verificationProvider.notifier)
+                                      .previousStep();
+                                }
+                              },
+                              child: Icon(
+                                Icons.arrow_back_ios,
+                                size: 20,
+                                color: kWhiteColor,
+                              ),
+                            ),
+                            Expanded(
+                              child: Center(
+                                child: MyText(
+                                  text: currentStep == 5
+                                      ? "" // Hide title on status screen matched
+                                      : t.verification.title,
+                                  size: 13,
+                                  weight: FontWeight.w600,
+                                  color: kAppGreyColor,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 20), // Balance the back button
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 20),
+
+                      // Content Area
+                      Expanded(
+                        child: AnimatedSwitcher(
+                          duration: Duration(milliseconds: 300),
+                          child: _buildCurrentStep(currentStep),
+                        ),
+                      ),
+                    ],
+                  ),
+                if (verificationState.isLoading)
+                  Center(
+                    child: LottieBuilder.asset(
+                      'assets/lottie/loading_animation.json',
+                      width: 150,
+                      height: 150,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCurrentStep(int currentStep) {
+    switch (currentStep) {
+      case 0:
+        return VerificationIntro(
+          onNext: () => ref.read(verificationProvider.notifier).nextStep(),
+        );
+      case 1:
+        return VerificationForm(
+          onNext: () => ref.read(verificationProvider.notifier).nextStep(),
+        );
+      case 2:
+        return VerificationScan(
+          key: ValueKey(currentStep),
+          title: t.verification.scan.title_id,
+          description: t.verification.scan.desc_id,
+          stepName: t.verification.scan.step_front,
+          onNext: () {
+            // Check if Passport, if so skip back scan and submit
+            final isPassport =
+                ref.read(verificationProvider).idType == 'Passport';
+            if (isPassport) {
+              // Submit directly since Passport only needs front
+              ref.read(verificationProvider.notifier).submitKyc(context);
+            } else {
+              ref.read(verificationProvider.notifier).nextStep();
+            }
+          },
+        );
+      case 3:
+        // Back Side Scan (Was Face Scan)
+        return VerificationScan(
+          key: ValueKey(currentStep),
+          title:
+              t.verification.scan.title_id, // Reuse ID title or add back title
+          description: t.verification.scan.desc_id,
+          stepName: "Back Side", // Or localize
+          isBackScan: true,
+          onNext: () async {
+            // This triggers submitKyc, which will then trigger fetchLivenessUrl
+            // and move to Step 4 (Liveness) on success.
+            await ref.read(verificationProvider.notifier).submitKyc(context);
+            // Navigation is handled by provider state change
+          },
+        );
+      case 4:
+        final url = ref.watch(verificationProvider).livenessUrl;
+        if (url == null || url.isEmpty) {
+          return Center(
+            child: CircularProgressIndicator(color: kAppPrimaryColor),
+          );
+        }
+        return VerificationLiveness(
+          url: url,
+          onNext: () {
+            ref
+                .read(verificationProvider.notifier)
+                .checkLivenessStatus(context);
+          },
+        );
+      case 5:
+        return VerificationStatus(
+          status:
+              ref.watch(verificationProvider).verificationStatus ?? 'Unknown',
+          onDone: () {
+            Navigator.pop(context);
+          },
+        );
+      default:
+        return Center(child: MyText(text: "Step $currentStep Coming Soon"));
+    }
+  }
+}

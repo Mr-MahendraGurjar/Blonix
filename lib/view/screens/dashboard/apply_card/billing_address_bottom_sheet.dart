@@ -1,0 +1,462 @@
+import 'dart:ui';
+import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/widgets/my_button.dart';
+import 'package:blonix/view/widgets/my_text_field.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:country_picker/country_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:blonix/constant/excluded_countries.dart';
+
+class BillingAddressBottomSheet extends StatefulWidget {
+  final Map<String, dynamic>? initialData;
+
+  const BillingAddressBottomSheet({super.key, this.initialData});
+
+  @override
+  State<BillingAddressBottomSheet> createState() =>
+      _BillingAddressBottomSheetState();
+}
+
+class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
+  final _formKey = GlobalKey<FormState>();
+
+  late TextEditingController _cityController;
+  late TextEditingController _addressController;
+  late TextEditingController _postalCodeController;
+  late TextEditingController _phoneController;
+  late TextEditingController _emailController;
+
+  Country _selectedCountry = Country.parse("IN");
+  Country _selectedPhoneCountry = Country.parse("IN");
+  int _phoneMaxLength = 10;
+
+  @override
+  void initState() {
+    super.initState();
+    final data = widget.initialData;
+    _cityController = TextEditingController(
+      text: data?['billingAddress']?['city'],
+    );
+    _addressController = TextEditingController(
+      text: data?['billingAddress']?['address'],
+    );
+    _postalCodeController = TextEditingController(
+      text: data?['billingAddress']?['postCode'],
+    );
+    _phoneController = TextEditingController(text: data?['phoneNumber']);
+    _emailController = TextEditingController(text: data?['email']);
+
+    if (data != null) {
+      if (data['billingAddress']?['countryArea'] != null) {
+        _selectedCountry = Country.parse(data['billingAddress']['countryArea']);
+      }
+      if (data['phoneCountryCode'] != null) {
+        _selectedPhoneCountry = Country.parse(data['phoneCountryCode']);
+        _phoneMaxLength = _selectedPhoneCountry.example.length > 0
+            ? _selectedPhoneCountry.example.length
+            : 15;
+      } else if (data['dialCode'] != null) {
+        // Fallback if we only have dialCode (less accurate but helpful)
+        _selectedPhoneCountry =
+            Country.tryParse(data['dialCode']) ?? Country.parse("IN");
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _cityController.dispose();
+    _addressController.dispose();
+    _postalCodeController.dispose();
+    _phoneController.dispose();
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Glassmorphism background similar to VerificationBottomSheet
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Container(
+          height: MediaQuery.of(context).size.height * 0.85,
+          decoration: BoxDecoration(
+            color: kAppBGColor.withValues(alpha: 0.8),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            border: Border(
+              top: BorderSide(
+                color: Colors.white.withValues(alpha: 0.5),
+                width: 1.5,
+              ),
+            ),
+          ),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            20 + MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Column(
+            children: [
+              // Handle Bar
+              Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: kAppGreyColor.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Header
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      size: 20,
+                      color: kWhiteColor,
+                    ),
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: MyText(
+                        text: "Billing Address",
+                        size: 16,
+                        weight: FontWeight.w600,
+                        color: kWhiteColor,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 20), // Balance back button
+                ],
+              ),
+              const SizedBox(height: 30),
+
+              // Form
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Country or Region
+                        _buildLabel("Country or Region"),
+                        const SizedBox(height: 8),
+                        GestureDetector(
+                          onTap: () {
+                            showCountryPicker(
+                              context: context,
+                              exclude: kExcludedCountryCodes,
+                              showPhoneCode: false,
+                              onSelect: (Country country) {
+                                setState(() {
+                                  _selectedCountry = country;
+                                });
+                              },
+                              countryListTheme: CountryListThemeData(
+                                backgroundColor: kAppBGColor,
+                                textStyle: TextStyle(color: kWhiteColor),
+                                searchTextStyle: TextStyle(color: kWhiteColor),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(20.0),
+                                  topRight: Radius.circular(20.0),
+                                ),
+                                inputDecoration: InputDecoration(
+                                  labelText: 'Search',
+                                  labelStyle: TextStyle(color: kAppGreyColor),
+                                  hintText: 'Start typing to search',
+                                  hintStyle: TextStyle(
+                                    color: kAppGreyColor.withValues(alpha: 0.5),
+                                  ),
+                                  prefixIcon: const Icon(
+                                    Icons.search,
+                                    color: kAppGreyColor,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: kAppGreyColor.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: kAppPrimaryColor,
+                                    ),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: kAppGreyColor.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            height: 52,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: kAppGreyColor),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                MyText(
+                                  text: _selectedCountry.name,
+                                  size: 14,
+                                  color: kWhiteColor,
+                                ),
+                                const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: kAppGreyColor,
+                                  size: 20,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // City
+                        MyTextField(
+                          controller: _cityController,
+                          hint: "e.g. Mumbai",
+                          label: "City (English)",
+                          marginBottom: 0,
+                          isFilled: false,
+                          fbordercolor: kAppGreyColor,
+                          validator: (val) =>
+                              val == null || val.isEmpty ? "Required" : null,
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Email
+                        MyTextField(
+                          controller: _emailController,
+                          hint: "name@example.com",
+                          label: "Email",
+                          keyboardType: TextInputType.emailAddress,
+                          marginBottom: 0,
+                          isFilled: false,
+                          fbordercolor: kAppGreyColor,
+                          validator: (val) {
+                            if (val == null || val.isEmpty) return "Required";
+                            final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+                            if (!emailRegex.hasMatch(val)) {
+                              return "Invalid email";
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Address
+                        MyTextField(
+                          controller: _addressController,
+                          hint: "e.g. Street 123",
+                          label: "Address (English)",
+                          marginBottom: 0,
+                          isFilled: false,
+                          fbordercolor: kAppGreyColor,
+                          validator: (val) =>
+                              val == null || val.isEmpty ? "Required" : null,
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Postal Code
+                        MyTextField(
+                          controller: _postalCodeController,
+                          hint: "000000",
+                          label: "Postal Code",
+                          keyboardType: TextInputType.number,
+                          marginBottom: 0,
+                          isFilled: false,
+                          fbordercolor: kAppGreyColor,
+                          validator: (val) =>
+                              val == null || val.isEmpty ? "Required" : null,
+                        ),
+                        const SizedBox(height: 20),
+
+                        // Phone Number
+                        _buildLabel("Phone Number"),
+                        const SizedBox(height: 8),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                showCountryPicker(
+                                  context: context,
+                                  exclude: kExcludedCountryCodes,
+                                  showPhoneCode: true,
+                                  onSelect: (Country country) {
+                                    setState(() {
+                                      _selectedPhoneCountry = country;
+                                      // Simple dynamic length logic (using example number length if available, else default)
+                                      // country_picker usually provides example numbers
+                                      _phoneMaxLength =
+                                          country.example.length > 0
+                                          ? country.example.length
+                                          : 15;
+                                      // Clear controller if length mismatch? Or just let user edit.
+                                    });
+                                  },
+                                  countryListTheme: CountryListThemeData(
+                                    backgroundColor: kAppBGColor,
+                                    textStyle: TextStyle(color: kWhiteColor),
+                                    searchTextStyle: TextStyle(
+                                      color: kWhiteColor,
+                                    ),
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(20.0),
+                                      topRight: Radius.circular(20.0),
+                                    ),
+                                    inputDecoration: InputDecoration(
+                                      labelText: 'Search',
+                                      labelStyle: TextStyle(
+                                        color: kAppGreyColor,
+                                      ),
+                                      hintText: 'Start typing to search',
+                                      hintStyle: TextStyle(
+                                        color: kAppGreyColor.withValues(
+                                          alpha: 0.5,
+                                        ),
+                                      ),
+                                      prefixIcon: const Icon(
+                                        Icons.search,
+                                        color: kAppGreyColor,
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: kAppGreyColor.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                        ),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: kAppPrimaryColor,
+                                        ),
+                                      ),
+                                      border: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: kAppGreyColor.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: kAppGreyColor),
+                                ),
+                                margin: const EdgeInsets.only(right: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    MyText(
+                                      text: _selectedPhoneCountry.flagEmoji,
+                                      size: 20,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Flexible(
+                                      child: MyText(
+                                        text:
+                                            "+${_selectedPhoneCountry.phoneCode}",
+                                        size: 13,
+                                        color: kWhiteColor,
+                                        maxLines: 1,
+                                        textOverflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // Phone Number Input
+                            Expanded(
+                              child: MyTextField(
+                                controller: _phoneController,
+                                hint: "Phone number",
+                                keyboardType: TextInputType.phone,
+                                marginBottom: 0,
+                                isFilled: false,
+                                maxLength: _phoneMaxLength,
+                                fbordercolor: kAppGreyColor,
+                                validator: (val) => val == null || val.isEmpty
+                                    ? "Required"
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              // Sticky Continue Button
+              MyButton.filled(
+                buttonText: "Continue",
+                onTap: () {
+                  if (_formKey.currentState!.validate()) {
+                    // Form is valid
+                    final result = {
+                      "dialCode": _selectedPhoneCountry.phoneCode,
+                      "phoneCountryCode": _selectedPhoneCountry.countryCode,
+                      "phoneNumber": _phoneController.text,
+                      "email": _emailController.text,
+                      "billingAddress": {
+                        "address": _addressController.text,
+                        "countryArea": _selectedCountry.countryCode,
+                        "city": _cityController.text,
+                        "postCode": _postalCodeController.text,
+                      },
+                      "displayAddress":
+                          "${_addressController.text}, ${_cityController.text}, ${_postalCodeController.text}, ${_selectedCountry.name}",
+                    };
+                    Navigator.pop(context, result);
+                  }
+                },
+                backgroundColor: kAppSecondaryColor, // White button
+                textColor: Colors.black,
+              ),
+              const SizedBox(height: 10),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return MyText(
+      text: text,
+      size: 12,
+      weight: FontWeight.w500,
+      color: kAppGreyColor,
+      fontFamily: "SFPRODISPLAY",
+    );
+  }
+}

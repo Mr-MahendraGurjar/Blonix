@@ -12,9 +12,11 @@ import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import '../../../generated/assets.dart';
+import '../../../i18n/strings.g.dart';
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({super.key});
+  const Dashboard({super.key, this.controller});
+  final ScrollController? controller;
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -52,7 +54,7 @@ class _DashboardState extends State<Dashboard> {
         ),
         centerTitle: true,
         title: MyText(
-          text: "My Dashboard",
+          text: t.dashboard.title,
           size: 17,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -65,6 +67,7 @@ class _DashboardState extends State<Dashboard> {
         ],
       ),
       body: SingleChildScrollView(
+        controller: widget.controller,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 18),
           child: Column(
@@ -74,7 +77,7 @@ class _DashboardState extends State<Dashboard> {
               Row(
                 children: [
                   MyText(
-                    text: "TOTAL BALANCE",
+                    text: t.dashboard.total_balance,
                     size: 13,
                     weight: FontWeight.w600,
                     color: kAppGreyColor,
@@ -125,7 +128,7 @@ class _DashboardState extends State<Dashboard> {
                 children: [
                   _buildActionButton(
                     icon: Assets.iconsAdd,
-                    label: "Deposit",
+                    label: t.buttons.deposit,
                     color: kAppPrimaryColor,
                     onTapped: () {
                       Navigator.push(
@@ -138,7 +141,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsSend,
-                    label: "Send",
+                    label: t.buttons.send,
                     color: Colors.grey[800]!,
                     onTapped: () {
                       Navigator.push(
@@ -149,7 +152,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsScan,
-                    label: "Scan",
+                    label: t.buttons.scan,
                     color: Colors.grey[800]!,
                     onTapped: () {
                       // Get.to();
@@ -157,13 +160,13 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsEarn,
-                    label: "Earn",
+                    label: t.buttons.earn,
                     color: Colors.grey[800]!,
                     onTapped: () {},
                   ),
                   _buildActionButton(
                     icon: Assets.iconsMore,
-                    label: "More",
+                    label: t.buttons.more,
                     color: Colors.grey[800]!,
                     onTapped: () {},
                   ),
@@ -228,16 +231,22 @@ class _DashboardState extends State<Dashboard> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          MyText(text: "Apply for", weight: FontWeight.w500),
+                          MyText(
+                            text: t.dashboard.apply_card.apply_for,
+                            weight: FontWeight.w500,
+                          ),
                           SizedBox(height: 3),
                           CommonImageView(
                             imagePath: Assets.imagesAppName,
                             height: 14,
                           ),
                           SizedBox(height: 3),
-                          MyText(text: "Card Today", weight: FontWeight.w500),
                           MyText(
-                            text: "Start your crypto spending Journey Today",
+                            text: t.dashboard.apply_card.card_today,
+                            weight: FontWeight.w500,
+                          ),
+                          MyText(
+                            text: t.dashboard.apply_card.subtitle,
                             size: 6,
                             fontFamily: "SFPRODISPLAY",
                             color: kAppGreyColor,
@@ -253,7 +262,7 @@ class _DashboardState extends State<Dashboard> {
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: MyText(
-                              text: "Apply Now",
+                              text: t.buttons.apply_now,
                               size: 10,
                               weight: FontWeight.w600,
                               color: Colors.black,
@@ -273,7 +282,7 @@ class _DashboardState extends State<Dashboard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyText(
-                    text: "Transaction History",
+                    text: t.dashboard.transaction_history,
                     size: 14,
                     weight: FontWeight.w500,
                     fontFamily: "SFPRODISPLAY",
@@ -281,7 +290,7 @@ class _DashboardState extends State<Dashboard> {
                   Row(
                     children: [
                       MyText(
-                        text: "Monthly",
+                        text: t.dashboard.monthly,
                         size: 10,
                         weight: FontWeight.w500,
                         color: kAppGreyColor,
@@ -378,17 +387,19 @@ class _DashboardState extends State<Dashboard> {
                                         CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      MyText(text: "Team Up Deal", size: 8),
+                                      MyText(
+                                        text: t.dashboard.team_up.deal,
+                                        size: 8,
+                                      ),
                                       SizedBox(height: 3),
                                       MyText(
-                                        text: "Team Up for\n30% off",
+                                        text: t.dashboard.team_up.title,
                                         size: 15,
                                         weight: FontWeight.w600,
                                       ),
                                       SizedBox(height: 3),
                                       MyText(
-                                        text:
-                                            "Join with you friends and enjoy discounts together",
+                                        text: t.dashboard.team_up.subtitle,
                                         size: 6,
                                         fontFamily: "SFPRODISPLAY",
                                         color: kAppGreyColor,
@@ -406,7 +417,7 @@ class _DashboardState extends State<Dashboard> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: MyText(
-                                      text: "Apply Now",
+                                      text: t.buttons.apply_now,
                                       size: 10,
                                       weight: FontWeight.w600,
                                       color: Colors.black,
@@ -448,7 +459,7 @@ class _DashboardState extends State<Dashboard> {
                             CommonImageView(svgPath: Assets.iconsSend),
                             SizedBox(width: 8),
                             MyText(
-                              text: "Send",
+                              text: t.buttons.send,
                               color: kWhiteColor,
                               size: 14,
                               weight: FontWeight.w700,
@@ -480,7 +491,7 @@ class _DashboardState extends State<Dashboard> {
                             CommonImageView(svgPath: Assets.iconsDep),
                             SizedBox(width: 8),
                             MyText(
-                              text: "Deposit",
+                              text: t.buttons.deposit,
                               color: kAppPrimaryColor,
                               size: 14,
                               weight: FontWeight.w700,
@@ -512,15 +523,14 @@ class _DashboardState extends State<Dashboard> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     MyText(
-                      text: "Get your physical card now!",
+                      text: t.dashboard.physical_card.title,
                       size: 14,
                       weight: FontWeight.w700,
                       color: Colors.black,
                     ),
                     SizedBox(height: 5),
                     MyText(
-                      text:
-                          "We have 20+ cards for you to choose from. Select your card now!",
+                      text: t.dashboard.physical_card.subtitle,
                       size: 10,
                       weight: FontWeight.w400,
                       color: kAppGreyColor,
@@ -528,7 +538,7 @@ class _DashboardState extends State<Dashboard> {
                     SizedBox(height: 15),
                     MyButton.filled(
                       height: 35,
-                      buttonText: "Apply Now",
+                      buttonText: t.buttons.apply_now,
                       onTap: () {
                         Navigator.push(
                           context,

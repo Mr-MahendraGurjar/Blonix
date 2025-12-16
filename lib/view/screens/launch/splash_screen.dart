@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/splash_provider.dart';
 import 'package:blonix/view/screens/auth/sign_in.dart';
+import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/screens/onboarding/onboarding.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,10 @@ class SplashScreen extends ConsumerWidget {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (_) => const Onboarding()),
           );
+        } else if (status == SplashStatus.loggedIn) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const BottomNavBar()),
+          );
         }
       });
     });
@@ -42,7 +47,10 @@ class SplashScreen extends ConsumerWidget {
                   curve: Curves.elasticOut,
                 )
                 .then(delay: 200.ms)
-                .shimmer(duration: 1200.ms, color: kWhiteColor.withValues(alpha: 0.3))
+                .shimmer(
+                  duration: 1200.ms,
+                  color: kWhiteColor.withValues(alpha: 0.3),
+                )
                 .animate(onPlay: (controller) => controller.repeat())
                 .fadeIn(duration: 1500.ms)
                 .then()

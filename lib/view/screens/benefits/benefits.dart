@@ -1,3 +1,4 @@
+import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -7,7 +8,8 @@ import '../../widgets/common_image.dart';
 import '../../widgets/my_text_widget.dart';
 
 class Benefits extends StatelessWidget {
-  const Benefits({super.key});
+  const Benefits({super.key, this.controller});
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,12 @@ class Benefits extends StatelessWidget {
         backgroundColor: kAppBGColor,
         leading: IconButton(
           icon: CommonImageView(svgPath: Assets.iconsPer),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Profile()),
+            );
+          },
         ),
         centerTitle: true,
         title: MyText(
@@ -33,6 +40,7 @@ class Benefits extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
+        controller: controller,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Column(

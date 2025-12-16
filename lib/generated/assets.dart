@@ -3,27 +3,39 @@ class Assets {
   Assets._();
 
   static const String bottomBenifits = 'assets/icons/bottom/benifits.svg';
-  static const String bottomBenifitsFill = 'assets/icons/bottom/benifits_fill.svg';
+  static const String bottomBenifitsFill =
+      'assets/icons/bottom/benifits_fill.svg';
   static const String bottomCard = 'assets/icons/bottom/card.svg';
   static const String bottomCardF = 'assets/icons/bottom/card_f.svg';
   static const String bottomDash = 'assets/icons/bottom/dash.svg';
   static const String bottomDashFill = 'assets/icons/bottom/dash_fill.svg';
   static const String bottomHub = 'assets/icons/bottom/hub.svg';
   static const String bottomTabbar = 'assets/icons/bottom/tabbar.png';
-  static const String currencyCryptocurrencyColorBtc = 'assets/icons/currency/cryptocurrency-color_btc.svg';
-  static const String currencyCryptocurrencyColorEth = 'assets/icons/currency/cryptocurrency-color_eth.svg';
-  static const String currencyCryptocurrencyColorUsd = 'assets/icons/currency/cryptocurrency-color_usd.svg';
-  static const String currencyCryptocurrencyColorUsdc = 'assets/icons/currency/cryptocurrency-color_usdc.svg';
-  static const String currencyCryptocurrencyColorUsdt = 'assets/icons/currency/cryptocurrency-color_usdt.svg';
-  static const String currencyTokenBrandedSolana = 'assets/icons/currency/token-branded_solana.svg';
-  static const String currencyTokenBrandedTon = 'assets/icons/currency/token-branded_ton.svg';
+  static const String currencyCryptocurrencyColorBtc =
+      'assets/icons/currency/cryptocurrency-color_btc.svg';
+  static const String currencyCryptocurrencyColorEth =
+      'assets/icons/currency/cryptocurrency-color_eth.svg';
+  static const String currencyCryptocurrencyColorUsd =
+      'assets/icons/currency/cryptocurrency-color_usd.svg';
+  static const String currencyCryptocurrencyColorUsdc =
+      'assets/icons/currency/cryptocurrency-color_usdc.svg';
+  static const String currencyCryptocurrencyColorUsdt =
+      'assets/icons/currency/cryptocurrency-color_usdt.svg';
+  static const String currencyTokenBrandedSolana =
+      'assets/icons/currency/token-branded_solana.svg';
+  static const String currencyTokenBrandedTon =
+      'assets/icons/currency/token-branded_ton.svg';
   static const String fontsRalewayBold = 'assets/fonts/Raleway-Bold.ttf';
   static const String fontsRalewayMedium = 'assets/fonts/Raleway-Medium.ttf';
   static const String fontsRalewayRegular = 'assets/fonts/Raleway-Regular.ttf';
-  static const String fontsRalewaySemiBold = 'assets/fonts/Raleway-SemiBold.ttf';
-  static const String fontsSFPRODISPLAYBOLD = 'assets/fonts/SFPRODISPLAYBOLD.OTF';
-  static const String fontsSFPRODISPLAYMEDIUM = 'assets/fonts/SFPRODISPLAYMEDIUM.OTF';
-  static const String fontsSFPRODISPLAYREGULAR = 'assets/fonts/SFPRODISPLAYREGULAR.OTF';
+  static const String fontsRalewaySemiBold =
+      'assets/fonts/Raleway-SemiBold.ttf';
+  static const String fontsSFPRODISPLAYBOLD =
+      'assets/fonts/SFPRODISPLAYBOLD.OTF';
+  static const String fontsSFPRODISPLAYMEDIUM =
+      'assets/fonts/SFPRODISPLAYMEDIUM.OTF';
+  static const String fontsSFPRODISPLAYREGULAR =
+      'assets/fonts/SFPRODISPLAYREGULAR.OTF';
   static const String iconsAbout = 'assets/icons/about.svg';
   static const String iconsAccount = 'assets/icons/account.svg';
   static const String iconsAdd = 'assets/icons/add.svg';
@@ -69,15 +81,23 @@ class Assets {
   static const String iconsSend = 'assets/icons/send.svg';
   static const String iconsSettingIc = 'assets/icons/setting_ic.svg';
   static const String iconsShare = 'assets/icons/share.svg';
+  static const String iconsSuccessIcon = 'assets/icons/success_icon.svg';
   static const String iconsTokenUsdt = 'assets/icons/token_usdt.svg';
   static const String iconsUsdt = 'assets/icons/usdt.svg';
   static const String iconsVoucher = 'assets/icons/voucher.svg';
   static const String iconsWith = 'assets/icons/with.svg';
+  static const String iconsTopUp = 'assets/icons/top_up_icon.svg';
+  static const String iconsViewCard = 'assets/icons/view_card_icon.svg';
+  static const String iconsSettingCard = 'assets/icons/setting_card_icon.svg';
+  static const String iconsNewCard = 'assets/icons/new_card_icon.svg';
+  static const String iconsCards = 'assets/icons/cards_icon.svg';
   static const String imagesAppLogo = 'assets/images/app_logo.png';
   static const String imagesAppName = 'assets/images/app_name.png';
   static const String imagesButton = 'assets/images/button.png';
   static const String imagesCardBg = 'assets/images/card_bg.png';
   static const String imagesCardTwo = 'assets/images/card_two.png';
+  static const String imagesAvImage1 = 'assets/images/av_image1.png';
+  static const String imagesAvImage2 = 'assets/images/av_image2.png';
   static const String imagesCountry = 'assets/images/country.png';
   static const String imagesDeviceMobile = 'assets/images/device_mobile.svg';
   static const String imagesGlass = 'assets/images/glass.png';
@@ -100,5 +120,8 @@ class Assets {
   static const String imagesRefer = 'assets/images/refer.png';
   static const String imagesTesla = 'assets/images/tesla.png';
   static const String imagesVirtualCard = 'assets/images/virtual_card.png';
-
+  static const String imagesVirtualHorizontalCard =
+      'assets/images/virtual_horizontal_card.png';
+  static const String lottieLoadingAnimation =
+      'assets/lottie/loading_animation.json';
 }
