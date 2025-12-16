@@ -61,8 +61,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                   ),
                   SizedBox(height: 10),
                   MyText(
-                    text:
-                        "Enter your email to receive an OTP for password reset",
+                    text: "Enter your email to receive an OTP for password reset",
                     size: 12,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -78,9 +77,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                       if (value == null || value.isEmpty) {
                         return 'Please enter your email';
                       }
-                      final emailRegex = RegExp(
-                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                      );
+                      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
                       if (!emailRegex.hasMatch(value)) {
                         return 'Please enter a valid email';
                       }
@@ -110,19 +107,15 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                       buttonColor: kAppPrimaryColor,
                       onPressed: () async {
                         if (_formKey.currentState!.validate()) {
-                          final success = await authNotifier
-                              .sendForgotPasswordOtp(
-                                context,
-                                _emailController.text,
-                              );
+                          final success = await authNotifier.sendForgotPasswordOtp(
+                            context,
+                            _emailController.text,
+                          );
                           if (success) {
                             if (context.mounted) {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      const Otp(isForgotPassword: true),
-                                ),
+                                MaterialPageRoute(builder: (context) => const Otp(isForgotPassword: true)),
                               );
                             }
                           }

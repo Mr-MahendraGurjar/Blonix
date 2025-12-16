@@ -1,16 +1,16 @@
+import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
+import 'package:blonix/view/screens/dashboard/cards/change_card_name_dialog.dart';
+import 'package:blonix/view/screens/dashboard/cards/close_card_screen.dart';
+import 'package:blonix/view/screens/dashboard/cards/limits_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:blonix/view/screens/dashboard/cards/limits_screen.dart';
-import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
-import 'package:blonix/view/screens/dashboard/cards/close_card_screen.dart';
-import 'package:blonix/data/repository/card_repository.dart';
-import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:blonix/view/screens/dashboard/cards/change_card_name_dialog.dart';
 
 class CardSettingsScreen extends StatefulWidget {
   final Map<String, dynamic> cardData;
@@ -46,26 +46,14 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
 
     try {
       if (value) {
-        await CardRepository().freezeCard(
-          token: token,
-          cardId: widget.cardData['cardId'],
-        );
+        await CardRepository().freezeCard(token: token, cardId: widget.cardData['cardId']);
         if (mounted) {
-          CustomSnackBar.showSuccess(
-            context,
-            message: "Card frozen successfully",
-          );
+          CustomSnackBar.showSuccess(context, message: "Card frozen successfully");
         }
       } else {
-        await CardRepository().unfreezeCard(
-          token: token,
-          cardId: widget.cardData['cardId'],
-        );
+        await CardRepository().unfreezeCard(token: token, cardId: widget.cardData['cardId']);
         if (mounted) {
-          CustomSnackBar.showSuccess(
-            context,
-            message: "Card unfrozen successfully",
-          );
+          CustomSnackBar.showSuccess(context, message: "Card unfrozen successfully");
         }
       }
       setState(() {
@@ -73,10 +61,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll("Exception: ", ""),
-        );
+        CustomSnackBar.showError(context, message: e.toString().replaceAll("Exception: ", ""));
       }
     } finally {
       if (mounted) {
@@ -127,13 +112,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         ? Assets.imagesVirtualHorizontalCard
                         : Assets.imagesCardTwo,
                   ),
-                  fit: widget.cardData['cardCode'] == "1100"
-                      ? BoxFit.contain
-                      : BoxFit.fill,
+                  fit: widget.cardData['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
                 ),
-                borderRadius: BorderRadius.circular(
-                  10,
-                ), // Slightly smaller radius for smaller card
+                borderRadius: BorderRadius.circular(10), // Slightly smaller radius for smaller card
               ),
             ),
             const SizedBox(height: 16),
@@ -155,11 +136,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     fontFamily: "SFPRODISPLAY",
                   ),
                   const SizedBox(width: 8),
-                  const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.grey,
-                    size: 16,
-                  ),
+                  const Icon(Icons.keyboard_arrow_down, color: Colors.grey, size: 16),
                 ],
               ),
             ),
@@ -180,9 +157,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CardDetailScreen(
-                            cardId: widget.cardData['cardId'] ?? '',
-                          ),
+                          builder: (context) => CardDetailScreen(cardId: widget.cardData['cardId'] ?? ''),
                         ),
                       );
                     },
@@ -222,12 +197,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     iconData: Icons.speed,
                     title: t.card_settings.limit,
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LimitsScreen(),
-                        ),
-                      );
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => const LimitsScreen()));
                     },
                   ),
                   _buildDivider(),
@@ -241,8 +211,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                           currentName:
                               "${widget.cardData['cardCode'] == "1100" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
                           onConfirm: (newName) {
-                            // TODO: Implement API call to update card name
-                            print("New Name: $newName");
+                            debugPrint("New Name: $newName");
                           },
                         ),
                       );
@@ -256,9 +225,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CloseCardScreen(
-                            cardId: widget.cardData['cardId'] ?? '',
-                          ),
+                          builder: (context) => CloseCardScreen(cardId: widget.cardData['cardId'] ?? ''),
                         ),
                       );
                     },
@@ -313,22 +280,15 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           ? const SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: Colors.white,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
             )
           : (isSwitch
                 ? CupertinoSwitch(
                     value: switchValue,
                     onChanged: onSwitchChanged,
-                    activeColor: const Color(0xFF2ECC71),
+                    activeTrackColor: const Color(0xFF2ECC71),
                   )
-                : const Icon(
-                    Icons.arrow_forward_ios,
-                    color: Colors.grey,
-                    size: 16,
-                  )),
+                : const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16)),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     );
   }

@@ -1,28 +1,22 @@
 import 'dart:developer';
 
 import 'package:blonix/constant/app_colors.dart';
-
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class VerificationLiveness extends ConsumerStatefulWidget {
   final String url;
   final VoidCallback onNext;
 
-  const VerificationLiveness({
-    super.key,
-    required this.url,
-    required this.onNext,
-  });
+  const VerificationLiveness({super.key, required this.url, required this.onNext});
 
   @override
-  ConsumerState<VerificationLiveness> createState() =>
-      _VerificationLivenessState();
+  ConsumerState<VerificationLiveness> createState() => _VerificationLivenessState();
 }
 
 class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
@@ -45,8 +39,7 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
       params = const PlatformWebViewControllerCreationParams();
     }
 
-    final WebViewController controller =
-        WebViewController.fromPlatformCreationParams(params);
+    final WebViewController controller = WebViewController.fromPlatformCreationParams(params);
 
     controller
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -56,9 +49,7 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
           onNavigationRequest: (NavigationRequest request) {
             final url = request.url.toLowerCase();
             log('Liveness NavigationRequest: $url');
-            if (url.contains('success') ||
-                url.contains('complete') ||
-                url.contains('step=finish')) {
+            if (url.contains('success') || url.contains('complete') || url.contains('step=finish')) {
               log('Liveness Success Detected via NavigationRequest!');
               if (mounted && !_isCompleted) {
                 _isCompleted = true;
@@ -91,18 +82,16 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
     // Android-specific: Enable permissions
     if (controller.platform is AndroidWebViewController) {
       AndroidWebViewController.enableDebugging(true);
-      (controller.platform as AndroidWebViewController)
-          .setMediaPlaybackRequiresUserGesture(false);
+      (controller.platform as AndroidWebViewController).setMediaPlaybackRequiresUserGesture(false);
 
       try {
-        (controller.platform as AndroidWebViewController)
-            .setOnPlatformPermissionRequest((
-              PlatformWebViewPermissionRequest request,
-            ) async {
-              if (request is AndroidWebViewPermissionRequest) {
-                await request.grant();
-              }
-            });
+        (controller.platform as AndroidWebViewController).setOnPlatformPermissionRequest((
+          PlatformWebViewPermissionRequest request,
+        ) async {
+          if (request is AndroidWebViewPermissionRequest) {
+            await request.grant();
+          }
+        });
       } catch (e) {
         // Fallback or older version
       }
@@ -118,9 +107,7 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 0,
-      ), // Full width for webview
+      padding: const EdgeInsets.symmetric(horizontal: 0), // Full width for webview
       child: Column(
         children: [
           Padding(
@@ -148,10 +135,7 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
             child: Stack(
               children: [
                 WebViewWidget(controller: _controller),
-                if (_isLoading)
-                  Center(
-                    child: CircularProgressIndicator(color: kAppPrimaryColor),
-                  ),
+                if (_isLoading) Center(child: CircularProgressIndicator(color: kAppPrimaryColor)),
               ],
             ),
           ),

@@ -138,7 +138,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
           decoration: BoxDecoration(
             color: Colors.transparent,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white.withOpacity(0.5)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16),
           alignment: Alignment.centerLeft,
@@ -154,7 +154,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
               border: InputBorder.none,
               hintText: hint,
               hintStyle: TextStyle(
-                color: Colors.white.withOpacity(0.3),
+                color: Colors.white.withValues(alpha: 0.3),
                 fontFamily: "SFPRODISPLAY",
                 fontSize: 16,
               ),

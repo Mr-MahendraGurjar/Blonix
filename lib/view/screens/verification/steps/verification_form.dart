@@ -87,8 +87,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
               onPrimary: kWhiteColor,
               onSurface: kWhiteColor,
               surface: Color(0xFF1E1E1E),
-            ),
-            dialogBackgroundColor: Color(0xFF1E1E1E),
+            ), dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
           ),
           child: child!,
         );
@@ -110,8 +109,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     final picked = await showDatePicker(
       context: context,
       initialDate: now,
-      firstDate:
-          now, // ID shouldn't be expired so forbid past dates? Or just allow any?
+      firstDate: now,
+      // ID shouldn't be expired so forbid past dates? Or just allow any?
       // Usually valid IDs are not expired. Let's allow today onwards.
       lastDate: lastDate,
       builder: (context, child) {
@@ -122,8 +121,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
               onPrimary: kWhiteColor,
               onSurface: kWhiteColor,
               surface: Color(0xFF1E1E1E),
-            ),
-            dialogBackgroundColor: Color(0xFF1E1E1E),
+            ), dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
           ),
           child: child!,
         );
@@ -199,11 +197,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                         controller: _dateController,
                         label: t.verification.form.dob,
                         hint: t.verification.form.hint.date,
-                        suffixIcon: Icon(
-                          Icons.calendar_month,
-                          color: kAppGreyColor,
-                          size: 20,
-                        ),
+                        suffixIcon: Icon(Icons.calendar_month, color: kAppGreyColor, size: 20),
                         marginBottom: 16,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
@@ -259,8 +253,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                             validator: (value) {
                               if (value == null ||
                                   value.isEmpty ||
-                                  value ==
-                                      t.verification.form.hint.nationality) {
+                                  value == t.verification.form.hint.nationality) {
                                 return "Please select Nationality";
                               }
                               return null;
@@ -326,13 +319,10 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                       // ID Expiry Date
                       MyTextField(
                         controller: _expiryDateController,
-                        label: "ID Expiration Date", // Localize later
+                        label: "ID Expiration Date",
+                        // Localize later
                         hint: "YYYY-MM-DD",
-                        suffixIcon: Icon(
-                          Icons.calendar_month,
-                          color: kAppGreyColor,
-                          size: 20,
-                        ),
+                        suffixIcon: Icon(Icons.calendar_month, color: kAppGreyColor, size: 20),
                         marginBottom: 16,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,

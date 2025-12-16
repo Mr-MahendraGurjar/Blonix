@@ -1,7 +1,6 @@
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class LimitsScreen extends StatelessWidget {
   const LimitsScreen({super.key});
@@ -54,23 +53,11 @@ class LimitsScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.per_transaction,
-                    value: "1,000,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.per_transaction, value: "1,000,000 USD"),
                   const SizedBox(height: 24),
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.daily,
-                    value: "3,000,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.daily, value: "3,000,000 USD"),
                   const SizedBox(height: 24),
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.monthly,
-                    value: "3,000,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.monthly, value: "3,000,000 USD"),
                 ],
               ),
             ),
@@ -98,23 +85,11 @@ class LimitsScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.per_transaction,
-                    value: "3,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.per_transaction, value: "3,000 USD"),
                   const SizedBox(height: 24),
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.daily,
-                    value: "10,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.daily, value: "10,000 USD"),
                   const SizedBox(height: 24),
-                  _buildLimitRow(
-                    context,
-                    label: t.limits.monthly,
-                    value: "100,000 USD",
-                  ),
+                  _buildLimitRow(context, label: t.limits.monthly, value: "100,000 USD"),
                 ],
               ),
             ),
@@ -124,20 +99,11 @@ class LimitsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLimitRow(
-    BuildContext context, {
-    required String label,
-    required String value,
-  }) {
+  Widget _buildLimitRow(BuildContext context, {required String label, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        MyText(
-          text: label,
-          size: 14,
-          color: Colors.white70,
-          fontFamily: "SFPRODISPLAY",
-        ),
+        MyText(text: label, size: 14, color: Colors.white70, fontFamily: "SFPRODISPLAY"),
         Row(
           children: [
             MyText(

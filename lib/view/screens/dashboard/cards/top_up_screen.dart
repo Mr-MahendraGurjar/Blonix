@@ -240,7 +240,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: _isValidAmount ? Colors.grey.withOpacity(0.3) : Colors.red,
+                              color: _isValidAmount ? Colors.grey.withValues(alpha: 0.3) : Colors.red,
                             ),
                             borderRadius: BorderRadius.circular(12),
                           ),

@@ -1,11 +1,12 @@
 import 'dart:ui';
+
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/excluded_countries.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:blonix/constant/excluded_countries.dart';
 
 class BillingAddressBottomSheet extends StatefulWidget {
   final Map<String, dynamic>? initialData;
@@ -52,7 +53,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
       }
       if (data['phoneCountryCode'] != null) {
         _selectedPhoneCountry = Country.parse(data['phoneCountryCode']);
-        _phoneMaxLength = _selectedPhoneCountry.example.length > 0
+        _phoneMaxLength = _selectedPhoneCountry.example.isNotEmpty
             ? _selectedPhoneCountry.example.length
             : 15;
       } else if (data['dialCode'] != null) {
@@ -306,7 +307,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                                       // Simple dynamic length logic (using example number length if available, else default)
                                       // country_picker usually provides example numbers
                                       _phoneMaxLength =
-                                          country.example.length > 0
+                                          country.example.isNotEmpty
                                           ? country.example.length
                                           : 15;
                                       // Clear controller if length mismatch? Or just let user edit.

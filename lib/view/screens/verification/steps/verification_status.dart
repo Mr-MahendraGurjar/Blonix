@@ -1,9 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class VerificationStatus extends StatelessWidget {
   final String status;
