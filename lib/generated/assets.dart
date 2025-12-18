@@ -124,4 +124,21 @@ class Assets {
       'assets/images/virtual_horizontal_card.png';
   static const String lottieLoadingAnimation =
       'assets/lottie/loading_animation.json';
+  static const String accountEnabledIc =
+      'assets/icons/security_icons/account_enabled_ic.svg';
+  static const String appLockIc = 'assets/icons/security_icons/app_lock_ic.svg';
+  static const String cardPrivacyControlIc =
+      'assets/icons/security_icons/card_privacy_control_ic.svg';
+  static const String changePasswordIc =
+      'assets/icons/security_icons/change_password_ic.svg';
+  static const String deleteAccountIc =
+      'assets/icons/security_icons/delete_account_ic.svg';
+  static const String devicesIc = 'assets/icons/security_icons/devices_ic.svg';
+  static const String emailIc = 'assets/icons/security_icons/email_ic.svg';
+  static const String googleAuthenticatorIc =
+      'assets/icons/security_icons/google_authenticator_ic.svg';
+  static const String passkeyIc = 'assets/icons/security_icons/passkey_ic.svg';
+  static const String phoneIc = 'assets/icons/security_icons/phone_ic.svg';
+  static const String securityLevelIc =
+      'assets/icons/security_icons/security_level_ic.svg';
 }

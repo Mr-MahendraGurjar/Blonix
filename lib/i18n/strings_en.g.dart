@@ -54,6 +54,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsCloseCardEn close_card = TranslationsCloseCardEn._(_root);
 	late final TranslationsChangeCardNameEn change_card_name = TranslationsChangeCardNameEn._(_root);
 	late final TranslationsBindCardEn bind_card = TranslationsBindCardEn._(_root);
+  late final TranslationsSecurity security = TranslationsSecurity._(_root);
+
 }
 
 // Path: welcome
@@ -915,6 +917,80 @@ class TranslationsVerificationFormHintEn {
 	String get post_code => 'Enter Post Code';
 }
 
+// Path: security
+class TranslationsSecurity {
+  TranslationsSecurity._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title => 'Security';
+
+  late final TranslationsSecuritySecurityLevel security_level =
+      TranslationsSecuritySecurityLevel._(_root);
+
+  late final TranslationsSecurityAuthenticationMethods authentication_methods =
+      TranslationsSecurityAuthenticationMethods._(_root);
+
+  late final TranslationsSecurityAdvancedSecurity advanced_security =
+      TranslationsSecurityAdvancedSecurity._(_root);
+
+  late final TranslationsSecurityAccountManagement account_management =
+      TranslationsSecurityAccountManagement._(_root);
+}
+
+class TranslationsSecuritySecurityLevel {
+  TranslationsSecuritySecurityLevel._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title  => 'Security Level';
+
+  String get subtitle => 'Enhance your account security';
+}
+
+class TranslationsSecurityAuthenticationMethods {
+  TranslationsSecurityAuthenticationMethods._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title => 'Authentication Methods';
+
+  String get passkey  => 'Passkey';
+
+  String get google_authenticator => 'Google Authenticator';
+
+  String get email  => 'Email';
+
+  String get phone  => 'Phone';
+}
+class TranslationsSecurityAdvancedSecurity {
+  TranslationsSecurityAdvancedSecurity._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title => 'Advanced Security';
+
+  String get devices  => 'Devices';
+
+
+  String get change_password  => 'Change Password';
+
+  String get app_lock  => 'App Lock';
+
+  String get card_privacy_control  => 'Card Privacy Control';
+}
+class TranslationsSecurityAccountManagement {
+  TranslationsSecurityAccountManagement._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title => 'Account Management';
+
+  String get account_enabled => 'Account Enabled';
+
+  String get delete_account  => 'Delete Account';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -1091,6 +1167,27 @@ extension on Translations {
 			'bind_card.points.p2' => '2. Please confirm the information is correct. After successfully adding the card, your verification information will be bound to this card.',
 			'bind_card.points.p3' => '3. The activation code is on the packaging. Please do not discard the packaging before activation!',
 			'bind_card.next' => 'Next',
+'security.title' => 'Security',
+
+'security.security_level.title' => 'Security Level',
+'security.security_level.subtitle' => 'Enhance your account security',
+
+'security.authentication_methods.title' => 'Authentication Methods',
+'security.authentication_methods.passkey' => 'Passkey',
+'security.authentication_methods.google_authenticator' => 'Google Authenticator',
+'security.authentication_methods.email' => 'Email',
+'security.authentication_methods.phone' => 'Phone',
+
+'security.advanced_security.title' => 'Advanced Security',
+'security.advanced_security.devices' => 'Devices',
+'security.advanced_security.change_password' => 'Change Password',
+'security.advanced_security.app_lock' => 'App Lock',
+'security.advanced_security.card_privacy_control' => 'Card Privacy Control',
+
+'security.account_management.title' => 'Account Management',
+'security.account_management.account_enabled' => 'Account Enabled',
+'security.account_management.delete_account' => 'Delete Account',
+
 			_ => null,
 		};
 	}

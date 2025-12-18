@@ -1,242 +1,268 @@
 {
-    "welcome": {
-        "title": "Welcome to Blonix"
+  "welcome": {
+    "title": "Welcome to Blonix"
+  },
+  "buttons": {
+    "get_started": "Get Started",
+    "login": "Log In",
+    "continue_action": "Continue",
+    "sign_up": "Sign Up",
+    "register": "Register",
+    "send": "Send",
+    "deposit": "Deposit",
+    "scan": "Scan",
+    "earn": "Earn",
+    "more": "More",
+    "apply_now": "Apply Now",
+    "go_referral": "Go Referral",
+    "cancel": "Cancel",
+    "logout": "Logout"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "Sign in to your Account",
+      "subtitle": "Enter your email and password to log in to your account",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "Email",
+      "password_hint": "***********",
+      "password_label": "Password",
+      "forgot_password": "Forgot Password ?",
+      "no_account": "Don’t have an account?  ",
+      "or_login_with": "Or login with",
+      "google_title": "Google",
+      "phone_title": "Phone Number",
+      "validators": {
+        "email_required": "Please enter your email",
+        "email_invalid": "Please enter a valid email",
+        "password_required": "Please enter your password"
+      }
     },
-    "buttons": {
-        "get_started": "Get Started",
-        "login": "Log In",
-        "continue_action": "Continue",
-        "sign_up": "Sign Up",
-        "register": "Register",
-        "send": "Send",
-        "deposit": "Deposit",
-        "scan": "Scan",
-        "earn": "Earn",
-        "more": "More",
-        "apply_now": "Apply Now",
-        "go_referral": "Go Referral",
-        "cancel": "Cancel",
-        "logout": "Logout"
+    "sign_up": {
+      "title": "Sign Up",
+      "subtitle": "Create an account to continue!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "Repeat Password",
+      "already_account": "Already have an account? ",
+      "or_sign_up_with": "Or sign up with",
+      "validators": {
+        "password_length": "Password must be at least 6 characters",
+        "repeat_password_required": "Please repeat your password",
+        "password_mismatch": "Passwords do not match"
+      }
     },
-    "auth": {
-        "sign_in": {
-            "title": "Sign in to your Account",
-            "subtitle": "Enter your email and password to log in to your account",
-            "email_hint": "mailali@gmail.com",
-            "email_label": "Email",
-            "password_hint": "***********",
-            "password_label": "Password",
-            "forgot_password": "Forgot Password ?",
-            "no_account": "Don’t have an account?  ",
-            "or_login_with": "Or login with",
-            "google_title": "Google",
-            "phone_title": "Phone Number",
-            "validators": {
-                "email_required": "Please enter your email",
-                "email_invalid": "Please enter a valid email",
-                "password_required": "Please enter your password"
-            }
-        },
-        "sign_up": {
-            "title": "Sign Up",
-            "subtitle": "Create an account to continue!",
-            "repeat_password_hint": "***********",
-            "repeat_password_label": "Repeat Password",
-            "already_account": "Already have an account? ",
-            "or_sign_up_with": "Or sign up with",
-            "validators": {
-                "password_length": "Password must be at least 6 characters",
-                "repeat_password_required": "Please repeat your password",
-                "password_mismatch": "Passwords do not match"
-            }
-        },
-        "logout_dialog": {
-            "title": "Logout",
-            "content": "Are you sure you want to logout?"
-        }
-    },
-    "dashboard": {
-        "title": "My Dashboard",
-        "total_balance": "TOTAL BALANCE",
-        "transaction_history": "Transaction History",
-        "monthly": "Monthly",
-        "apply_card": {
-            "apply_for": "Apply for",
-            "card_today": "Card Today",
-            "subtitle": "Start your crypto spending Journey Today"
-        },
-        "physical_card": {
-            "title": "Get your physical card now!",
-            "subtitle": "We have 20+ cards for you to choose from. Select your card now!"
-        },
-        "team_up": {
-            "deal": "Team Up Deal",
-            "title": "Team Up for\n30% off",
-            "subtitle": "Join with you friends and enjoy discounts together"
-        }
-    },
-    "profile": {
-        "title": "Profile",
-        "loading": "Loading...",
-        "referral": {
-            "title": "Referral",
-            "subtitle": "Refer & Earn Up to 40% Commission."
-        },
-        "security": {
-            "header": "Security Settings",
-            "title": "Security",
-            "status": "Medium"
-        },
-        "payment": {
-            "header": "Payment Settings",
-            "priority": "Payment Priority",
-            "account_priority": "Account Priority",
-            "low_balance": "Low Balance Alert"
-        },
-        "general": {
-            "header": "General",
-            "settings": "Settings",
-            "support": "Support Center",
-            "community": "Community",
-            "share": "Share",
-            "about": "About Us"
-        },
-        "action": {
-            "logout": "Log Out"
-        }
-    },
-    "deposit": {
-        "coming_soon": "Coming Soon",
-        "select_currency": {
-            "title": "Select Currency",
-            "tabs": {
-                "all": "All",
-                "crypto": "Crypto",
-                "local": "Local Currency"
-            },
-            "local_desc": {
-                "sort_code": "Sort Code and Account Number",
-                "iban": "IBAN and Swift/BIC"
-            }
-        }
-    },
-    "send": {
-        "payout": {
-            "title": "Fiat Payout",
-            "amount_label": "Amount to Send",
-            "recipient_label": "Recipient Gets",
-            "receive_with": "Receive with",
-            "select_recipient": "Select/add a recipient",
-            "fee": "Fee",
-            "estimated_arrival": "Estimated Arrival ",
-            "check_recipient": "Select recipient to check",
-            "error_amount": "Please enter a valid amount",
-            "available": "Available 0 USDT"
-        }
-    },
-    "verification": {
-        "title": "Account Verification",
-        "intro": {
-            "title": "Get Ready for ID,\nFace Scan, Documents\nVerification",
-            "id_scan_title": "ID Scan",
-            "id_scan_desc": "Please Capture a clear and complete image",
-            "face_scan_title": "Face Scan",
-            "face_scan_desc": "Make sure your selfie clearly matches your ID photo",
-            "button": "Start Verification"
-        },
-        "form": {
-            "title": "Scan ID",
-            "subtitle": "Please enter the following details",
-            "first_name": "First Name",
-            "last_name": "Last Name",
-            "dob": "Date of Birth",
-            "nationality": "Nationality",
-            "id_type": "ID Type",
-            "id_number": "ID Number",
-            "address": "Address",
-            "city": "City",
-            "country": "Country",
-            "post_code": "Post Code",
-            "hint": {
-                "first_name": "Enter First Name",
-                "last_name": "Enter Last Name",
-                "date": "Select Date",
-                "nationality": "Select Nationality",
-                "id_type": "Select ID Type",
-                "id_number": "Enter ID Number",
-                "address": "Enter Address",
-                "city": "Enter City",
-                "country": "Enter Country",
-                "post_code": "Enter Post Code"
-            },
-            "button": "Continue"
-        },
-        "scan": {
-            "title_id": "Scan ID",
-            "desc_id": "Please Capture a clear and complete image",
-            "title_face": "Face Scan",
-            "desc_face": "Make sure your selfie clearly matches your ID photo",
-            "step_front": "Front Side",
-            "upload_hint": "Upload a clear front picture of your ID",
-            "confirm": "Would like to continue with the image?",
-            "capture_image": "Capture Image",
-            "capture_face": "Capture Face",
-            "take_again": "Take Again",
-            "continue_action": "Continue"
-        }
-    },
-    "card_detail": {
-        "expiry_date": "Expiry Date",
-        "card_holder": "Card Holder",
-        "cvv_code": "CVV Code",
-        "virtual_card": "Virtual Card",
-        "physical_card": "Physical Card"
-    },
-    "card_settings": {
-        "title": "Settings",
-        "virtual_card": "Virtual Card",
-        "physical_card": "Physical Card",
-        "card_number_cvv": "Card Number & CVV",
-        "pin_atm": "PIN / ATM Withdrawal Password",
-        "freeze_card": "Freeze Card",
-        "limit": "Limit",
-        "change_card_name": "Change Card Name",
-        "close_card": "Close Card"
-    },
-    "limits": {
-        "title": "Limits",
-        "non_atm": "Non-ATM Transactions",
-        "per_transaction": "Per Transaction Limit",
-        "daily": "Daily Limit",
-        "monthly": "Monthly Limit"
-    },
-    "close_card": {
-        "title": "Close Your Card",
-        "attention": "Attention:",
-        "point_1": "1. The operation of closing the card is irreversible",
-        "point_2": "2. A handling fee of 2 USD will be charged for closing the card",
-        "point_3": "3. Please note that before closing the card, the card balance should be kept at 2 USD to pay the fee, otherwise the card will fail to be closed",
-        "confirm": "Confirm"
-    },
-    "change_card_name": {
-        "title": "Change Card Name",
-        "description": "You can edit the name of this card, please enter below",
-        "label": "Card Name",
-        "confirm": "Confirm",
-        "cancel": "Cancel"
-    },
-    "bind_card": {
-        "title": "Bind Your Card",
-        "activation_code": "Activation Code",
-        "activation_code_hint": "Please Enter",
-        "last_four_digits": "Last four digits of card",
-        "last_four_digits_hint": "Please Enter",
-        "attention": "Attention",
-        "points": {
-            "p1": "1. After Binding the card ., it will be automatically activated. Please Top up before use to avoid transaction failure due to insufficient balance and triggering risk control.",
-            "p2": "2. Please confirm the information is correct. After successfully adding the card, your verification information will be bound to this card.",
-            "p3": "3. The activation code is on the packaging. Please do not discard the packaging before activation!"
-        },
-        "next": "Next"
+    "logout_dialog": {
+      "title": "Logout",
+      "content": "Are you sure you want to logout?"
     }
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "total_balance": "TOTAL BALANCE",
+    "transaction_history": "Transaction History",
+    "monthly": "Monthly",
+    "apply_card": {
+      "apply_for": "Apply for",
+      "card_today": "Card Today",
+      "subtitle": "Start your crypto spending Journey Today"
+    },
+    "physical_card": {
+      "title": "Get your physical card now!",
+      "subtitle": "We have 20+ cards for you to choose from. Select your card now!"
+    },
+    "team_up": {
+      "deal": "Team Up Deal",
+      "title": "Team Up for\n30% off",
+      "subtitle": "Join with you friends and enjoy discounts together"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "loading": "Loading...",
+    "referral": {
+      "title": "Referral",
+      "subtitle": "Refer & Earn Up to 40% Commission."
+    },
+    "security": {
+      "header": "Security Settings",
+      "title": "Security",
+      "status": "Medium"
+    },
+    "payment": {
+      "header": "Payment Settings",
+      "priority": "Payment Priority",
+      "account_priority": "Account Priority",
+      "low_balance": "Low Balance Alert"
+    },
+    "general": {
+      "header": "General",
+      "settings": "Settings",
+      "support": "Support Center",
+      "community": "Community",
+      "share": "Share",
+      "about": "About Us"
+    },
+    "action": {
+      "logout": "Log Out"
+    }
+  },
+  "deposit": {
+    "coming_soon": "Coming Soon",
+    "select_currency": {
+      "title": "Select Currency",
+      "tabs": {
+        "all": "All",
+        "crypto": "Crypto",
+        "local": "Local Currency"
+      },
+      "local_desc": {
+        "sort_code": "Sort Code and Account Number",
+        "iban": "IBAN and Swift/BIC"
+      }
+    }
+  },
+  "send": {
+    "payout": {
+      "title": "Fiat Payout",
+      "amount_label": "Amount to Send",
+      "recipient_label": "Recipient Gets",
+      "receive_with": "Receive with",
+      "select_recipient": "Select/add a recipient",
+      "fee": "Fee",
+      "estimated_arrival": "Estimated Arrival ",
+      "check_recipient": "Select recipient to check",
+      "error_amount": "Please enter a valid amount",
+      "available": "Available 0 USDT"
+    }
+  },
+  "verification": {
+    "title": "Account Verification",
+    "intro": {
+      "title": "Get Ready for ID,\nFace Scan, Documents\nVerification",
+      "id_scan_title": "ID Scan",
+      "id_scan_desc": "Please Capture a clear and complete image",
+      "face_scan_title": "Face Scan",
+      "face_scan_desc": "Make sure your selfie clearly matches your ID photo",
+      "button": "Start Verification"
+    },
+    "form": {
+      "title": "Scan ID",
+      "subtitle": "Please enter the following details",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "dob": "Date of Birth",
+      "nationality": "Nationality",
+      "id_type": "ID Type",
+      "id_number": "ID Number",
+      "address": "Address",
+      "city": "City",
+      "country": "Country",
+      "post_code": "Post Code",
+      "hint": {
+        "first_name": "Enter First Name",
+        "last_name": "Enter Last Name",
+        "date": "Select Date",
+        "nationality": "Select Nationality",
+        "id_type": "Select ID Type",
+        "id_number": "Enter ID Number",
+        "address": "Enter Address",
+        "city": "Enter City",
+        "country": "Enter Country",
+        "post_code": "Enter Post Code"
+      },
+      "button": "Continue"
+    },
+    "scan": {
+      "title_id": "Scan ID",
+      "desc_id": "Please Capture a clear and complete image",
+      "title_face": "Face Scan",
+      "desc_face": "Make sure your selfie clearly matches your ID photo",
+      "step_front": "Front Side",
+      "upload_hint": "Upload a clear front picture of your ID",
+      "confirm": "Would like to continue with the image?",
+      "capture_image": "Capture Image",
+      "capture_face": "Capture Face",
+      "take_again": "Take Again",
+      "continue_action": "Continue"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "Expiry Date",
+    "card_holder": "Card Holder",
+    "cvv_code": "CVV Code",
+    "virtual_card": "Virtual Card",
+    "physical_card": "Physical Card"
+  },
+  "card_settings": {
+    "title": "Settings",
+    "virtual_card": "Virtual Card",
+    "physical_card": "Physical Card",
+    "card_number_cvv": "Card Number & CVV",
+    "pin_atm": "PIN / ATM Withdrawal Password",
+    "freeze_card": "Freeze Card",
+    "limit": "Limit",
+    "change_card_name": "Change Card Name",
+    "close_card": "Close Card"
+  },
+  "limits": {
+    "title": "Limits",
+    "non_atm": "Non-ATM Transactions",
+    "per_transaction": "Per Transaction Limit",
+    "daily": "Daily Limit",
+    "monthly": "Monthly Limit"
+  },
+  "close_card": {
+    "title": "Close Your Card",
+    "attention": "Attention:",
+    "point_1": "1. The operation of closing the card is irreversible",
+    "point_2": "2. A handling fee of 2 USD will be charged for closing the card",
+    "point_3": "3. Please note that before closing the card, the card balance should be kept at 2 USD to pay the fee, otherwise the card will fail to be closed",
+    "confirm": "Confirm"
+  },
+  "change_card_name": {
+    "title": "Change Card Name",
+    "description": "You can edit the name of this card, please enter below",
+    "label": "Card Name",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "bind_card": {
+    "title": "Bind Your Card",
+    "activation_code": "Activation Code",
+    "activation_code_hint": "Please Enter",
+    "last_four_digits": "Last four digits of card",
+    "last_four_digits_hint": "Please Enter",
+    "attention": "Attention",
+    "points": {
+      "p1": "1. After Binding the card ., it will be automatically activated. Please Top up before use to avoid transaction failure due to insufficient balance and triggering risk control.",
+      "p2": "2. Please confirm the information is correct. After successfully adding the card, your verification information will be bound to this card.",
+      "p3": "3. The activation code is on the packaging. Please do not discard the packaging before activation!"
+    },
+    "next": "Next"
+  },
+  "security": {
+    "title": "Security",
+    "security_level": {
+      "title": "Security Level",
+      "subtitle": "Enhance your account security"
+    },
+    "authentication_methods": {
+      "title": "Authentication Methods",
+      "passkey": "Passkey",
+      "google_authenticator": "Google Authenticator",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "advanced_security": {
+      "title": "Advanced Security",
+      "devices": "Devices",
+      "change_password": "Change Password",
+      "app_lock": "App Lock",
+      "card_privacy_control": "Card Privacy Control"
+    },
+    "account_management": {
+      "title": "Account Management",
+      "account_enabled": "Account Enabled",
+      "delete_account": "Delete Account"
+    }
+  }
 }

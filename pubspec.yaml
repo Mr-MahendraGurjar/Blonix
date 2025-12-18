@@ -63,6 +63,7 @@ flutter:
     - assets/icons/
     - assets/icons/bottom/
     - assets/icons/currency/
+    - assets/icons/security_icons/
     - assets/images/
     - assets/lottie/
 

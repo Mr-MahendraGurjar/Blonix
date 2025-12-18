@@ -2,7 +2,9 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/profile/profile_details.dart';
 import 'package:blonix/providers/verification_provider.dart';
+import 'package:blonix/view/screens/profile/security/security.dart';
 import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
+import 'package:blonix/view/widgets/custom_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lottie/lottie.dart';
@@ -314,11 +316,19 @@ class _ProfileState extends ConsumerState<Profile> {
                     ),
                     SizedBox(height: 12),
 
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsSecurity,
                       title: t.profile.security.title,
                       trailing: t.profile.security.status,
                       trailingColor: Color(0xFFFFC919),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Security(),
+                          ),
+                        );
+                      },
                     ),
 
                     SizedBox(height: 24),
@@ -331,15 +341,15 @@ class _ProfileState extends ConsumerState<Profile> {
                     ),
                     SizedBox(height: 12),
                     Divider(color: kAppTextColor.withValues(alpha: 0.17)),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsPayment,
                       title: t.profile.payment.priority,
                     ),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsAccount,
                       title: t.profile.payment.account_priority,
                     ),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsLowBalance,
                       title: t.profile.payment.low_balance,
                     ),
@@ -355,19 +365,19 @@ class _ProfileState extends ConsumerState<Profile> {
                     ),
                     SizedBox(height: 12),
 
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsSettingIc,
                       title: t.profile.general.settings,
                     ),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsCenter,
                       title: t.profile.general.support,
                     ),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsCommunity,
                       title: t.profile.general.community,
                     ),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsShare,
                       title: t.profile.general.share,
                     ),
@@ -375,7 +385,7 @@ class _ProfileState extends ConsumerState<Profile> {
                     SizedBox(height: 12),
                     Divider(color: kAppTextColor.withValues(alpha: 0.17)),
                     SizedBox(height: 12),
-                    _buildMenuItem(
+                    CustomMenuListItem(
                       icon: Assets.iconsAbout,
                       title: t.profile.general.about,
                       trailing: "v 2.4.3.4",
@@ -466,34 +476,6 @@ class _ProfileState extends ConsumerState<Profile> {
               ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildMenuItem({
-    required String icon,
-    required String title,
-    String? trailing,
-    Color? trailingColor,
-  }) {
-    return SizedBox(
-      height: 40,
-      child: Row(
-        children: [
-          CommonImageView(svgPath: icon, height: 20, width: 20),
-          SizedBox(width: 16),
-          Expanded(
-            child: MyText(text: title, size: 13, fontFamily: "SFPRODISPLAY"),
-          ),
-          if (trailing != null)
-            MyText(
-              text: trailing,
-              size: 10,
-              color: trailingColor ?? Colors.white,
-            ),
-          SizedBox(width: 8),
-          Icon(Icons.arrow_forward_ios, color: Colors.white, size: 14),
-        ],
       ),
     );
   }
