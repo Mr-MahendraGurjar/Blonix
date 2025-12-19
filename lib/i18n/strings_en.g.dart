@@ -55,6 +55,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsChangeCardNameEn change_card_name = TranslationsChangeCardNameEn._(_root);
 	late final TranslationsBindCardEn bind_card = TranslationsBindCardEn._(_root);
   late final TranslationsSecurity security = TranslationsSecurity._(_root);
+  late final TranslationsSecurityCreatePasskeyEn create_passkey =
+    TranslationsSecurityCreatePasskeyEn._(_root);
 
 }
 
@@ -991,6 +993,33 @@ class TranslationsSecurityAccountManagement {
   String get delete_account  => 'Delete Account';
 }
 
+// Path: security.create_passkey
+class TranslationsSecurityCreatePasskeyEn {
+  TranslationsSecurityCreatePasskeyEn._(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  String get title => 'Create Passkey';
+
+  String get no_password_title => 'No password or verification code required';
+
+  String get no_password_subtitle =>
+      'Access your account with just your facial recognition or fingerprint.';
+
+  String get more_secure_title => 'More secure than password';
+
+  String get more_secure_subtitle =>
+      'Ensure assets security based on your device';
+  
+  String get cross_device_title => 'Cross-device usage';
+
+  String get cross_device_subtitle =>
+      'Use the same passkey across your synced devices.';
+
+  String get add_new_passkey => 'Add New Passkey';
+}
+
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -1187,6 +1216,27 @@ extension on Translations {
 'security.account_management.title' => 'Account Management',
 'security.account_management.account_enabled' => 'Account Enabled',
 'security.account_management.delete_account' => 'Delete Account',
+
+'security.create_passkey.title' => 'Create Passkey',
+
+'security.create_passkey.no_password.title' =>
+    'No password or verification code required',
+'security.create_passkey.no_password.subtitle' =>
+    'Access your account with just your facial recognition or fingerprint.',
+
+'security.create_passkey.more_secure.title' =>
+    'More secure than password',
+'security.create_passkey.more_secure.subtitle' =>
+    'Ensure assets security based on your device',
+
+'security.create_passkey.cross_device.title' =>
+    'Cross-device usage',
+'security.create_passkey.cross_device.subtitle' =>
+    'Use the same passkey across your synced devices.',
+
+'security.create_passkey.add_new_passkey' =>
+    'Add New Passkey',
+
 
 			_ => null,
 		};

@@ -1,8 +1,13 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:blonix/view/screens/profile/security/app_lock_screen.dart';
+import 'package:blonix/view/screens/profile/security/card_privacy_screen.dart';
 import 'package:blonix/view/screens/profile/security/change_email.dart';
+import 'package:blonix/view/screens/profile/security/change_password.dart';
+import 'package:blonix/view/screens/profile/security/device_screen.dart';
 import 'package:blonix/view/screens/profile/security/google_autheticator.dart';
+import 'package:blonix/view/screens/profile/security/passkey_authentication.dart';
 import 'package:blonix/view/screens/profile/security/phone_authentication.dart';
 import 'package:blonix/view/screens/profile/security/security_level.dart';
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
@@ -60,6 +65,12 @@ class Security extends StatelessWidget {
                   CustomMenuListItem(
                     icon: Assets.passkeyIc,
                     title: t.security.authentication_methods.passkey,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const PasskeyAuthentication(),
+                      ),
+                    ),
                   ),
                   CustomMenuListItem(
                     icon: Assets.googleAuthenticatorIc,
@@ -118,18 +129,36 @@ class Security extends StatelessWidget {
                   CustomMenuListItem(
                     icon: Assets.devicesIc,
                     title: t.security.advanced_security.devices,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const DeviceScreen()),
+                    ),
                   ),
                   CustomMenuListItem(
                     icon: Assets.changePasswordIc,
                     title: t.security.advanced_security.change_password,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ChangePassword()),
+                    ),
                   ),
                   CustomMenuListItem(
                     icon: Assets.appLockIc,
                     title: t.security.advanced_security.app_lock,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const AppLockScreen()),
+                    ),
                   ),
                   CustomMenuListItem(
                     icon: Assets.cardPrivacyControlIc,
                     title: t.security.advanced_security.card_privacy_control,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const CardPrivacyScreen(),
+                      ),
+                    ),
                   ),
                 ],
               ),

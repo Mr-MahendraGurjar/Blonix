@@ -264,5 +264,21 @@
       "account_enabled": "Account Enabled",
       "delete_account": "Delete Account"
     }
+  },
+  "create_passkey": {
+    "title": "Create Passkey",
+    "no_password": {
+      "title": "No password or verification code required",
+      "subtitle": "Access your account with just your facial recognition or fingerprint."
+    },
+    "more_secure": {
+      "title": "More secure than password",
+      "subtitle": "Ensure assets security based on your device"
+    },
+    "cross_device": {
+      "title": "Cross-device usage",
+      "subtitle": "Use the same passkey across your synced devices."
+    },
+    "add_new_passkey": "Add New Passkey"
   }
 }
