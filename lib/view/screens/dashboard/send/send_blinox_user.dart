@@ -10,6 +10,7 @@ import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'recieve_payment.dart';
+import 'qr_scanner_screen.dart';
 
 class SentToBlonixUser extends StatefulWidget {
   const SentToBlonixUser({super.key});
@@ -86,7 +87,11 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               SizedBox(height: 20),
 
               // New Recipient Label
-              MyTextField(label: "New Recipient", hint: "UID"),
+              MyTextField(
+                label: "New Recipient",
+                hint: "UID",
+                controller: uidController,
+              ),
               SizedBox(height: 24),
 
               MyButton.filled(
@@ -297,8 +302,18 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
           child: LiquidGlass(
             shape: LiquidRoundedSuperellipse(borderRadius: 20),
             child: InkWell(
-              onTap: () {
-                // Handle QR code scan
+              onTap: () async {
+                final scannedCode = await Navigator.push<String>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const QRScannerScreen(),
+                  ),
+                );
+                if (scannedCode != null) {
+                  setState(() {
+                    uidController.text = scannedCode;
+                  });
+                }
               },
               borderRadius: BorderRadius.circular(28),
               child: Container(

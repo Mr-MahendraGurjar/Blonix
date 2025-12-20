@@ -1,7 +1,6 @@
 import 'package:blonix/view/screens/profile/profile.dart';
+import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
-
 import '../../../constant/app_colors.dart';
 import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
@@ -61,7 +60,7 @@ class Benefits extends StatelessWidget {
                     children: [
                       // Send Amount Button with Glass Effect
                       Expanded(
-                        child: _buildGlassButton(
+                        child: CustomGlassButtonWidget(
                           text: "Send Amount",
                           isDark: true,
                           onTap: () {
@@ -74,10 +73,10 @@ class Benefits extends StatelessWidget {
 
                       // Share QR Code Button with Glass Effect
                       Expanded(
-                        child: _buildGlassButton(
+                        child: CustomGlassButtonWidget(
                           text: "Share QR Code",
                           isDark: false,
-                          icon: Icons.share_outlined,
+                          icon: Assets.qrCodeIcon,
                           onTap: () {
                             // Share QR code
                           },
@@ -435,73 +434,6 @@ class Benefits extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildGlassButton({
-    required String text,
-    required bool isDark,
-    IconData? icon,
-    required VoidCallback onTap,
-  }) {
-    return Stack(
-      children: [
-        // Background
-        Container(
-          height: 38,
-          decoration: BoxDecoration(
-            color: isDark
-                ? Color(0xff2C2C2E).withValues(alpha: 0.3)
-                : Colors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(28),
-          ),
-        ),
-
-        // Liquid Glass Layer
-        LiquidGlassLayer(
-          settings: const LiquidGlassSettings(
-            thickness: 20,
-            blur: 10,
-            visibility: 2,
-            saturation: 1,
-            glassColor: Colors.transparent,
-          ),
-          child: LiquidGlass(
-            shape: LiquidRoundedSuperellipse(borderRadius: 20),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(28),
-              child: Container(
-                height: 38,
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Color(0xff3A3A3C).withValues(alpha: 0.8)
-                      : Colors.white.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (icon != null) ...[
-                        CommonImageView(svgPath: Assets.iconsE),
-                        SizedBox(width: 8),
-                      ],
-                      MyText(
-                        text: text,
-                        size: 10,
-                        weight: FontWeight.w500,
-                        color: isDark ? Colors.white : Colors.black,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

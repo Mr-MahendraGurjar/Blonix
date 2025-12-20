@@ -143,4 +143,6 @@ class Assets {
   static const String phoneIc = 'assets/icons/security_icons/phone_ic.svg';
   static const String securityLevelIc =
       'assets/icons/security_icons/security_level_ic.svg';
+  static const String qrCodeIcon = 'assets/icons/qrcode_ic.svg';
+  static const String galleryIcon = 'assets/icons/gallery_ic.svg';
 }
