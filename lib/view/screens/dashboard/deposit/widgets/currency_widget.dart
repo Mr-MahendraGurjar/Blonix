@@ -1,5 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/view/screens/dashboard/deposit/deposit.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit_bottom_sheet.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 
@@ -59,10 +59,18 @@ class CurrencyGlassCard extends StatelessWidget {
             child: LiquidGlass(
               shape: LiquidRoundedSuperellipse(borderRadius: 8),
               child: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Deposit()),
+                onTap: () async {
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => DepositBottomSheet(),
+                  //   ),
+                  // );
+                  await showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (context) => DepositBottomSheet(),
                   );
                 },
                 child: Container(

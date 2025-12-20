@@ -25,6 +25,8 @@ class Assets {
       'assets/icons/currency/token-branded_solana.svg';
   static const String currencyTokenBrandedTon =
       'assets/icons/currency/token-branded_ton.svg';
+  static const String binanceIcon = 'assets/icons/currency/ic_binance.svg';
+  static const String chainIcon = 'assets/icons/currency/ic_chain.svg';
   static const String fontsRalewayBold = 'assets/fonts/Raleway-Bold.ttf';
   static const String fontsRalewayMedium = 'assets/fonts/Raleway-Medium.ttf';
   static const String fontsRalewayRegular = 'assets/fonts/Raleway-Regular.ttf';
