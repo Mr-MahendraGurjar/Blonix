@@ -32,6 +32,13 @@ class CardRepository {
     );
   }
 
+  Future<dynamic> getCardPanHtml({
+    required String token,
+    required String cardId,
+  }) async {
+    return await _apiService.getCardPanHtml(token, cardId);
+  }
+
   Future<Response> getCardList({
     required String token,
     int page = 1,

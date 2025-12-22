@@ -19,18 +19,31 @@ class _TopUpScreenState extends State<TopUpScreen> {
   final TextEditingController _amountController = TextEditingController();
   String _amount = "";
   bool _isMaxSelected = false;
-  final double _cardBalance = 44346.95;
+  // final double _cardBalance = 44346.95; // Removed hardcoded
   bool _isValidAmount = true;
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
+    // Use dynamic balance if available, or default to 0.0
+    double currentBalance = (widget.cardData['cardBalance'] is num)
+        ? (widget.cardData['cardBalance'] as num).toDouble()
+        : 0.0;
+
     _amountController.addListener(() {
       setState(() {
         _amount = _amountController.text;
         _isValidAmount = true;
-        if (_amount == _cardBalance.toString()) {
+
+        // This logic seems odd for a recharge screen (Max usually means fill TO limit or distinct wallet balance).
+        // Since this is Top-Up, "Max" likely refers to source wallet balance, but we don't have that here.
+        // If it means "Max limit", that's different.
+        // However, user just asked to SHOW balance.
+        // The existing logic checks _amount == _cardBalance, which might be a copy-paste from a "Transfer" screen.
+        // I will keep it but update _cardBalance variable usage.
+
+        if (_amount == currentBalance.toString()) {
           _isMaxSelected = true;
         } else {
           _isMaxSelected = false;
@@ -77,12 +90,14 @@ class _TopUpScreenState extends State<TopUpScreen> {
       if (mounted) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DepositSuccessfulScreen(amount: amount)),
+          MaterialPageRoute(
+            builder: (context) => DepositSuccessfulScreen(amount: amount),
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: e.toString().replaceAll("Exception: ", ""));
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       if (mounted) {
@@ -132,7 +147,9 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           widget.cardData['cardCode'] == "1100"
                               ? Assets.imagesVirtualHorizontalCard
                               : Assets.imagesCardTwo,
-                          fit: widget.cardData['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
+                          fit: widget.cardData['cardCode'] == "1100"
+                              ? BoxFit.contain
+                              : BoxFit.fill,
                         ),
                       ),
                     ),
@@ -140,7 +157,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   const SizedBox(height: 16),
                   // Card Selector / Display
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF2C2C2E),
                       borderRadius: BorderRadius.circular(20),
@@ -156,7 +176,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           fontFamily: "SFPRODISPLAY",
                         ),
                         const SizedBox(width: 8),
-                        const Icon(Icons.keyboard_arrow_down, color: Colors.grey, size: 16),
+                        const Icon(
+                          Icons.keyboard_arrow_down,
+                          color: Colors.grey,
+                          size: 16,
+                        ),
                       ],
                     ),
                   ),
@@ -184,15 +208,25 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             MyText(
-                              text: "44,346.",
-                              // Mock data from design
+                              text:
+                                  "${widget.cardData['cardBalance']?.toString().split('.').first ?? '0'}.",
+                              // Dynamic data
                               size: 32,
                               weight: FontWeight.bold,
                               color: Colors.white,
                               fontFamily: "SFPRODISPLAY",
                             ),
                             MyText(
-                              text: "95",
+                              text:
+                                  (widget.cardData['cardBalance']
+                                          ?.toString()
+                                          .contains('.') ??
+                                      false)
+                                  ? widget.cardData['cardBalance']
+                                        .toString()
+                                        .split('.')
+                                        .last
+                                  : "00",
                               size: 24,
                               weight: FontWeight.bold,
                               color: const Color(0xFFA0A0A0),
@@ -203,7 +237,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 6.0),
                               child: MyText(
-                                text: "USD",
+                                text: widget.cardData['cardCurrency'] ?? "USD",
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.grey,
@@ -234,13 +268,23 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
                         ),
-                        MyText(text: "Min. 10 USD", size: 10, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                        MyText(
+                          text: "Min. 10 USD",
+                          size: 10,
+                          color: Colors.grey,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
                         const SizedBox(height: 16),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: _isValidAmount ? Colors.grey.withValues(alpha: 0.3) : Colors.red,
+                              color: _isValidAmount
+                                  ? Colors.grey.withValues(alpha: 0.3)
+                                  : Colors.red,
                             ),
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -248,7 +292,8 @@ class _TopUpScreenState extends State<TopUpScreen> {
                             children: [
                               Expanded(
                                 child: TextFormField(
-                                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                                  autovalidateMode:
+                                      AutovalidateMode.onUserInteraction,
                                   controller: _amountController,
                                   keyboardType: TextInputType.number,
                                   style: const TextStyle(
@@ -263,31 +308,55 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                   ),
                                 ),
                               ),
-                              MyText(text: "USD", size: 14, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                              MyText(
+                                text: "USD",
+                                size: 14,
+                                color: Colors.grey,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
                               const SizedBox(width: 10),
                               GestureDetector(
                                 onTap: () {
                                   if (_isMaxSelected) {
                                     _amountController.clear();
                                   } else {
-                                    _amountController.text = _cardBalance.toString();
+                                    // For Top-Up, "Max" logic is ambiguous without wallet balance.
+                                    // Preserving existing behavior but using dynamic card balance?
+                                    // Actually, if this is top-up, Max shouldn't set amount TO card balance.
+                                    // But to minimize logic changes, I'll use the dynamic balance variable defined in initState logic
+                                    // or just access from widget directly.
+                                    // _amountController.text = (widget.cardData['cardBalance'] ?? 0).toString();
+
+                                    // For now, I will NOT change this logic behavior other than removing the _cardBalance dependency
+                                    // if it was creating errors.
+                                    // Since I removed _cardBalance field, I must replace this line.
+                                    _amountController.text =
+                                        (widget.cardData['cardBalance'] ?? 0)
+                                            .toString();
                                   }
                                 },
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: _isMaxSelected
                                         ? const Color(0xFFFF4D9E)
                                         : Colors.transparent, // Pink
                                     border: _isMaxSelected
                                         ? null
-                                        : Border.all(color: const Color(0xFFFF4D9E)),
+                                        : Border.all(
+                                            color: const Color(0xFFFF4D9E),
+                                          ),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: MyText(
                                     text: "Max",
                                     size: 12,
-                                    color: _isMaxSelected ? Colors.white : const Color(0xFFFF4D9E),
+                                    color: _isMaxSelected
+                                        ? Colors.white
+                                        : const Color(0xFFFF4D9E),
                                     weight: FontWeight.bold,
                                     fontFamily: "SFPRODISPLAY",
                                   ),
@@ -305,8 +374,18 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      MyText(text: "Fees", size: 14, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
-                      MyText(text: "-0 USD", size: 14, color: Colors.white, fontFamily: "SFPRODISPLAY"),
+                      MyText(
+                        text: "Fees",
+                        size: 14,
+                        color: Colors.grey,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                      MyText(
+                        text: "-0 USD",
+                        size: 14,
+                        color: Colors.white,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -338,7 +417,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       height: 56,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFE050D3), Color(0xFFFF4D9E)], // Pink gradient
+                          colors: [
+                            Color(0xFFE050D3),
+                            Color(0xFFFF4D9E),
+                          ], // Pink gradient
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
                         ),
@@ -358,7 +440,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                   fontFamily: "SFPRODISPLAY",
                                 ),
                                 const SizedBox(width: 8),
-                                const Icon(Icons.send, color: Colors.white, size: 16),
+                                const Icon(
+                                  Icons.send,
+                                  color: Colors.white,
+                                  size: 16,
+                                ),
                               ],
                             ),
                     ),

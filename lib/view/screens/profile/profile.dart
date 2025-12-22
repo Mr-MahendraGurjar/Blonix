@@ -58,6 +58,10 @@ class _ProfileState extends ConsumerState<Profile> {
       statusText = "In Progress";
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
+    } else if (verificationStatus == 'ERROR') {
+      statusText = "-";
+      statusColor = kAppGreyColor;
+      statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
     }
 
     return Scaffold(
@@ -224,6 +228,8 @@ class _ProfileState extends ConsumerState<Profile> {
                     // Identity Verification
                     GestureDetector(
                       onTap: () async {
+                        if (verificationStatus == 'ERROR') return;
+
                         // Only allow opening if not verified, or allow anyway to see status?
                         // Usually allow to see status.
                         await showModalBottomSheet(
@@ -452,18 +458,18 @@ class _ProfileState extends ConsumerState<Profile> {
                 ),
               ),
             ),
-            if (ref.watch(authProvider).isLoading ||
-                ref.watch(verificationProvider).isLoading)
-              Container(
-                color: Colors.black.withValues(alpha: 0.5),
-                child: Center(
-                  child: LottieBuilder.asset(
-                    'assets/lottie/loading_animation.json',
-                    width: 150,
-                    height: 150,
-                  ),
-                ),
-              ),
+            // if (ref.watch(authProvider).isLoading ||
+            //     ref.watch(verificationProvider).isLoading)
+            //   Container(
+            //     color: Colors.black.withValues(alpha: 0.5),
+            //     child: Center(
+            //       child: LottieBuilder.asset(
+            //         'assets/lottie/loading_animation.json',
+            //         width: 150,
+            //         height: 150,
+            //       ),
+            //     ),
+            //   ),
           ],
         ),
       ),

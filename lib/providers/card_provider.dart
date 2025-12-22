@@ -15,7 +15,7 @@ final cardListProvider = FutureProvider.autoDispose<List<dynamic>>((ref) async {
     final response = await repository.getCardList(token: token);
     // Logic from previous CardRoot
     // response.data['data']['data']['list']
-    final data = response.data['data']['data'];
+    final data = response.data['data'];
     return data['list'] ?? [];
   } catch (e) {
     // If error, return empty list or rethrow?
@@ -27,3 +27,20 @@ final cardListProvider = FutureProvider.autoDispose<List<dynamic>>((ref) async {
     return [];
   }
 });
+
+class CardSelectionNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    return null;
+  }
+
+  void selectCard(String? cardId) {
+    state = cardId;
+  }
+}
+
+final cardIdToSelectProvider = NotifierProvider<CardSelectionNotifier, String?>(
+  () {
+    return CardSelectionNotifier();
+  },
+);

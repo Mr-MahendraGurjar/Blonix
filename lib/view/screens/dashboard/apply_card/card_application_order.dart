@@ -277,11 +277,13 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                         if (status == 'success') {
                           CustomSnackBar.showSuccess(context, message: message);
+                          final cardId =
+                              response['data']['tevau']['data']['cardId'];
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                               builder: (context) =>
-                                  const ApplicationSuccessScreen(),
+                                  ApplicationSuccessScreen(cardId: cardId),
                             ),
                           );
                         } else {
@@ -290,11 +292,9 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                       }
                     } catch (e) {
                       if (context.mounted) {
-                        String message = "Failed to apply for card";
+                        String message = "Something went wrong";
                         if (e is DioException) {
                           message = e.response?.data?['message'] ?? message;
-                        } else {
-                          message = e.toString().replaceAll("Exception: ", "");
                         }
 
                         CustomSnackBar.showError(context, message: message);

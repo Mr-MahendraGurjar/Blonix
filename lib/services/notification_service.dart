@@ -54,7 +54,7 @@ class NotificationService {
     // Listen to token refreshes
     _firebaseMessaging.onTokenRefresh.listen((newToken) {
       log('FCM Token Refreshed: $newToken');
-      // TODO: Save new token to backend
+     
     });
   }
 

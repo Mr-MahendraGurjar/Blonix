@@ -15,7 +15,11 @@ import 'view/screens/launch/splash_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
   await NotificationService().init();
+} on Exception catch (e) {
+  debugPrint(e.toString());
+}
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

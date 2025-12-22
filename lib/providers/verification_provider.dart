@@ -172,10 +172,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -200,10 +197,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 4);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: 'Failed to get Liveness URL',
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -253,28 +247,43 @@ class VerificationNotifier extends Notifier<VerificationState> {
         state = state.copyWith(verificationStatus: null);
       }
     } catch (e) {
+      state = state.copyWith(verificationStatus: 'ERROR');
       // debugPrint("Error fetching profile status: $e");
     } finally {
       state = state.copyWith(isLoading: false);
     }
   }
 
-  Future<void> checkExistingStatus(BuildContext context) async {
+  Future<void> checkExistingStatus(
+    BuildContext context, {
+    Map<String, dynamic>? initialData,
+  }) async {
     state = state.copyWith(isLoading: true);
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
-      if (token == null) return;
+      String? kycStatus;
+      Map<String, dynamic>? livenessData;
 
-      final response = await _verificationRepository.getKycStatus(token);
-      final kycStatus = response['data']?['kycStatus'];
+      if (initialData != null) {
+        kycStatus = initialData['kyc'];
+        livenessData = initialData['liveness'];
+      } else {
+        final prefs = await SharedPreferences.getInstance();
+        final token = prefs.getString('token');
+        if (token == null) return;
+
+        final response = await _verificationRepository.getKycStatus(token);
+        kycStatus = response['data']?['kycStatus'];
+
+        if (kycStatus == 'submitted' || kycStatus == 'approved') {
+          final livenessResponse = await _verificationRepository
+              .getLivenessStatus(token);
+          livenessData = livenessResponse['data'];
+        }
+      }
 
       if (kycStatus == 'submitted' || kycStatus == 'approved') {
         // Step 2: Check Liveness Status
         try {
-          final livenessResponse = await _verificationRepository
-              .getLivenessStatus(token);
-          final livenessData = livenessResponse['data'];
           final isCompleted = livenessData?['completed'] == true;
           final status = livenessData?['status'] ?? 'Unknown';
 
@@ -288,8 +297,6 @@ class VerificationNotifier extends Notifier<VerificationState> {
             }
           }
         } catch (e) {
-          // If liveness status fails (maybe 404 or other), default to liveness check
-          // logging the error might be useful
           if (context.mounted) {
             await jumpToLiveness(context);
           }
@@ -298,11 +305,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       // If 'not_submitted', do nothing (stay on form step 0/1)
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message:
-              'Failed to check KYC status: ${e.toString().replaceAll("Exception: ", "")}',
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -327,10 +330,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 5);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: 'Failed to get Liveness Status',
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       state = state.copyWith(isLoading: false);

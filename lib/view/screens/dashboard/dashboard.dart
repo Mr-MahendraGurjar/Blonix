@@ -15,8 +15,9 @@ import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({super.key, this.controller});
+  const Dashboard({super.key, this.controller, this.onTabChange});
   final ScrollController? controller;
+  final Function(int)? onTabChange;
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -202,26 +203,36 @@ class _DashboardState extends State<Dashboard> {
 
               Stack(
                 children: [
-                  Container(
-                    height: 120,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      color: Color(0xff8C8C8C).withValues(alpha: 0.15),
-                    ),
-                    child: Row(
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            CommonImageView(
-                              height: 110,
-                              imagePath: Assets
-                                  .imagesCardBg, // Add your gradient card image
-                              fit: BoxFit.contain,
+                  GestureDetector(
+                    onTap: () {
+                      if (widget.onTabChange != null) {
+                        widget.onTabChange!(1);
+                      }
+                    },
+                    child: Container(
+                      height: 120,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        color: Color(0xff8C8C8C).withValues(alpha: 0.15),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CommonImageView(
+                                  height: 110,
+                                  imagePath: Assets
+                                      .imagesCardBg, // Add your gradient card image
+                                  fit: BoxFit.contain,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   Positioned.fill(
@@ -361,15 +372,18 @@ class _DashboardState extends State<Dashboard> {
                             ),
                             child: Row(
                               children: [
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    CommonImageView(
-                                      height: 120,
-                                      imagePath: Assets.imagesCardTwo,
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ],
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      CommonImageView(
+                                        height: 120,
+                                        width: double.infinity,
+                                        imagePath: Assets.imagesCardTwo,
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -382,30 +396,33 @@ class _DashboardState extends State<Dashboard> {
                                     MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      MyText(
-                                        text: t.dashboard.team_up.deal,
-                                        size: 8,
-                                      ),
-                                      SizedBox(height: 3),
-                                      MyText(
-                                        text: t.dashboard.team_up.title,
-                                        size: 15,
-                                        weight: FontWeight.w600,
-                                      ),
-                                      SizedBox(height: 3),
-                                      MyText(
-                                        text: t.dashboard.team_up.subtitle,
-                                        size: 6,
-                                        fontFamily: "SFPRODISPLAY",
-                                        color: kAppGreyColor,
-                                      ),
-                                      SizedBox(height: 3),
-                                    ],
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        MyText(
+                                          text: t.dashboard.team_up.deal,
+                                          size: 8,
+                                        ),
+                                        SizedBox(height: 3),
+                                        MyText(
+                                          text: t.dashboard.team_up.title,
+                                          size: 15,
+                                          weight: FontWeight.w600,
+                                        ),
+                                        SizedBox(height: 3),
+                                        MyText(
+                                          text: t.dashboard.team_up.subtitle,
+                                          size: 6,
+                                          fontFamily: "SFPRODISPLAY",
+                                          color: kAppGreyColor,
+                                        ),
+                                        SizedBox(height: 3),
+                                      ],
+                                    ),
                                   ),
                                   Container(
                                     padding: EdgeInsets.symmetric(
@@ -434,76 +451,76 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ),
               SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => SentToBlonixUser(),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        height: 48,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: kAppPrimaryColor,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CommonImageView(svgPath: Assets.iconsSend),
-                            SizedBox(width: 8),
-                            MyText(
-                              text: t.buttons.send,
-                              color: kWhiteColor,
-                              size: 14,
-                              weight: FontWeight.w700,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 15),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => Deposit()),
-                        );
-                      },
-                      child: Container(
-                        height: 48,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: kWhiteColor,
-                          border: Border.all(color: kAppPrimaryColor, width: 1),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CommonImageView(svgPath: Assets.iconsDep),
-                            SizedBox(width: 8),
-                            MyText(
-                              text: t.buttons.deposit,
-                              color: kAppPrimaryColor,
-                              size: 14,
-                              weight: FontWeight.w700,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 20),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Expanded(
+              //       child: GestureDetector(
+              //         onTap: () {
+              //           Navigator.push(
+              //             context,
+              //             MaterialPageRoute(
+              //               builder: (context) => SentToBlonixUser(),
+              //             ),
+              //           );
+              //         },
+              //         child: Container(
+              //           height: 48,
+              //           decoration: BoxDecoration(
+              //             borderRadius: BorderRadius.circular(10),
+              //             color: kAppPrimaryColor,
+              //           ),
+              //           child: Row(
+              //             mainAxisAlignment: MainAxisAlignment.center,
+              //             children: [
+              //               CommonImageView(svgPath: Assets.iconsSend),
+              //               SizedBox(width: 8),
+              //               MyText(
+              //                 text: t.buttons.send,
+              //                 color: kWhiteColor,
+              //                 size: 14,
+              //                 weight: FontWeight.w700,
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       ),
+              //     ),
+              //     SizedBox(width: 15),
+              //     Expanded(
+              //       child: GestureDetector(
+              //         onTap: () {
+              //           Navigator.push(
+              //             context,
+              //             MaterialPageRoute(builder: (context) => Deposit()),
+              //           );
+              //         },
+              //         child: Container(
+              //           height: 48,
+              //           decoration: BoxDecoration(
+              //             borderRadius: BorderRadius.circular(10),
+              //             color: kWhiteColor,
+              //             border: Border.all(color: kAppPrimaryColor, width: 1),
+              //           ),
+              //           child: Row(
+              //             mainAxisAlignment: MainAxisAlignment.center,
+              //             children: [
+              //               CommonImageView(svgPath: Assets.iconsDep),
+              //               SizedBox(width: 8),
+              //               MyText(
+              //                 text: t.buttons.deposit,
+              //                 color: kAppPrimaryColor,
+              //                 size: 14,
+              //                 weight: FontWeight.w700,
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // SizedBox(height: 20),
               Container(
                 width: MediaQuery.of(context).size.width,
                 padding: EdgeInsets.all(15),
@@ -542,7 +559,9 @@ class _DashboardState extends State<Dashboard> {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => ChooseCard()),
+                          MaterialPageRoute(
+                            builder: (context) => ChooseCard(initialIndex: 1),
+                          ),
                         );
                       },
                     ),
