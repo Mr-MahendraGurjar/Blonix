@@ -94,7 +94,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
                             ),
                           ),
                           onPressed: () {
-                            // TODO: Implement binding logic
+                          
                           },
                           child: MyText(
                             text: t.bind_card.next,

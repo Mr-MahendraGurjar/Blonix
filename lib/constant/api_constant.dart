@@ -24,6 +24,7 @@ class ApiConstant {
 
   // Card Endpoints
   static const String cardDetail = '/card/card-detail';
+  static const String cardPanHtml = '/card/card-pan-html';
   static const String freezeCard = '/card/freeze-card';
   static const String unfreezeCard = '/card/unfreeze-card';
   static const String rechargeCard = '/card/recharge-card';

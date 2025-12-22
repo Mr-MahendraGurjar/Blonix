@@ -80,10 +80,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
       return false;
     } finally {
@@ -124,10 +121,11 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
       }
       return false;
     } finally {
@@ -189,10 +187,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
       return false;
     } finally {
@@ -260,7 +255,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = e.toString().replaceAll('Exception: ', '');
+        String errorMessage = 'Something went wrong';
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         }
@@ -323,7 +318,7 @@ class AuthNotifier extends Notifier<AuthState> {
             backgroundColor: kLightBlockColor,
             title: const Text('Error', style: TextStyle(color: kAppTextColor)),
             content: Text(
-              e.toString().replaceAll('Exception: ', ''),
+              'Something went wrong',
               style: const TextStyle(color: kAppTextColor),
             ),
             actions: [
@@ -391,7 +386,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = e.toString().replaceAll('Exception: ', '');
+        String errorMessage = 'Something went wrong';
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         }
@@ -449,10 +444,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
       return false;
     } finally {
@@ -491,10 +483,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll('Exception: ', ''),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
       return false;
     } finally {
@@ -516,10 +505,7 @@ class AuthNotifier extends Notifier<AuthState> {
         }
       } catch (e) {
         if (context.mounted) {
-          CustomSnackBar.showError(
-            context,
-            message: e.toString().replaceAll('Exception: ', ''),
-          );
+          CustomSnackBar.showError(context, message: 'Something went wrong');
         }
       }
     }

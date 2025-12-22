@@ -54,16 +54,18 @@ class CardActionPopup extends ConsumerWidget {
                     .where((card) => card['cardCode'] == "1100")
                     .length;
 
-                if (virtualCardCount >= 3) {
+                if (virtualCardCount >= 5) {
                   CustomSnackBar.showError(
                     context,
-                    message: "You can only have up to 3 virtual cards.",
+                    message: "You can only have up to 5 virtual cards.",
                   );
                   return;
                 }
 
                 final verificationStatus =
                     ref.read(verificationProvider).verificationStatus ?? '';
+
+                if (verificationStatus == 'ERROR') return;
 
                 if (verificationStatus.toUpperCase().contains('SUCCESS') ||
                     verificationStatus.toUpperCase().contains('APPROVED')) {
@@ -151,7 +153,6 @@ class CardActionPopup extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      // TODO: Add small plus icon overlay if needed, for now just text
                       const Icon(Icons.add_card, color: Colors.white, size: 16),
                       const SizedBox(width: 6),
                       Expanded(

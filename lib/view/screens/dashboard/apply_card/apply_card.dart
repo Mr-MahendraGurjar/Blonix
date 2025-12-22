@@ -8,11 +8,20 @@ import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart'
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/my_text_widget.dart';
+import 'package:blonix/providers/card_provider.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 
 class ChooseCard extends ConsumerStatefulWidget {
-  const ChooseCard({super.key, this.controller});
+  const ChooseCard({
+    super.key,
+    this.controller,
+    this.initialIndex = 0,
+    this.onTabChange,
+  });
 
   final ScrollController? controller;
+  final int initialIndex;
+  final ValueChanged<int>? onTabChange;
 
   @override
   ConsumerState<ChooseCard> createState() => _ChooseCardState();
@@ -40,7 +49,11 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: widget.initialIndex,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref
           .read(verificationProvider.notifier)
@@ -71,12 +84,43 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               SizedBox(height: 20),
 
               // Title
-              MyText(
-                text: "Choose Card",
-                size: 18,
-                weight: FontWeight.w700,
-                color: Colors.white,
-                fontFamily: "SFPRODISPLAY",
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        if (widget.onTabChange != null) {
+                          widget.onTabChange!(0);
+                        } else {
+                          Navigator.pop(context);
+                        }
+                      },
+                      child: Container(
+                        height: 40,
+                        width: 40,
+                        decoration: BoxDecoration(
+                          color: kWhiteColor.withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                    MyText(
+                      text: "Choose Card",
+                      size: 18,
+                      weight: FontWeight.w700,
+                      color: Colors.white,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                    const SizedBox(width: 40), // Balance the row
+                  ],
+                ),
               ),
 
               SizedBox(height: 30),
@@ -220,8 +264,27 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                     final verificationStatus =
                         ref.read(verificationProvider).verificationStatus ?? '';
 
+                    if (verificationStatus == 'ERROR') return;
+
                     if (verificationStatus.toUpperCase().contains('SUCCESS') ||
                         verificationStatus.toUpperCase().contains('APPROVED')) {
+                      // Check for card limit if it is a virtual card
+                      if (isVirtual) {
+                        final cardList =
+                            ref.read(cardListProvider).asData?.value ?? [];
+                        final virtualCardCount = cardList
+                            .where((card) => card['cardCode'] == "1100")
+                            .length;
+
+                        if (virtualCardCount >= 5) {
+                          CustomSnackBar.showError(
+                            context,
+                            message: "You can only have up to 5 virtual cards.",
+                          );
+                          return;
+                        }
+                      }
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(

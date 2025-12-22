@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ApplicationSuccessScreen extends ConsumerWidget {
-  const ApplicationSuccessScreen({super.key});
+  final String? cardId;
+
+  const ApplicationSuccessScreen({super.key, this.cardId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,6 +48,9 @@ class ApplicationSuccessScreen extends ConsumerWidget {
             MyButton.filled(
               buttonText: "View Card",
               onTap: () {
+                if (cardId != null) {
+                  ref.read(cardIdToSelectProvider.notifier).selectCard(cardId);
+                }
                 ref.invalidate(cardListProvider);
                 Navigator.popUntil(context, (route) => route.isFirst);
               },

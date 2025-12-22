@@ -259,6 +259,24 @@ class ApiService {
     }
   }
 
+  Future<dynamic> getCardPanHtml(String token, String cardId) async {
+    try {
+      final response = await _dio.post(
+        ApiConstant.cardPanHtml,
+        data: {'cardId': cardId},
+        options: Options(headers: {'Cookie': 'blonixcard-token=$token'}),
+      );
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(
+          e.response?.data['message'] ?? 'Failed to get card PAN HTML',
+        );
+      }
+      throw Exception('Failed to get card PAN HTML: ${e.message}');
+    }
+  }
+
   Future<dynamic> freezeCard(String token, String cardId) async {
     try {
       final response = await _dio.post(

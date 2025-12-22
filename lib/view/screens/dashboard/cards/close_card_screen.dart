@@ -56,10 +56,7 @@ class _CloseCardScreenState extends State<CloseCardScreen> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: e.toString().replaceAll("Exception: ", ""),
-        );
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       if (mounted) {
