@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/models/device_model.dart';
 import 'package:blonix/providers/device_provider.dart';
@@ -24,7 +25,7 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: kAppTextColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -134,11 +135,7 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
       children: [
         SizedBox(
           width: 90,
-          child: MyText(
-            text: label,
-            size: 14,
-            color: Colors.white.withOpacity(0.5),
-          ),
+          child: MyText(text: label, size: 14, color: kAppTextColor),
         ),
         Expanded(
           child: MyText(text: value, size: 14, color: Colors.white),
@@ -163,16 +160,12 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
           text:
               'Are you sure you want to remove this device? This action cannot be undone.',
           size: 14,
-          color: Colors.white.withOpacity(0.7),
+          color: kAppTextColor,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: MyText(
-              text: 'Cancel',
-              size: 14,
-              color: Colors.white.withOpacity(0.7),
-            ),
+            child: MyText(text: 'Cancel', size: 14, color: kAppTextColor),
           ),
           TextButton(
             onPressed: () {

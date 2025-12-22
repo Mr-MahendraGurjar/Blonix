@@ -96,7 +96,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       margin: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: kAppGreyColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -105,16 +105,16 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
           MyText(
             text: title,
             size: 15,
-            color: Colors.white,
+            color: kAppTextColor,
             weight: FontWeight.w600,
           ),
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: Colors.green,
-            activeTrackColor: Colors.green.withOpacity(0.5),
-            inactiveThumbColor: Colors.grey,
-            inactiveTrackColor: Colors.grey.withOpacity(0.3),
+            activeThumbColor: kAppGreenColor,
+            activeTrackColor: kAppGreenColor.withAlpha(150),
+            inactiveThumbColor: kAppGreyColor,
+            inactiveTrackColor: kAppGreyColor.withAlpha(30),
           ),
         ],
       ),

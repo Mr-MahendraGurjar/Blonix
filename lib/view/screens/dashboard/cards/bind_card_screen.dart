@@ -93,9 +93,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
                               borderRadius: BorderRadius.circular(30),
                             ),
                           ),
-                          onPressed: () {
-                            // TODO: Implement binding logic
-                          },
+                          onPressed: () {},
                           child: MyText(
                             text: t.bind_card.next,
                             size: 16,

@@ -92,13 +92,13 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                           Icon(
                             Icons.devices_outlined,
                             size: 64,
-                            color: Colors.white.withOpacity(0.3),
+                            color: kAppTextColor,
                           ),
                           const SizedBox(height: 16),
                           MyText(
                             text: 'No devices found',
                             size: 16,
-                            color: Colors.white.withOpacity(0.5),
+                            color: kAppTextColor,
                           ),
                         ],
                       ),

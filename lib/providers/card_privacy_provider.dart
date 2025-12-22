@@ -15,7 +15,6 @@ class CardPrivacyNotifier extends Notifier<CardPrivacyState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Add your API call or local storage here
       // await yourApiService.updateDeviceBiometrics(value);
 
       state = state.copyWith(
@@ -36,7 +35,6 @@ class CardPrivacyNotifier extends Notifier<CardPrivacyState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Add your API call or local storage here
       // await yourApiService.updateIdentityVerification(value);
 
       state = state.copyWith(
@@ -57,7 +55,6 @@ class CardPrivacyNotifier extends Notifier<CardPrivacyState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Load from API or local storage
       // final settings = await yourApiService.getCardPrivacySettings();
 
       state = state.copyWith(isLoading: false, error: null);

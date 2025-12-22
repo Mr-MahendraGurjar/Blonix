@@ -43,6 +43,8 @@ dependencies:
   webview_flutter: ^4.13.0
   permission_handler: ^11.3.1
   shimmer: ^3.0.0
+  webview_flutter_android: ^4.10.11
+  webview_flutter_wkwebview: ^3.23.5
 
 dev_dependencies:
   flutter_test:

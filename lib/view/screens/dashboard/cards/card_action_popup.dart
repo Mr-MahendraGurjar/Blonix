@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 // import 'package:blonix/view/widgets/common_image.dart'; // Unused
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -139,7 +140,7 @@ class CardActionPopup extends ConsumerWidget {
                   imagePath, // Use Image.asset for PNGs we likely have for card previews
                   fit: BoxFit.fill,
                   errorBuilder: (context, error, stackTrace) =>
-                      Container(color: Colors.grey),
+                      Container(color: kAppGreyColor),
                 ),
               ),
             ),
@@ -151,15 +152,18 @@ class CardActionPopup extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      // TODO: Add small plus icon overlay if needed, for now just text
-                      const Icon(Icons.add_card, color: Colors.white, size: 16),
+                      const Icon(
+                        Icons.add_card,
+                        color: kAppTextColor,
+                        size: 16,
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: MyText(
                           text: title,
                           size: 14,
                           weight: FontWeight.w600,
-                          color: Colors.white,
+                          color: kAppTextColor,
                           fontFamily: "SFPRODISPLAY",
                         ),
                       ),
@@ -169,14 +173,14 @@ class CardActionPopup extends ConsumerWidget {
                   MyText(
                     text: subtitle,
                     size: 10,
-                    color: Colors.grey,
+                    color: kAppGreyColor,
                     fontFamily: "SFPRODISPLAY",
                     maxLines: 3,
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 14),
+            const Icon(Icons.arrow_forward_ios, color: kAppTextColor, size: 14),
           ],
         ),
       ),

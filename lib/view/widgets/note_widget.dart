@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +12,7 @@ class NoteWidget extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: kAppTextColor,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -23,7 +24,7 @@ class NoteWidget extends StatelessWidget {
             child: MyText(
               text: title,
               size: 12,
-              color: Colors.white.withOpacity(0.7),
+              color: kAppTextColor,
               maxLines: 5,
             ),
           ),

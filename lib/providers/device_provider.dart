@@ -45,7 +45,6 @@ class DeviceNotifier extends Notifier<DeviceState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Replace with your actual API call
       // await yourApiService.removeDevice(deviceId);
 
       // Remove device from list
@@ -71,7 +70,6 @@ class DeviceNotifier extends Notifier<DeviceState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Replace with your actual API call
       // final response = await yourApiService.getDevices();
       // final devices = (response.data as List)
       //     .map((json) => Device.fromJson(json))
@@ -126,7 +124,6 @@ class DeviceNotifier extends Notifier<DeviceState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // TODO: Add your API call here
       // await yourApiService.logoutAllDevices();
 
       // Keep only the current device
