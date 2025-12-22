@@ -35,7 +35,7 @@ class Security extends StatelessWidget {
           weight: FontWeight.w500,
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
