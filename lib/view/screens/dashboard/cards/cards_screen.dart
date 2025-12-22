@@ -5,13 +5,22 @@ import 'package:blonix/view/screens/dashboard/cards/card_settings_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_action_popup.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/providers/card_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class CardsScreen extends StatefulWidget {
   final List<dynamic> cardList;
+  final String? highlightCardId;
+  final VoidCallback? onCardSelected;
 
-  const CardsScreen({super.key, required this.cardList});
+  const CardsScreen({
+    super.key,
+    required this.cardList,
+    this.highlightCardId,
+    this.onCardSelected,
+  });
 
   @override
   State<CardsScreen> createState() => _CardsScreenState();
@@ -22,6 +31,25 @@ class _CardsScreenState extends State<CardsScreen> {
   int _currentIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.highlightCardId != null) {
+      final index = widget.cardList.indexWhere(
+        (card) => card['cardId'] == widget.highlightCardId,
+      );
+      if (index != -1) {
+        _currentIndex = index;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (_pageController.hasClients) {
+            _pageController.jumpToPage(index);
+            widget.onCardSelected?.call();
+          }
+        });
+      }
+    }
+  }
+
+  @override
   void dispose() {
     _pageController.dispose();
     super.dispose();
@@ -29,7 +57,8 @@ class _CardsScreenState extends State<CardsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.cardList.isEmpty) return const Scaffold(backgroundColor: Colors.black);
+    if (widget.cardList.isEmpty)
+      return const Scaffold(backgroundColor: Colors.black);
 
     final currentCard = widget.cardList[_currentIndex];
 
@@ -47,7 +76,11 @@ class _CardsScreenState extends State<CardsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CommonImageView(svgPath: Assets.iconsCards, height: 24, width: 24),
+                    CommonImageView(
+                      svgPath: Assets.iconsCards,
+                      height: 24,
+                      width: 24,
+                    ),
                     MyText(
                       text: "Cards",
                       size: 20,
@@ -57,7 +90,10 @@ class _CardsScreenState extends State<CardsScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        showDialog(context: context, builder: (context) => const CardActionPopup());
+                        showDialog(
+                          context: context,
+                          builder: (context) => const CardActionPopup(),
+                        );
                       },
                       child: const Icon(Icons.add_circle, color: Colors.grey),
                     ),
@@ -66,7 +102,10 @@ class _CardsScreenState extends State<CardsScreen> {
                 const SizedBox(height: 20),
                 Center(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF2C2C2E),
                       borderRadius: BorderRadius.circular(20),
@@ -110,7 +149,9 @@ class _CardsScreenState extends State<CardsScreen> {
                                   ? Assets.imagesVirtualHorizontalCard
                                   : Assets.imagesCardTwo,
                             ),
-                            fit: card['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
+                            fit: card['cardCode'] == "1100"
+                                ? BoxFit.contain
+                                : BoxFit.fill,
                           ),
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -148,43 +189,61 @@ class _CardsScreenState extends State<CardsScreen> {
                 const SizedBox(height: 30),
 
                 // Action Buttons (Top-up, View, Settings, New Card)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildActionButton(
-                      Assets.iconsTopUp,
-                      "Top-up",
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => TopUpScreen(cardData: currentCard)),
-                        );
-                      },
-                    ),
-                    _buildActionButton(
-                      Assets.iconsViewCard,
-                      "View",
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => CardDetailScreen(cardId: currentCard['cardId'] ?? ''),
-                          ),
-                        );
-                      },
-                    ),
-                    _buildActionButton(
-                      Assets.iconsSettingCard,
-                      "Settings",
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => CardSettingsScreen(cardData: currentCard)),
-                        );
-                      },
-                    ),
-                    _buildActionButton(Assets.iconsNewCard, "New Card"),
-                  ],
+                Consumer(
+                  builder: (context, ref, _) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildActionButton(
+                          Assets.iconsTopUp,
+                          "Top-up",
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    TopUpScreen(cardData: currentCard),
+                              ),
+                            ).then((_) {
+                              // ignore: unused_result
+                              ref.invalidate(cardListProvider);
+                            });
+                          },
+                        ),
+                        _buildActionButton(
+                          Assets.iconsViewCard,
+                          "View",
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => CardDetailScreen(
+                                  cardId: currentCard['cardId'] ?? '',
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        _buildActionButton(
+                          Assets.iconsSettingCard,
+                          "Settings",
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    CardSettingsScreen(cardData: currentCard),
+                              ),
+                            ).then((_) {
+                              // ignore: unused_result
+                              ref.invalidate(cardListProvider);
+                            });
+                          },
+                        ),
+                        _buildActionButton(Assets.iconsNewCard, "New Card"),
+                      ],
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 32),
@@ -202,8 +261,16 @@ class _CardsScreenState extends State<CardsScreen> {
                     ),
                     Row(
                       children: [
-                        MyText(text: "Monthly", size: 14, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
-                        const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
+                        MyText(
+                          text: "Monthly",
+                          size: 14,
+                          color: Colors.grey,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                        const Icon(
+                          Icons.keyboard_arrow_down,
+                          color: Colors.grey,
+                        ),
                       ],
                     ),
                   ],
@@ -211,10 +278,31 @@ class _CardsScreenState extends State<CardsScreen> {
                 const SizedBox(height: 16),
 
                 // Transaction List (Mock Data matching image)
-                _buildTransactionItem("Steven Ricardo", "Sunday, 12 Jan 22", "+ \$29,00", true),
-                _buildTransactionItem("Idlix", "Sunday, 8 Jan 22", "+ \$29,00", true, subtitle: "Subscribe"),
-                _buildTransactionItem("Melia Purwanti", "Friday, 26 Dec 21", "- \$14,37", false),
-                _buildTransactionItem("Robin Swan", "Friday, 16 Dec 21", "- \$71,57", false),
+                _buildTransactionItem(
+                  "Steven Ricardo",
+                  "Sunday, 12 Jan 22",
+                  "+ \$29,00",
+                  true,
+                ),
+                _buildTransactionItem(
+                  "Idlix",
+                  "Sunday, 8 Jan 22",
+                  "+ \$29,00",
+                  true,
+                  subtitle: "Subscribe",
+                ),
+                _buildTransactionItem(
+                  "Melia Purwanti",
+                  "Friday, 26 Dec 21",
+                  "- \$14,37",
+                  false,
+                ),
+                _buildTransactionItem(
+                  "Robin Swan",
+                  "Friday, 16 Dec 21",
+                  "- \$71,57",
+                  false,
+                ),
                 const SizedBox(height: 80), // Bottom padding
               ],
             ),
@@ -224,7 +312,11 @@ class _CardsScreenState extends State<CardsScreen> {
     );
   }
 
-  Widget _buildActionButton(String iconPath, String label, {VoidCallback? onTap}) {
+  Widget _buildActionButton(
+    String iconPath,
+    String label, {
+    VoidCallback? onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -242,13 +334,24 @@ class _CardsScreenState extends State<CardsScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          MyText(text: label, size: 12, color: Colors.white, fontFamily: "SFPRODISPLAY"),
+          MyText(
+            text: label,
+            size: 12,
+            color: Colors.white,
+            fontFamily: "SFPRODISPLAY",
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildTransactionItem(String name, String date, String amount, bool isIncome, {String? subtitle}) {
+  Widget _buildTransactionItem(
+    String name,
+    String date,
+    String amount,
+    bool isIncome, {
+    String? subtitle,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 24.0),
       child: Row(
@@ -265,7 +368,12 @@ class _CardsScreenState extends State<CardsScreen> {
                 fontFamily: "SFPRODISPLAY",
               ),
               const SizedBox(height: 4),
-              MyText(text: date, size: 12, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+              MyText(
+                text: date,
+                size: 12,
+                color: Colors.grey,
+                fontFamily: "SFPRODISPLAY",
+              ),
             ],
           ),
           Column(
@@ -275,12 +383,19 @@ class _CardsScreenState extends State<CardsScreen> {
                 text: amount,
                 size: 16,
                 weight: FontWeight.w600,
-                color: isIncome ? const Color(0xFF2ECC71) : const Color(0xFFE74C3C),
+                color: isIncome
+                    ? const Color(0xFF2ECC71)
+                    : const Color(0xFFE74C3C),
                 fontFamily: "SFPRODISPLAY",
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: 4),
-                MyText(text: subtitle, size: 12, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                MyText(
+                  text: subtitle,
+                  size: 12,
+                  color: Colors.grey,
+                  fontFamily: "SFPRODISPLAY",
+                ),
               ],
             ],
           ),

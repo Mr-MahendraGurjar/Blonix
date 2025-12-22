@@ -28,7 +28,19 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   @override
   void initState() {
     super.initState();
-    freezeCard = widget.cardData['freeze'] ?? false;
+    // cardStatus 7 means frozen
+    final status = widget.cardData['cardStatus'];
+    // Handle both int and string just in case, though API returns int
+    if (status != null) {
+      if (status.toString() == "7") {
+        freezeCard = true;
+      } else {
+        freezeCard = false;
+      }
+    } else {
+      // Fallback or default
+      freezeCard = widget.cardData['freeze'] ?? false;
+    }
   }
 
   Future<void> _toggleFreezeCard(bool value) async {
@@ -46,14 +58,26 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
 
     try {
       if (value) {
-        await CardRepository().freezeCard(token: token, cardId: widget.cardData['cardId']);
+        await CardRepository().freezeCard(
+          token: token,
+          cardId: widget.cardData['cardId'],
+        );
         if (mounted) {
-          CustomSnackBar.showSuccess(context, message: "Card frozen successfully");
+          CustomSnackBar.showSuccess(
+            context,
+            message: "Card frozen successfully",
+          );
         }
       } else {
-        await CardRepository().unfreezeCard(token: token, cardId: widget.cardData['cardId']);
+        await CardRepository().unfreezeCard(
+          token: token,
+          cardId: widget.cardData['cardId'],
+        );
         if (mounted) {
-          CustomSnackBar.showSuccess(context, message: "Card unfrozen successfully");
+          CustomSnackBar.showSuccess(
+            context,
+            message: "Card unfrozen successfully",
+          );
         }
       }
       setState(() {
@@ -61,7 +85,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: e.toString().replaceAll("Exception: ", ""));
+        CustomSnackBar.showError(context, message: 'Something went wrong');
       }
     } finally {
       if (mounted) {
@@ -112,9 +136,13 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         ? Assets.imagesVirtualHorizontalCard
                         : Assets.imagesCardTwo,
                   ),
-                  fit: widget.cardData['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
+                  fit: widget.cardData['cardCode'] == "1100"
+                      ? BoxFit.contain
+                      : BoxFit.fill,
                 ),
-                borderRadius: BorderRadius.circular(10), // Slightly smaller radius for smaller card
+                borderRadius: BorderRadius.circular(
+                  10,
+                ), // Slightly smaller radius for smaller card
               ),
             ),
             const SizedBox(height: 16),
@@ -136,7 +164,11 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     fontFamily: "SFPRODISPLAY",
                   ),
                   const SizedBox(width: 8),
-                  const Icon(Icons.keyboard_arrow_down, color: Colors.grey, size: 16),
+                  const Icon(
+                    Icons.keyboard_arrow_down,
+                    color: Colors.grey,
+                    size: 16,
+                  ),
                 ],
               ),
             ),
@@ -157,7 +189,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CardDetailScreen(cardId: widget.cardData['cardId'] ?? ''),
+                          builder: (context) => CardDetailScreen(
+                            cardId: widget.cardData['cardId'] ?? '',
+                          ),
                         ),
                       );
                     },
@@ -197,7 +231,12 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     iconData: Icons.speed,
                     title: t.card_settings.limit,
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => const LimitsScreen()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LimitsScreen(),
+                        ),
+                      );
                     },
                   ),
                   _buildDivider(),
@@ -225,7 +264,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CloseCardScreen(cardId: widget.cardData['cardId'] ?? ''),
+                          builder: (context) => CloseCardScreen(
+                            cardId: widget.cardData['cardId'] ?? '',
+                          ),
                         ),
                       );
                     },
@@ -280,7 +321,10 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           ? const SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
             )
           : (isSwitch
                 ? CupertinoSwitch(
@@ -288,7 +332,11 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     onChanged: onSwitchChanged,
                     activeTrackColor: const Color(0xFF2ECC71),
                   )
-                : const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 16)),
+                : const Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.grey,
+                    size: 16,
+                  )),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     );
   }

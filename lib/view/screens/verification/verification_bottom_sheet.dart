@@ -15,7 +15,16 @@ import 'steps/verification_scan.dart';
 import 'steps/verification_status.dart';
 
 class VerificationBottomSheet extends ConsumerStatefulWidget {
-  const VerificationBottomSheet({super.key});
+  final Map<String, dynamic>? initialStatus;
+  final bool isEmbedded;
+  final VoidCallback? onDone;
+
+  const VerificationBottomSheet({
+    super.key,
+    this.initialStatus,
+    this.isEmbedded = false,
+    this.onDone,
+  });
 
   @override
   ConsumerState<VerificationBottomSheet> createState() =>
@@ -28,7 +37,9 @@ class _VerificationBottomSheetState
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(verificationProvider.notifier).checkExistingStatus(context);
+      ref
+          .read(verificationProvider.notifier)
+          .checkExistingStatus(context, initialData: widget.initialStatus);
     });
   }
 
@@ -44,16 +55,22 @@ class _VerificationBottomSheetState
         }
       },
       child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: widget.isEmbedded
+            ? BorderRadius.zero
+            : const BorderRadius.vertical(top: Radius.circular(24)),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
-            height: MediaQuery.of(context).size.height * 0.9,
+            height: widget.isEmbedded
+                ? double.infinity
+                : MediaQuery.of(context).size.height * 0.9,
             decoration: BoxDecoration(
               color: kAppBGColor.withValues(
                 alpha: 0.8,
               ), // Semi-transparent for glass effect
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: widget.isEmbedded
+                  ? BorderRadius.zero
+                  : const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border(
                 top: BorderSide(
                   color: Colors.white.withValues(
@@ -69,17 +86,16 @@ class _VerificationBottomSheetState
                 if (!verificationState.isLoading)
                   Column(
                     children: [
-                      // Handle Bar (Always visible or hide on step 5?)
-                      // User didn't explicitly say hide handle, but "In Progress" screen usually full.
-                      // Keeping handle for consistency as it's a bottom sheet.
-                      Container(
-                        width: 36,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: kAppGreyColor.withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(2),
+                      // Handle Bar (Hidden if embedded)
+                      if (!widget.isEmbedded)
+                        Container(
+                          width: 36,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: kAppGreyColor.withValues(alpha: 0.3),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
                         ),
-                      ),
                       SizedBox(height: 20),
 
                       // Header
@@ -90,7 +106,11 @@ class _VerificationBottomSheetState
                             GestureDetector(
                               onTap: () {
                                 if (currentStep == 5 || currentStep == 4) {
-                                  Navigator.pop(context);
+                                  if (widget.onDone != null) {
+                                    widget.onDone!();
+                                  } else {
+                                    Navigator.pop(context);
+                                  }
                                 } else {
                                   ref
                                       .read(verificationProvider.notifier)
@@ -210,7 +230,11 @@ class _VerificationBottomSheetState
           status:
               ref.watch(verificationProvider).verificationStatus ?? 'Unknown',
           onDone: () {
-            Navigator.pop(context);
+            if (widget.onDone != null) {
+              widget.onDone!();
+            } else {
+              Navigator.pop(context);
+            }
           },
         );
       default:

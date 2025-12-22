@@ -58,6 +58,10 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       statusText = "In Progress";
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
+    } else if (verificationStatus == 'ERROR') {
+      statusText = "-";
+      statusColor = kAppGreyColor;
+      statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
     }
 
     return Scaffold(
@@ -184,6 +188,8 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                     // Identity Verification Section
                     GestureDetector(
                       onTap: () async {
+                        if (verificationStatus == 'ERROR') return;
+
                         await showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,

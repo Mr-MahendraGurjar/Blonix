@@ -13,10 +13,15 @@ class VerificationLiveness extends ConsumerStatefulWidget {
   final String url;
   final VoidCallback onNext;
 
-  const VerificationLiveness({super.key, required this.url, required this.onNext});
+  const VerificationLiveness({
+    super.key,
+    required this.url,
+    required this.onNext,
+  });
 
   @override
-  ConsumerState<VerificationLiveness> createState() => _VerificationLivenessState();
+  ConsumerState<VerificationLiveness> createState() =>
+      _VerificationLivenessState();
 }
 
 class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
@@ -39,7 +44,8 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
       params = const PlatformWebViewControllerCreationParams();
     }
 
-    final WebViewController controller = WebViewController.fromPlatformCreationParams(params);
+    final WebViewController controller =
+        WebViewController.fromPlatformCreationParams(params);
 
     controller
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -49,7 +55,9 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
           onNavigationRequest: (NavigationRequest request) {
             final url = request.url.toLowerCase();
             log('Liveness NavigationRequest: $url');
-            if (url.contains('success') || url.contains('complete') || url.contains('step=finish')) {
+            if (url.contains('success') ||
+                url.contains('complete') ||
+                url.contains('step=finish')) {
               log('Liveness Success Detected via NavigationRequest!');
               if (mounted && !_isCompleted) {
                 _isCompleted = true;
@@ -66,6 +74,10 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
           onPageFinished: (String url) {
             log('Liveness PageFinished: $url');
             if (mounted) setState(() => _isLoading = false);
+
+            // Hide TEVAU branding
+            _removeTevauLogo();
+
             // Check for success fragment which might not trigger navigation
             if (url.toLowerCase().contains('step=finish')) {
               log('Liveness Success Detected via PageFinished!');
@@ -82,22 +94,64 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
     // Android-specific: Enable permissions
     if (controller.platform is AndroidWebViewController) {
       AndroidWebViewController.enableDebugging(true);
-      (controller.platform as AndroidWebViewController).setMediaPlaybackRequiresUserGesture(false);
+      (controller.platform as AndroidWebViewController)
+          .setMediaPlaybackRequiresUserGesture(false);
 
       try {
-        (controller.platform as AndroidWebViewController).setOnPlatformPermissionRequest((
-          PlatformWebViewPermissionRequest request,
-        ) async {
-          if (request is AndroidWebViewPermissionRequest) {
-            await request.grant();
-          }
-        });
+        (controller.platform as AndroidWebViewController)
+            .setOnPlatformPermissionRequest((
+              PlatformWebViewPermissionRequest request,
+            ) async {
+              if (request is AndroidWebViewPermissionRequest) {
+                await request.grant();
+              }
+            });
       } catch (e) {
         // Fallback or older version
       }
     }
 
     _controller = controller;
+  }
+
+  void _removeTevauLogo() {
+    _controller.runJavaScript('''
+      (function() {
+        // 1. CSS Injection (Best)
+        var style = document.createElement('style');
+        style.innerHTML = `
+          img[src*="tevau"],
+          img[alt*="TEVAU"],
+          img[alt*="tevau"],
+          div[class*="tevau"],
+          .tevau,
+          .branding,
+          .logo {
+            display: none !important;
+            visibility: hidden !important;
+          }
+        `;
+        document.head.appendChild(style);
+
+        // 2. JS Interval for SVGs and Text (SPA Support)
+        setInterval(() => {
+          // Images/SVGs
+          document.querySelectorAll("img, svg").forEach(el => {
+             var str = (el.src || '') + (el.alt || '') + (el.className || '');
+             if (str.toLowerCase().includes("tevau")) {
+                el.style.display = "none";
+             }
+          });
+          
+          // Text content search (careful)
+          document.querySelectorAll("div, span, p, h1, h2, h3").forEach(el => {
+            if (el.children.length === 0 && el.innerText && el.innerText.toLowerCase().includes("tevau")) {
+               el.style.display = "none";
+            }
+          });
+        }, 500);
+      })();
+    ''');
   }
 
   Future<void> _requestPermissions() async {
@@ -107,7 +161,9 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0), // Full width for webview
+      padding: const EdgeInsets.symmetric(
+        horizontal: 0,
+      ), // Full width for webview
       child: Column(
         children: [
           Padding(
@@ -135,7 +191,28 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
             child: Stack(
               children: [
                 WebViewWidget(controller: _controller),
-                if (_isLoading) Center(child: CircularProgressIndicator(color: kAppPrimaryColor)),
+                // Hacky fix to hide TEVAU logo
+                if (!_isLoading)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      height: 73,
+                      color: Colors.black,
+                      padding: const EdgeInsets.all(20),
+                      child: Center(
+                        child:Padding(padding: EdgeInsetsGeometry.symmetric(horizontal: 12),child: Image.asset(
+                          'assets/images/app_name.png',
+                          fit: BoxFit.fill,
+                        )),
+                      ),
+                    ),
+                  ),
+                if (_isLoading)
+                  Center(
+                    child: CircularProgressIndicator(color: kAppPrimaryColor),
+                  ),
               ],
             ),
           ),

@@ -29,9 +29,9 @@ class _BottomNavBarState extends State<BottomNavBar>
   Widget _buildScreen(ScrollController controller) {
     switch (_currentIndex) {
       case 0:
-        return Dashboard(controller: controller);
+        return Dashboard(controller: controller, onTabChange: _onTabSelected);
       case 1:
-        return CardRoot(controller: controller);
+        return CardRoot(controller: controller, onTabChange: _onTabSelected);
       case 2:
         return Benefits(controller: controller);
       case 3:

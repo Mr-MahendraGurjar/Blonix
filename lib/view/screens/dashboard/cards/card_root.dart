@@ -7,8 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lottie/lottie.dart';
 
 class CardRoot extends ConsumerStatefulWidget {
-  const CardRoot({super.key, this.controller});
+  const CardRoot({super.key, this.controller, this.onTabChange});
   final ScrollController? controller;
+  final ValueChanged<int>? onTabChange;
 
   @override
   ConsumerState<CardRoot> createState() => _CardRootState();
@@ -22,9 +23,20 @@ class _CardRootState extends ConsumerState<CardRoot> {
     return cardListAsync.when(
       data: (cardList) {
         if (cardList.isNotEmpty) {
-          return CardsScreen(cardList: cardList);
+          final highlightId = ref.watch(cardIdToSelectProvider);
+          return CardsScreen(
+            cardList: cardList,
+            highlightCardId: highlightId,
+            onCardSelected: () {
+              ref.read(cardIdToSelectProvider.notifier).selectCard(null);
+            },
+          );
         }
-        return ChooseCard(controller: widget.controller);
+
+        return ChooseCard(
+          controller: widget.controller,
+          onTabChange: widget.onTabChange,
+        );
       },
       loading: () => Scaffold(
         backgroundColor: Colors.black,
