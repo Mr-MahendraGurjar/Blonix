@@ -7,7 +7,6 @@ import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart'
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lottie/lottie.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../generated/assets.dart';

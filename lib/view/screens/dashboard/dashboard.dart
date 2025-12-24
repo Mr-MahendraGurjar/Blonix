@@ -1,7 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/view/screens/dashboard/deposit/deposit.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
-import 'package:blonix/view/screens/dashboard/send/payout.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -9,7 +7,6 @@ import 'package:blonix/view/widgets/rich_texts.dart';
 import 'package:flutter/material.dart';
 
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
-import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';

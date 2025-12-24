@@ -107,7 +107,7 @@ class _CardPrivacyScreenState extends ConsumerState<CardPrivacyScreen> {
       padding: const EdgeInsets.all(16),
       margin: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: kWhiteColor.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -120,9 +120,9 @@ class _CardPrivacyScreenState extends ConsumerState<CardPrivacyScreen> {
               width: 20,
               height: 20,
               decoration: BoxDecoration(
-                color: value ? Colors.white : Colors.transparent,
+                color: value ? kWhiteColor : Colors.transparent,
                 border: Border.all(
-                  color: value ? Colors.white : Colors.grey,
+                  color: value ? kWhiteColor : kAppGreyColor,
                   width: 2,
                 ),
                 borderRadius: BorderRadius.circular(4),
@@ -142,14 +142,14 @@ class _CardPrivacyScreenState extends ConsumerState<CardPrivacyScreen> {
                 MyText(
                   text: title,
                   size: 15,
-                  color: Colors.white,
+                  color: kWhiteColor,
                   weight: FontWeight.w600,
                 ),
                 const SizedBox(height: 4),
                 MyText(
                   text: subtitle,
                   size: 12,
-                  color: Colors.white.withOpacity(0.6),
+                  color: kWhiteColor.withValues(alpha: 0.6),
                   maxLines: 3,
                 ),
               ],

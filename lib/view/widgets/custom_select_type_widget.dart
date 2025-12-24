@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 
@@ -51,7 +52,7 @@ class CustomSelectTypeWidget extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.15),
+                              color: kWhiteColor.withValues(alpha: 0.15),
                               width: 2,
                             ),
                             borderRadius: BorderRadius.circular(30),
@@ -59,7 +60,7 @@ class CustomSelectTypeWidget extends StatelessWidget {
                           child: Text(
                             'Coming Soon',
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: kWhiteColor,
                               fontSize: 12,
                             ),
                           ),
