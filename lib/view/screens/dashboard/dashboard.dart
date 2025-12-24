@@ -13,6 +13,7 @@ import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
+import 'send/send_bottom_sheet.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key, this.controller, this.onTabChange});
@@ -144,10 +145,16 @@ class _DashboardState extends State<Dashboard> {
                     icon: Assets.iconsSend,
                     label: t.buttons.send,
                     color: Colors.grey[800]!,
-                    onTapped: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Payout()),
+                    onTapped: () async {
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(builder: (context) => Payout()),
+                      // );
+                      await showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) => SendBottomSheet(),
                       );
                     },
                   ),

@@ -1,0 +1,136 @@
+import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/widgets/custom_appbar.dart';
+import 'package:blonix/view/widgets/my_button.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:flutter/material.dart';
+
+import '../../../widgets/common_image.dart';
+import '../../../../generated/assets.dart';
+
+class SuccessScreen extends StatelessWidget {
+  const SuccessScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: kAppBGColor,
+      appBar: customAppbar(context: context, title: ""),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              const SizedBox(height: 80),
+              // Success Icon
+              CommonImageView(
+                svgPath: Assets.iconsSuccessIconNew,
+                height: 50,
+                width: 50,
+              ),
+
+              const SizedBox(height: 15),
+
+              // Success Title
+              MyText(
+                text: "Send Successfully",
+                size: 28,
+                weight: FontWeight.bold,
+                color: Colors.white,
+                fontFamily: "SFPRODISPLAY",
+                textAlign: TextAlign.center,
+              ),
+
+              const SizedBox(height: 20),
+              Container(
+                color: kLightBlockColor,
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        MyText(
+                          text: "'Payment to'",
+                          size: 12,
+                          color: kAppTextColor.withValues(alpha: 0.5),
+                        ),
+                        Spacer(),
+                        MyText(
+                          text: "miheerojha02@gmail.com",
+                          size: 12,
+                          color: kAppTextColor,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        MyText(
+                          text: "Amount",
+                          size: 12,
+                          color: kAppTextColor.withValues(alpha: 0.5),
+                        ),
+                        Spacer(),
+                        MyText(
+                          text: "2,23,423.00 USD",
+                          size: 12,
+                          color: kAppTextColor,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 20),
+              _buildStepRow(
+                icon: Icons.person_add_alt,
+                text: "Transition Information",
+                subText: "View your transition details",
+              ),
+              Spacer(),
+              // Back Home Button
+              MyButton.filled(
+                buttonText: "Back Home",
+                backgroundColor: kWhiteColor,
+                onTap: () {
+                  // Navigate back to dashboard or home
+                  Navigator.of(context).popUntil((route) => route.isFirst);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStepRow({
+    required IconData icon,
+    required String text,
+    required String subText,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      color: kLightBlockColor,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, color: kAppGreyColor, size: 24),
+          SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyText(text: text, size: 14, weight: FontWeight.w500),
+                MyText(text: subText, size: 10, weight: FontWeight.w400),
+              ],
+            ),
+          ),
+          Icon(Icons.arrow_forward_ios, color: kAppGreyColor, size: 20),
+        ],
+      ),
+    );
+  }
+}

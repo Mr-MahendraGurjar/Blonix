@@ -145,4 +145,5 @@ class Assets {
       'assets/icons/security_icons/security_level_ic.svg';
   static const String qrCodeIcon = 'assets/icons/qrcode_ic.svg';
   static const String galleryIcon = 'assets/icons/gallery_ic.svg';
+  static const String iconsSuccessIconNew = 'assets/icons/success_icon_new.svg';
 }

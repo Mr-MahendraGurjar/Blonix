@@ -11,6 +11,7 @@ import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'recieve_payment.dart';
 import 'qr_scanner_screen.dart';
+import 'set_amount_screen.dart';
 
 class SentToBlonixUser extends StatefulWidget {
   const SentToBlonixUser({super.key});
@@ -25,9 +26,39 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
   final List<String> tabs = ['UID', 'Email', 'Phone'];
 
   @override
+  void initState() {
+    super.initState();
+    uidController.addListener(() {
+      setState(() {});
+    });
+  }
+
+  @override
   void dispose() {
     uidController.dispose();
     super.dispose();
+  }
+
+  bool _isValidEmail(String email) {
+    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+  }
+
+  bool _isValidPhone(String phone) {
+    return RegExp(r'^\+?[0-9]{10,15}$').hasMatch(phone);
+  }
+
+  bool _isInputValid() {
+    String input = uidController.text.trim();
+    switch (selectedTabIndex) {
+      case 0: // UID
+        return input.isNotEmpty;
+      case 1: // Email
+        return input.isNotEmpty && _isValidEmail(input);
+      case 2: // Phone
+        return input.isNotEmpty && _isValidPhone(input);
+      default:
+        return false;
+    }
   }
 
   @override
@@ -89,16 +120,25 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               // New Recipient Label
               MyTextField(
                 label: "New Recipient",
-                hint: "UID",
+                hint: tabs[selectedTabIndex],
                 controller: uidController,
               ),
               SizedBox(height: 24),
 
               MyButton.filled(
                 buttonText: "Next",
-                onTap: () {},
-                backgroundColor: kAppGreyColor.withValues(alpha: 0.13),
-                textColor: kWhiteColor,
+                onTap: () {
+                  if (_isInputValid()) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SetAmountScreen(),
+                      ),
+                    );
+                  }
+                },
+                backgroundColor: _isInputValid() ? null : kAppGreyColor,
+                textColor: _isInputValid() ? null : kWhiteColor,
               ),
               SizedBox(height: 40),
 
@@ -247,6 +287,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                       onTap: () {
                         setState(() {
                           selectedTabIndex = index;
+                          uidController.clear();
                         });
                       },
                       child: AnimatedContainer(
