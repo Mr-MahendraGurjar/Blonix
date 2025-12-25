@@ -8,7 +8,9 @@ import '../../../widgets/common_image.dart';
 import '../../../../generated/assets.dart';
 
 class SuccessScreen extends StatelessWidget {
-  const SuccessScreen({super.key});
+  final String title;
+  final String? subtitle;
+  const SuccessScreen({super.key, required this.title, this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +35,22 @@ class SuccessScreen extends StatelessWidget {
 
               // Success Title
               MyText(
-                text: "Send Successfully",
+                text: title,
                 size: 28,
                 weight: FontWeight.bold,
                 color: Colors.white,
                 fontFamily: "SFPRODISPLAY",
                 textAlign: TextAlign.center,
               ),
-
+              const SizedBox(height: 10),
+              MyText(
+                text: title,
+                size: 18,
+                weight: FontWeight.bold,
+                color: Colors.white,
+                fontFamily: "SFPRODISPLAY",
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 20),
               Container(
                 color: kLightBlockColor,

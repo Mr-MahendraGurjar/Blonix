@@ -1,38 +1,41 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/view/screens/dashboard/deposit/deposit_details_screen.dart';
+import 'package:blonix/view/screens/dashboard/earn/withdraw_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 
 class SelectNetworkWidget extends StatelessWidget {
-  final Color borderColor;
-  final double borderWidth;
-  final double borderRadius;
-  final Color backgroundColor;
-  final EdgeInsetsGeometry? padding;
-  final EdgeInsetsGeometry? margin;
-  final AlignmentGeometry? alignment;
   final String name;
+  final String fee;
+  final String arrival;
   final bool isSelected;
+  final VoidCallback onTap;
+
   const SelectNetworkWidget({
     super.key,
-    this.borderColor = kAppGreenColor,
-    this.borderWidth = 2.0,
-    this.borderRadius = 16.0,
-    this.backgroundColor = kAppTextColor,
-    this.padding,
-    this.margin,
-    this.alignment,
     required this.name,
+    required this.fee,
+    required this.arrival,
     required this.isSelected,
+    required this.onTap,
   });
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
+        onTap(); // Update selection state
+
+        // Navigate to details screen
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => DepositDetailsScreen(network: name),
+        //   ),
+        // );
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => DepositDetailsScreen(network: name),
+            builder: (context) => WithdrawScreen(network: name),
           ),
         );
       },
@@ -46,7 +49,7 @@ class SelectNetworkWidget extends StatelessWidget {
             color: isSelected
                 ? kAppGreenColor
                 : kAppTextColor.withValues(alpha: 0.1),
-            width: 1,
+            width: isSelected ? 2 : 1,
           ),
         ),
         child: Row(
@@ -69,8 +72,8 @@ class SelectNetworkWidget extends StatelessWidget {
                         size: 12,
                         color: kAppTextColor.withValues(alpha: 0.5),
                       ),
-                      Spacer(),
-                      MyText(text: "1.00 USDT", size: 12, color: kAppTextColor),
+                      const Spacer(),
+                      MyText(text: fee, size: 12, color: kAppTextColor),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -81,8 +84,8 @@ class SelectNetworkWidget extends StatelessWidget {
                         size: 12,
                         color: kAppTextColor.withValues(alpha: 0.5),
                       ),
-                      Spacer(),
-                      MyText(text: "1m", size: 12, color: kAppTextColor),
+                      const Spacer(),
+                      MyText(text: arrival, size: 12, color: kAppTextColor),
                     ],
                   ),
                 ],

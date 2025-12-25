@@ -10,6 +10,7 @@ import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
+import 'earn/withdraw_bottom_sheet.dart';
 import 'send/send_bottom_sheet.dart';
 
 class Dashboard extends StatefulWidget {
@@ -133,7 +134,8 @@ class _DashboardState extends State<Dashboard> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => SelectCurrency(),
+                          builder: (context) =>
+                              SelectCurrency(isDepositSelected: true),
                         ),
                       );
                     },
@@ -167,7 +169,14 @@ class _DashboardState extends State<Dashboard> {
                     icon: Assets.iconsEarn,
                     label: t.buttons.earn,
                     color: Colors.grey[800]!,
-                    onTapped: () {},
+                    onTapped: () async {
+                      await showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) => WithdrawBottomSheet(),
+                      );
+                    },
                   ),
                   _buildActionButton(
                     icon: Assets.iconsMore,

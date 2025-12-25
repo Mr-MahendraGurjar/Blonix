@@ -3,8 +3,21 @@ import 'package:blonix/view/screens/dashboard/deposit/widgets/select_network_wid
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 
-class SelectNetworkScreen extends StatelessWidget {
+class SelectNetworkScreen extends StatefulWidget {
   const SelectNetworkScreen({super.key});
+
+  @override
+  State<SelectNetworkScreen> createState() => _SelectNetworkScreenState();
+}
+
+class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
+  int selectedIndex = 0; // Default first item selected
+
+  final List<Map<String, dynamic>> networks = [
+    {"name": "BNB Smart Chain (BEP20)", "fee": "1.00 USDT", "arrival": "1m"},
+    {"name": "Tron (TRC20)", "fee": "1.00 USDT", "arrival": "2m"},
+    {"name": "Ethereum (ERC20)", "fee": "2.50 USDT", "arrival": "5m"},
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -31,18 +44,21 @@ class SelectNetworkScreen extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             Expanded(
-              child: ListView(
-                children: const [
-                  SelectNetworkWidget(
-                    name: "BNB Smart Chain (BEP20)",
-                    isSelected: true,
-                  ),
-                  SelectNetworkWidget(name: "Tron (TRC20)", isSelected: false),
-                  SelectNetworkWidget(
-                    name: "Ethereum (ERC20)",
-                    isSelected: false,
-                  ),
-                ],
+              child: ListView.builder(
+                itemCount: networks.length,
+                itemBuilder: (context, index) {
+                  return SelectNetworkWidget(
+                    name: networks[index]["name"],
+                    fee: networks[index]["fee"],
+                    arrival: networks[index]["arrival"],
+                    isSelected: selectedIndex == index,
+                    onTap: () {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                  );
+                },
               ),
             ),
           ],

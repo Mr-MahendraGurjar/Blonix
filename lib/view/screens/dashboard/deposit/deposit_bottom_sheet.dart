@@ -13,7 +13,7 @@ class DepositBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height * 0.47,
+      height: MediaQuery.of(context).size.height * 0.56,
       decoration: BoxDecoration(
         color: kAppBGColor,
         borderRadius: const BorderRadius.only(

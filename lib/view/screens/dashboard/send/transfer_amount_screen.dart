@@ -2,8 +2,9 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/currency_selector.dart';
 import 'package:flutter/material.dart';
-import 'success_screen.dart';
+
 import '../../../widgets/my_button.dart';
+import 'success_screen.dart';
 
 class TransferAmountScreen extends StatefulWidget {
   final String amount;
@@ -44,7 +45,6 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 100),
               // Currency Selector
               CurrencySelector(currency: widget.currency),
 
@@ -111,7 +111,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                 ),
               ),
 
-              Spacer(),
+              const SizedBox(height: 40),
 
               // Send Money Button
               MyButton.icon(
@@ -122,7 +122,8 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const SuccessScreen(),
+                      builder: (context) =>
+                          SuccessScreen(title: "Send Successfully"),
                     ),
                   );
                 },

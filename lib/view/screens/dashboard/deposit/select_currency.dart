@@ -10,7 +10,8 @@ import 'widgets/currency_widget.dart';
 import '../../../../i18n/strings.g.dart';
 
 class SelectCurrency extends StatefulWidget {
-  const SelectCurrency({super.key});
+  final bool isDepositSelected;
+  const SelectCurrency({super.key, required this.isDepositSelected});
 
   @override
   State<SelectCurrency> createState() => _SelectCurrencyState();
@@ -165,6 +166,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
                 balance: currency.balance,
                 usdValue: currency.usdValue,
                 icon: currency.icon,
+                isDepositSelected: widget.isDepositSelected,
               ),
             );
           },

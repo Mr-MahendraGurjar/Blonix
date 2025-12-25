@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/screens/dashboard/deposit/deposit_bottom_sheet.dart';
+import 'package:blonix/view/screens/dashboard/deposit/select_network_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 
@@ -12,6 +13,7 @@ class CurrencyGlassCard extends StatelessWidget {
   final String usdValue;
   final String icon;
   final VoidCallback? onTap;
+  final bool isDepositSelected;
 
   const CurrencyGlassCard({
     super.key,
@@ -21,6 +23,7 @@ class CurrencyGlassCard extends StatelessWidget {
     required this.usdValue,
     required this.icon,
     this.onTap,
+    this.isDepositSelected = true,
   });
 
   @override
@@ -66,12 +69,19 @@ class CurrencyGlassCard extends StatelessWidget {
                   //     builder: (context) => DepositBottomSheet(),
                   //   ),
                   // );
-                  await showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => DepositBottomSheet(),
-                  );
+                  isDepositSelected
+                      ? await showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (context) => DepositBottomSheet(),
+                        )
+                      : Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SelectNetworkScreen(),
+                          ),
+                        );
                 },
                 child: Container(
                   height: 60,
