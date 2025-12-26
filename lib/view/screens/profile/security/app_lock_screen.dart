@@ -5,6 +5,7 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/note_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:local_auth/local_auth.dart';
 
 class AppLockScreen extends ConsumerStatefulWidget {
   const AppLockScreen({super.key});
@@ -64,24 +65,30 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
           ),
 
           // Biometrics Toggle
-          _buildToggleItem(
-            title: 'Biometrics',
-            value: appLockState.biometricsEnabled,
-            onChanged: (value) {
-              ref.read(appLockProvider.notifier).toggleBiometrics(value);
+          Builder(
+            builder: (context) {
+              String label = 'Biometrics';
+              if (appLockState.availableBiometrics.contains(
+                BiometricType.face,
+              )) {
+                label = 'Face ID';
+              } else if (appLockState.availableBiometrics.contains(
+                BiometricType.fingerprint,
+              )) {
+                label = 'Fingerprint';
+              }
+
+              return _buildToggleItem(
+                title: label,
+                value: appLockState.biometricsEnabled,
+                onChanged: (value) {
+                  ref.read(appLockProvider.notifier).toggleBiometrics(value);
+                },
+              );
             },
           ),
 
           const SizedBox(height: 1),
-
-          // Pattern Password Toggle
-          _buildToggleItem(
-            title: 'Create Pattern Password',
-            value: appLockState.patternPasswordEnabled,
-            onChanged: (value) {
-              ref.read(appLockProvider.notifier).togglePatternPassword(value);
-            },
-          ),
         ],
       ),
     );

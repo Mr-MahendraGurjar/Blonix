@@ -179,7 +179,11 @@ class _DashboardState extends State<Dashboard> {
                     label: t.buttons.more,
                     color: Colors.grey[800]!,
                     onTapped: () {
-                      ComingSoonDialog.show(context, "More");
+                      if (widget.onTabChange != null) {
+                        widget.onTabChange!(3);
+                      } else {
+                        ComingSoonDialog.show(context, "More");
+                      }
                     },
                   ),
                 ],

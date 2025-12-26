@@ -2,7 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/screens/profile/security/app_lock_screen.dart';
-import 'package:blonix/view/screens/profile/security/card_privacy_screen.dart';
+
 import 'package:blonix/view/screens/profile/security/change_email.dart';
 import 'package:blonix/view/screens/profile/security/change_password.dart';
 import 'package:blonix/view/screens/profile/security/delete_account.dart';
@@ -151,16 +151,6 @@ class Security extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const AppLockScreen()),
                     ),
                   ),
-                  CustomMenuListItem(
-                    icon: Assets.cardPrivacyControlIc,
-                    title: t.security.advanced_security.card_privacy_control,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const CardPrivacyScreen(),
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -185,10 +175,6 @@ class Security extends StatelessWidget {
                     color: Colors.white,
                   ),
 
-                  CustomMenuListItem(
-                    icon: Assets.accountEnabledIc,
-                    title: t.security.account_management.account_enabled,
-                  ),
                   CustomMenuListItem(
                     icon: Assets.deleteAccountIc,
                     title: t.security.account_management.delete_account,
