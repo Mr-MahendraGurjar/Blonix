@@ -35,7 +35,7 @@ class _BottomNavBarState extends State<BottomNavBar>
       case 2:
         return Benefits(controller: controller);
       case 3:
-        return Hub(controller: controller);
+        return Hub(controller: controller, onTabChange: _onTabSelected);
       default:
         return Dashboard(controller: controller);
     }

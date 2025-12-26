@@ -1,21 +1,25 @@
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lottie/lottie.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class CardDetailScreen extends ConsumerStatefulWidget {
   final String cardId;
   final Map<String, dynamic>? initialCardData;
+  final Map<String, dynamic>? cardData;
 
   const CardDetailScreen({
     super.key,
     required this.cardId,
     this.initialCardData,
+    this.cardData,
   });
 
   @override
@@ -24,8 +28,14 @@ class CardDetailScreen extends ConsumerStatefulWidget {
 
 class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
   bool _isLoading = true;
+  bool _isWebviewLoading = true;
   String? _error;
   late final WebViewController _webViewController;
+
+  // Storage for extracted details
+  String? _cardNumber;
+  String? _expiry;
+  String? _cvv;
 
   @override
   void initState() {
@@ -48,18 +58,124 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
           cardId: widget.cardId,
         );
 
-        final accessUrl = response['data']['data']['accessUrl'];
+        final accessUrl = response['data']['data']['accessUrl']
+            ?.toString()
+            .replaceAll('copyPan=false', 'copyPan=true');
         if (accessUrl != null) {
           _webViewController = WebViewController()
             ..setJavaScriptMode(JavaScriptMode.unrestricted)
-            ..setBackgroundColor(const Color(0xFFFFFFFF))
+            ..setBackgroundColor(Colors.transparent) // Make webview transparent
+            ..addJavaScriptChannel(
+              'FlutterCardDetails',
+              onMessageReceived: (JavaScriptMessage message) {
+                try {
+                  final data = Uri.decodeComponent(message.message);
+                  // The message is a comma separated string: number,expiry,cvv
+                  final parts = data.split(',');
+                  if (parts.length >= 3) {
+                    setState(() {
+                      _cardNumber = parts[0].trim();
+                      _expiry = parts[1].trim();
+                      _cvv = parts[2].trim();
+                    });
+                  }
+                } catch (e) {
+                  debugPrint("Error parsing card details: $e");
+                }
+              },
+            )
             ..setNavigationDelegate(
               NavigationDelegate(
                 onProgress: (int progress) {
                   // Update loading bar.
                 },
-                onPageStarted: (String url) {},
-                onPageFinished: (String url) {},
+                onPageStarted: (String url) {
+                  setState(() {
+                    _isWebviewLoading = true;
+                  });
+                },
+                onPageFinished: (String url) {
+                  setState(() {
+                    _isWebviewLoading = false;
+                  });
+                  // Inject Refined Premium CSS - Show All Details
+                  _webViewController.runJavaScript('''
+                    (function() {
+                      var style = document.createElement('style');
+                      style.innerHTML = `
+                        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+                        
+                        body { 
+                          background: transparent !important; 
+                          color: white !important; 
+                          font-family: 'JetBrains Mono', monospace !important;
+                          overflow: hidden !important;
+                          margin: 0 !important;
+                          padding: 24px !important;
+                          display: flex !important;
+                          flex-direction: column !important;
+                          justify-content: flex-start !important;
+                          height: 100vh !important;
+                          box-sizing: border-box !important;
+                        }
+                        
+                        /* Style the main container if any */
+                        div { 
+                          background: transparent !important; 
+                          border: none !important;
+                          box-shadow: none !important;
+                        }
+
+                        /* Style labels (b tags) */
+                        b { 
+                          display: block !important;
+                          font-size: 10px !important; 
+                          color: rgba(255, 255, 255, 0.5) !important; 
+                          text-transform: uppercase !important;
+                          letter-spacing: 1px !important;
+                          margin-bottom: 4px !important;
+                          margin-top: 16px !important;
+                          font-weight: 500 !important;
+                        }
+                        
+                        b:first-child {
+                           margin-top: 0 !important;
+                        }
+
+                        /* Style the values (span or p tags) */
+                        span, p { 
+                          display: block !important;
+                          color: white !important; 
+                          font-weight: 500 !important;
+                          margin: 0 !important;
+                          padding: 0 !important;
+                          font-size: 18px !important;
+                          letter-spacing: 1px !important;
+                        }
+
+                        /* Make card number slightly more prominent if it's the first one */
+                        span:first-of-type, p:first-of-type {
+                          letter-spacing: 2px !important;
+                        }
+
+                        /* Ensure everything is white and uses Mono font */
+                        * { 
+                          color: white !important; 
+                          font-family: 'JetBrains Mono', monospace !important;
+                        }
+                      `;
+                      document.head.appendChild(style);
+
+                      // Extract data and send to Flutter
+                      setTimeout(() => {
+                        const values = Array.from(document.querySelectorAll('span, p')).map(el => el.innerText.trim());
+                        if (values.length >= 3) {
+                          window.FlutterCardDetails.postMessage(values[0] + ',' + values[1] + ',' + values[2]);
+                        }
+                      }, 500);
+                    })();
+                  ''');
+                },
                 onWebResourceError: (WebResourceError error) {},
               ),
             )
@@ -84,6 +200,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
       if (mounted) {
         setState(() {
           _error = e.toString();
+          _isLoading = false;
         });
       }
     }
@@ -95,9 +212,17 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
+        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
           onPressed: () => Navigator.pop(context),
+        ),
+        title: MyText(
+          text: "Card Details",
+          size: 18,
+          weight: FontWeight.w600,
+          color: Colors.white,
+          fontFamily: "SFPRODISPLAY",
         ),
       ),
       body: _isLoading
@@ -106,29 +231,187 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
             )
           : _error != null
           ? Center(
-              child: MyText(
-                text: _error!,
-                color: Colors.red,
-                fontFamily: "SFPRODISPLAY",
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: MyText(
+                  text: _error!,
+                  color: Colors.red,
+                  textAlign: TextAlign.center,
+                  fontFamily: "SFPRODISPLAY",
+                ),
               ),
             )
-          : Padding(
-              padding: const EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-              ), // Top padding
-              child: Container(
-                height: 240, // Height for card visual
-                width: double.infinity,
-                clipBehavior: Clip.hardEdge,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
+          : SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 220,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1C1C1E),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.1),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.5),
+                            blurRadius: 20,
+                            spreadRadius: 5,
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Stack(
+                          children: [
+                            WebViewWidget(controller: _webViewController),
+                            if (_isWebviewLoading)
+                              Positioned.fill(
+                                child: Shimmer.fromColors(
+                                  baseColor: const Color(0xFF1C1C1E),
+                                  highlightColor: const Color(0xFF2C2C2E),
+                                  child: Container(
+                                    color: Colors.black,
+                                    padding: const EdgeInsets.all(24),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width: 100,
+                                          height: 10,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Container(
+                                          width: 200,
+                                          height: 20,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 20),
+                                        Container(
+                                          width: 80,
+                                          height: 10,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Container(
+                                          width: 100,
+                                          height: 20,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    if (_cardNumber != null) ...[
+                      _buildCopyAction(
+                        label: "Copy Card Number",
+                        value: _cardNumber!.replaceAll(' ', ''),
+                      ),
+                      const SizedBox(height: 12),
+                      _buildCopyAction(
+                        label: "Copy Expiry Date",
+                        value: _expiry ?? "",
+                      ),
+                      const SizedBox(height: 12),
+                      _buildCopyAction(label: "Copy CVV", value: _cvv ?? ""),
+                      const SizedBox(height: 30),
+                    ],
+                    MyText(
+                      text: "Security Information",
+                      size: 16,
+                      weight: FontWeight.w600,
+                      color: Colors.white,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                    const SizedBox(height: 12),
+                    MyText(
+                      text:
+                          "These details are retrieved securely and are only visible until you leave this screen.",
+                      size: 13,
+                      color: Colors.grey,
+                      textAlign: TextAlign.center,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                  ],
                 ),
-                child: WebViewWidget(controller: _webViewController),
               ),
             ),
+    );
+  }
+
+  Widget _buildCopyAction({required String label, required String value}) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF1C1C1E),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.05)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {
+            Clipboard.setData(ClipboardData(text: value));
+            CustomSnackBar.showSuccess(
+              context,
+              message: "$label copied to clipboard",
+            );
+          },
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MyText(
+                  text: label,
+                  size: 14,
+                  weight: FontWeight.w500,
+                  color: Colors.white,
+                  fontFamily: "SFPRODISPLAY",
+                ),
+                Icon(
+                  Icons.copy_rounded,
+                  color: Colors.white.withOpacity(0.6),
+                  size: 18,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

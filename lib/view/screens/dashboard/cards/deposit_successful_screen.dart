@@ -8,8 +8,14 @@ import 'package:blonix/view/widgets/common_image.dart';
 class DepositSuccessfulScreen extends StatelessWidget {
   final double amount;
   final String currency;
+  final String? cardId;
 
-  const DepositSuccessfulScreen({super.key, required this.amount, this.currency = "USD"});
+  const DepositSuccessfulScreen({
+    super.key,
+    required this.amount,
+    this.currency = "USD",
+    this.cardId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +36,17 @@ class DepositSuccessfulScreen extends StatelessWidget {
               const SizedBox(height: 40),
               // Success Icon
               const Center(
-                child: SizedBox(child: CommonImageView(svgPath: Assets.iconsSuccessIcon)),
+                child: SizedBox(
+                  child: CommonImageView(svgPath: Assets.iconsSuccessIcon),
+                ),
               ),
               const SizedBox(height: 40),
               // Amount Row
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF1C1C1E),
                   borderRadius: BorderRadius.circular(12),
@@ -43,7 +54,12 @@ class DepositSuccessfulScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    MyText(text: "Amount", size: 14, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                    MyText(
+                      text: "Amount",
+                      size: 14,
+                      color: Colors.grey,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
                     MyText(
                       text: "$amount $currency",
                       size: 16,
@@ -58,7 +74,12 @@ class DepositSuccessfulScreen extends StatelessWidget {
               // Transition Information Tile
               GestureDetector(
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const LimitsScreen()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LimitsScreen(cardId: cardId ?? ''),
+                    ),
+                  );
                 },
                 child: Container(
                   padding: const EdgeInsets.all(16),
@@ -74,7 +95,11 @@ class DepositSuccessfulScreen extends StatelessWidget {
                           color: Colors.grey.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.perm_identity, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.perm_identity,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 16),
                       Column(
@@ -97,7 +122,11 @@ class DepositSuccessfulScreen extends StatelessWidget {
                         ],
                       ),
                       const Spacer(),
-                      const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
+                      const Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.white,
+                        size: 16,
+                      ),
                     ],
                   ),
                 ),
@@ -112,7 +141,10 @@ class DepositSuccessfulScreen extends StatelessWidget {
                 child: Container(
                   width: double.infinity,
                   height: 56,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                   alignment: Alignment.center,
                   child: MyText(
                     text: "Back Home",

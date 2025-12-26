@@ -91,7 +91,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => DepositSuccessfulScreen(amount: amount),
+            builder: (context) => DepositSuccessfulScreen(
+              amount: amount,
+              cardId: widget.cardData['cardId'],
+            ),
           ),
         );
       }
@@ -174,12 +177,6 @@ class _TopUpScreenState extends State<TopUpScreen> {
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: Colors.grey,
-                          size: 16,
                         ),
                       ],
                     ),

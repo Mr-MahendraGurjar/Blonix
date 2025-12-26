@@ -163,12 +163,6 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     color: Colors.white,
                     fontFamily: "SFPRODISPLAY",
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.grey,
-                    size: 16,
-                  ),
                 ],
               ),
             ),
@@ -191,6 +185,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         MaterialPageRoute(
                           builder: (context) => CardDetailScreen(
                             cardId: widget.cardData['cardId'] ?? '',
+                            cardData: widget.cardData,
                           ),
                         ),
                       );
@@ -234,7 +229,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const LimitsScreen(),
+                          builder: (context) => LimitsScreen(
+                            cardId: widget.cardData['cardId'] ?? '',
+                          ),
                         ),
                       );
                     },

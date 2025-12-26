@@ -4,6 +4,7 @@ import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_settings_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_action_popup.dart';
+import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:flutter/material.dart';
@@ -57,8 +58,9 @@ class _CardsScreenState extends State<CardsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.cardList.isEmpty)
+    if (widget.cardList.isEmpty) {
       return const Scaffold(backgroundColor: Colors.black);
+    }
 
     final currentCard = widget.cardList[_currentIndex];
 
@@ -76,11 +78,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CommonImageView(
-                      svgPath: Assets.iconsCards,
-                      height: 24,
-                      width: 24,
-                    ),
+                    SizedBox(),
                     MyText(
                       text: "Cards",
                       size: 20,
@@ -185,6 +183,12 @@ class _CardsScreenState extends State<CardsScreen> {
                       ),
                     ),
                   ),
+                const SizedBox(height: 30),
+
+                // Virtual Card Balance
+                _buildVirtualBalance(),
+
+                const SizedBox(height: 30),
 
                 const SizedBox(height: 30),
 
@@ -219,6 +223,7 @@ class _CardsScreenState extends State<CardsScreen> {
                               MaterialPageRoute(
                                 builder: (context) => CardDetailScreen(
                                   cardId: currentCard['cardId'] ?? '',
+                                  cardData: currentCard,
                                 ),
                               ),
                             );
@@ -240,7 +245,18 @@ class _CardsScreenState extends State<CardsScreen> {
                             });
                           },
                         ),
-                        _buildActionButton(Assets.iconsNewCard, "New Card"),
+                        _buildActionButton(
+                          Assets.iconsNewCard,
+                          "New Card",
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ChooseCard(),
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     );
                   },
@@ -397,6 +413,72 @@ class _CardsScreenState extends State<CardsScreen> {
                   fontFamily: "SFPRODISPLAY",
                 ),
               ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  bool _isBalanceVisible = true;
+
+  Widget _buildVirtualBalance() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1C1C1E),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          MyText(
+            text: "VIRTUAL CARD BALANCE",
+            size: 10,
+            color: Colors.grey,
+            fontFamily: "SFPRODISPLAY",
+            weight: FontWeight.w600,
+            letterSpacing: 0.5,
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              MyText(
+                text: _isBalanceVisible ? "44,346.95" : "••••••••",
+                size: 32,
+                weight: FontWeight.w600,
+                color: Colors.white,
+                fontFamily: "SFPRODISPLAY",
+              ),
+              const SizedBox(width: 8),
+              if (_isBalanceVisible)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: MyText(
+                    text: "USD",
+                    size: 14,
+                    color: Colors.grey,
+                    weight: FontWeight.w600,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                ),
+              const Spacer(),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _isBalanceVisible = !_isBalanceVisible;
+                  });
+                },
+                child: Icon(
+                  _isBalanceVisible
+                      ? Icons.remove_red_eye_outlined
+                      : Icons.visibility_off_outlined,
+                  color: Colors.grey,
+                  size: 24,
+                ),
+              ),
             ],
           ),
         ],

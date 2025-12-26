@@ -15,6 +15,12 @@ class ApiConstant {
   static const String loginVerify = '/user/auth/login/verify';
   static const String logout = '/user/auth/logout';
   static const String profile = '/user/profile';
+  static const String changePassword = '/user/profile/change-password';
+  static const String changeEmailSendOtp =
+      '/user/profile/change-email/send-otp';
+  static const String changeEmailVerify = '/user/profile/change-email/verify';
+  static const String deleteAccount = '/user/profile';
+  static const String updateProfilePicture = '/upload/profile-picture';
 
   // KYC Endpoints
   static const String kycSubmit = '/kyc/submit';
@@ -29,4 +35,5 @@ class ApiConstant {
   static const String unfreezeCard = '/card/unfreeze-card';
   static const String rechargeCard = '/card/recharge-card';
   static const String destroyCard = '/card/destroy-card';
+  static const String cardLimitList = '/card/card-limit-list';
 }

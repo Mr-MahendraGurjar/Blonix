@@ -4,6 +4,7 @@ import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:blonix/view/screens/dashboard/cards/bind_card_screen.dart';
+import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/card_application_order.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/providers/verification_provider.dart';
@@ -38,7 +39,13 @@ class CardActionPopup extends ConsumerWidget {
               subtitle:
                   "Mark your physical card online\nSupport ATM Withdrawals and POS\ntransactions",
               onTap: () {
-                // Handle navigation
+                Navigator.pop(context); // Close the dialog
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ChooseCard(initialIndex: 1),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 12),

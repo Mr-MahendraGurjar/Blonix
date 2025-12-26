@@ -4,11 +4,18 @@ import 'package:flutter/material.dart';
 import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
 import '../../widgets/my_text_widget.dart';
+import '../dashboard/apply_card/apply_card.dart';
+import '../dashboard/deposit/select_currency.dart';
+import '../dashboard/send/payout.dart';
+import '../dashboard/send/qr_scanner_screen.dart';
+import '../dashboard/send/recieve_payment.dart';
+import 'widgets/coming_soon_dialog.dart';
 import 'widgets/hub_card.dart';
 
 class Hub extends StatelessWidget {
-  const Hub({super.key, this.controller});
+  const Hub({super.key, this.controller, this.onTabChange});
   final ScrollController? controller;
+  final Function(int)? onTabChange;
 
   @override
   Widget build(BuildContext context) {
@@ -61,22 +68,50 @@ class Hub extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    HubCard(icon: Assets.iconsP2pIc, title: 'P2P'),
-                    HubCard(icon: Assets.iconsReferl, title: 'Referral'),
-                    HubCard(icon: Assets.iconsGift, title: 'Gift'),
-                    HubCard(icon: Assets.iconsVoucher, title: 'Vouchers'),
+                    HubCard(
+                      icon: Assets.iconsP2pIc,
+                      title: 'P2P',
+                      onTap: () => ComingSoonDialog.show(context, "P2P"),
+                    ),
+                    HubCard(
+                      icon: Assets.iconsReferl,
+                      title: 'Referral',
+                      onTap: () {
+                        if (onTabChange != null) {
+                          onTabChange!(2);
+                        }
+                      },
+                    ),
+                    HubCard(
+                      icon: Assets.iconsGift,
+                      title: 'Gift',
+                      onTap: () => ComingSoonDialog.show(context, "Gift"),
+                    ),
+                    HubCard(
+                      icon: Assets.iconsVoucher,
+                      title: 'Vouchers',
+                      onTap: () => ComingSoonDialog.show(context, "Vouchers"),
+                    ),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    HubCard(icon: Assets.iconsCredit, title: 'Credit'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsEar, title: 'Earn'),
+                    HubCard(
+                      icon: Assets.iconsCredit,
+                      title: 'Credit',
+                      onTap: () => ComingSoonDialog.show(context, "Credit"),
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsWith,
+                      title: 'Withdraw',
+                      onTap: () => ComingSoonDialog.show(context, "Withdraw"),
+                    ),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -85,16 +120,36 @@ class Hub extends StatelessWidget {
                     weight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    HubCard(icon: Assets.iconsApply, title: 'Apply'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsPriority, title: 'Priority'),
+                    HubCard(
+                      icon: Assets.iconsApply,
+                      title: 'Apply',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const ChooseCard(initialIndex: 0),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsPriority,
+                      title: 'Priority',
+                      onTap: () {
+                        if (onTabChange != null) {
+                          onTabChange!(1);
+                        }
+                      },
+                    ),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -103,28 +158,84 @@ class Hub extends StatelessWidget {
                     weight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    HubCard(icon: Assets.iconsDep, title: 'Deposit'),
-                    HubCard(icon: Assets.iconsWith, title: 'Withdraw'),
-                    HubCard(icon: Assets.iconsSe, title: 'Send'),
-                    HubCard(icon: Assets.iconsRe, title: 'Receive'),
+                    HubCard(
+                      icon: Assets.iconsDep,
+                      title: 'Deposit',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SelectCurrency(),
+                          ),
+                        );
+                      },
+                    ),
+                    HubCard(
+                      icon: Assets.iconsEar,
+                      title: 'Earn',
+                      onTap: () => ComingSoonDialog.show(context, "Earn"),
+                    ),
+                    HubCard(
+                      icon: Assets.iconsSe,
+                      title: 'Send',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const Payout(),
+                          ),
+                        );
+                      },
+                    ),
+                    HubCard(
+                      icon: Assets.iconsRe,
+                      title: 'Receive',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ReceiveScreen(),
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    HubCard(icon: Assets.iconsSc, title: 'Scan'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsCo, title: 'Convert'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsAl, title: 'Alert'),
+                    HubCard(
+                      icon: Assets.iconsSc,
+                      title: 'Scan',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const QRScannerScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsCo,
+                      title: 'Convert',
+                      onTap: () => ComingSoonDialog.show(context, "Convert"),
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsAl,
+                      title: 'Alert',
+                      onTap: () => ComingSoonDialog.show(context, "Alert"),
+                    ),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -133,15 +244,28 @@ class Hub extends StatelessWidget {
                     weight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    HubCard(icon: Assets.iconsHo, title: 'Scan'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsComu, title: 'Convert'),
-                    SizedBox(width: 22),
-                    HubCard(icon: Assets.iconsCh, title: 'Alert'),
+                    HubCard(
+                      icon: Assets.iconsHo,
+                      title: 'Help',
+                      onTap: () =>
+                          ComingSoonDialog.show(context, "Help Center"),
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsComu,
+                      title: 'Community',
+                      onTap: () => ComingSoonDialog.show(context, "Community"),
+                    ),
+                    const SizedBox(width: 22),
+                    HubCard(
+                      icon: Assets.iconsCh,
+                      title: 'Chat',
+                      onTap: () => ComingSoonDialog.show(context, "Live Chat"),
+                    ),
                   ],
                 ),
                 SizedBox(height: 150),

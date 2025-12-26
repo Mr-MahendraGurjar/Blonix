@@ -1,4 +1,4 @@
-package com.example.blonix
+package io.blonix.app
 
 import io.flutter.embedding.android.FlutterActivity
 

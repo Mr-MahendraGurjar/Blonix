@@ -30,7 +30,7 @@ class ApiService {
 
   Future<dynamic> post(
     String endpoint,
-    Map<String, dynamic> data, {
+    dynamic data, {
     Options? options,
   }) async {
     var connectivityResult = await Connectivity().checkConnectivity();
@@ -42,7 +42,93 @@ class ApiService {
       return response.data;
     } on DioException catch (e) {
       if (e.response != null) {
-        throw Exception(e.response?.data['message'] ?? 'Something went wrong');
+        String errorMessage =
+            e.response?.data['message'] ?? 'Something went wrong';
+        // Extract nested error message if available
+        if (e.response?.data['errors'] != null &&
+            e.response?.data['errors'] is List) {
+          final errors = e.response?.data['errors'] as List;
+          if (errors.isNotEmpty &&
+              errors.first is Map &&
+              errors.first['message'] != null) {
+            errorMessage = errors.first['message'];
+          }
+        }
+        throw Exception(errorMessage);
+      } else {
+        throw Exception('Failed to connect to server: ${e.message}');
+      }
+    } catch (e) {
+      throw Exception('An unexpected error occurred: $e');
+    }
+  }
+
+  Future<dynamic> patch(
+    String endpoint,
+    Map<String, dynamic> data, {
+    Options? options,
+  }) async {
+    var connectivityResult = await Connectivity().checkConnectivity();
+    if (connectivityResult.contains(ConnectivityResult.none)) {
+      throw Exception('No internet connection');
+    }
+    try {
+      final response = await _dio.patch(endpoint, data: data, options: options);
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        String errorMessage =
+            e.response?.data['message'] ?? 'Something went wrong';
+        // Extract nested error message if available
+        if (e.response?.data['errors'] != null &&
+            e.response?.data['errors'] is List) {
+          final errors = e.response?.data['errors'] as List;
+          if (errors.isNotEmpty &&
+              errors.first is Map &&
+              errors.first['message'] != null) {
+            errorMessage = errors.first['message'];
+          }
+        }
+        throw Exception(errorMessage);
+      } else {
+        throw Exception('Failed to connect to server: ${e.message}');
+      }
+    } catch (e) {
+      throw Exception('An unexpected error occurred: $e');
+    }
+  }
+
+  Future<dynamic> delete(
+    String endpoint, {
+    Map<String, dynamic>? data,
+    Options? options,
+  }) async {
+    var connectivityResult = await Connectivity().checkConnectivity();
+    if (connectivityResult.contains(ConnectivityResult.none)) {
+      throw Exception('No internet connection');
+    }
+    try {
+      final response = await _dio.delete(
+        endpoint,
+        data: data,
+        options: options,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        String errorMessage =
+            e.response?.data['message'] ?? 'Something went wrong';
+        // Extract nested error message if available
+        if (e.response?.data['errors'] != null &&
+            e.response?.data['errors'] is List) {
+          final errors = e.response?.data['errors'] as List;
+          if (errors.isNotEmpty &&
+              errors.first is Map &&
+              errors.first['message'] != null) {
+            errorMessage = errors.first['message'];
+          }
+        }
+        throw Exception(errorMessage);
       } else {
         throw Exception('Failed to connect to server: ${e.message}');
       }
@@ -348,6 +434,24 @@ class ApiService {
         );
       }
       throw Exception('Failed to destroy card: ${e.message}');
+    }
+  }
+
+  Future<dynamic> getCardLimitList(String token, String cardId) async {
+    try {
+      final response = await _dio.post(
+        ApiConstant.cardLimitList,
+        data: {'cardId': cardId},
+        options: Options(headers: {'Cookie': 'blonixcard-token=$token'}),
+      );
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(
+          e.response?.data['message'] ?? 'Failed to get card limits',
+        );
+      }
+      throw Exception('Failed to get card limits: ${e.message}');
     }
   }
 }
