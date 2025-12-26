@@ -8,6 +8,7 @@ import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 
 class ChangePassword extends ConsumerStatefulWidget {
   const ChangePassword({super.key});
@@ -51,96 +52,156 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
           weight: FontWeight.w500,
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 20),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 32,
+              ), // 32 is total vertical padding
+              child: IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Warning Container
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Color(0xFF1F1F1F), // Dark grey background
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.check_circle,
+                            color: Colors.white,
+                            size: 16,
+                          ),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'For added security, withdrawal and internal transfer will be disabled and \$1000 transaction limit will be set for 24 hours.',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 10,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
 
-            MyTextField(
-              label: t.auth.sign_in.password_label,
-              controller: _oldPasswordController,
-              isObSecure: authState.isObscure,
-              maxLines: 1,
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: CommonImageView(
-                  svgPath: authState.isObscure
-                      ? Assets.iconsEyeOff
-                      : Assets.iconsEyeOff,
-                  svgColor: kAppGreyColor,
+                    MyTextField(
+                      label: "*Old Password",
+                      controller: _oldPasswordController,
+                      isObSecure: authState.isOldPasswordObscure,
+                      maxLines: 1,
+                      suffixIcon: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: CommonImageView(
+                          svgPath: authState.isOldPasswordObscure
+                              ? Assets.iconsEyeOff
+                              : Assets.iconsEyeOff,
+                          svgColor: kAppGreyColor,
+                        ),
+                      ),
+                      suffixTap: authNotifier.toggleOldPasswordVisibility,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Password is required";
+                        }
+                        return null;
+                      },
+                    ),
+                    MyTextField(
+                      label: "*New Password",
+                      controller: _newPasswordController,
+                      isObSecure: authState.isObscure,
+                      maxLines: 1,
+                      suffixIcon: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: CommonImageView(
+                          svgPath: authState.isObscure
+                              ? Assets.iconsEyeOff
+                              : Assets.iconsEyeOff,
+                          svgColor: kAppGreyColor,
+                        ),
+                      ),
+                      suffixTap: authNotifier.togglePasswordVisibility,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Password is required";
+                        }
+                        if (value.length < 6) {
+                          return "Password must be at least 6 characters";
+                        }
+                        return null;
+                      },
+                    ),
+                    MyTextField(
+                      label: "*New Password Confirmed",
+                      controller: _newConfirmPasswordController,
+                      isObSecure: authState.isRepeatObscure,
+                      maxLines: 1,
+                      suffixIcon: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: CommonImageView(
+                          svgPath: authState.isRepeatObscure
+                              ? Assets.iconsEyeOff
+                              : Assets.iconsEyeOff,
+                          svgColor: kAppGreyColor,
+                        ),
+                      ),
+                      suffixTap: authNotifier.toggleRepeatPasswordVisibility,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Confirm password is required";
+                        }
+                        if (value != _newPasswordController.text) {
+                          return "Passwords do not match";
+                        }
+                        return null;
+                      },
+                    ),
+                    Spacer(),
+                    authState.isLoading
+                        ? Center(
+                            child: CircularProgressIndicator(
+                              color: kAppPrimaryColor,
+                            ),
+                          )
+                        : MyButton.filled(
+                            buttonText: "Save",
+                            onTap: () {
+                              if (_oldPasswordController.text.isNotEmpty &&
+                                  _newPasswordController.text.isNotEmpty &&
+                                  _newConfirmPasswordController
+                                      .text
+                                      .isNotEmpty) {
+                                authNotifier.changePassword(
+                                  context,
+                                  _oldPasswordController.text,
+                                  _newPasswordController.text,
+                                  _newConfirmPasswordController.text,
+                                );
+                              } else {
+                                CustomSnackBar.showError(
+                                  context,
+                                  message: "Please fill all fields",
+                                );
+                              }
+                            },
+                          ),
+                    const SizedBox(height: 10),
+                  ],
                 ),
               ),
-              suffixTap: authNotifier.togglePasswordVisibility,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return t.auth.sign_in.validators.password_required;
-                }
-                if (value.length < 6) {
-                  return t.auth.sign_up.validators.password_length;
-                }
-                return null;
-              },
             ),
-            MyTextField(
-              label: t.auth.sign_in.password_label,
-              controller: _newPasswordController,
-              isObSecure: authState.isObscure,
-              maxLines: 1,
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: CommonImageView(
-                  svgPath: authState.isObscure
-                      ? Assets.iconsEyeOff
-                      : Assets.iconsEyeOff,
-                  svgColor: kAppGreyColor,
-                ),
-              ),
-              suffixTap: authNotifier.togglePasswordVisibility,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return t.auth.sign_in.validators.password_required;
-                }
-                if (value.length < 6) {
-                  return t.auth.sign_up.validators.password_length;
-                }
-                return null;
-              },
-            ),
-            MyTextField(
-              label: t.auth.sign_up.repeat_password_label,
-              controller: _newConfirmPasswordController,
-              isObSecure: authState.isRepeatObscure,
-              maxLines: 1,
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(12.0),
-                child: CommonImageView(
-                  svgPath: authState.isRepeatObscure
-                      ? Assets.iconsEyeOff
-                      : Assets.iconsEyeOff,
-                  svgColor: kAppGreyColor,
-                ),
-              ),
-              suffixTap: authNotifier.toggleRepeatPasswordVisibility,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return t.auth.sign_up.validators.repeat_password_required;
-                }
-                if (value != _newPasswordController.text) {
-                  return t.auth.sign_up.validators.password_mismatch;
-                }
-                return null;
-              },
-            ),
-            Spacer(),
-            MyButton.filled(
-              buttonText: t.verification.form.button,
-              onTap: () {},
-            ),
-            const SizedBox(height: 10),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

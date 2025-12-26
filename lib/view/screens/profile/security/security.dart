@@ -5,6 +5,7 @@ import 'package:blonix/view/screens/profile/security/app_lock_screen.dart';
 import 'package:blonix/view/screens/profile/security/card_privacy_screen.dart';
 import 'package:blonix/view/screens/profile/security/change_email.dart';
 import 'package:blonix/view/screens/profile/security/change_password.dart';
+import 'package:blonix/view/screens/profile/security/delete_account.dart';
 import 'package:blonix/view/screens/profile/security/device_screen.dart';
 import 'package:blonix/view/screens/profile/security/google_autheticator.dart';
 import 'package:blonix/view/screens/profile/security/passkey_authentication.dart';
@@ -191,6 +192,10 @@ class Security extends StatelessWidget {
                   CustomMenuListItem(
                     icon: Assets.deleteAccountIc,
                     title: t.security.account_management.delete_account,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const DeleteAccount()),
+                    ),
                   ),
                 ],
               ),

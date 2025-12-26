@@ -104,6 +104,9 @@ class _ProfileState extends ConsumerState<Profile> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(60),
                                 child: CommonImageView(
+                                  url: ref
+                                      .watch(authProvider)
+                                      .userProfile?['profilePic'],
                                   imagePath: Assets.imagesProfile, // Your image
                                   height: 80,
                                   width: 80,

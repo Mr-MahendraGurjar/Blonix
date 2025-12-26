@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBXoNt7RDPvqnkI0YfRTao6ghtsiFcqe0U',
-    appId: '1:791757823420:android:8da89d4acd9e1a66149fb9',
+    appId: '1:791757823420:android:427a52b4074b705d149fb9',
     messagingSenderId: '791757823420',
     projectId: 'blonix',
     storageBucket: 'blonix.firebasestorage.app',
@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDKbImbIvOyiXOMmDms2PQb7ZZQKzqFdok',
-    appId: '1:791757823420:ios:a41590575766c287149fb9',
+    appId: '1:791757823420:ios:40ba53b477d6b90d149fb9',
     messagingSenderId: '791757823420',
     projectId: 'blonix',
     storageBucket: 'blonix.firebasestorage.app',
-    iosBundleId: 'com.example.blonix',
+    iosBundleId: 'io.blonix.app',
   );
 
 }

@@ -4,6 +4,7 @@ import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_settings_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_action_popup.dart';
+import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:flutter/material.dart';
@@ -57,8 +58,9 @@ class _CardsScreenState extends State<CardsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.cardList.isEmpty)
+    if (widget.cardList.isEmpty) {
       return const Scaffold(backgroundColor: Colors.black);
+    }
 
     final currentCard = widget.cardList[_currentIndex];
 
@@ -76,11 +78,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    CommonImageView(
-                      svgPath: Assets.iconsCards,
-                      height: 24,
-                      width: 24,
-                    ),
+                    SizedBox(),
                     MyText(
                       text: "Cards",
                       size: 20,
@@ -219,6 +217,7 @@ class _CardsScreenState extends State<CardsScreen> {
                               MaterialPageRoute(
                                 builder: (context) => CardDetailScreen(
                                   cardId: currentCard['cardId'] ?? '',
+                                  cardData: currentCard,
                                 ),
                               ),
                             );
@@ -240,7 +239,18 @@ class _CardsScreenState extends State<CardsScreen> {
                             });
                           },
                         ),
-                        _buildActionButton(Assets.iconsNewCard, "New Card"),
+                        _buildActionButton(
+                          Assets.iconsNewCard,
+                          "New Card",
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ChooseCard(),
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     );
                   },

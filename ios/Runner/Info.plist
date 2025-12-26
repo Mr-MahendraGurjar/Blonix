@@ -37,11 +37,15 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>FLTEnableImpeller</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs camera access to scan QR codes and take profile photos.</string>
 </dict>
 </plist>

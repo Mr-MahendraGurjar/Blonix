@@ -1,4 +1,5 @@
 import 'package:blonix/constant/api_constant.dart';
+import 'package:dio/dio.dart';
 import '../network/api_service.dart';
 
 class AuthRepository {
@@ -55,5 +56,102 @@ class AuthRepository {
 
   Future<dynamic> getProfile(String token) async {
     return await _apiService.getProfile(token);
+  }
+
+  Future<dynamic> changePassword(
+    String token,
+    String currentPassword,
+    String newPassword,
+    String confirmPassword,
+  ) async {
+    return await _apiService.post(
+      ApiConstant.changePassword,
+      {
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+        'confirmPassword': confirmPassword,
+      },
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          // Keeping consistent with other requests that likely use this cookie pattern
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> updateProfile(String token, Map<String, dynamic> data) async {
+    return await _apiService.patch(
+      ApiConstant.profile,
+      data,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> changeEmailSendOtp(String token, String newEmail) async {
+    return await _apiService.post(
+      ApiConstant.changeEmailSendOtp,
+      {'newEmail': newEmail},
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> changeEmailVerify(
+    String token,
+    String newEmail,
+    String otp,
+  ) async {
+    return await _apiService.post(
+      ApiConstant.changeEmailVerify,
+      {'newEmail': newEmail, 'otp': otp},
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> deleteAccount(String token) async {
+    return await _apiService.delete(
+      ApiConstant.deleteAccount,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> uploadProfilePicture(String token, String filePath) async {
+    String fileName = filePath.split('/').last;
+    FormData formData = FormData.fromMap({
+      'profilePic': await MultipartFile.fromFile(filePath, filename: fileName),
+    });
+
+    return await _apiService.post(
+      ApiConstant.updateProfilePicture,
+      formData,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
+          'Content-Type': 'multipart/form-data',
+        },
+      ),
+    );
   }
 }

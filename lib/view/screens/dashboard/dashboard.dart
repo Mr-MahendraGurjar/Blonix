@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
+import 'package:blonix/view/screens/dashboard/send/qr_scanner_screen.dart';
+import 'package:blonix/view/screens/hub/widgets/coming_soon_dialog.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
@@ -156,20 +158,29 @@ class _DashboardState extends State<Dashboard> {
                     label: t.buttons.scan,
                     color: Colors.grey[800]!,
                     onTapped: () {
-                      // Get.to();
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QRScannerScreen(),
+                        ),
+                      );
                     },
                   ),
                   _buildActionButton(
-                    icon: Assets.iconsEarn,
-                    label: t.buttons.earn,
+                    icon: Assets.iconsWith,
+                    label: "Withdraw",
                     color: Colors.grey[800]!,
-                    onTapped: () {},
+                    onTapped: () {
+                      ComingSoonDialog.show(context, "Withdraw");
+                    },
                   ),
                   _buildActionButton(
                     icon: Assets.iconsMore,
                     label: t.buttons.more,
                     color: Colors.grey[800]!,
-                    onTapped: () {},
+                    onTapped: () {
+                      ComingSoonDialog.show(context, "More");
+                    },
                   ),
                 ],
               ),

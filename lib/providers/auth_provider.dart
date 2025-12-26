@@ -12,6 +12,7 @@ class AuthState {
   final bool isLoading;
   final bool isObscure;
   final bool isRepeatObscure;
+  final bool isOldPasswordObscure;
   final bool isEmailChecked;
   final bool isEmailExists;
   final String? tempEmail; // Store email for OTP verification
@@ -21,6 +22,7 @@ class AuthState {
     this.isLoading = false,
     this.isObscure = true,
     this.isRepeatObscure = true,
+    this.isOldPasswordObscure = true,
     this.isEmailChecked = false,
     this.isEmailExists = false,
     this.tempEmail,
@@ -31,6 +33,7 @@ class AuthState {
     bool? isLoading,
     bool? isObscure,
     bool? isRepeatObscure,
+    bool? isOldPasswordObscure,
     bool? isEmailChecked,
     bool? isEmailExists,
     String? tempEmail,
@@ -40,6 +43,7 @@ class AuthState {
       isLoading: isLoading ?? this.isLoading,
       isObscure: isObscure ?? this.isObscure,
       isRepeatObscure: isRepeatObscure ?? this.isRepeatObscure,
+      isOldPasswordObscure: isOldPasswordObscure ?? this.isOldPasswordObscure,
       isEmailChecked: isEmailChecked ?? this.isEmailChecked,
       isEmailExists: isEmailExists ?? this.isEmailExists,
       tempEmail: tempEmail ?? this.tempEmail,
@@ -62,6 +66,10 @@ class AuthNotifier extends Notifier<AuthState> {
 
   void toggleRepeatPasswordVisibility() {
     state = state.copyWith(isRepeatObscure: !state.isRepeatObscure);
+  }
+
+  void toggleOldPasswordVisibility() {
+    state = state.copyWith(isOldPasswordObscure: !state.isOldPasswordObscure);
   }
 
   Future<bool> sendRegisterOtp(BuildContext context, String email) async {
@@ -510,6 +518,338 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     }
     state = state.copyWith(isLoading: false);
+  }
+
+  Future<bool> changePassword(
+    BuildContext context,
+    String currentPassword,
+    String newPassword,
+    String confirmPassword,
+  ) async {
+    if (newPassword.length < 6) {
+      CustomSnackBar.showError(
+        context,
+        message: 'New password must be at least 6 characters',
+      );
+      return false;
+    }
+    if (newPassword != confirmPassword) {
+      CustomSnackBar.showError(context, message: 'Passwords do not match');
+      return false;
+    }
+
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.changePassword(
+        token,
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      );
+
+      if (context.mounted) {
+        CustomSnackBar.showSuccess(
+          context,
+          message: response['message'] ?? 'Password Changed Successfully',
+        );
+        Navigator.pop(context);
+        return true;
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+          // Handle specific field errors if struct is different
+          if (e.response?.data['errors'] != null) {
+            final errors = e.response?.data['errors'] as List;
+            if (errors.isNotEmpty) {
+              errorMessage = errors.first['message'];
+            }
+          }
+        } else {
+          // Fallback for generic exceptions (API service throws Exception with message)
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> updateNickname(BuildContext context, String nickname) async {
+    if (nickname.isEmpty) {
+      CustomSnackBar.showError(context, message: 'Nickname cannot be empty');
+      return false;
+    }
+
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.updateProfile(token, {
+        'nickname': nickname,
+      });
+
+      if (response['status'] == 'success') {
+        state = state.copyWith(userProfile: response['data']);
+
+        if (context.mounted) {
+          CustomSnackBar.showSuccess(
+            context,
+            message: response['message'] ?? 'Profile updated successfully',
+          );
+          return true;
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> changeEmailSendOtp(BuildContext context, String newEmail) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.changeEmailSendOtp(
+        token,
+        newEmail,
+      );
+
+      if (response['status'] == 'success') {
+        if (context.mounted) {
+          CustomSnackBar.showSuccess(
+            context,
+            message: response['message'] ?? 'OTP sent successfully',
+          );
+        }
+        return true;
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> changeEmailVerify(
+    BuildContext context,
+    String newEmail,
+    String otp,
+  ) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.changeEmailVerify(
+        token,
+        newEmail,
+        otp,
+      );
+
+      if (response['status'] == 'success') {
+        final data = response['data'];
+        final newToken = data['token'];
+        final updatedEmail = data['email'];
+
+        // Update token in SharedPreferences
+        if (newToken != null) {
+          await prefs.setString('token', newToken);
+        }
+
+        // Update state
+        final currentUserProfile = Map<String, dynamic>.from(
+          state.userProfile ?? {},
+        );
+        currentUserProfile['email'] = updatedEmail;
+        state = state.copyWith(userProfile: currentUserProfile);
+
+        if (context.mounted) {
+          CustomSnackBar.showSuccess(
+            context,
+            message: response['message'] ?? 'Email changed successfully',
+          );
+        }
+        return true;
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> deleteAccount(BuildContext context) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return false;
+      }
+
+      await _authRepository.deleteAccount(token);
+
+      await prefs.remove('token');
+      // Additional cleanup if needed
+
+      state = AuthState(); // Reset state
+
+      if (context.mounted) {
+        CustomSnackBar.showSuccess(
+          context,
+          message: 'Account deleted successfully',
+        );
+      }
+      return true;
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        // Even if delete fails (e.g., already deleted), we might want to log user out?
+        // For now, let's just show error.
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<void> updateProfilePicture(
+    BuildContext context,
+    String filePath,
+  ) async {
+    // We can use a different loading state or the global one. Using global for now.
+    // Ideally, for image upload, we might want a specific loading indicator on the image.
+    // Here we'll just show loader.
+    state = state.copyWith(isLoading: true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Session expired');
+        }
+        return;
+      }
+
+      final response = await _authRepository.uploadProfilePicture(
+        token,
+        filePath,
+      );
+
+      // Response format from user:
+      // { "status": "success", "message": "...", "data": { "profilePic": "url", "publicId": "..." } }
+
+      if (response != null && response['status'] == 'success') {
+        final newPicUrl = response['data']['profilePic'];
+        final currentProfile = Map<String, dynamic>.from(
+          state.userProfile ?? {},
+        );
+        currentProfile['profilePic'] = newPicUrl;
+
+        state = state.copyWith(userProfile: currentProfile);
+
+        if (context.mounted) {
+          CustomSnackBar.showSuccess(
+            context,
+            message: 'Profile picture updated successfully',
+          );
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Failed to upload image';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
   }
 }
 

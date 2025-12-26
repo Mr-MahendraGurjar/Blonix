@@ -84,4 +84,11 @@ class CardRepository {
   }) async {
     return await _apiService.destroyCard(token, cardId);
   }
+
+  Future<dynamic> getCardLimitList({
+    required String token,
+    required String cardId,
+  }) async {
+    return await _apiService.getCardLimitList(token, cardId);
+  }
 }

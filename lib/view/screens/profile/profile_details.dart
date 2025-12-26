@@ -3,6 +3,7 @@ import 'package:blonix/generated/assets.dart';
 import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/screens/profile/security/change_email.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:lottie/lottie.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ProfileDetails extends ConsumerStatefulWidget {
   const ProfileDetails({super.key});
@@ -20,9 +21,72 @@ class ProfileDetails extends ConsumerStatefulWidget {
 }
 
 class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
+  bool _isEditingNickname = false;
+  late TextEditingController _nicknameController;
+  final ImagePicker _picker = ImagePicker();
+
+  Future<void> _pickImage(ImageSource source) async {
+    try {
+      final XFile? image = await _picker.pickImage(
+        source: source,
+        imageQuality: 50, // Compress image quality to 50%
+        maxWidth: 800, // Limit width to 800px
+        maxHeight: 800, // Limit height to 800px
+      );
+      if (image != null) {
+        if (mounted) {
+          await ref
+              .read(authProvider.notifier)
+              .updateProfilePicture(context, image.path);
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        CustomSnackBar.showError(context, message: 'Failed to pick image: $e');
+      }
+    }
+  }
+
+  void _showImagePickerOptions() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(
+        0xFF1E1E1E,
+      ), // Dark theme color or use kLightBlockColor if defined
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.photo_library, color: Colors.white),
+                title: const MyText(text: 'Gallery', color: Colors.white),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_camera, color: Colors.white),
+                title: const MyText(text: 'Camera', color: Colors.white),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.camera);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
+    _nicknameController = TextEditingController();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // Fetch status if needed, though Profile might have already fetched it.
       // Fetching again ensures freshness.
@@ -33,11 +97,45 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
   }
 
   @override
+  void dispose() {
+    _nicknameController.dispose();
+    super.dispose();
+  }
+
+  String _obscureEmail(String email) {
+    if (email.isEmpty || !email.contains('@')) return email;
+    final parts = email.split('@');
+    final name = parts[0];
+    final domain = parts[1];
+    if (name.length <= 2) return email;
+    return '${name.substring(0, 2)}******@$domain';
+  }
+
+  void _handleNicknameUpdate(BuildContext context) {
+    if (_nicknameController.text.trim().isEmpty) return;
+    ref
+        .read(authProvider.notifier)
+        .updateNickname(context, _nicknameController.text.trim())
+        .then((success) {
+          if (success) {
+            setState(() {
+              _isEditingNickname = false;
+            });
+          }
+        });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
     final userProfile = authState.userProfile;
     final verificationState = ref.watch(verificationProvider);
     final verificationStatus = verificationState.verificationStatus ?? '';
+
+    // Update controller text only when not editing to keep sync with profile
+    if (!_isEditingNickname && userProfile != null) {
+      _nicknameController.text = userProfile['nickname'] ?? '';
+    }
 
     String statusText = "Required";
     Color statusColor = kAppPrimaryColor;
@@ -49,7 +147,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
         verificationStatus.toUpperCase().contains('APPROVED')) {
-      statusText = "Verified";
+      statusText = "Approved"; // Changed to Approved as per design
       statusColor = Colors.green;
       statusBgColor = Colors.green.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('PENDING') ||
@@ -65,63 +163,81 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
     }
 
     return Scaffold(
+      backgroundColor: Colors.black, // Explicit black background
       appBar: AppBar(
         centerTitle: true,
-        backgroundColor: kAppBGColor,
+        backgroundColor: Colors.black,
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
+          icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
-        title: MyText(text: "Profile", size: 15, weight: FontWeight.w500),
+        title: MyText(
+          text: "Profile",
+          size: 16,
+          weight: FontWeight.w500,
+          color: Colors.white,
+        ),
       ),
       body: SafeArea(
         child: Stack(
           children: [
             SingleChildScrollView(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Column(
                   children: [
                     SizedBox(height: 20),
                     // Profile Image
-                    Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(60),
-                          child: CommonImageView(
-                            imagePath: Assets.imagesProfile,
-                            height: 100,
-                            width: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: Container(
-                            padding: EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: kAppPrimaryColor,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: kAppBGColor, width: 2),
-                            ),
-                            child: Icon(
-                              Icons.edit,
-                              color: Colors.white,
-                              size: 14,
+                    GestureDetector(
+                      onTap: _showImagePickerOptions,
+                      child: Stack(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(50),
+                            child: CommonImageView(
+                              url: userProfile?['profilePic'],
+                              imagePath: Assets.imagesProfile,
+                              height: 100,
+                              width: 100,
+                              fit: BoxFit.cover,
                             ),
                           ),
-                        ),
-                      ],
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: Container(
+                              padding: EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.edit,
+                                color: Colors.black,
+                                size: 14,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: 16),
-                    MyText(
-                      text: userProfile?['email'] ?? 'Loading...',
-                      size: 14,
-                      color: kAppGreyColor,
-                      fontFamily: "SFPRODISPLAY",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ChangeEmail(),
+                          ),
+                        );
+                      },
+                      child: MyText(
+                        text: _obscureEmail(userProfile?['email'] ?? ''),
+                        size: 14,
+                        color: kAppGreyColor,
+                      ),
                     ),
                     SizedBox(height: 30),
 
@@ -129,11 +245,11 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 16,
-                        vertical: 14,
+                        vertical: 16,
                       ),
                       decoration: BoxDecoration(
-                        color: kLightBlockColor,
-                        borderRadius: BorderRadius.circular(12),
+                        color: Color(0xFF121212), // Slightly lighter than black
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -142,10 +258,16 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                             text: "UID",
                             size: 14,
                             weight: FontWeight.w600,
-                            fontFamily: "SFPRODISPLAY",
+                            color: Colors.white,
                           ),
                           Row(
                             children: [
+                              MyText(
+                                text: userProfile?['uniqueId'] ?? '',
+                                size: 14,
+                                color: kAppGreyColor,
+                              ),
+                              SizedBox(width: 10),
                               GestureDetector(
                                 onTap: () {
                                   if (userProfile?['uniqueId'] != null) {
@@ -160,25 +282,127 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                                     );
                                   }
                                 },
+                                child: Container(
+                                  padding: EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Icon(
+                                    Icons.copy,
+                                    color: Colors.black,
+                                    size: 12,
+                                  ), // White square with black icon or similar
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: 16),
+
+                    // Set Nickname Section
+                    Container(
+                      padding: EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Color(0xFF121212),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              MyText(
+                                text: "Set Nickname",
+                                size: 14,
+                                weight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    _isEditingNickname = !_isEditingNickname;
+                                  });
+                                },
                                 child: Row(
                                   children: [
                                     MyText(
-                                      text: userProfile?['uniqueId'] ?? '',
-                                      size: 14,
+                                      text:
+                                          (userProfile?['nickname'] != null &&
+                                              userProfile!['nickname']
+                                                  .toString()
+                                                  .isNotEmpty)
+                                          ? userProfile['nickname']
+                                          : 'No Nickname',
+                                      size: 12,
                                       color: kAppGreyColor,
-                                      fontFamily: "SFPRODISPLAY",
                                     ),
-                                    SizedBox(width: 10),
+                                    SizedBox(width: 8),
                                     Icon(
-                                      Icons.copy,
+                                      Icons.edit,
                                       color: Colors.white,
-                                      size: 16,
+                                      size: 14,
                                     ),
                                   ],
                                 ),
                               ),
                             ],
                           ),
+
+                          if (_isEditingNickname) ...[
+                            SizedBox(height: 20),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                MyText(
+                                  text: "Set Nickname",
+                                  size: 12,
+                                  color: kAppGreyColor,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      _isEditingNickname = false;
+                                    });
+                                  },
+                                  child: Icon(
+                                    Icons.close,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 8),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.5),
+                                ),
+                              ),
+                              child: TextField(
+                                controller: _nicknameController,
+                                style: TextStyle(color: Colors.white),
+                                decoration: InputDecoration(
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 12,
+                                  ),
+                                  border: InputBorder.none,
+                                  hintText: "Enter Nickname",
+                                  hintStyle: TextStyle(color: kAppGreyColor),
+                                ),
+                                onSubmitted: (_) =>
+                                    _handleNicknameUpdate(context),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -203,54 +427,46 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                       child: Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: 16,
-                          vertical: 14,
+                          vertical: 16,
                         ),
                         decoration: BoxDecoration(
-                          color: kLightBlockColor,
-                          borderRadius: BorderRadius.circular(12),
+                          color: Color(0xFF121212),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             MyText(
-                              text: "Account Verification",
+                              text: "Identity Verification",
                               size: 14,
                               weight: FontWeight.w600,
-                              fontFamily: "SFPRODISPLAY",
+                              color: Colors.white,
                             ),
                             Row(
                               children: [
                                 Container(
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
+                                    horizontal: 12,
+                                    vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
                                     color: statusBgColor,
                                     borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                      color: statusColor,
-                                      width: 1,
-                                    ),
+                                    // Removed border to match "Approved" pill style usually
                                   ),
                                   child: verificationState.isLoading
-                                      ? Shimmer.fromColors(
-                                          baseColor: statusColor.withValues(
-                                            alpha: 0.4,
-                                          ),
-                                          highlightColor: statusColor
-                                              .withValues(alpha: 0.1),
-                                          child: Container(
-                                            width: 60,
-                                            height: 10,
-                                            color: Colors.white,
+                                      ? SizedBox(
+                                          width: 50,
+                                          height: 10,
+                                          child: LinearProgressIndicator(
+                                            color: statusColor,
                                           ),
                                         )
                                       : MyText(
                                           text: statusText,
                                           size: 10,
                                           color: statusColor,
-                                          weight: FontWeight.w500,
+                                          weight: FontWeight.w600,
                                         ),
                                 ),
                                 SizedBox(width: 10),
