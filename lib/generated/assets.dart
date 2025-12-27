@@ -146,4 +146,10 @@ class Assets {
   static const String qrCodeIcon = 'assets/icons/qrcode_ic.svg';
   static const String galleryIcon = 'assets/icons/gallery_ic.svg';
   static const String iconsSuccessIconNew = 'assets/icons/success_icon_new.svg';
+  static const String shareReferIcon = 'assets/icons/share_refer_ic.svg';
+  static const String registerReferIcon = 'assets/icons/register_refer_ic.svg';
+  static const String earnReferIcon = 'assets/icons/earn_refer_ic.svg';
+  static const String blonixLogoReferImage =
+      'assets/icons/blonix_logo_refer_image.svg';
+  static const String blonixLogoPng = 'assets/images/blonix_logo_refer_png.png';
 }
