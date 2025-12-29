@@ -19,26 +19,31 @@ class CustomMenuListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40,
-      child: GestureDetector(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
         onTap: onTap,
-        child: Row(
-          children: [
-            CommonImageView(svgPath: icon, height: 20, width: 20),
-            SizedBox(width: 16),
-            Expanded(
-              child: MyText(text: title, size: 13, fontFamily: "SFPRODISPLAY"),
-            ),
-            if (trailing != null)
-              MyText(
-                text: trailing ?? '',
-                size: 10,
-                color: trailingColor ?? Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          height: 56,
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Row(
+            children: [
+              CommonImageView(svgPath: icon, height: 20, width: 20),
+              SizedBox(width: 16),
+              Expanded(
+                child: MyText(text: title, size: 13, fontFamily: "SFPRODISPLAY"),
               ),
-            SizedBox(width: 8),
-            Icon(Icons.arrow_forward_ios, color: Colors.white, size: 14),
-          ],
+              if (trailing != null)
+                MyText(
+                  text: trailing ?? '',
+                  size: 10,
+                  color: trailingColor ?? Colors.white,
+                ),
+              SizedBox(width: 8),
+              Icon(Icons.arrow_forward_ios, color: Colors.white, size: 14),
+            ],
+          ),
         ),
       ),
     );

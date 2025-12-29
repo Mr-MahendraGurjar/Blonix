@@ -169,7 +169,7 @@ class Hub extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const SelectCurrency(),
+                            builder: (context) => SelectCurrency(isDepositSelected: true),
                           ),
                         );
                       },

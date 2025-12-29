@@ -87,75 +87,83 @@ class _ProfileState extends ConsumerState<Profile> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Profile Header
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const ProfileDetails(),
-                          ),
-                        );
-                      },
-                      child: Row(
-                        children: [
-                          Stack(
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const ProfileDetails(),
+                            ),
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Row(
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(60),
-                                child: CommonImageView(
-                                  url: ref
-                                      .watch(authProvider)
-                                      .userProfile?['profilePic'],
-                                  imagePath: Assets.imagesProfile, // Your image
-                                  height: 80,
-                                  width: 80,
-                                  fit: BoxFit.cover,
+                              Stack(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(60),
+                                    child: CommonImageView(
+                                      url: ref
+                                          .watch(authProvider)
+                                          .userProfile?['profilePic'],
+                                      imagePath: Assets.imagesProfile, // Your image
+                                      height: 80,
+                                      width: 80,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    right: 0,
+                                    child: CommonImageView(
+                                      imagePath:
+                                          Assets.imagesIndiaFlag, // Your flag
+                                      height: 20,
+                                      width: 20,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyText(
+                                      text:
+                                          ref
+                                              .watch(authProvider)
+                                              .userProfile?['email'] ??
+                                          t.profile.loading,
+                                      size: 16,
+                                      weight: FontWeight.w700,
+                                      fontFamily: "SFPRODISPLAY",
+                                    ),
+                                    SizedBox(height: 4),
+                                    MyText(
+                                      text:
+                                          "UID : ${ref.watch(authProvider).userProfile?['uniqueId'] ?? '...'}",
+                                      size: 11,
+                                      color: kAppGreyColor,
+                                      fontFamily: "SFPRODISPLAY",
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: CommonImageView(
-                                  imagePath:
-                                      Assets.imagesIndiaFlag, // Your flag
-                                  height: 20,
-                                  width: 20,
-                                ),
+                              Icon(
+                                Icons.arrow_forward_ios,
+                                color: Colors.white,
+                                size: 16,
                               ),
                             ],
                           ),
-                          SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                MyText(
-                                  text:
-                                      ref
-                                          .watch(authProvider)
-                                          .userProfile?['email'] ??
-                                      t.profile.loading,
-                                  size: 16,
-                                  weight: FontWeight.w700,
-                                  fontFamily: "SFPRODISPLAY",
-                                ),
-                                SizedBox(height: 4),
-                                MyText(
-                                  text:
-                                      "UID : ${ref.watch(authProvider).userProfile?['uniqueId'] ?? '...'}",
-                                  size: 11,
-                                  color: kAppGreyColor,
-                                  fontFamily: "SFPRODISPLAY",
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ],
+                        ),
                       ),
                     ),
 
@@ -172,57 +180,67 @@ class _ProfileState extends ConsumerState<Profile> {
                           fit: BoxFit.cover,
                         ),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MyText(
-                                    text: t.profile.referral.title,
-                                    size: 11,
-                                    weight: FontWeight.w600,
-                                    fontFamily: "SFPRODISPLAY",
+                      child: Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(8),
+                        child: InkWell(
+                          onTap: () {
+                            // TODO: Navigate to referral screen
+                          },
+                          borderRadius: BorderRadius.circular(8),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      MyText(
+                                        text: t.profile.referral.title,
+                                        size: 11,
+                                        weight: FontWeight.w600,
+                                        fontFamily: "SFPRODISPLAY",
+                                      ),
+                                      SizedBox(height: 4),
+                                      MyText(
+                                        text: t.profile.referral.subtitle,
+                                        size: 10,
+                                        color: kAppGreyColor,
+                                        maxLines: 2,
+                                      ),
+                                    ],
                                   ),
-                                  SizedBox(height: 4),
-                                  MyText(
-                                    text: t.profile.referral.subtitle,
+                                ),
+                                SizedBox(width: 12),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(20),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.white.withValues(alpha: 0.3),
+                                        blurRadius: 8,
+                                        offset: Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: MyText(
+                                    text: t.buttons.go_referral,
                                     size: 10,
-                                    color: kAppGreyColor,
-                                    maxLines: 2,
+                                    weight: FontWeight.w600,
+                                    color: Colors.black,
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            SizedBox(width: 12),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.white.withValues(alpha: 0.3),
-                                    blurRadius: 8,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: MyText(
-                                text: t.buttons.go_referral,
-                                size: 10,
-                                weight: FontWeight.w600,
-                                color: Colors.black,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -230,86 +248,93 @@ class _ProfileState extends ConsumerState<Profile> {
                     SizedBox(height: 24),
 
                     // Identity Verification
-                    GestureDetector(
-                      onTap: () async {
-                        if (verificationStatus == 'ERROR') return;
-
-                        // Only allow opening if not verified, or allow anyway to see status?
-                        // Usually allow to see status.
-                        await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (context) => VerificationBottomSheet(),
-                        );
-                        // Refresh status on close
-                        ref
-                            .read(verificationProvider.notifier)
-                            .fetchVerificationStatusForProfile();
-                      },
-                      child: Container(
-                        height: 56,
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: kLightBlockColor,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: kAppTextColor.withValues(alpha: 0.1),
-                          ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: kLightBlockColor,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: kAppTextColor.withValues(alpha: 0.1),
                         ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.verified_user_outlined,
-                              color: Colors.white,
-                              size: 20,
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () async {
+                            if (verificationStatus == 'ERROR') return;
+
+                            // Only allow opening if not verified, or allow anyway to see status?
+                            // Usually allow to see status.
+                            await showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (context) => VerificationBottomSheet(),
+                            );
+                            // Refresh status on close
+                            ref
+                                .read(verificationProvider.notifier)
+                                .fetchVerificationStatusForProfile();
+                          },
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            height: 56,
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.verified_user_outlined,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                                SizedBox(width: 16),
+                                Expanded(
+                                  child: MyText(
+                                    text: "Account Verification",
+                                    size: 14,
+                                    weight: FontWeight.w600,
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                ),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: statusBgColor,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: isLoading
+                                      ? Shimmer.fromColors(
+                                          baseColor: statusColor.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                          highlightColor: statusColor.withValues(
+                                            alpha: 0.1,
+                                          ),
+                                          child: Container(
+                                            width: 60,
+                                            height: 10,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : MyText(
+                                          text: statusText,
+                                          size: 10,
+                                          color: statusColor,
+                                          weight: FontWeight.w600,
+                                        ),
+                                ),
+                                SizedBox(width: 12),
+                                Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: Colors.white,
+                                  size: 14,
+                                ),
+                              ],
                             ),
-                            SizedBox(width: 16),
-                            Expanded(
-                              child: MyText(
-                                text: "Account Verification",
-                                size: 14,
-                                weight: FontWeight.w600,
-                                fontFamily: "SFPRODISPLAY",
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: statusBgColor,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: isLoading
-                                  ? Shimmer.fromColors(
-                                      baseColor: statusColor.withValues(
-                                        alpha: 0.4,
-                                      ),
-                                      highlightColor: statusColor.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                      child: Container(
-                                        width: 60,
-                                        height: 10,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : MyText(
-                                      text: statusText,
-                                      size: 10,
-                                      color: statusColor,
-                                      weight: FontWeight.w600,
-                                    ),
-                            ),
-                            SizedBox(width: 12),
-                            Icon(
-                              Icons.arrow_forward_ios,
-                              color: Colors.white,
-                              size: 14,
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -400,67 +425,73 @@ class _ProfileState extends ConsumerState<Profile> {
                       trailingColor: Colors.grey.shade400,
                     ),
                     SizedBox(height: 24),
-                    GestureDetector(
-                      onTap: () {
-                        showDialog(
-                          context: context,
-                          builder: (dialogContext) => AlertDialog(
-                            backgroundColor: kLightBlockColor,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (dialogContext) => AlertDialog(
+                              backgroundColor: kLightBlockColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              title: Text(
+                                t.auth.logout_dialog.title,
+                                style: TextStyle(color: kAppTextColor),
+                              ),
+                              content: Text(
+                                t.auth.logout_dialog.content,
+                                style: TextStyle(color: kAppTextColor),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(dialogContext),
+                                  child: Text(
+                                    t.buttons.cancel,
+                                    style: TextStyle(color: kAppTextColor),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);
+                                    ref
+                                        .read(authProvider.notifier)
+                                        .logout(context);
+                                  },
+                                  child: Text(
+                                    t.buttons.logout,
+                                    style: TextStyle(color: Colors.red),
+                                  ),
+                                ),
+                              ],
                             ),
-                            title: Text(
-                              t.auth.logout_dialog.title,
-                              style: TextStyle(color: kAppTextColor),
-                            ),
-                            content: Text(
-                              t.auth.logout_dialog.content,
-                              style: TextStyle(color: kAppTextColor),
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(dialogContext),
-                                child: Text(
-                                  t.buttons.cancel,
-                                  style: TextStyle(color: kAppTextColor),
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(8),
+                        child: Container(
+                          width: double.infinity,
+                          height: 56,
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Row(
+                            children: [
+                              Icon(Icons.logout, color: Colors.red, size: 20),
+                              SizedBox(width: 16),
+                              Expanded(
+                                child: MyText(
+                                  text: t.profile.action.logout,
+                                  size: 13,
+                                  fontFamily: "SFPRODISPLAY",
+                                  color: Colors.red,
                                 ),
                               ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pop(dialogContext);
-                                  ref
-                                      .read(authProvider.notifier)
-                                      .logout(context);
-                                },
-                                child: Text(
-                                  t.buttons.logout,
-                                  style: TextStyle(color: Colors.red),
-                                ),
+                              Icon(
+                                Icons.arrow_forward_ios,
+                                color: Colors.white,
+                                size: 14,
                               ),
                             ],
                           ),
-                        );
-                      },
-                      child: SizedBox(
-                        height: 40,
-                        child: Row(
-                          children: [
-                            Icon(Icons.logout, color: Colors.red, size: 20),
-                            SizedBox(width: 16),
-                            Expanded(
-                              child: MyText(
-                                text: t.profile.action.logout,
-                                size: 13,
-                                fontFamily: "SFPRODISPLAY",
-                                color: Colors.red,
-                              ),
-                            ),
-                            Icon(
-                              Icons.arrow_forward_ios,
-                              color: Colors.white,
-                              size: 14,
-                            ),
-                          ],
                         ),
                       ),
                     ),

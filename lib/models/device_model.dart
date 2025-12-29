@@ -1,5 +1,7 @@
 // lib/models/device_model.dart
 
+import 'package:intl/intl.dart';
+
 class Device {
   final String id;
   final String name;
@@ -18,10 +20,22 @@ class Device {
   });
 
   factory Device.fromJson(Map<String, dynamic> json) {
+    // Format the time from API response
+    String formattedTime = '';
+    try {
+      final lastActiveAt = json['lastActiveAt']?.toString() ?? '';
+      if (lastActiveAt.isNotEmpty) {
+        final dateTime = DateTime.parse(lastActiveAt);
+        formattedTime = DateFormat('yyyy-MM-dd HH:mm:ss').format(dateTime);
+      }
+    } catch (e) {
+      formattedTime = json['lastActiveAt']?.toString() ?? '';
+    }
+
     return Device(
-      id: json['id']?.toString() ?? '',
-      name: json['name']?.toString() ?? '',
-      time: json['time']?.toString() ?? '',
+      id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+      name: json['deviceName']?.toString() ?? json['name']?.toString() ?? 'Unknown Device',
+      time: formattedTime,
       location: json['location']?.toString() ?? '',
       ipAddress: json['ipAddress']?.toString() ?? '',
       isCurrent: json['isCurrent'] ?? false,
@@ -62,18 +76,26 @@ class DeviceState {
   final List<Device> devices;
   final bool isLoading;
   final String? error;
+  final String? successMessage;
 
-  DeviceState({required this.devices, this.isLoading = false, this.error});
+  DeviceState({
+    required this.devices,
+    this.isLoading = false,
+    this.error,
+    this.successMessage,
+  });
 
   DeviceState copyWith({
     List<Device>? devices,
     bool? isLoading,
     String? error,
+    String? successMessage,
   }) {
     return DeviceState(
       devices: devices ?? this.devices,
       isLoading: isLoading ?? this.isLoading,
       error: error,
+      successMessage: successMessage,
     );
   }
 }

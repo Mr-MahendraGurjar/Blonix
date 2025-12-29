@@ -18,6 +18,7 @@ class DeviceCardWidget extends ConsumerStatefulWidget {
 
 class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
   final bool _showRemoveButton = false;
+  bool _isRemoving = false;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: kAppTextColor,
+        color: kLightBlockColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -85,11 +86,11 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
                 SizedBox(
                   height: 30,
                   child: ElevatedButton(
-                    onPressed: () {
+                    onPressed: _isRemoving ? null : () {
                       _showRemoveDialog(context);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
+                      backgroundColor: _isRemoving ? Colors.red.withOpacity(0.6) : Colors.red,
                       padding: const EdgeInsets.symmetric(
                         vertical: 5,
                         horizontal: 10,
@@ -101,21 +102,27 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
-                          Icons.delete_outline,
-                          size: 15,
-                          color: Colors.white,
-                        ),
-                        const SizedBox(width: 8),
-                        Row(
-                          children: [
-                            MyText(
-                              text: 'Remove Device',
-                              size: 14,
-                              weight: FontWeight.w600,
-                              color: Colors.white,
+                        if (_isRemoving)
+                          const SizedBox(
+                            width: 15,
+                            height: 15,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                             ),
-                          ],
+                          )
+                        else
+                          const Icon(
+                            Icons.delete_outline,
+                            size: 15,
+                            color: Colors.white,
+                          ),
+                        const SizedBox(width: 8),
+                        MyText(
+                          text: _isRemoving ? 'Removing...' : 'Remove Device',
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ],
                     ),
@@ -131,14 +138,11 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
 
   Widget _buildDetailRow(String label, String value) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+
       children: [
-        SizedBox(
-          width: 90,
-          child: MyText(text: label, size: 14, color: kAppTextColor),
-        ),
+        MyText(text: label, size: 14, color: kAppGreyColor),
         Expanded(
-          child: MyText(text: value, size: 14, color: Colors.white),
+          child: MyText(text: value, textAlign: TextAlign.end,size: 14, color: Colors.white),
         ),
       ],
     );
@@ -168,9 +172,25 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
             child: MyText(text: 'Cancel', size: 14, color: kAppTextColor),
           ),
           TextButton(
-            onPressed: () {
-              ref.read(deviceProvider.notifier).removeDevice(widget.device.id);
+            onPressed: () async {
               Navigator.pop(context);
+              
+              // Set loading state
+              if (mounted) {
+                setState(() {
+                  _isRemoving = true;
+                });
+              }
+              
+              // Call remove device - success/error will be shown at screen level
+              await ref.read(deviceProvider.notifier).removeDevice(widget.device.id);
+              
+              // Reset loading state only if widget is still mounted
+              if (mounted) {
+                setState(() {
+                  _isRemoving = false;
+                });
+              }
             },
             child: MyText(
               text: 'Remove',

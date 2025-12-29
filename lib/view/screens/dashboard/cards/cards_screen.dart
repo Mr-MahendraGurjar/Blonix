@@ -422,7 +422,20 @@ class _CardsScreenState extends State<CardsScreen> {
 
   bool _isBalanceVisible = true;
 
+  String _formatBalance(dynamic balance) {
+    if (balance == null) return "0.00";
+    final numBalance = balance is num ? balance : double.tryParse(balance.toString()) ?? 0;
+    return numBalance.toStringAsFixed(2).replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (Match m) => '${m[1]},',
+    );
+  }
+
   Widget _buildVirtualBalance() {
+    final currentCard = widget.cardList[_currentIndex];
+    final cardBalance = currentCard['cardBalance'] ?? 0;
+    final cardCurrency = currentCard['cardCurrency'] ?? 'USD';
+    
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -446,7 +459,7 @@ class _CardsScreenState extends State<CardsScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               MyText(
-                text: _isBalanceVisible ? "44,346.95" : "••••••••",
+                text: _isBalanceVisible ? _formatBalance(cardBalance) : "••••••••",
                 size: 32,
                 weight: FontWeight.w600,
                 color: Colors.white,
@@ -457,7 +470,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0),
                   child: MyText(
-                    text: "USD",
+                    text: cardCurrency,
                     size: 14,
                     color: Colors.grey,
                     weight: FontWeight.w600,

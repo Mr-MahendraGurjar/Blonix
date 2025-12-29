@@ -54,11 +54,6 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
       vsync: this,
       initialIndex: widget.initialIndex,
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref
-          .read(verificationProvider.notifier)
-          .fetchVerificationStatusForProfile();
-    });
   }
 
   @override

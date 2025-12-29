@@ -1,40 +1,17 @@
 // lib/providers/device_provider.dart
 
+import 'package:blonix/data/repository/device_repository.dart';
 import 'package:blonix/models/device_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class DeviceNotifier extends Notifier<DeviceState> {
+  final DeviceRepository _deviceRepository = DeviceRepository();
+
   @override
   DeviceState build() {
-    // Initialize with static data
-    return DeviceState(
-      devices: [
-        Device(
-          id: '1',
-          name: 'iPhone 15',
-          time: '2025-11-08 22:44:55',
-          location: 'India, Uttarakhand',
-          ipAddress: '23.23.342.43',
-          isCurrent: true,
-        ),
-        Device(
-          id: '2',
-          name: 'iPhone 15',
-          time: '2025-11-08 22:44:55',
-          location: 'India, Uttarakhand',
-          ipAddress: '23.23.342.43',
-          isCurrent: false,
-        ),
-        Device(
-          id: '3',
-          name: 'Samsung Galaxy S24',
-          time: '2025-11-05 15:30:22',
-          location: 'India, Delhi',
-          ipAddress: '192.168.1.100',
-          isCurrent: false,
-        ),
-      ],
-    );
+    // Initialize with empty state
+    return DeviceState(devices: []);
   }
 
   /// Removes a device from the list
@@ -42,10 +19,16 @@ class DeviceNotifier extends Notifier<DeviceState> {
     // Don't allow removing if already loading
     if (state.isLoading) return;
 
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true, error: null, successMessage: null);
 
     try {
-      // await yourApiService.removeDevice(deviceId);
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null) {
+        throw Exception('User not authenticated');
+      }
+
+      await _deviceRepository.removeDevice(token, deviceId);
 
       // Remove device from list
       final updatedDevices = state.devices
@@ -56,11 +39,13 @@ class DeviceNotifier extends Notifier<DeviceState> {
         devices: updatedDevices,
         isLoading: false,
         error: null,
+        successMessage: 'Device removed successfully',
       );
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
         error: 'Failed to remove device: ${e.toString()}',
+        successMessage: null,
       );
     }
   }
@@ -70,38 +55,19 @@ class DeviceNotifier extends Notifier<DeviceState> {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      // final response = await yourApiService.getDevices();
-      // final devices = (response.data as List)
-      //     .map((json) => Device.fromJson(json))
-      //     .toList();
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null) {
+        throw Exception('User not authenticated');
+      }
 
-      // Mock data for testing - Replace with actual API response
-      final devices = [
-        Device(
-          id: '1',
-          name: 'iPhone 15',
-          time: '2025-11-08 22:44:55',
-          location: 'India, Uttarakhand',
-          ipAddress: '23.23.342.43',
-          isCurrent: true,
-        ),
-        Device(
-          id: '2',
-          name: 'iPhone 15',
-          time: '2025-11-08 22:44:55',
-          location: 'India, Uttarakhand',
-          ipAddress: '23.23.342.43',
-          isCurrent: false,
-        ),
-        Device(
-          id: '3',
-          name: 'Samsung Galaxy S24',
-          time: '2025-11-05 15:30:22',
-          location: 'India, Delhi',
-          ipAddress: '192.168.1.100',
-          isCurrent: false,
-        ),
-      ];
+      final response = await _deviceRepository.getDevices(token);
+      
+      // Parse the response
+      final devicesData = response['data']['devices'] as List;
+      final devices = devicesData
+          .map((json) => Device.fromJson(json as Map<String, dynamic>))
+          .toList();
 
       state = state.copyWith(devices: devices, isLoading: false, error: null);
     } catch (e) {
@@ -117,29 +83,38 @@ class DeviceNotifier extends Notifier<DeviceState> {
     state = state.copyWith(error: null);
   }
 
+  /// Clears any success messages
+  void clearSuccess() {
+    state = state.copyWith(successMessage: null);
+  }
+
   /// Logs out from all devices except current
   Future<void> logoutAllDevices() async {
     if (state.isLoading) return;
 
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true, error: null, successMessage: null);
 
     try {
-      // await yourApiService.logoutAllDevices();
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null) {
+        throw Exception('User not authenticated');
+      }
 
-      // Keep only the current device
-      final currentDevice = state.devices
-          .where((device) => device.isCurrent)
-          .toList();
+      await _deviceRepository.logoutAllDevices(token);
 
+      // Refresh the device list
+      await fetchDevices();
+      
+      // Set success message
       state = state.copyWith(
-        devices: currentDevice,
-        isLoading: false,
-        error: null,
+        successMessage: 'Successfully logged out from all devices',
       );
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
         error: 'Failed to logout from all devices: ${e.toString()}',
+        successMessage: null,
       );
     }
   }
