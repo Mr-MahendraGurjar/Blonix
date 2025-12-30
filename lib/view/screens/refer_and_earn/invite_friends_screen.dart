@@ -12,7 +12,9 @@ import 'ready_to_cliam_widget.dart';
 import 'refer_steps_componet_widget.dart';
 
 class InviteFriendsScreen extends StatefulWidget {
-  const InviteFriendsScreen({super.key});
+  const InviteFriendsScreen({super.key, this.controller, this.onTabChange});
+  final ScrollController? controller;
+  final Function(int)? onTabChange;
 
   @override
   State<InviteFriendsScreen> createState() => _InviteFriendsScreenState();
@@ -47,9 +49,9 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                       const SizedBox(height: 20),
                       _topSecton(),
 
-                      SizedBox(height: 330, child: LevelRewardsListView()),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 260, child: LevelRewardsListView()),
 
+                      // const SizedBox(height: 10),
                       ReadyToCliamWidget(),
                       Container(
                         decoration: BoxDecoration(
