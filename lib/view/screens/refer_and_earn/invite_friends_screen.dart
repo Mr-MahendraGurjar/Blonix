@@ -88,7 +88,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                         },
                       ),
                       // Invite Button
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 75),
                     ],
                   ),
                 ),

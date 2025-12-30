@@ -1,7 +1,10 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
+
+import '../../widgets/common_image.dart';
 
 class ReadyToCliamWidget extends StatelessWidget {
   const ReadyToCliamWidget({super.key});
@@ -49,7 +52,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                         children: [
                           MyText(
                             text: '0.00',
-                            size: 36,
+                            size: 24,
                             weight: FontWeight.bold,
                             color: Colors.white,
                             fontFamily: "SFPRODISPLAY",
@@ -59,7 +62,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                             padding: const EdgeInsets.only(bottom: 12),
                             child: MyText(
                               text: 'USDT',
-                              size: 20,
+                              size: 16,
                               weight: FontWeight.w500,
                               color: kAppGreyColor,
                               fontFamily: "SFPRODISPLAY",
@@ -130,7 +133,7 @@ class ReadyToCliamWidget extends StatelessWidget {
           child: LiquidGlass(
             shape: LiquidRoundedSuperellipse(borderRadius: 25),
             child: Container(
-              // height: 50,
+              height: 25,
               decoration: BoxDecoration(
                 color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(25),
@@ -146,12 +149,23 @@ class ReadyToCliamWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(25),
                   ),
                 ),
-                child: MyText(
-                  text: "Claim",
-                  size: 16,
-                  weight: FontWeight.w600,
-                  color: Colors.white,
-                  fontFamily: "SFPRODISPLAY",
+                child: Row(
+                  children: [
+                    CommonImageView(
+                      svgPath: Assets.claimIcon,
+                      svgColor: kWhiteColor,
+                      height: 12,
+                      width: 15,
+                    ),
+                    SizedBox(width: 5),
+                    MyText(
+                      text: "Claim",
+                      size: 10,
+                      weight: FontWeight.w500,
+                      color: Colors.white,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -186,8 +200,8 @@ class ReadyToCliamWidget extends StatelessWidget {
           child: LiquidGlass(
             shape: LiquidRoundedSuperellipse(borderRadius: 10),
             child: Container(
-              height: 100,
-              width: 120,
+              height: 85,
+              width: 100,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: const Color(0xff2C2C2E).withValues(alpha: 0.4),

@@ -1,6 +1,9 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:flutter/material.dart';
 
+import '../../../generated/assets.dart';
+import '../../widgets/common_image.dart';
+
 class LevelData {
   final int level;
   final int currentProgress;
@@ -174,21 +177,15 @@ class LevelRewardCard extends StatelessWidget {
 
           // Level and Progress Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Row(
               children: [
                 // Level Icon and Text
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: kWhiteColor.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    color: kWhiteColor,
-                    size: 18,
-                  ),
+                CommonImageView(
+                  svgPath: Assets.blonixWhiteIcon,
+                  svgColor: kWhiteColor,
+                  height: 15,
+                  width: 15,
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -232,11 +229,11 @@ class LevelRewardCard extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 12),
+          // const SizedBox(height: 12),
 
           // Rewards Section
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
