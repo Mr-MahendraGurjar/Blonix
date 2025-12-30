@@ -130,7 +130,7 @@ class _LevelRewardsListViewState extends State<LevelRewardsListView> {
 class LevelRewardCard extends StatelessWidget {
   final LevelData data;
 
-  const LevelRewardCard({Key? key, required this.data}) : super(key: key);
+  const LevelRewardCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {

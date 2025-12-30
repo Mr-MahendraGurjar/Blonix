@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/screens/dashboard/send/transfer_amount_screen.dart';
 
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
@@ -11,7 +12,6 @@ import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'recieve_payment.dart';
 import 'qr_scanner_screen.dart';
-import 'set_amount_screen.dart';
 
 class SentToBlonixUser extends StatefulWidget {
   const SentToBlonixUser({super.key});
@@ -132,13 +132,13 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const SetAmountScreen(),
+                        builder: (context) => const TransferAmountScreen(),
                       ),
                     );
                   }
                 },
-                backgroundColor: _isInputValid() ? null : kAppGreyColor,
-                textColor: _isInputValid() ? null : kWhiteColor,
+                backgroundColor: _isInputValid() ? kWhiteColor : kAppGreyColor,
+                textColor: _isInputValid() ? kAppGreyColor : kWhiteColor,
               ),
               SizedBox(height: 40),
 

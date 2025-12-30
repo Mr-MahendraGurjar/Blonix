@@ -127,28 +127,45 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                 color: Colors.white,
               ),
               SizedBox(height: 20),
-              TextField(
-                controller: amountController,
-                keyboardType: TextInputType.numberWithOptions(decimal: true),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-                decoration: InputDecoration(
-                  prefixText: '\$',
-                  prefixStyle: TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  MyText(
+                    text: "\$ ",
+                    size: 48,
+                    weight: FontWeight.bold,
+                    color: kAppTextColor,
                     fontFamily: "SFPRODISPLAY",
                   ),
-                  border: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                ),
+                  Flexible(
+                    child: IntrinsicWidth(
+                      child: TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.bold,
+                          color: kAppTextColor,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                          isDense: true,
+                        ),
+                        onChanged: (value) {
+                          setState(() {});
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               SizedBox(height: 40),

@@ -5,6 +5,8 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import 'recieve_payment.dart';
+
 class QRScannerScreen extends StatefulWidget {
   const QRScannerScreen({super.key});
 
@@ -117,7 +119,12 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     isDark: true,
                     icon: Assets.qrCodeIcon,
                     onTap: () {
-                      // Navigate to send screen
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ReceiveScreen(),
+                        ),
+                      );
                     },
                   ),
                 ),

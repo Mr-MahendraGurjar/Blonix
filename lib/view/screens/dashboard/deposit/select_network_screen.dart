@@ -4,7 +4,8 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 
 class SelectNetworkScreen extends StatefulWidget {
-  const SelectNetworkScreen({super.key});
+  final bool isDepositSelected;
+  const SelectNetworkScreen({super.key, required this.isDepositSelected});
 
   @override
   State<SelectNetworkScreen> createState() => _SelectNetworkScreenState();
@@ -57,6 +58,7 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
                         selectedIndex = index;
                       });
                     },
+                    isDepositSelected: widget.isDepositSelected,
                   );
                 },
               ),
