@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit_details_screen.dart';
 import 'package:blonix/view/screens/dashboard/earn/withdraw_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ class SelectNetworkWidget extends StatelessWidget {
   final String arrival;
   final bool isSelected;
   final VoidCallback onTap;
+  final bool isDepositSelected;
 
   const SelectNetworkWidget({
     super.key,
@@ -17,6 +19,7 @@ class SelectNetworkWidget extends StatelessWidget {
     required this.arrival,
     required this.isSelected,
     required this.onTap,
+    required this.isDepositSelected,
   });
 
   @override
@@ -24,20 +27,19 @@ class SelectNetworkWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         onTap(); // Update selection state
-
-        // Navigate to details screen
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (context) => DepositDetailsScreen(network: name),
-        //   ),
-        // );
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => WithdrawScreen(network: name),
-          ),
-        );
+        isDepositSelected
+            ? Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DepositDetailsScreen(network: name),
+                ),
+              )
+            : Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => WithdrawScreen(network: name),
+                ),
+              );
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),

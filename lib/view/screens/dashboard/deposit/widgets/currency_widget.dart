@@ -79,7 +79,8 @@ class CurrencyGlassCard extends StatelessWidget {
                       : Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => SelectNetworkScreen(),
+                            builder: (context) =>
+                                SelectNetworkScreen(isDepositSelected: false),
                           ),
                         );
                 },

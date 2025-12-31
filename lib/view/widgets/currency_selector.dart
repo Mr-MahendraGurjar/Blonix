@@ -170,6 +170,8 @@ class _CurrencySelectorState extends State<CurrencySelector> {
               ),
               child: Row(
                 children: [
+                  CommonImageView(imagePath: Assets.imagesTesla, height: 20),
+                  SizedBox(width: 10),
                   MyText(
                     text: selectedCurrency,
                     size: 16,

@@ -152,4 +152,6 @@ class Assets {
   static const String blonixLogoReferImage =
       'assets/icons/blonix_logo_refer_image.svg';
   static const String blonixLogoPng = 'assets/images/blonix_logo_refer_png.png';
+  static const String blonixWhiteIcon = 'assets/icons/blonix_white_icons.svg';
+  static const String claimIcon = 'assets/icons/claim_icon.svg';
 }

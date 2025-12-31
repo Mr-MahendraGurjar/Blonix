@@ -7,20 +7,24 @@ import '../../../widgets/my_button.dart';
 import 'success_screen.dart';
 
 class TransferAmountScreen extends StatefulWidget {
-  final String amount;
-  final String currency;
-
-  const TransferAmountScreen({
-    super.key,
-    required this.amount,
-    required this.currency,
-  });
+  const TransferAmountScreen({super.key});
 
   @override
   State<TransferAmountScreen> createState() => _TransferAmountScreenState();
 }
 
 class _TransferAmountScreenState extends State<TransferAmountScreen> {
+  String selectedCurrency = 'USDT';
+  final TextEditingController amountController = TextEditingController(
+    text: '0',
+  );
+
+  @override
+  void dispose() {
+    amountController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,20 +49,59 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const SizedBox(height: 100),
               // Currency Selector
-              CurrencySelector(currency: widget.currency),
+              CurrencySelector(
+                currency: selectedCurrency,
+                isSelectable: true,
+                onCurrencyChanged: (newCurrency) {
+                  setState(() => selectedCurrency = newCurrency);
+                },
+              ),
 
               const SizedBox(height: 40),
 
               // Amount Display
-              MyText(
-                text: "\$${widget.amount}",
-                size: 48,
-                weight: FontWeight.bold,
-                color: Colors.white,
-                fontFamily: "SFPRODISPLAY",
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  MyText(
+                    text: "\$ ",
+                    size: 48,
+                    weight: FontWeight.bold,
+                    color: kAppTextColor,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                  Flexible(
+                    child: IntrinsicWidth(
+                      child: TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.bold,
+                          color: kAppTextColor,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                          isDense: true,
+                        ),
+                        onChanged: (value) {
+                          setState(() {});
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
-
               const SizedBox(height: 8),
 
               MyText(
@@ -111,8 +154,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                 ),
               ),
 
-              const SizedBox(height: 40),
-
+              Spacer(),
               // Send Money Button
               MyButton.icon(
                 buttonText: "Send Money",

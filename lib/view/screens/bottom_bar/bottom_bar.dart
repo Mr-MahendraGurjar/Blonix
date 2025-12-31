@@ -5,11 +5,11 @@ import 'package:flutter_floating_bottom_bar/flutter_floating_bottom_bar.dart';
 
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
-import 'package:blonix/view/screens/benefits/benefits.dart';
 import 'package:blonix/view/screens/dashboard/dashboard.dart';
 
 import 'package:blonix/view/screens/dashboard/cards/card_root.dart';
 import 'package:blonix/view/widgets/common_image.dart';
+import '../refer_and_earn/invite_friends_screen.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({super.key, this.currentIndex = 0});
@@ -32,8 +32,13 @@ class _BottomNavBarState extends State<BottomNavBar>
         return Dashboard(controller: controller, onTabChange: _onTabSelected);
       case 1:
         return CardRoot(controller: controller, onTabChange: _onTabSelected);
+      // case 2:
+      //   return Benefits(controller: controller);
       case 2:
-        return Benefits(controller: controller);
+        return InviteFriendsScreen(
+          controller: controller,
+          onTabChange: _onTabSelected,
+        );
       case 3:
         return Hub(controller: controller, onTabChange: _onTabSelected);
       default:

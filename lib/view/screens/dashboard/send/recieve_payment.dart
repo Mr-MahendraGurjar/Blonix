@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/view/screens/dashboard/send/set_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -7,11 +8,44 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 
-class ReceiveScreen extends StatelessWidget {
+class ReceiveScreen extends StatefulWidget {
   const ReceiveScreen({super.key});
 
   @override
+  State<ReceiveScreen> createState() => _ReceiveScreenState();
+}
+
+class _ReceiveScreenState extends State<ReceiveScreen> {
+  String? amountValue; // null means no amount set
+  String selectedCurrency = 'USDT';
+
+  // Navigate to Set Amount Screen and get the result
+  Future<void> _navigateToSetAmount() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SetAmountScreen(
+          initialAmount: amountValue,
+          initialCurrency: selectedCurrency,
+        ),
+      ),
+    );
+
+    // If result is returned, update the amount
+    if (result != null && result is Map<String, dynamic>) {
+      setState(() {
+        amountValue = result['amount'];
+        selectedCurrency = result['currency'];
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // Check if amount is set
+    bool hasAmount =
+        amountValue != null && amountValue!.isNotEmpty && amountValue != '0';
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kAppBGColor,
@@ -22,7 +56,6 @@ class ReceiveScreen extends StatelessWidget {
           },
         ),
         centerTitle: true,
-
         actions: [
           IconButton(
             onPressed: () {},
@@ -43,7 +76,9 @@ class ReceiveScreen extends StatelessWidget {
                 fontFamily: "SFPRODISPLAY",
               ),
               MyText(
-                text: "Receive crypto from Blonix app to pay",
+                text: hasAmount
+                    ? "Receive crypto from Blonix users in your wallet"
+                    : "Receive crypto from Blonix app to pay",
                 size: 10,
                 weight: FontWeight.w400,
                 color: kAppGreyColor,
@@ -72,33 +107,107 @@ class ReceiveScreen extends StatelessWidget {
 
                       SizedBox(height: 24),
 
-                      // QR Code
-                      Container(
-                        padding: EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: QrImageView(
-                          data: 'https://blonix.app/receive/user123456',
-                          version: QrVersions.auto,
-                          size: 250.0,
-                          backgroundColor: Colors.white,
-                          eyeStyle: const QrEyeStyle(
-                            eyeShape: QrEyeShape.square,
-                            color: Colors.black,
+                      // QR Code with Center Icon
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: QrImageView(
+                              data: hasAmount
+                                  ? 'https://blonix.app/receive/user123456?amount=$amountValue&currency=$selectedCurrency'
+                                  : 'https://blonix.app/receive/user123456',
+                              version: QrVersions.auto,
+                              size: 250.0,
+                              backgroundColor: Colors.white,
+                              eyeStyle: const QrEyeStyle(
+                                eyeShape: QrEyeShape.square,
+                                color: Colors.black,
+                              ),
+                              dataModuleStyle: const QrDataModuleStyle(
+                                dataModuleShape: QrDataModuleShape.square,
+                                color: Colors.black,
+                              ),
+                            ),
                           ),
-                          dataModuleStyle: const QrDataModuleStyle(
-                            dataModuleShape: QrDataModuleShape.square,
-                            color: Colors.black,
+                          // Center Icon Overlay
+                          Container(
+                            width: 60,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF00D9C8), // Turquoise color
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: MyText(
+                                text: "T",
+                                size: 24,
+                                weight: FontWeight.bold,
+                                color: Colors.white,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
+
+                      // Show Amount and Currency if set
+                      if (hasAmount) ...[
+                        SizedBox(height: 20),
+                        // Currency Badge
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: kAppTextColor.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 16,
+                                height: 16,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF00D9C8),
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              SizedBox(width: 6),
+                              MyText(
+                                text: selectedCurrency,
+                                size: 12,
+                                weight: FontWeight.w500,
+                                color: kAppTextColor,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 12),
+                        // Amount Display
+                        MyText(
+                          text: "\$ ${_formatAmount(amountValue!)}",
+                          size: 36,
+                          weight: FontWeight.w600,
+                          color: kAppTextColor,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                      ],
                     ],
                   ),
                 ),
               ),
+
               SizedBox(height: 18),
+
+              // Buttons Container
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(35),
@@ -108,27 +217,26 @@ class ReceiveScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(8.0),
                   child: Row(
                     children: [
-                      // Send Amount Button with Glass Effect
+                      // Set Amount / Edit Amount Button
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: "Send Amount",
+                          text: hasAmount ? "Edit Amount" : "Set Amount",
                           isDark: true,
-                          onTap: () {
-                            // Navigate to send screen
-                          },
+                          icon: hasAmount ? Assets.qrCodeIcon : null,
+                          onTap: _navigateToSetAmount,
                         ),
                       ),
 
                       SizedBox(width: 16),
 
-                      // Share QR Code Button with Glass Effect
+                      // Share QR Code Button
                       Expanded(
                         child: CustomGlassButtonWidget(
                           text: "Share QR Code",
                           isDark: false,
                           icon: Assets.qrCodeIcon,
                           onTap: () {
-                            // Share QR code
+                            // Share QR code functionality
                           },
                         ),
                       ),
@@ -143,5 +251,26 @@ class ReceiveScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // Format amount with commas
+  String _formatAmount(String amount) {
+    try {
+      final value = double.parse(amount);
+      if (value == value.toInt()) {
+        return value.toInt().toString().replaceAllMapped(
+          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+          (Match m) => '${m[1]},',
+        );
+      }
+      return value
+          .toStringAsFixed(2)
+          .replaceAllMapped(
+            RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+            (Match m) => '${m[1]},',
+          );
+    } catch (e) {
+      return amount;
+    }
   }
 }

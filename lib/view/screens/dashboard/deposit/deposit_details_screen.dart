@@ -182,7 +182,7 @@ class DepositDetailsScreen extends StatelessWidget {
               backgroundColor: kWhiteColor,
               buttonText: "Share",
               onTap: () {
-                Navigator.pop(context);
+                // Navigator.pop(context);
               },
             ),
             const SizedBox(height: 20),

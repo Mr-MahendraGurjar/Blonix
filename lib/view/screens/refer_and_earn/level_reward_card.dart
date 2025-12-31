@@ -1,4 +1,8 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:flutter/material.dart';
+
+import '../../../generated/assets.dart';
+import '../../widgets/common_image.dart';
 
 class LevelData {
   final int level;
@@ -7,6 +11,7 @@ class LevelData {
   final String cardActivation;
   final String transactions;
   final String tier2;
+  final Color bgColor;
 
   LevelData({
     required this.level,
@@ -15,11 +20,12 @@ class LevelData {
     required this.cardActivation,
     required this.transactions,
     required this.tier2,
+    required this.bgColor,
   });
 }
 
 class LevelRewardsListView extends StatefulWidget {
-  LevelRewardsListView({Key? key}) : super(key: key);
+  LevelRewardsListView({super.key});
 
   final List<LevelData> levels = [
     LevelData(
@@ -29,6 +35,7 @@ class LevelRewardsListView extends StatefulWidget {
       cardActivation: '20%',
       transactions: '0.05%',
       tier2: '10%',
+      bgColor: const Color(0xFFFF6BCB),
     ),
     LevelData(
       level: 2,
@@ -37,6 +44,7 @@ class LevelRewardsListView extends StatefulWidget {
       cardActivation: '25%',
       transactions: '0.08%',
       tier2: '15%',
+      bgColor: const Color.fromARGB(255, 131, 137, 252),
     ),
     LevelData(
       level: 3,
@@ -45,6 +53,7 @@ class LevelRewardsListView extends StatefulWidget {
       cardActivation: '30%',
       transactions: '0.10%',
       tier2: '20%',
+      bgColor: const Color.fromARGB(255, 250, 204, 88),
     ),
   ];
 
@@ -121,14 +130,14 @@ class _LevelRewardsListViewState extends State<LevelRewardsListView> {
 class LevelRewardCard extends StatelessWidget {
   final LevelData data;
 
-  const LevelRewardCard({Key? key, required this.data}) : super(key: key);
+  const LevelRewardCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFF6BCB), Color(0xFFFF8FDB)],
+        gradient: LinearGradient(
+          colors: [Color(0xFFFF6BCB), data.bgColor],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -147,18 +156,20 @@ class LevelRewardCard extends StatelessWidget {
           Align(
             alignment: Alignment.topRight,
             child: Container(
-              margin: const EdgeInsets.all(16),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(20),
+                color: kWhiteColor,
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(16.0),
+                  bottomLeft: Radius.circular(16.0),
+                ),
               ),
               child: const Text(
                 'Current Level',
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+                  color: kAppSecondaryColor,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -166,29 +177,23 @@ class LevelRewardCard extends StatelessWidget {
 
           // Level and Progress Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Row(
               children: [
                 // Level Icon and Text
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    color: Colors.white,
-                    size: 24,
-                  ),
+                CommonImageView(
+                  svgPath: Assets.blonixWhiteIcon,
+                  svgColor: kWhiteColor,
+                  height: 15,
+                  width: 15,
                 ),
                 const SizedBox(width: 12),
                 Text(
                   'LV${data.level}',
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+                    color: kWhiteColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -200,10 +205,10 @@ class LevelRewardCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                         child: LinearProgressIndicator(
                           value: data.currentProgress / data.totalProgress,
-                          minHeight: 12,
-                          backgroundColor: Colors.white.withOpacity(0.3),
+                          minHeight: 8,
+                          backgroundColor: kWhiteColor.withOpacity(0.3),
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                            Colors.white,
+                            kWhiteColor,
                           ),
                         ),
                       ),
@@ -215,20 +220,20 @@ class LevelRewardCard extends StatelessWidget {
                 Text(
                   '${data.currentProgress} / ${data.totalProgress}',
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                    color: kWhiteColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
 
-          const SizedBox(height: 32),
+          // const SizedBox(height: 12),
 
           // Rewards Section
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,

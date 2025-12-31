@@ -4,25 +4,39 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/currency_selector.dart';
 import 'package:flutter/material.dart';
 
-import 'transfer_amount_screen.dart';
-
 class SetAmountScreen extends StatefulWidget {
-  const SetAmountScreen({super.key});
+  final String? initialAmount;
+  final String? initialCurrency;
+
+  const SetAmountScreen({super.key, this.initialAmount, this.initialCurrency});
 
   @override
   State<SetAmountScreen> createState() => _SetAmountScreenState();
 }
 
 class _SetAmountScreenState extends State<SetAmountScreen> {
-  String selectedCurrency = 'USDT';
-  final TextEditingController amountController = TextEditingController(
-    text: '0',
-  );
+  late String selectedCurrency;
+  late TextEditingController amountController;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedCurrency = widget.initialCurrency ?? 'USDT';
+    amountController = TextEditingController(text: widget.initialAmount ?? '0');
+  }
 
   @override
   void dispose() {
     amountController.dispose();
     super.dispose();
+  }
+
+  void _handleContinue() {
+    // Return the amount and currency to ReceiveScreen
+    Navigator.pop(context, {
+      'amount': amountController.text,
+      'currency': selectedCurrency,
+    });
   }
 
   @override
@@ -46,6 +60,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const SizedBox(height: 100),
+
               // Currency Selector
               CurrencySelector(
                 currency: selectedCurrency,
@@ -58,31 +73,45 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
               const SizedBox(height: 40),
 
               // Amount Display
-              TextField(
-                controller: amountController,
-                keyboardType: TextInputType.numberWithOptions(decimal: true),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-                decoration: InputDecoration(
-                  prefixText: '\$',
-                  prefixStyle: TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  MyText(
+                    text: "\$ ",
+                    size: 48,
+                    weight: FontWeight.bold,
+                    color: kAppTextColor,
                     fontFamily: "SFPRODISPLAY",
                   ),
-                  border: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                ),
-                onChanged: (value) {
-                  // Optional: handle changes if needed
-                },
+                  Flexible(
+                    child: IntrinsicWidth(
+                      child: TextField(
+                        controller: amountController,
+                        keyboardType: TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 48,
+                          fontWeight: FontWeight.bold,
+                          color: kAppTextColor,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                          isDense: true,
+                        ),
+                        onChanged: (value) {
+                          setState(() {});
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               const SizedBox(height: 8),
@@ -95,23 +124,15 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
               ),
 
               Spacer(),
+
               // Continue Button
               MyButton.filled(
                 buttonText: "Continue",
                 backgroundColor: kAppFilledColor,
-                onTap: () {
-                  // Navigate to TransferAmountScreen
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => TransferAmountScreen(
-                        amount: amountController.text,
-                        currency: selectedCurrency,
-                      ),
-                    ),
-                  );
-                },
+                onTap: _handleContinue,
               ),
+
+              SizedBox(height: 20),
             ],
           ),
         ),
