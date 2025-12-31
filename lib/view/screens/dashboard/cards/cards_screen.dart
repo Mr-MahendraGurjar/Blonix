@@ -29,11 +29,14 @@ class CardsScreen extends StatefulWidget {
 
 class _CardsScreenState extends State<CardsScreen> {
   final PageController _pageController = PageController();
+  final ScrollController _scrollController = ScrollController();
   int _currentIndex = 0;
 
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
+    
     if (widget.highlightCardId != null) {
       final index = widget.cardList.indexWhere(
         (card) => card['cardId'] == widget.highlightCardId,
@@ -50,9 +53,22 @@ class _CardsScreenState extends State<CardsScreen> {
     }
   }
 
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      // Load more when 200px from bottom
+      final currentCard = widget.cardList[_currentIndex];
+      final cardId = currentCard['cardId'];
+      if (cardId != null) {
+        // Will be called through Consumer
+      }
+    }
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -68,6 +84,7 @@ class _CardsScreenState extends State<CardsScreen> {
       backgroundColor: Colors.black,
       body: SafeArea(
         child: SingleChildScrollView(
+          controller: _scrollController,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Column(
@@ -125,45 +142,57 @@ class _CardsScreenState extends State<CardsScreen> {
                 const SizedBox(height: 20),
 
                 // Card Carousel
-                SizedBox(
-                  height: 220,
-                  width: double.infinity,
-                  child: PageView.builder(
-                    controller: _pageController,
-                    itemCount: widget.cardList.length,
-                    onPageChanged: (index) {
-                      setState(() {
-                        _currentIndex = index;
-                      });
-                    },
-                    itemBuilder: (context, index) {
-                      final card = widget.cardList[index];
-                      return Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(
-                              card['cardCode'] == "1100"
-                                  ? Assets.imagesVirtualHorizontalCard
-                                  : Assets.imagesCardTwo,
+                Consumer(
+                  builder: (context, ref, _) {
+                    return SizedBox(
+                      height: 220,
+                      width: double.infinity,
+                      child: PageView.builder(
+                        controller: _pageController,
+                        itemCount: widget.cardList.length,
+                        onPageChanged: (index) {
+                          setState(() {
+                            _currentIndex = index;
+                          });
+                          // Load transactions for the new card
+                          final newCard = widget.cardList[index];
+                          final cardId = newCard['cardId'];
+                          if (cardId != null) {
+                            ref
+                                .read(transactionHistoryProvider.notifier)
+                                .loadTransactions(cardId, refresh: true);
+                          }
+                        },
+                        itemBuilder: (context, index) {
+                          final card = widget.cardList[index];
+                          return Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage(
+                                  card['cardCode'] == "1100"
+                                      ? Assets.imagesVirtualHorizontalCard
+                                      : Assets.imagesCardTwo,
+                                ),
+                                fit: card['cardCode'] == "1100"
+                                    ? BoxFit.contain
+                                    : BoxFit.fill,
+                              ),
+                              borderRadius: BorderRadius.circular(16),
                             ),
-                            fit: card['cardCode'] == "1100"
-                                ? BoxFit.contain
-                                : BoxFit.fill,
-                          ),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            // You can add overlay content here if needed
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                            padding: const EdgeInsets.all(24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                // You can add overlay content here if needed
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
 
@@ -264,62 +293,118 @@ class _CardsScreenState extends State<CardsScreen> {
 
                 const SizedBox(height: 32),
 
-                // Transaction History Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    MyText(
-                      text: "Transaction History",
-                      size: 18,
-                      weight: FontWeight.w600,
-                      color: Colors.white,
-                      fontFamily: "SFPRODISPLAY",
-                    ),
-                    Row(
-                      children: [
-                        MyText(
-                          text: "Monthly",
-                          size: 14,
-                          color: Colors.grey,
-                          fontFamily: "SFPRODISPLAY",
-                        ),
-                        const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: Colors.grey,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
+                // Transaction History Section
+                Consumer(
+                  builder: (context, ref, _) {
+                    final cardId = currentCard['cardId'];
+                    final transactionState = ref.watch(transactionHistoryProvider);
 
-                // Transaction List (Mock Data matching image)
-                _buildTransactionItem(
-                  "Steven Ricardo",
-                  "Sunday, 12 Jan 22",
-                  "+ \$29,00",
-                  true,
+                    // Load transactions when card changes
+                    ref.listen(transactionHistoryProvider, (previous, next) {
+                      // Auto-load on mount or card change
+                    });
+
+                    // Initial load
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (cardId != null &&
+                          transactionState.transactions.isEmpty &&
+                          !transactionState.isLoading) {
+                        ref
+                            .read(transactionHistoryProvider.notifier)
+                            .loadTransactions(cardId);
+                      }
+                    });
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Transaction History Header
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            MyText(
+                              text: "Transaction History",
+                              size: 18,
+                              weight: FontWeight.w600,
+                              color: Colors.white,
+                              fontFamily: "SFPRODISPLAY",
+                            ),
+                            Row(
+                              children: [
+                                MyText(
+                                  text: "Yearly",
+                                  size: 14,
+                                  color: Colors.grey,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                                const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: Colors.grey,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Transaction List
+                        if (transactionState.transactions.isEmpty &&
+                            !transactionState.isLoading)
+                          Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(32.0),
+                              child: MyText(
+                                text: "No transactions yet",
+                                size: 14,
+                                color: Colors.grey,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ),
+                          )
+                        else
+                          ...transactionState.transactions.map((transaction) {
+                            return _buildTransactionItem(transaction);
+                          }).toList(),
+
+                        // Loading indicator
+                        if (transactionState.isLoading)
+                          const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+
+                        // Load more button
+                        if (transactionState.hasMore && !transactionState.isLoading)
+                          Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: TextButton(
+                                onPressed: () {
+                                  if (cardId != null) {
+                                    ref
+                                        .read(transactionHistoryProvider.notifier)
+                                        .loadTransactions(cardId);
+                                  }
+                                },
+                                child: MyText(
+                                  text: "Load More",
+                                  size: 14,
+                                  color: Colors.white,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                              ),
+                            ),
+                          ),
+
+                        const SizedBox(height: 80), // Bottom padding
+                      ],
+                    );
+                  },
                 ),
-                _buildTransactionItem(
-                  "Idlix",
-                  "Sunday, 8 Jan 22",
-                  "+ \$29,00",
-                  true,
-                  subtitle: "Subscribe",
-                ),
-                _buildTransactionItem(
-                  "Melia Purwanti",
-                  "Friday, 26 Dec 21",
-                  "- \$14,37",
-                  false,
-                ),
-                _buildTransactionItem(
-                  "Robin Swan",
-                  "Friday, 16 Dec 21",
-                  "- \$71,57",
-                  false,
-                ),
-                const SizedBox(height: 80), // Bottom padding
               ],
             ),
           ),
@@ -361,63 +446,148 @@ class _CardsScreenState extends State<CardsScreen> {
     );
   }
 
-  Widget _buildTransactionItem(
-    String name,
-    String date,
-    String amount,
-    bool isIncome, {
-    String? subtitle,
-  }) {
+  Widget _buildTransactionItem(Map<String, dynamic> transaction) {
+    final merchantName = transaction['merchantName'] ?? 'Unknown';
+    final merchantCity = transaction['merchantCity'] ?? '';
+    final eventType = transaction['eventType'] ?? '';
+    final status = transaction['status'] ?? 0;
+    final principalCurrency = transaction['principalCurrency'] ?? 'USD';
+    final customerPrincipal = transaction['customerPrincipal'] ?? 0;
+    final createTime = transaction['createTime'] ?? '';
+    final merchantCountry = transaction['merchantCountry'] ?? '';
+    final refund = transaction['refund'] ?? 0;
+
+    // Format date
+    String formattedDate = '';
+    if (createTime.isNotEmpty) {
+      try {
+        final date = DateTime.parse(createTime.replaceAll(' ', 'T'));
+        formattedDate =
+            "${_getDayOfWeek(date.weekday)}, ${date.day} ${_getMonth(date.month)} ${date.year.toString().substring(2)}";
+      } catch (e) {
+        formattedDate = createTime;
+      }
+    }
+
+    // Determine transaction type and status
+    // status: 1 = Authorization (pending), 2 = Completed (can be success or failed), 3+ = Failed
+    // If status is 2, check if there's a refund to determine if it failed
+    final isSuccess = status == 2 && (refund == null || refund == 0);
+    final isFailed = status >= 3 || (status == 2 && refund != null && refund > 0);
+    final statusText = _getStatusText(status, eventType, refund);
+
+    // Format amount - show negative for completed successful transactions
+    final amount = customerPrincipal.toStringAsFixed(2);
+    final formattedAmount = isSuccess ? "- $amount" : (isFailed ? "$amount" : "$amount");
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 24.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyText(
+                  text: merchantName,
+                  size: 16,
+                  weight: FontWeight.w500,
+                  color: Colors.white,
+                  fontFamily: "SFPRODISPLAY",
+                ),
+                const SizedBox(height: 4),
+                MyText(
+                  text: formattedDate,
+                  size: 12,
+                  color: Colors.grey,
+                  fontFamily: "SFPRODISPLAY",
+                ),
+                if (merchantCity.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  MyText(
+                    text: "$merchantCity, $merchantCountry",
+                    size: 10,
+                    color: Colors.grey,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               MyText(
-                text: name,
+                text: "$formattedAmount $principalCurrency",
                 size: 16,
-                weight: FontWeight.w500,
-                color: Colors.white,
+                weight: FontWeight.w600,
+                color: isSuccess
+                    ? const Color(0xFFE74C3C) // Red for successful charge
+                    : isFailed
+                        ? const Color(0xFF888888) // Gray for failed
+                        : const Color(0xFFFFA500), // Orange for pending
                 fontFamily: "SFPRODISPLAY",
               ),
               const SizedBox(height: 4),
               MyText(
-                text: date,
+                text: statusText,
                 size: 12,
                 color: Colors.grey,
                 fontFamily: "SFPRODISPLAY",
               ),
             ],
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              MyText(
-                text: amount,
-                size: 16,
-                weight: FontWeight.w600,
-                color: isIncome
-                    ? const Color(0xFF2ECC71)
-                    : const Color(0xFFE74C3C),
-                fontFamily: "SFPRODISPLAY",
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                MyText(
-                  text: subtitle,
-                  size: 12,
-                  color: Colors.grey,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-              ],
-            ],
-          ),
         ],
       ),
     );
+  }
+
+  String _getDayOfWeek(int day) {
+    const days = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
+    return days[day - 1];
+  }
+
+  String _getMonth(int month) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return months[month - 1];
+  }
+
+  String _getStatusText(int status, String eventType, dynamic refund) {
+    if (status == 1) {
+      return 'Authorization'; // Pending
+    } else if (status == 2) {
+      // Status 2 can be success or failed
+      if (refund != null && refund > 0) {
+        return 'Refunded';
+      }
+      return 'Completed'; // Success
+    } else if (status == 3) {
+      return 'Failed';
+    }
+    return eventType;
   }
 
   bool _isBalanceVisible = true;

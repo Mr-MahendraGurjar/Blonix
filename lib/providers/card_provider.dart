@@ -44,3 +44,120 @@ final cardIdToSelectProvider = NotifierProvider<CardSelectionNotifier, String?>(
     return CardSelectionNotifier();
   },
 );
+
+// Transaction History State
+class TransactionHistoryState {
+  final List<dynamic> transactions;
+  final bool isLoading;
+  final bool hasMore;
+  final int currentPage;
+  final int total;
+  final String? error;
+
+  TransactionHistoryState({
+    this.transactions = const [],
+    this.isLoading = false,
+    this.hasMore = true,
+    this.currentPage = 1,
+    this.total = 0,
+    this.error,
+  });
+
+  TransactionHistoryState copyWith({
+    List<dynamic>? transactions,
+    bool? isLoading,
+    bool? hasMore,
+    int? currentPage,
+    int? total,
+    String? error,
+  }) {
+    return TransactionHistoryState(
+      transactions: transactions ?? this.transactions,
+      isLoading: isLoading ?? this.isLoading,
+      hasMore: hasMore ?? this.hasMore,
+      currentPage: currentPage ?? this.currentPage,
+      total: total ?? this.total,
+      error: error,
+    );
+  }
+}
+
+// Transaction History Notifier
+class TransactionHistoryNotifier extends Notifier<TransactionHistoryState> {
+  final CardRepository _repository = CardRepository();
+  String? _currentCardId;
+  static const int _limit = 10;
+
+  @override
+  TransactionHistoryState build() {
+    return TransactionHistoryState();
+  }
+
+  Future<void> loadTransactions(String cardId, {bool refresh = false}) async {
+    if (_currentCardId != cardId) {
+      // Different card, reset everything
+      _currentCardId = cardId;
+      state = TransactionHistoryState();
+    }
+
+    if (refresh) {
+      state = TransactionHistoryState();
+    }
+
+    if (state.isLoading) return;
+    if (!refresh && !state.hasMore) return;
+
+    state = state.copyWith(isLoading: true, error: null);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null) {
+        state = state.copyWith(
+          isLoading: false,
+          error: 'Authentication token not found',
+        );
+        return;
+      }
+
+      final page = refresh ? 1 : state.currentPage;
+      final response = await _repository.getTransactionHistory(
+        token: token,
+        cardId: cardId,
+        page: page,
+        limit: _limit,
+      );
+
+      final data = response['data']['data'];
+      final List<dynamic> newTransactions = data['list'] ?? [];
+      final int total = data['total'] ?? 0;
+
+      final List<dynamic> updatedTransactions =
+          refresh ? newTransactions : [...state.transactions, ...newTransactions];
+
+      state = state.copyWith(
+        transactions: updatedTransactions,
+        isLoading: false,
+        hasMore: updatedTransactions.length < total,
+        currentPage: page + 1,
+        total: total,
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isLoading: false,
+        error: e.toString(),
+      );
+    }
+  }
+
+  void reset() {
+    _currentCardId = null;
+    state = TransactionHistoryState();
+  }
+}
+
+final transactionHistoryProvider =
+    NotifierProvider<TransactionHistoryNotifier, TransactionHistoryState>(
+  () => TransactionHistoryNotifier(),
+);

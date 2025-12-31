@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/screens/auth/biometric_auth_screen.dart';
 import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
@@ -158,7 +159,9 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                               Navigator.pushAndRemoveUntil(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const BottomNavBar(),
+                                  builder: (context) => const BiometricAuthScreen(
+                                    child: BottomNavBar(),
+                                  ),
                                 ),
                                 (route) => false,
                               );

@@ -91,4 +91,38 @@ class CardRepository {
   }) async {
     return await _apiService.getCardLimitList(token, cardId);
   }
+
+  Future<dynamic> getTransactionHistory({
+    required String token,
+    required String cardId,
+    required int page,
+    required int limit,
+    String? createTimeStart,
+    String? createTimeEnd,
+  }) async {
+    final now = DateTime.now();
+    final startOfYear = DateTime(now.year, 1, 1);
+    final endOfYear = DateTime(now.year, 12, 31, 23, 59, 59);
+
+    final data = {
+      "cardId": cardId,
+      "page": page,
+      "limit": limit,
+      "createTimeStart": createTimeStart ??
+          "${startOfYear.year}-${startOfYear.month.toString().padLeft(2, '0')}-${startOfYear.day.toString().padLeft(2, '0')} 00:00:00",
+      "createTimeEnd": createTimeEnd ??
+          "${endOfYear.year}-${endOfYear.month.toString().padLeft(2, '0')}-${endOfYear.day.toString().padLeft(2, '0')} 23:59:59",
+    };
+
+    return await _apiService.post(
+      '/card/bill-page',
+      data,
+      options: Options(
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
 }
