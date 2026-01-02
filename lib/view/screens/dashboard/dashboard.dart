@@ -28,6 +28,7 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   late PageController _pageController;
   int _currentPage = 0;
+  bool _isBalanceHidden = false;
 
   @override
   void initState() {
@@ -88,41 +89,71 @@ class _DashboardState extends State<Dashboard> {
                     letterSpacing: 1,
                   ),
                   SizedBox(width: 8),
-                  CommonImageView(svgPath: Assets.iconsHide),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _isBalanceHidden = !_isBalanceHidden;
+                      });
+                    },
+                    child: CommonImageView(svgPath: Assets.iconsHide),
+                  ),
                 ],
               ),
               SizedBox(height: 12),
-              Texts(
-                children: [
-                  TextSpan(
-                    text: "\$ ",
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
-                      color: kAppGreyColor,
-                      fontFamily: "Raleway",
+              _isBalanceHidden
+                  ? Texts(
+                      children: [
+                        TextSpan(
+                          text: "\$ ",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                            color: kAppGreyColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                        ),
+                        TextSpan(
+                          text: "••••••",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                            color: kAppTextColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                        ),
+                      ],
+                    )
+                  : Texts(
+                      children: [
+                        TextSpan(
+                          text: "\$ ",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                            color: kAppGreyColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                        ),
+                        TextSpan(
+                          text: "44,346.",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                            color: kAppTextColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                        ),
+                        TextSpan(
+                          text: "95",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w600,
+                            color: kAppGreyColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  TextSpan(
-                    text: "44,346.",
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
-                      color: kAppTextColor,
-                      fontFamily: "Raleway",
-                    ),
-                  ),
-                  TextSpan(
-                    text: "95",
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
-                      color: kAppGreyColor,
-                      fontFamily: "Raleway",
-                    ),
-                  ),
-                ],
-              ),
               SizedBox(height: 36),
 
               // Action Buttons Row
@@ -632,8 +663,9 @@ class _DashboardState extends State<Dashboard> {
       child: Column(
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 50,
+            height: 50,
+            padding: EdgeInsets.symmetric(vertical: 15, horizontal: 8),
             decoration: BoxDecoration(
               color: color ?? kAppGreyColor,
               borderRadius: BorderRadius.circular(8),

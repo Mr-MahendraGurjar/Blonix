@@ -87,38 +87,39 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        if (widget.onTabChange != null) {
-                          widget.onTabChange!(0);
-                        } else {
-                          Navigator.pop(context);
-                        }
-                      },
-                      child: Container(
-                        height: 40,
-                        width: 40,
-                        decoration: BoxDecoration(
-                          color: kWhiteColor.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.arrow_back,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                      ),
-                    ),
+                    // GestureDetector(
+                    //   onTap: () {
+                    //     if (widget.onTabChange != null) {
+                    //       widget.onTabChange!(0);
+                    //     } else {
+                    //       Navigator.pop(context);
+                    //     }
+                    //   },
+                    //   child: Container(
+                    //     height: 40,
+                    //     width: 40,
+                    //     decoration: BoxDecoration(
+                    //       color: kWhiteColor.withValues(alpha: 0.1),
+                    //       shape: BoxShape.circle,
+                    //     ),
+                    //     child: const Icon(
+                    //       Icons.arrow_back,
+                    //       color: Colors.white,
+                    //       size: 20,
+                    //     ),
+                    //   ),
+                    // ),
                     MyText(
                       text: "Choose Card",
-                      size: 18,
+                      size: 19,
                       weight: FontWeight.w700,
-                      color: Colors.white,
+                      color: kWhiteColor,
                       fontFamily: "SFPRODISPLAY",
                     ),
-                    const SizedBox(width: 40), // Balance the row
+                    // const SizedBox(width: 40), // Balance the row
                   ],
                 ),
               ),
@@ -249,8 +250,8 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               height: 38,
               decoration: BoxDecoration(
                 color: isVirtual
-                    ? Color(0x45858585)
-                    : Color(0xffF760D6).withValues(alpha: 0.2),
+                    ? kWhiteColor
+                    : Color(0xffF760D6).withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
                   color: kAppTextColor.withValues(alpha: 0.1),
@@ -313,7 +314,7 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                           text: "Apply Card •  ",
                           size: 10,
                           weight: FontWeight.w500,
-                          color: Colors.white,
+                          color: isVirtual ? kAppBGColor : kWhiteColor,
                           fontFamily: "SFPRODISPLAY",
                         ),
                         MyText(
