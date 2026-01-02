@@ -10,14 +10,18 @@ class CardRepository {
     required String dialCode,
     required String phoneNumber,
     required String email,
-    required Map<String, dynamic> billingAddress,
+    required Map<String, dynamic> address,
+    required bool isVirtual,
   }) async {
     final data = {
       "cardCode": cardCode,
       "dialCode": dialCode,
       "phoneNumber": phoneNumber,
       "email": email,
-      "billingAddress": billingAddress,
+      if (isVirtual)
+        "billingAddress": address
+      else
+        "postalAddress": address,
     };
 
     return await _apiService.post(
@@ -25,7 +29,7 @@ class CardRepository {
       data,
       options: Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Cookie': 'blonixcard-token=$token',
           'Content-Type': 'application/json',
         },
       ),
@@ -116,6 +120,42 @@ class CardRepository {
 
     return await _apiService.post(
       '/card/bill-page',
+      data,
+      options: Options(
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> bindCard({
+    required String token,
+    required String activeCode,
+    required String cardNumber,
+    required String address,
+    required String countryArea,
+    required String city,
+    required String postCode,
+    required String dialCode,
+    required String phoneNumber,
+    required String email,
+  }) async {
+    final data = {
+      "activeCode": activeCode,
+      "cardNumber": cardNumber,
+      "address": address,
+      "countryArea": countryArea,
+      "city": city,
+      "postCode": postCode,
+      "dialCode": int.tryParse(dialCode) ?? dialCode,
+      "phoneNumber": phoneNumber,
+      "email": email,
+    };
+
+    return await _apiService.post(
+      '/card/bind-card',
       data,
       options: Options(
         headers: {

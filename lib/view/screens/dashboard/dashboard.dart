@@ -145,7 +145,7 @@ class _DashboardState extends State<Dashboard> {
                       await showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: Colors.black,
                         useRootNavigator: true,
                         builder: (context) => SendBottomSheet(),
                       );
@@ -170,7 +170,7 @@ class _DashboardState extends State<Dashboard> {
                       await showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
+                        backgroundColor: Colors.black,
                         useRootNavigator: true,
                         builder: (context) => WithdrawBottomSheet(),
                       );

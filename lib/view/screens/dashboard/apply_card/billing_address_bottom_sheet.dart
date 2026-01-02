@@ -10,8 +10,13 @@ import 'package:flutter/material.dart';
 
 class BillingAddressBottomSheet extends StatefulWidget {
   final Map<String, dynamic>? initialData;
+  final bool isPhysicalCard;
 
-  const BillingAddressBottomSheet({super.key, this.initialData});
+  const BillingAddressBottomSheet({
+    super.key,
+    this.initialData,
+    this.isPhysicalCard = false,
+  });
 
   @override
   State<BillingAddressBottomSheet> createState() =>
@@ -26,30 +31,48 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
   late TextEditingController _postalCodeController;
   late TextEditingController _phoneController;
   late TextEditingController _emailController;
+  late TextEditingController _firstNameController;
+  late TextEditingController _lastNameController;
+  late TextEditingController _provinceController;
 
   Country _selectedCountry = Country.parse("IN");
   Country _selectedPhoneCountry = Country.parse("IN");
   int _phoneMaxLength = 10;
+  String _recipientTitle = "Mr";
 
   @override
   void initState() {
     super.initState();
     final data = widget.initialData;
+    final addressKey = widget.isPhysicalCard ? 'address' : 'billingAddress';
+    
     _cityController = TextEditingController(
-      text: data?['billingAddress']?['city'],
+      text: data?[addressKey]?['city'],
     );
     _addressController = TextEditingController(
-      text: data?['billingAddress']?['address'],
+      text: data?[addressKey]?['address'],
     );
     _postalCodeController = TextEditingController(
-      text: data?['billingAddress']?['postCode'],
+      text: data?[addressKey]?['postCode'],
     );
     _phoneController = TextEditingController(text: data?['phoneNumber']);
     _emailController = TextEditingController(text: data?['email']);
+    _firstNameController = TextEditingController(
+      text: data?[addressKey]?['firstName'],
+    );
+    _lastNameController = TextEditingController(
+      text: data?[addressKey]?['lastName'],
+    );
+    _provinceController = TextEditingController(
+      text: data?[addressKey]?['province'],
+    );
 
     if (data != null) {
-      if (data['billingAddress']?['countryArea'] != null) {
-        _selectedCountry = Country.parse(data['billingAddress']['countryArea']);
+      if (data[addressKey]?['recipientTitle'] != null) {
+        _recipientTitle = data[addressKey]['recipientTitle'];
+      }
+      if (data[addressKey]?['countryArea'] != null) {
+        _selectedCountry = Country.parse(data[addressKey]['countryArea']);
       }
       if (data['phoneCountryCode'] != null) {
         _selectedPhoneCountry = Country.parse(data['phoneCountryCode']);
@@ -71,6 +94,9 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
     _postalCodeController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _provinceController.dispose();
     super.dispose();
   }
 
@@ -126,7 +152,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                   Expanded(
                     child: Center(
                       child: MyText(
-                        text: "Billing Address",
+                        text: widget.isPhysicalCard ? "Postal Address" : "Billing Address",
                         size: 16,
                         weight: FontWeight.w600,
                         color: kWhiteColor,
@@ -229,6 +255,79 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         ),
                         const SizedBox(height: 12),
 
+                        // Physical Card specific fields
+                        if (widget.isPhysicalCard) ...[
+                          // Recipient Title
+                          _buildLabel("Title"),
+                          const SizedBox(height: 8),
+                          Container(
+                            height: 52,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: kAppGreyColor),
+                            ),
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<String>(
+                                value: _recipientTitle,
+                                isExpanded: true,
+                                dropdownColor: kLightBlockColor,
+                                style: const TextStyle(
+                                  color: kWhiteColor,
+                                  fontSize: 14,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                                icon: const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: kAppGreyColor,
+                                ),
+                                items: ["Mr", "Mrs", "Ms"].map((String value) {
+                                  return DropdownMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList(),
+                                onChanged: (String? newValue) {
+                                  if (newValue != null) {
+                                    setState(() {
+                                      _recipientTitle = newValue;
+                                    });
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+
+                          // First Name
+                          MyTextField(
+                            controller: _firstNameController,
+                            hint: "e.g. John",
+                            label: "First Name",
+                            marginBottom: 0,
+                            isFilled: false,
+                            fbordercolor: kAppGreyColor,
+                            textInputAction: TextInputAction.next,
+                            validator: (val) =>
+                                val == null || val.isEmpty ? "Required" : null,
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Last Name
+                          MyTextField(
+                            controller: _lastNameController,
+                            hint: "e.g. Doe",
+                            label: "Last Name",
+                            marginBottom: 0,
+                            isFilled: false,
+                            fbordercolor: kAppGreyColor,
+                            textInputAction: TextInputAction.next,
+                            validator: (val) =>
+                                val == null || val.isEmpty ? "Required" : null,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+
                         // City
                         MyTextField(
                           controller: _cityController,
@@ -237,10 +336,27 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
+                          textInputAction: TextInputAction.next,
                           validator: (val) =>
                               val == null || val.isEmpty ? "Required" : null,
                         ),
                         const SizedBox(height: 12),
+
+                        // Province (for physical cards)
+                        if (widget.isPhysicalCard) ...[
+                          MyTextField(
+                            controller: _provinceController,
+                            hint: "e.g. Maharashtra",
+                            label: "Province/State",
+                            marginBottom: 0,
+                            isFilled: false,
+                            fbordercolor: kAppGreyColor,
+                            textInputAction: TextInputAction.next,
+                            validator: (val) =>
+                                val == null || val.isEmpty ? "Required" : null,
+                          ),
+                          const SizedBox(height: 12),
+                        ],
 
                         // Email
                         MyTextField(
@@ -251,6 +367,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
+                          textInputAction: TextInputAction.next,
                           validator: (val) {
                             if (val == null || val.isEmpty) return "Required";
                             final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
@@ -270,6 +387,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
+                          textInputAction: TextInputAction.next,
                           validator: (val) =>
                               val == null || val.isEmpty ? "Required" : null,
                         ),
@@ -284,6 +402,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
+                          textInputAction: TextInputAction.next,
                           validator: (val) =>
                               val == null || val.isEmpty ? "Required" : null,
                         ),
@@ -404,6 +523,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                                 isFilled: false,
                                 maxLength: _phoneMaxLength,
                                 fbordercolor: kAppGreyColor,
+                                textInputAction: TextInputAction.done,
                                 validator: (val) => val == null || val.isEmpty
                                     ? "Required"
                                     : null,
@@ -423,19 +543,28 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
                     // Form is valid
+                    final addressData = {
+                      "address": _addressController.text,
+                      "countryArea": _selectedCountry.countryCode,
+                      "city": _cityController.text,
+                      "postCode": _postalCodeController.text,
+                      if (widget.isPhysicalCard) ...{
+                        "firstName": _firstNameController.text,
+                        "lastName": _lastNameController.text,
+                        "province": _provinceController.text,
+                        "recipientTitle": _recipientTitle,
+                      }
+                    };
+
                     final result = {
                       "dialCode": _selectedPhoneCountry.phoneCode,
                       "phoneCountryCode": _selectedPhoneCountry.countryCode,
                       "phoneNumber": _phoneController.text,
                       "email": _emailController.text,
-                      "billingAddress": {
-                        "address": _addressController.text,
-                        "countryArea": _selectedCountry.countryCode,
-                        "city": _cityController.text,
-                        "postCode": _postalCodeController.text,
-                      },
-                      "displayAddress":
-                          "${_addressController.text}, ${_cityController.text}, ${_postalCodeController.text}, ${_selectedCountry.name}",
+                      "address": addressData,
+                      "displayAddress": widget.isPhysicalCard
+                          ? "${_firstNameController.text} ${_lastNameController.text}, ${_addressController.text}, ${_cityController.text}, ${_selectedCountry.name}"
+                          : "${_addressController.text}, ${_cityController.text}, ${_postalCodeController.text}, ${_selectedCountry.name}",
                     };
                     Navigator.pop(context, result);
                   }

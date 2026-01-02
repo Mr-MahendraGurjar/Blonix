@@ -1,14 +1,11 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
-// import 'package:blonix/view/widgets/common_image.dart'; // Unused
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:blonix/view/screens/dashboard/cards/bind_card_screen.dart';
+import 'package:blonix/view/screens/dashboard/cards/bind_card_billing_address_screen.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/card_application_order.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:blonix/providers/verification_provider.dart';
-import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 
@@ -34,12 +31,28 @@ class CardActionPopup extends ConsumerWidget {
           children: [
             _buildActionItem(
               context,
+              ref: ref,
               imagePath: Assets.imagesCardTwo,
               title: "Apply for Physical Card",
               subtitle:
                   "Mark your physical card online\nSupport ATM Withdrawals and POS\ntransactions",
               onTap: () {
                 Navigator.pop(context); // Close the dialog
+                
+                // Check physical card limit
+                final cardList = ref.read(cardListProvider).asData?.value ?? [];
+                final physicalCardCount = cardList
+                    .where((card) => card['cardCode'] == "2100")
+                    .length;
+
+                if (physicalCardCount >= 5) {
+                  CustomSnackBar.showError(
+                    context,
+                    message: "You can only have up to 5 physical cards.",
+                  );
+                  return;
+                }
+
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -51,12 +64,14 @@ class CardActionPopup extends ConsumerWidget {
             const SizedBox(height: 12),
             _buildActionItem(
               context,
+              ref: ref,
               imagePath: Assets.imagesVirtualHorizontalCard,
               title: "Apply for Virtual Card",
               subtitle: "Apply for virtual card online",
-              onTap: () async {
+              onTap: () {
                 Navigator.pop(context); // Close the dialog
 
+                // Check virtual card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final virtualCardCount = cardList
                     .where((card) => card['cardCode'] == "1100")
@@ -70,36 +85,18 @@ class CardActionPopup extends ConsumerWidget {
                   return;
                 }
 
-                final verificationStatus =
-                    ref.read(verificationProvider).verificationStatus ?? '';
-
-                if (verificationStatus == 'ERROR') return;
-
-                if (verificationStatus.toUpperCase().contains('SUCCESS') ||
-                    verificationStatus.toUpperCase().contains('APPROVED')) {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CardApplicationOrder(),
-                    ),
-                  );
-                } else {
-                  await showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => VerificationBottomSheet(),
-                  );
-                  // Refresh status
-                  ref
-                      .read(verificationProvider.notifier)
-                      .fetchVerificationStatusForProfile();
-                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CardApplicationOrder(),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 12),
             _buildActionItem(
               context,
+              ref: ref,
               imagePath: Assets.imagesCardTwo,
               title: "Bind Physical Card",
               subtitle: "Activate a card obtained from an\noffline agent",
@@ -109,7 +106,7 @@ class CardActionPopup extends ConsumerWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const BindCardScreen(),
+                    builder: (context) => const BindCardBillingAddressScreen(),
                   ),
                 );
               },
@@ -122,6 +119,7 @@ class CardActionPopup extends ConsumerWidget {
 
   Widget _buildActionItem(
     BuildContext context, {
+    required WidgetRef ref,
     required String imagePath,
     required String title,
     required String subtitle,

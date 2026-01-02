@@ -15,9 +15,12 @@ import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart';
 import 'application_success_screen.dart';
+import 'application_in_progress_screen.dart';
 
 class CardApplicationOrder extends ConsumerStatefulWidget {
-  const CardApplicationOrder({super.key});
+  final bool isVirtual;
+  
+  const CardApplicationOrder({super.key, this.isVirtual = true});
 
   @override
   ConsumerState<CardApplicationOrder> createState() =>
@@ -79,7 +82,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                             // Type Row
                             _buildDetailRow(
                               label: "Type",
-                              value: "Virtual Card",
+                              value: widget.isVirtual ? "Virtual Card" : "Physical Card",
                               hasAction: false,
                             ),
 
@@ -87,7 +90,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                             // Billing Address Row
                             _buildDetailRow(
-                              label: "Billing Address",
+                              label: widget.isVirtual ? "Billing Address" : "Postal Address",
                               value: _billingAddress,
                               hasAction: true,
                             ),
@@ -233,7 +236,9 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                     if (_billingDaTa == null) {
                       CustomSnackBar.showError(
                         context,
-                        message: "Please add billing address",
+                        message: widget.isVirtual 
+                            ? "Please add billing address"
+                            : "Please add postal address",
                       );
                       return;
                     }
@@ -258,15 +263,16 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                       final response = await _cardRepository.applyCard(
                         token: token,
-                        cardCode: 1100,
+                        cardCode: widget.isVirtual ? 1100 : 2100,
                         dialCode: _billingDaTa!['dialCode'].toString().trim(),
                         phoneNumber: _billingDaTa!['phoneNumber']
                             .toString()
                             .trim(),
                         email: email.toString().trim(),
-                        billingAddress:
-                            _billingDaTa!['billingAddress']
+                        address:
+                            _billingDaTa!['address']
                                 as Map<String, dynamic>,
+                        isVirtual: widget.isVirtual,
                       );
 
                       if (context.mounted) {
@@ -279,13 +285,27 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           CustomSnackBar.showSuccess(context, message: message);
                           final cardId =
                               response['data']['tevau']['data']['cardId'];
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  ApplicationSuccessScreen(cardId: cardId),
-                            ),
-                          );
+                          
+                          // Navigate to different screens based on card type
+                          if (widget.isVirtual) {
+                            // Virtual card - show success screen
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ApplicationSuccessScreen(cardId: cardId),
+                              ),
+                            );
+                          } else {
+                            // Physical card - show in progress screen
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ApplicationInProgressScreen(cardId: cardId),
+                              ),
+                            );
+                          }
                         } else {
                           throw Exception(message);
                         }
@@ -295,6 +315,8 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                         String message = "Something went wrong";
                         if (e is DioException) {
                           message = e.response?.data?['message'] ?? message;
+                        } else {
+                          message = e.toString().replaceAll('Exception: ', '');
                         }
 
                         CustomSnackBar.showError(context, message: message);
@@ -353,9 +375,10 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,
                         builder: (context) => BillingAddressBottomSheet(
-                          initialData: label == "Billing Address"
+                          initialData: (label == "Billing Address" || label == "Postal Address")
                               ? _billingDaTa
                               : null,
+                          isPhysicalCard: !widget.isVirtual,
                         ),
                       );
                       if (result != null && result is Map<String, dynamic>) {

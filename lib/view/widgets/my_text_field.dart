@@ -43,6 +43,7 @@ class MyTextField extends StatefulWidget {
     this.autovalidateMode,
     this.onTap,
     this.readOnly,
+    this.textInputAction,
   });
 
   final String? hint, suffixtext, label;
@@ -77,6 +78,7 @@ class MyTextField extends StatefulWidget {
   final VoidCallback? onTap;
   final bool? readOnly;
   final String? Function(String?)? validator;
+  final TextInputAction? textInputAction;
 
   @override
   MyTextFieldState createState() => MyTextFieldState();
@@ -137,6 +139,7 @@ class MyTextFieldState extends State<MyTextField> {
                   autovalidateMode: widget.autovalidateMode,
                   cursorColor: kAppPrimaryColor,
                   keyboardType: widget.keyboardType,
+                  textInputAction: widget.textInputAction,
                   maxLines: widget.maxLines ?? 1,
                   maxLength: widget.maxLength,
                   controller: widget.controller,

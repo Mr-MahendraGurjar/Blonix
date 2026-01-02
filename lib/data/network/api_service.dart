@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'package:blonix/constant/api_constant.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:blonix/main.dart';
+import 'package:blonix/view/screens/auth/sign_in.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService {
   late final Dio _dio;
@@ -12,6 +15,31 @@ class ApiService {
       BaseOptions(
         baseUrl: ApiConstant.baseUrl,
         headers: {'Content-Type': 'application/json'},
+      ),
+    );
+
+    // Add authentication error interceptor
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onError: (DioException error, ErrorInterceptorHandler handler) async {
+          // Check if the error is a 401 Unauthorized
+          if (error.response?.statusCode == 401) {
+            // Clear user session
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.clear();
+
+            // Navigate to login screen
+            if (navigatorKey.currentContext != null) {
+              Navigator.pushAndRemoveUntil(
+                navigatorKey.currentContext!,
+                MaterialPageRoute(builder: (context) => const SignIn()),
+                (route) => false,
+              );
+            }
+          }
+          // Continue with the error
+          handler.next(error);
+        },
       ),
     );
 
@@ -33,10 +61,6 @@ class ApiService {
     dynamic data, {
     Options? options,
   }) async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      throw Exception('No internet connection');
-    }
     try {
       final response = await _dio.post(endpoint, data: data, options: options);
       return response.data;
@@ -68,10 +92,6 @@ class ApiService {
     Map<String, dynamic> data, {
     Options? options,
   }) async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      throw Exception('No internet connection');
-    }
     try {
       final response = await _dio.patch(endpoint, data: data, options: options);
       return response.data;
@@ -103,10 +123,6 @@ class ApiService {
     Map<String, dynamic>? data,
     Options? options,
   }) async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      throw Exception('No internet connection');
-    }
     try {
       final response = await _dio.delete(
         endpoint,
@@ -142,10 +158,6 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      throw Exception('No internet connection');
-    }
     try {
       final response = await _dio.get(
         endpoint,
@@ -177,11 +189,6 @@ class ApiService {
 
   Future<dynamic> forgotPasswordReset(String password, String token) async {
     try {
-      var connectivityResult = await Connectivity().checkConnectivity();
-      if (connectivityResult.contains(ConnectivityResult.none)) {
-        throw Exception('No internet connection');
-      }
-
       final response = await _dio.post(
         ApiConstant.forgotPasswordReset,
         data: {'password': password},
@@ -246,11 +253,6 @@ class ApiService {
     File frontImage,
     File? backImage,
   ) async {
-    var connectivityResult = await Connectivity().checkConnectivity();
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      throw Exception('No internet connection');
-    }
-
     try {
       final formData = FormData.fromMap({
         ...data,
@@ -452,6 +454,24 @@ class ApiService {
         );
       }
       throw Exception('Failed to get card limits: ${e.message}');
+    }
+  }
+
+  Future<dynamic> getBillDetail(String token, String orderId) async {
+    try {
+      final response = await _dio.post(
+        ApiConstant.billDetail,
+        data: {'orderId': orderId},
+        options: Options(headers: {'Cookie': 'blonixcard-token=$token'}),
+      );
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(
+          e.response?.data['message'] ?? 'Failed to get transaction detail',
+        );
+      }
+      throw Exception('Failed to get transaction detail: ${e.message}');
     }
   }
 }

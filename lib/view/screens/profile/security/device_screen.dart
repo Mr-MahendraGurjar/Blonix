@@ -47,7 +47,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
         // Clear error after showing
         ref.read(deviceProvider.notifier).clearError();
       }
-      
+
       if (next.successMessage != null && next.successMessage!.isNotEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -72,17 +72,10 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
           },
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
-        title: MyText(
-          text: 'Device',
-          size: 15,
-          weight: FontWeight.w500,
-          color: Colors.white,
-        ),
+        title: MyText(text: 'Device', size: 15, weight: FontWeight.w500, color: Colors.white),
         actions: [
           IconButton(
-            onPressed: () {
-              // Edit action - you can implement edit mode here
-            },
+            onPressed: () {},
             icon: const Icon(Icons.edit, color: Colors.white, size: 20),
           ),
         ],
@@ -101,28 +94,15 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
             // Device List
             Expanded(
               child: deviceState.isLoading && deviceState.devices.isEmpty
-                  ? Center(
-                      child: Lottie.asset(
-                        Assets.lottieLoadingAnimation,
-                        height: 100,
-                      ),
-                    )
+                  ? Center(child: Lottie.asset(Assets.lottieLoadingAnimation, height: 100))
                   : deviceState.devices.isEmpty
                   ? Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.devices_outlined,
-                            size: 64,
-                            color: kAppTextColor,
-                          ),
+                          Icon(Icons.devices_outlined, size: 64, color: kAppTextColor),
                           const SizedBox(height: 16),
-                          MyText(
-                            text: 'No devices found',
-                            size: 16,
-                            color: kAppTextColor,
-                          ),
+                          MyText(text: 'No devices found', size: 16, color: kAppTextColor),
                         ],
                       ),
                     )
@@ -131,10 +111,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                       itemCount: deviceState.devices.length,
                       itemBuilder: (context, index) {
                         final device = deviceState.devices[index];
-                        return DeviceCardWidget(
-                          key: ValueKey(device.id),
-                          device: device,
-                        );
+                        return DeviceCardWidget(key: ValueKey(device.id), device: device);
                       },
                     ),
             ),
@@ -148,13 +125,9 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoggingOut ? null : () => _showLogoutAllDialog(),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _isLoggingOut 
-                          ? Colors.red.withOpacity(0.6) 
-                          : Colors.red,
+                      backgroundColor: _isLoggingOut ? Colors.red.withOpacity(0.6) : Colors.red,
                       disabledBackgroundColor: Colors.red.withOpacity(0.6),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: _isLoggingOut
                         ? Row(
@@ -180,11 +153,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
-                                Icons.logout,
-                                size: 20,
-                                color: Colors.white,
-                              ),
+                              const Icon(Icons.logout, size: 20, color: Colors.white),
                               const SizedBox(width: 8),
                               MyText(
                                 text: 'Logout from All Devices',
@@ -229,17 +198,17 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
           TextButton(
             onPressed: () async {
               Navigator.pop(context);
-              
+
               // Set loading state
               if (mounted) {
                 setState(() {
                   _isLoggingOut = true;
                 });
               }
-              
+
               try {
                 await ref.read(deviceProvider.notifier).logoutAllDevices();
-                
+
                 if (mounted) {
                   setState(() {
                     _isLoggingOut = false;
@@ -253,12 +222,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                 }
               }
             },
-            child: MyText(
-              text: 'Logout',
-              size: 14,
-              color: Colors.red,
-              weight: FontWeight.w600,
-            ),
+            child: MyText(text: 'Logout', size: 14, color: Colors.red, weight: FontWeight.w600),
           ),
         ],
       ),

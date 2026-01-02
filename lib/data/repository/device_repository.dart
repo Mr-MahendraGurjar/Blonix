@@ -39,9 +39,8 @@ class DeviceRepository {
 
   Future<dynamic> logoutAllDevices(String token) async {
     try {
-      final response = await _apiService.post(
-        '${ApiConstant.devices}/logout-all',
-        {},
+      final response = await _apiService.delete(
+        '${ApiConstant.devices}/others',
         options: Options(
           headers: {
             'Cookie': 'blonixcard-token=$token',

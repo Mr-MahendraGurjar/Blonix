@@ -13,14 +13,14 @@ import '../refer_and_earn/invite_friends_screen.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({super.key, this.currentIndex = 0});
+
   final int? currentIndex;
 
   @override
   State<BottomNavBar> createState() => _BottomNavBarState();
 }
 
-class _BottomNavBarState extends State<BottomNavBar>
-    with SingleTickerProviderStateMixin {
+class _BottomNavBarState extends State<BottomNavBar> with SingleTickerProviderStateMixin {
   late List<Map<String, dynamic>> items;
   late int _currentIndex;
 
@@ -35,10 +35,7 @@ class _BottomNavBarState extends State<BottomNavBar>
       // case 2:
       //   return Benefits(controller: controller);
       case 2:
-        return InviteFriendsScreen(
-          controller: controller,
-          onTabChange: _onTabSelected,
-        );
+        return InviteFriendsScreen(controller: controller, onTabChange: _onTabSelected);
       case 3:
         return Hub(controller: controller, onTabChange: _onTabSelected);
       default:
@@ -55,14 +52,12 @@ class _BottomNavBarState extends State<BottomNavBar>
     _currentIndex = widget.currentIndex ?? 0;
     updateItems();
 
-    _blinkController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 350),
-    );
+    _blinkController = AnimationController(vsync: this, duration: const Duration(milliseconds: 350));
 
-    _blinkAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _blinkController, curve: Curves.easeInOut),
-    );
+    _blinkAnimation = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _blinkController, curve: Curves.easeInOut));
 
     _blinkController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -79,24 +74,10 @@ class _BottomNavBarState extends State<BottomNavBar>
 
   void updateItems() {
     items = [
-      {
-        'image': _currentIndex == 0 ? Assets.bottomDashFill : Assets.bottomDash,
-        'label': 'Home',
-      },
-      {
-        'image': _currentIndex == 1 ? Assets.bottomCard : Assets.bottomCardF,
-        'label': 'Card',
-      },
-      {
-        'image': _currentIndex == 2
-            ? Assets.bottomBenifitsFill
-            : Assets.bottomBenifits,
-        'label': 'Benefits',
-      },
-      {
-        'image': _currentIndex == 3 ? Assets.bottomHub : Assets.bottomHub,
-        'label': 'Hub',
-      },
+      {'image': _currentIndex == 0 ? Assets.bottomDashFill : Assets.bottomDash, 'label': 'Home'},
+      {'image': _currentIndex == 1 ? Assets.bottomCard : Assets.bottomCardF, 'label': 'Card'},
+      {'image': _currentIndex == 2 ? Assets.bottomBenifitsFill : Assets.bottomBenifits, 'label': 'Benefits'},
+      {'image': _currentIndex == 3 ? Assets.bottomHub : Assets.bottomHub, 'label': 'Hub'},
     ];
   }
 
@@ -144,17 +125,11 @@ class _BottomNavBarState extends State<BottomNavBar>
               children: [
                 Container(
                   height: barHeight,
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.zero,
-                    color: Colors.black,
-                  ),
+                  decoration: const BoxDecoration(borderRadius: BorderRadius.zero, color: Colors.black),
                   child: ClipRRect(
                     borderRadius: BorderRadius.zero,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12.0,
-                        vertical: 6.0,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: List.generate(items.length, (index) {
@@ -167,25 +142,17 @@ class _BottomNavBarState extends State<BottomNavBar>
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    CommonImageView(
-                                      svgPath: items[index]['image'],
-                                      height: 20,
-                                    ),
+                                    CommonImageView(svgPath: items[index]['image'], height: 20),
                                     const SizedBox(height: 6),
                                     Text(
                                       items[index]['label'],
                                       style: TextStyle(
                                         fontSize: 10,
-                                        fontWeight: isSelected
-                                            ? FontWeight.w600
-                                            : FontWeight.w400,
+                                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                                         color: kAppTextColor,
                                         fontFamily: "SFPRODISPLAY",
                                       ),
@@ -210,9 +177,7 @@ class _BottomNavBarState extends State<BottomNavBar>
             builder: (context, child) {
               return IgnorePointer(
                 child: Container(
-                  color: Colors.white.withValues(
-                    alpha: _blinkAnimation.value * 0.3,
-                  ), // blink overlay
+                  color: Colors.white.withValues(alpha: _blinkAnimation.value * 0.3), // blink overlay
                 ),
               );
             },

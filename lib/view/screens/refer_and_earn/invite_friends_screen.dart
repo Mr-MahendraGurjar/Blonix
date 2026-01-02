@@ -32,7 +32,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppbar(title: 'Invite Friends', context: context),
+      appBar: customAppbar(title: 'Invite Friends', context: context,isBackButton: false),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {

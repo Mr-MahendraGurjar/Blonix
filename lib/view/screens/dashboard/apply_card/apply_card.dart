@@ -3,8 +3,6 @@ import 'package:blonix/view/screens/dashboard/apply_card/card_application_order.
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:blonix/providers/verification_provider.dart';
-import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/my_text_widget.dart';
@@ -255,49 +253,48 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  onTap: () async {
-                    final verificationStatus =
-                        ref.read(verificationProvider).verificationStatus ?? '';
+                  onTap: () {
+                    // Get all cards from API
+                    final cardList =
+                        ref.read(cardListProvider).asData?.value ?? [];
+                    
+                    // Check for card limit based on card type
+                    if (isVirtual) {
+                      // Count virtual cards (cardCode: "1100")
+                      final virtualCardCount = cardList
+                          .where((card) => card['cardCode'] == "1100")
+                          .length;
 
-                    if (verificationStatus == 'ERROR') return;
-
-                    if (verificationStatus.toUpperCase().contains('SUCCESS') ||
-                        verificationStatus.toUpperCase().contains('APPROVED')) {
-                      // Check for card limit if it is a virtual card
-                      if (isVirtual) {
-                        final cardList =
-                            ref.read(cardListProvider).asData?.value ?? [];
-                        final virtualCardCount = cardList
-                            .where((card) => card['cardCode'] == "1100")
-                            .length;
-
-                        if (virtualCardCount >= 5) {
-                          CustomSnackBar.showError(
-                            context,
-                            message: "You can only have up to 5 virtual cards.",
-                          );
-                          return;
-                        }
+                      if (virtualCardCount >= 5) {
+                        CustomSnackBar.showError(
+                          context,
+                          message: "You can only have up to 5 virtual cards.",
+                        );
+                        return;
                       }
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CardApplicationOrder(),
-                        ),
-                      );
                     } else {
-                      await showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) => VerificationBottomSheet(),
-                      );
-                      // Refresh status
-                      ref
-                          .read(verificationProvider.notifier)
-                          .fetchVerificationStatusForProfile();
+                      // Count physical cards (cardCode: "2100")
+                      final physicalCardCount = cardList
+                          .where((card) => card['cardCode'] == "2100")
+                          .length;
+
+                      if (physicalCardCount >= 5) {
+                        CustomSnackBar.showError(
+                          context,
+                          message: "You can only have up to 5 physical cards.",
+                        );
+                        return;
+                      }
                     }
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => CardApplicationOrder(
+                          isVirtual: isVirtual,
+                        ),
+                      ),
+                    );
                   },
                   borderRadius: BorderRadius.circular(28),
                   child: Center(

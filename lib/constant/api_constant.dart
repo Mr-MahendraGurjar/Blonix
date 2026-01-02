@@ -36,6 +36,8 @@ class ApiConstant {
   static const String rechargeCard = '/card/recharge-card';
   static const String destroyCard = '/card/destroy-card';
   static const String cardLimitList = '/card/card-limit-list';
+  static const String billDetail = '/card/bill-detail';
+  static const String bindCard = '/card/bind-card';
 
   // Device Endpoints
   static const String devices = '/devices';
