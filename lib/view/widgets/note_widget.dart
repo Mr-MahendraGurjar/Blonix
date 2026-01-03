@@ -16,7 +16,7 @@ class NoteWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const Icon(Icons.info_outline, color: Colors.white, size: 16),
           const SizedBox(width: 8),
@@ -24,7 +24,9 @@ class NoteWidget extends StatelessWidget {
             child: MyText(
               text: title,
               size: 12,
-              color: kAppTextColor,
+              fontFamily: "SFPRODISPLAY",
+              weight: FontWeight.w400,
+              color: kAppInfoTextColor,
               maxLines: 5,
             ),
           ),

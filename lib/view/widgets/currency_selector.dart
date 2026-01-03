@@ -10,12 +10,14 @@ import '../../generated/assets.dart';
 class CurrencySelector extends StatefulWidget {
   final String currency;
   final bool isSelectable;
+  final String? icon;
   final Function(String)? onCurrencyChanged;
 
   const CurrencySelector({
     super.key,
     required this.currency,
     this.isSelectable = false,
+    this.icon,
     this.onCurrencyChanged,
   });
 
@@ -25,11 +27,13 @@ class CurrencySelector extends StatefulWidget {
 
 class _CurrencySelectorState extends State<CurrencySelector> {
   late String selectedCurrency;
+  late String? iconPath;
 
   @override
   void initState() {
     super.initState();
     selectedCurrency = widget.currency;
+    iconPath = _getCurrencyIcon(widget.currency);
   }
 
   @override
@@ -37,6 +41,22 @@ class _CurrencySelectorState extends State<CurrencySelector> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.currency != widget.currency) {
       selectedCurrency = widget.currency;
+      iconPath = _getCurrencyIcon(widget.currency);
+    }
+  }
+
+  String _getCurrencyIcon(String currency) {
+    switch (currency) {
+      case 'USDT':
+        return Assets.currencyCryptocurrencyColorUsdt;
+      case 'USDC':
+        return Assets.currencyCryptocurrencyColorUsd;
+      case 'BTC':
+        return Assets.currencyCryptocurrencyColorBtc;
+      case 'ETH':
+        return Assets.currencyCryptocurrencyColorEth;
+      default:
+        return Assets.currencyCryptocurrencyColorUsd; // Default fallback
     }
   }
 
@@ -82,10 +102,22 @@ class _CurrencySelectorState extends State<CurrencySelector> {
                   Expanded(
                     child: ListView(
                       children: [
-                        _buildCurrencyOption('USDT', '₮'),
-                        _buildCurrencyOption('USDC', '\$'),
-                        _buildCurrencyOption('BTC', '₿'),
-                        _buildCurrencyOption('ETH', 'Ξ'),
+                        _buildCurrencyOption(
+                          'USDT',
+                          Assets.currencyCryptocurrencyColorUsdt,
+                        ),
+                        _buildCurrencyOption(
+                          'USDC',
+                          Assets.currencyCryptocurrencyColorUsd,
+                        ),
+                        _buildCurrencyOption(
+                          'BTC',
+                          Assets.currencyCryptocurrencyColorBtc,
+                        ),
+                        _buildCurrencyOption(
+                          'ETH',
+                          Assets.currencyCryptocurrencyColorEth,
+                        ),
                       ],
                     ),
                   ),
@@ -104,7 +136,10 @@ class _CurrencySelectorState extends State<CurrencySelector> {
     return CupertinoButton(
       padding: EdgeInsets.zero,
       onPressed: () {
-        setState(() => selectedCurrency = code);
+        setState(() {
+          selectedCurrency = code;
+          iconPath = _getCurrencyIcon(code);
+        });
         widget.onCurrencyChanged?.call(code);
         Navigator.pop(context);
       },
@@ -113,7 +148,7 @@ class _CurrencySelectorState extends State<CurrencySelector> {
         color: isSelected ? Color(0xff2C2C2E) : Colors.transparent,
         child: Row(
           children: [
-            CommonImageView(imagePath: Assets.imagesTesla, height: 20),
+            CommonImageView(svgPath: icon, height: 20),
             SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -170,7 +205,10 @@ class _CurrencySelectorState extends State<CurrencySelector> {
               ),
               child: Row(
                 children: [
-                  CommonImageView(imagePath: Assets.imagesTesla, height: 20),
+                  CommonImageView(
+                    svgPath: iconPath ?? Assets.currencyCryptocurrencyColorUsd,
+                    height: 20,
+                  ),
                   SizedBox(width: 10),
                   MyText(
                     text: selectedCurrency,

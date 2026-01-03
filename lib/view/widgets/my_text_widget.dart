@@ -62,7 +62,7 @@ class MyText extends StatelessWidget {
           decoration: decoration,
           decorationColor: color,
           decorationThickness: 2,
-          fontFamily: fontFamily ?? "Raleway",
+          fontFamily: fontFamily ?? "SFPRODISPLAY",
           height: lineHeight,
           fontStyle: fontStyle,
           letterSpacing: letterSpacing ?? 0,

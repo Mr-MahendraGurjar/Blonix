@@ -40,7 +40,8 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
         title: MyText(
           text: "Transfer Amount",
           size: 15,
-          weight: FontWeight.w500,
+          weight: FontWeight.w700,
+          fontFamily: "SFPRODISPLAY",
         ),
       ),
       body: SafeArea(
@@ -68,7 +69,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                 children: [
                   MyText(
                     text: "\$ ",
-                    size: 48,
+                    size: 50,
                     weight: FontWeight.bold,
                     color: kAppTextColor,
                     fontFamily: "SFPRODISPLAY",
@@ -82,7 +83,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                         ),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 48,
+                          fontSize: 50,
                           fontWeight: FontWeight.bold,
                           color: kAppTextColor,
                           fontFamily: "SFPRODISPLAY",
@@ -158,8 +159,10 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
               // Send Money Button
               MyButton.icon(
                 buttonText: "Send Money",
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
                 iconData: Icons.send,
-                backgroundColor: kAppSecondaryColor,
+                backgroundColor: kAppPinkButtonColor,
                 onTap: () {
                   Navigator.push(
                     context,
