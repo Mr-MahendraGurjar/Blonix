@@ -4,7 +4,6 @@ import 'package:blonix/view/screens/refer_and_earn/referal_code_link_widget.dart
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
-import '../../widgets/custom_appbar.dart';
 import '../../widgets/my_button.dart';
 import '../../widgets/rich_texts.dart';
 import 'level_reward_card.dart';
@@ -32,7 +31,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppbar(title: 'Invite Friends', context: context),
+      // appBar: customAppbar(title: 'Invite Friends', context: context),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -41,15 +40,28 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 20),
+                      // const SizedBox(height: 20),
+                      SizedBox(height: 15),
+
+                      // Title
+                      MyText(
+                        text: "Invite Friends",
+                        size: 20,
+                        weight: FontWeight.w700,
+                        color: kWhiteColor,
+                        fontFamily: "SFPRODISPLAY",
+                        textAlign: TextAlign.center,
+                      ),
+
+                      SizedBox(height: 5),
                       _topSecton(),
 
-                      SizedBox(height: 260, child: LevelRewardsListView()),
+                      SizedBox(height: 185, child: LevelRewardsListView()),
 
                       // const SizedBox(height: 10),
                       ReadyToCliamWidget(),
@@ -155,18 +167,18 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Texts(
                 children: [
                   TextSpan(
-                    text: "Refer & Earn Up \n to ",
+                    text: "Refer & Earn Up \nto ",
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: kAppGreyColor,
-                      fontFamily: "Raleway",
+                      color: kAppTextColor,
+                      fontFamily: "SFPRODISPLAY",
                     ),
                   ),
                   TextSpan(
@@ -175,7 +187,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: kAppSecondaryColor,
-                      fontFamily: "Raleway",
+                      fontFamily: "SFPRODISPLAY",
                     ),
                   ),
 
@@ -184,8 +196,8 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: kAppGreyColor,
-                      fontFamily: "Raleway",
+                      color: kAppTextColor,
+                      fontFamily: "SFPRODISPLAY",
                     ),
                   ),
                 ],
@@ -215,6 +227,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
               decorationColor: kAppGreyColor,
               fontWeight: FontWeight.w500,
               fontSize: 14,
+              fontFamily: "SFPRODISPLAY",
             ),
           ),
           const SizedBox(height: 10),

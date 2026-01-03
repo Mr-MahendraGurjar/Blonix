@@ -8,7 +8,11 @@ class Texts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RichText(
-      textAlign:TextAlign.center,
-        text: TextSpan(children: children,style:TextStyle( fontFamily: "Outfit")));
+      textAlign: TextAlign.left,
+      text: TextSpan(
+        children: children,
+        style: TextStyle(fontFamily: "Outfit"),
+      ),
+    );
   }
 }

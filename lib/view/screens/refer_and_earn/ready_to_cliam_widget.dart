@@ -86,7 +86,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                 child: _buildStatCard(
                   title: 'Invited Friends',
                   value: '0',
-                  statTextSize: 12,
+                  statTextSize: 9,
                 ),
               ),
               const SizedBox(width: 16),
@@ -94,7 +94,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                 child: _buildStatCard(
                   title: 'Processing (USDT)',
                   value: '0.00',
-                  statTextSize: 12,
+                  statTextSize: 9,
                 ),
               ),
               const SizedBox(width: 16),
@@ -102,7 +102,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                 child: _buildStatCard(
                   title: 'Settled (USDT)',
                   value: '0.00',
-                  statTextSize: 12,
+                  statTextSize: 9,
                 ),
               ),
             ],
@@ -200,32 +200,33 @@ class ReadyToCliamWidget extends StatelessWidget {
           child: LiquidGlass(
             shape: LiquidRoundedSuperellipse(borderRadius: 10),
             child: Container(
-              height: 85,
               width: 100,
-              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: const Color(0xff2C2C2E).withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MyText(
-                    text: title,
-                    size: statTextSize,
-                    weight: FontWeight.w400,
-                    color: kAppGreyColor,
-                    fontFamily: "SFPRODISPLAY",
-                  ),
-                  const SizedBox(height: 8),
-                  MyText(
-                    text: value,
-                    size: statTextSize + 2,
-                    weight: FontWeight.w600,
-                    color: kAppTextColor,
-                    fontFamily: "SFPRODISPLAY",
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10.0, 8.0, 10.0, 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MyText(
+                      text: title,
+                      size: statTextSize,
+                      weight: FontWeight.w400,
+                      color: kAppGreyColor,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                    const SizedBox(height: 8),
+                    MyText(
+                      text: value,
+                      size: statTextSize + 2,
+                      weight: FontWeight.w600,
+                      color: kAppTextColor,
+                      fontFamily: "SFPRODISPLAY",
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
