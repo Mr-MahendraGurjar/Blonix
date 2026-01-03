@@ -144,12 +144,17 @@ class _BottomNavBarState extends State<BottomNavBar>
               children: [
                 Container(
                   height: barHeight,
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.zero,
-                    color: Colors.black,
+                  margin: const EdgeInsets.only(
+                    left: 16.0,
+                    right: 16.0,
+                    bottom: 10.0,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(35),
+                    color: kLightBlockColor,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: BorderRadius.circular(35),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12.0,

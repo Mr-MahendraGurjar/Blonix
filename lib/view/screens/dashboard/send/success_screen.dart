@@ -55,6 +55,10 @@ class SuccessScreen extends StatelessWidget {
               Container(
                 color: kLightBlockColor,
                 padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: kLightBlockColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -123,6 +127,10 @@ class SuccessScreen extends StatelessWidget {
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: kLightBlockColor,
+        borderRadius: BorderRadius.circular(16),
+      ),
       color: kLightBlockColor,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,

@@ -71,9 +71,9 @@ class _SignInState extends ConsumerState<SignIn> {
                   SizedBox(height: 25),
                   MyText(
                     text: t.auth.sign_in.title,
-                    size: 26,
+                    size: 30,
                     fontFamily: "SFPRODISPLAY",
-                    letterSpacing: 2,
+                    letterSpacing: 1.2,
                     weight: FontWeight.w700,
                   ),
                   SizedBox(height: 10),
