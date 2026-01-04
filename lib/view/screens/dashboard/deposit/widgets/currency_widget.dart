@@ -85,8 +85,9 @@ class CurrencyGlassCard extends StatelessWidget {
                         );
                 },
                 child: Container(
-                  height: 60,
+                  // height: 60,
                   width: double.infinity,
+                  margin: const EdgeInsets.symmetric(vertical: 10),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 0,
@@ -101,9 +102,9 @@ class CurrencyGlassCard extends StatelessWidget {
                   child: Row(
                     children: [
                       // Currency Icon
-                      CommonImageView(svgPath: icon),
+                      CommonImageView(svgPath: icon, height: 24),
 
-                      SizedBox(width: 10),
+                      SizedBox(width: 8),
 
                       // Currency Info
                       Expanded(
@@ -114,14 +115,15 @@ class CurrencyGlassCard extends StatelessWidget {
                             Text(
                               currencyCode,
                               style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
+                                color: kAppTextColor,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w400,
-                                letterSpacing: 0.5,
+                                // letterSpacing: 0.5,
                                 fontFamily: "SFPRODISPLAY",
+                                height: 0,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            // SizedBox(height: 4),
                             Text(
                               currencySymbol,
                               style: TextStyle(
@@ -143,14 +145,14 @@ class CurrencyGlassCard extends StatelessWidget {
                             balance,
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 20,
+                              fontSize: 21,
                               fontWeight: FontWeight.w500,
                               fontFamily: "SFPRODISPLAY",
 
-                              height: 1,
+                              height: 1.45,
                             ),
                           ),
-                          SizedBox(height: 6),
+                          // SizedBox(height: 6),
                           Text(
                             usdValue,
                             style: TextStyle(

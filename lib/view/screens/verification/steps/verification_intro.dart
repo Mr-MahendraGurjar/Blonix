@@ -33,12 +33,12 @@ class VerificationIntro extends StatelessWidget {
                             // Title
                             MyText(
                               text: t.verification.intro.title,
-                              size: 23,
+                              size: 24,
                               weight: FontWeight.w700,
                               textAlign: TextAlign.center,
                               lineHeight: 1.2,
                             ),
-                            SizedBox(height: 30),
+                            SizedBox(height: 20),
 
                             // ID Scan Section
                             MyText(
@@ -47,7 +47,7 @@ class VerificationIntro extends StatelessWidget {
                               weight: FontWeight.w600,
                               color: kWhiteColor,
                             ),
-                            SizedBox(height: 8),
+                            // SizedBox(height: 8),
                             MyText(
                               text: t.verification.intro.id_scan_desc,
                               size: 14,
@@ -57,8 +57,8 @@ class VerificationIntro extends StatelessWidget {
 
                             CommonImageView(
                               imagePath: Assets.imagesAvImage1,
-                              height: 180,
-                              width: double.infinity,
+                              // height: 210,
+                              //  width: double.infinity,
                               fit: BoxFit.fill,
                             ),
 
@@ -71,7 +71,7 @@ class VerificationIntro extends StatelessWidget {
                               weight: FontWeight.w600,
                               color: kWhiteColor,
                             ),
-                            SizedBox(height: 8),
+                            // SizedBox(height: 8),
                             MyText(
                               text: t.verification.intro.face_scan_desc,
                               size: 12,
@@ -81,8 +81,8 @@ class VerificationIntro extends StatelessWidget {
 
                             CommonImageView(
                               imagePath: Assets.imagesAvImage2,
-                              height: 90,
-                              width: double.infinity,
+                              //  height: 100,
+                              //  width: double.infinity,
                               fit: BoxFit.fill,
                             ),
 
@@ -102,6 +102,7 @@ class VerificationIntro extends StatelessWidget {
             padding: const EdgeInsets.only(left: 26, right: 26, top: 6),
             child: MyButton.filled(
               buttonText: t.verification.intro.button,
+              backgroundColor: kWhiteColor,
               onTap: onNext,
             ),
           ),

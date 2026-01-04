@@ -75,21 +75,23 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
             weight: FontWeight.w700,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 8),
+          // SizedBox(height: 8),
           MyText(
             text: widget.description,
             size: 12,
             color: kAppGreyColor,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 30),
+          SizedBox(height: 20),
 
           // Scan Area
           Expanded(
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: kAppBGColor, // Dark background for scan area
+                color: kAppGreyColor.withAlpha(
+                  30,
+                ), // Dark background for scan area
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: kAppGreyColor.withValues(alpha: 0.2)),
               ),
@@ -114,7 +116,7 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
                         if (widget.stepName != null)
                           MyText(
                             text: widget.stepName!,
-                            size: 18,
+                            size: 24,
                             weight: FontWeight.w600,
                             color: kWhiteColor,
                           ),
@@ -164,10 +166,15 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
             MyButton.filled(
               buttonText: t.verification.scan.continue_action,
               onTap: widget.onNext,
+              backgroundColor: kAppGreyButtonColor,
+              textColor: kAppTextColor,
             ),
             SizedBox(height: 16),
             MyButton.outline(
               buttonText: t.verification.scan.take_again,
+              outlineColor: kAppGreyButtonColor,
+              borderRadius: 35,
+              textColor: kAppTextColor,
               onTap: _retake,
             ),
           ] else ...[

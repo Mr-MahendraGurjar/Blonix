@@ -24,7 +24,8 @@ class LiquidGlassSegmentedControl extends StatefulWidget {
 }
 
 class _LiquidGlassSegmentedControlState
-    extends State<LiquidGlassSegmentedControl> with SingleTickerProviderStateMixin {
+    extends State<LiquidGlassSegmentedControl>
+    with SingleTickerProviderStateMixin {
   late int selectedIndex;
   late TabController _tabController;
 
@@ -80,9 +81,7 @@ class _LiquidGlassSegmentedControlState
             glassColor: Colors.transparent,
           ),
           child: LiquidGlass(
-            shape: LiquidRoundedSuperellipse(
-              borderRadius: widget.borderRadius,
-            ),
+            shape: LiquidRoundedSuperellipse(borderRadius: widget.borderRadius),
             child: Container(
               height: widget.height,
               padding: EdgeInsets.all(4),
@@ -95,10 +94,10 @@ class _LiquidGlassSegmentedControlState
                 ),
               ),
               child: TabBar(
-                indicatorPadding:EdgeInsets.zero,
+                indicatorPadding: EdgeInsets.zero,
                 controller: _tabController,
-                padding:EdgeInsets.zero,
-                labelPadding:EdgeInsets.zero,
+                padding: EdgeInsets.zero,
+                labelPadding: EdgeInsets.zero,
                 indicator: BoxDecoration(
                   color: Colors.black,
                   borderRadius: BorderRadius.circular(widget.borderRadius - 6),
@@ -115,13 +114,13 @@ class _LiquidGlassSegmentedControlState
                 labelColor: Colors.white,
                 unselectedLabelColor: Colors.white.withValues(alpha: 0.6),
                 labelStyle: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.2,
                   fontFamily: "SFPRODISPLAY",
                 ),
                 unselectedLabelStyle: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.2,
                   fontFamily: "SFPRODISPLAY",

@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/screens/refer_and_earn/referal_code_link_widget.dart';
 import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/my_button.dart';
@@ -96,11 +97,18 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                         buttonText: "Invite Now",
                         backgroundColor: kWhiteColor,
                         onTap: () {
-                          // Handle invite action
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return CommonShareScreen();
+                              },
+                            ),
+                          );
                         },
                       ),
                       // Invite Button
-                      const SizedBox(height: 75),
+                      const SizedBox(height: 100),
                     ],
                   ),
                 ),
