@@ -88,7 +88,13 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
       }
       return false;
     } finally {
@@ -195,7 +201,13 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
       }
       return false;
     } finally {
@@ -266,6 +278,9 @@ class AuthNotifier extends Notifier<AuthState> {
         String errorMessage = 'Something went wrong';
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          // ApiService throws Exception with the actual error message
+          errorMessage = e.toString().replaceAll('Exception: ', '');
         }
 
         showDialog(
@@ -320,13 +335,21 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          // ApiService throws Exception with the actual error message
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
             backgroundColor: kLightBlockColor,
             title: const Text('Error', style: TextStyle(color: kAppTextColor)),
             content: Text(
-              'Something went wrong',
+              errorMessage,
               style: const TextStyle(color: kAppTextColor),
             ),
             actions: [
@@ -452,7 +475,13 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
       }
       return false;
     } finally {
@@ -491,7 +520,13 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        String errorMessage = 'Something went wrong';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
       }
       return false;
     } finally {
@@ -513,7 +548,13 @@ class AuthNotifier extends Notifier<AuthState> {
         }
       } catch (e) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Something went wrong');
+          String errorMessage = 'Something went wrong';
+          if (e is DioException && e.response?.data != null) {
+            errorMessage = e.response?.data['message'] ?? errorMessage;
+          } else if (e is Exception) {
+            errorMessage = e.toString().replaceAll('Exception: ', '');
+          }
+          CustomSnackBar.showError(context, message: errorMessage);
         }
       }
     }

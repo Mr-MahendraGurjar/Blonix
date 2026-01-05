@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:lottie/lottie.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
@@ -63,19 +64,31 @@ class _BindCardConfirmationScreenState
                   const SizedBox(height: 16),
                   _buildDetailRow("Activation Code", widget.activeCode),
                   const SizedBox(height: 12),
-                  _buildDetailRow("Card Number", _maskCardNumber(widget.cardNumber)),
+                  _buildDetailRow(
+                    "Card Number",
+                    _maskCardNumber(widget.cardNumber),
+                  ),
                   const SizedBox(height: 24),
 
                   // Billing Address Section
                   _buildSectionTitle("Billing Address"),
                   const SizedBox(height: 16),
-                  _buildDetailRow("Address", widget.billingData['address'] ?? ''),
+                  _buildDetailRow(
+                    "Address",
+                    widget.billingData['address'] ?? '',
+                  ),
                   const SizedBox(height: 12),
                   _buildDetailRow("City", widget.billingData['city'] ?? ''),
                   const SizedBox(height: 12),
-                  _buildDetailRow("Postal Code", widget.billingData['postCode'] ?? ''),
+                  _buildDetailRow(
+                    "Postal Code",
+                    widget.billingData['postCode'] ?? '',
+                  ),
                   const SizedBox(height: 12),
-                  _buildDetailRow("Country", widget.billingData['countryArea'] ?? ''),
+                  _buildDetailRow(
+                    "Country",
+                    widget.billingData['countryArea'] ?? '',
+                  ),
                   const SizedBox(height: 24),
 
                   // Contact Information Section
@@ -102,11 +115,7 @@ class _BindCardConfirmationScreenState
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(
-                          Icons.info_outline,
-                          color: kAppRedColor,
-                          size: 20,
-                        ),
+                        Icon(Icons.info_outline, color: kAppRedColor, size: 20),
                         const SizedBox(width: 12),
                         Expanded(
                           child: MyText(
@@ -185,6 +194,7 @@ class _BindCardConfirmationScreenState
 
   Future<void> _bindCard() async {
     setState(() => _isLoading = true);
+    bool isActivationDialogShowing = false;
 
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -194,7 +204,7 @@ class _BindCardConfirmationScreenState
         throw Exception("Authentication token missing");
       }
 
-      final response = await _cardRepository.bindCard(
+      final bindResponse = await _cardRepository.bindCard(
         token: token,
         activeCode: widget.activeCode,
         cardNumber: widget.cardNumber,
@@ -207,21 +217,50 @@ class _BindCardConfirmationScreenState
         email: widget.billingData['email'].toString(),
       );
 
-      if (mounted) {
-        // Refresh card list
-        ref.invalidate(cardListProvider);
+      // Extract cardId from nested response: data -> data -> cardId
+      final cardId = bindResponse['data']?['data']?['cardId'];
 
-        CustomSnackBar.showSuccess(
-          context,
-          message: response['message'] ?? "Card bound successfully!",
+      if (cardId != null && mounted) {
+        _showLoadingDialog();
+        isActivationDialogShowing = true;
+
+        await _cardRepository.activateCard(
+          token: token,
+          cardId: cardId.toString(),
+          activeCode: widget.activeCode,
         );
 
-        // Navigate back to cards screen
-        Navigator.of(context).popUntil((route) => route.isFirst);
+        if (mounted) {
+          // Close loading dialog
+          Navigator.of(context).pop();
+          isActivationDialogShowing = false;
+
+          // Refresh card list
+          ref.invalidate(cardListProvider);
+
+          CustomSnackBar.showSuccess(
+            context,
+            message: "Card bound and activated successfully!",
+          );
+
+          // Navigate back to cards screen
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        }
+      } else {
+        if (mounted) {
+          CustomSnackBar.showError(
+            context,
+            message: "Failed to retrieve card ID",
+          );
+        }
       }
     } catch (e) {
       if (mounted) {
-        String message = "Failed to bind card";
+        if (isActivationDialogShowing) {
+          Navigator.of(context).pop();
+        }
+
+        String message = "Failed to process";
         if (e is DioException) {
           message = e.response?.data?['message'] ?? message;
         } else {
@@ -236,5 +275,46 @@ class _BindCardConfirmationScreenState
       }
     }
   }
-}
 
+  void _showLoadingDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return WillPopScope(
+          onWillPop: () async => false,
+          child: Dialog(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1E1E),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Lottie.asset(
+                    'assets/lottie/loading_animation.json',
+                    width: 150,
+                    height: 150,
+                  ),
+                  const SizedBox(height: 20),
+                  const MyText(
+                    text: "Kindly don't go back till your card process",
+                    size: 16,
+                    weight: FontWeight.w600,
+                    color: Colors.white,
+                    fontFamily: "SFPRODISPLAY",
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

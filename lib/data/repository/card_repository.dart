@@ -18,10 +18,7 @@ class CardRepository {
       "dialCode": dialCode,
       "phoneNumber": phoneNumber,
       "email": email,
-      if (isVirtual)
-        "billingAddress": address
-      else
-        "postalAddress": address,
+      if (isVirtual) "billingAddress": address else "postalAddress": address,
     };
 
     return await _apiService.post(
@@ -105,17 +102,34 @@ class CardRepository {
     String? createTimeEnd,
   }) async {
     final now = DateTime.now();
-    final startOfYear = DateTime(now.year, 1, 1);
-    final endOfYear = DateTime(now.year, 12, 31, 23, 59, 59);
+    // Dynamic: Start from a very early date to capture ALL transactions
+    final startDate = DateTime(
+      2020,
+      1,
+      1,
+    ); // Start from 2020 to capture all historical data
+    final endDate = DateTime(
+      now.year + 1,
+      12,
+      31,
+      23,
+      59,
+      59,
+    ); // Extend to next year
+
+    final startDateStr =
+        "${startDate.year}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')} 00:00:00";
+    final endDateStr =
+        "${endDate.year}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')} 23:59:59";
+
+    print('📅 [Transaction History] Date Range: $startDateStr to $endDateStr');
 
     final data = {
       "cardId": cardId,
       "page": page,
       "limit": limit,
-      "createTimeStart": createTimeStart ??
-          "${startOfYear.year}-${startOfYear.month.toString().padLeft(2, '0')}-${startOfYear.day.toString().padLeft(2, '0')} 00:00:00",
-      "createTimeEnd": createTimeEnd ??
-          "${endOfYear.year}-${endOfYear.month.toString().padLeft(2, '0')}-${endOfYear.day.toString().padLeft(2, '0')} 23:59:59",
+      "createTimeStart": createTimeStart ?? startDateStr,
+      "createTimeEnd": createTimeEnd ?? endDateStr,
     };
 
     return await _apiService.post(
@@ -156,6 +170,43 @@ class CardRepository {
 
     return await _apiService.post(
       '/card/bind-card',
+      data,
+      options: Options(
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> activateCard({
+    required String token,
+    required String cardId,
+    required String activeCode,
+  }) async {
+    final data = {"cardId": cardId, "activeCode": activeCode};
+
+    return await _apiService.post(
+      '/card/activate-card',
+      data,
+      options: Options(
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> getCardPin({
+    required String token,
+    required String cardId,
+  }) async {
+    final data = {"cardId": cardId};
+
+    return await _apiService.post(
+      '/card/card-pin',
       data,
       options: Options(
         headers: {

@@ -28,6 +28,30 @@ final cardListProvider = FutureProvider.autoDispose<List<dynamic>>((ref) async {
   }
 });
 
+final cardPinProvider = FutureProvider.family.autoDispose<String, String>((
+  ref,
+  cardId,
+) async {
+  final prefs = await SharedPreferences.getInstance();
+  final token = prefs.getString('token');
+
+  if (token == null) {
+    throw Exception("Authentication token missing");
+  }
+
+  final repository = CardRepository();
+  final response = await repository.getCardPin(token: token, cardId: cardId);
+
+  // Extract PIN from response: data -> data -> cardPin
+  final pin = response['data']?['data']?['cardPin'];
+
+  if (pin == null) {
+    throw Exception("Failed to retrieve PIN");
+  }
+
+  return pin.toString();
+});
+
 class CardSelectionNotifier extends Notifier<String?> {
   @override
   String? build() {
@@ -133,8 +157,9 @@ class TransactionHistoryNotifier extends Notifier<TransactionHistoryState> {
       final List<dynamic> newTransactions = data['list'] ?? [];
       final int total = data['total'] ?? 0;
 
-      final List<dynamic> updatedTransactions =
-          refresh ? newTransactions : [...state.transactions, ...newTransactions];
+      final List<dynamic> updatedTransactions = refresh
+          ? newTransactions
+          : [...state.transactions, ...newTransactions];
 
       state = state.copyWith(
         transactions: updatedTransactions,
@@ -144,10 +169,7 @@ class TransactionHistoryNotifier extends Notifier<TransactionHistoryState> {
         total: total,
       );
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: e.toString(),
-      );
+      state = state.copyWith(isLoading: false, error: e.toString());
     }
   }
 
@@ -159,5 +181,5 @@ class TransactionHistoryNotifier extends Notifier<TransactionHistoryState> {
 
 final transactionHistoryProvider =
     NotifierProvider<TransactionHistoryNotifier, TransactionHistoryState>(
-  () => TransactionHistoryNotifier(),
-);
+      () => TransactionHistoryNotifier(),
+    );

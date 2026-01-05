@@ -54,10 +54,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsCloseCardEn close_card = TranslationsCloseCardEn._(_root);
 	late final TranslationsChangeCardNameEn change_card_name = TranslationsChangeCardNameEn._(_root);
 	late final TranslationsBindCardEn bind_card = TranslationsBindCardEn._(_root);
-  late final TranslationsSecurity security = TranslationsSecurity._(_root);
-  late final TranslationsSecurityCreatePasskeyEn create_passkey =
-    TranslationsSecurityCreatePasskeyEn._(_root);
-
+	late final TranslationsSecurityEn security = TranslationsSecurityEn._(_root);
+	late final TranslationsCreatePasskeyEn create_passkey = TranslationsCreatePasskeyEn._(_root);
 }
 
 // Path: welcome
@@ -386,6 +384,56 @@ class TranslationsBindCardEn {
 
 	/// en: 'Next'
 	String get next => 'Next';
+}
+
+// Path: security
+class TranslationsSecurityEn {
+	TranslationsSecurityEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Security'
+	String get title => 'Security';
+
+	late final TranslationsSecuritySecurityLevelEn security_level = TranslationsSecuritySecurityLevelEn._(_root);
+	late final TranslationsSecurityAuthenticationMethodsEn authentication_methods = TranslationsSecurityAuthenticationMethodsEn._(_root);
+	late final TranslationsSecurityAdvancedSecurityEn advanced_security = TranslationsSecurityAdvancedSecurityEn._(_root);
+	late final TranslationsSecurityAccountManagementEn account_management = TranslationsSecurityAccountManagementEn._(_root);
+}
+
+// Path: create_passkey
+class TranslationsCreatePasskeyEn {
+	TranslationsCreatePasskeyEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Create Passkey'
+	String get title => 'Create Passkey';
+
+	/// en: 'No password or verification code required'
+	String get no_password_title => 'No password or verification code required';
+
+	/// en: 'Access your account with just your facial recognition or fingerprint.'
+	String get no_password_subtitle => 'Access your account with just your facial recognition or fingerprint.';
+
+	/// en: 'More secure than password'
+	String get more_secure_title => 'More secure than password';
+
+	/// en: 'Ensure assets security based on your device'
+	String get more_secure_subtitle => 'Ensure assets security based on your device';
+
+	/// en: 'Cross-device usage'
+	String get cross_device_title => 'Cross-device usage';
+
+	/// en: 'Use the same passkey across your synced devices.'
+	String get cross_device_subtitle => 'Use the same passkey across your synced devices.';
+
+	/// en: 'Add New Passkey'
+	String get add_new_passkey => 'Add New Passkey';
 }
 
 // Path: auth.sign_in
@@ -811,6 +859,87 @@ class TranslationsBindCardPointsEn {
 	String get p3 => '3. The activation code is on the packaging. Please do not discard the packaging before activation!';
 }
 
+// Path: security.security_level
+class TranslationsSecuritySecurityLevelEn {
+	TranslationsSecuritySecurityLevelEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Security Level'
+	String get title => 'Security Level';
+
+	/// en: 'Enhance your account security'
+	String get subtitle => 'Enhance your account security';
+}
+
+// Path: security.authentication_methods
+class TranslationsSecurityAuthenticationMethodsEn {
+	TranslationsSecurityAuthenticationMethodsEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Authentication Methods'
+	String get title => 'Authentication Methods';
+
+	/// en: 'Passkey'
+	String get passkey => 'Passkey';
+
+	/// en: 'Google Authenticator'
+	String get google_authenticator => 'Google Authenticator';
+
+	/// en: 'Email'
+	String get email => 'Email';
+
+	/// en: 'Phone'
+	String get phone => 'Phone';
+}
+
+// Path: security.advanced_security
+class TranslationsSecurityAdvancedSecurityEn {
+	TranslationsSecurityAdvancedSecurityEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Advanced Security'
+	String get title => 'Advanced Security';
+
+	/// en: 'Devices'
+	String get devices => 'Devices';
+
+	/// en: 'Change Password'
+	String get change_password => 'Change Password';
+
+	/// en: 'App Lock'
+	String get app_lock => 'App Lock';
+
+	/// en: 'Card Privacy Control'
+	String get card_privacy_control => 'Card Privacy Control';
+}
+
+// Path: security.account_management
+class TranslationsSecurityAccountManagementEn {
+	TranslationsSecurityAccountManagementEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Account Management'
+	String get title => 'Account Management';
+
+	/// en: 'Account Enabled'
+	String get account_enabled => 'Account Enabled';
+
+	/// en: 'Delete Account'
+	String get delete_account => 'Delete Account';
+}
+
 // Path: auth.sign_in.validators
 class TranslationsAuthSignInValidatorsEn {
 	TranslationsAuthSignInValidatorsEn._(this._root);
@@ -918,107 +1047,6 @@ class TranslationsVerificationFormHintEn {
 	/// en: 'Enter Post Code'
 	String get post_code => 'Enter Post Code';
 }
-
-// Path: security
-class TranslationsSecurity {
-  TranslationsSecurity._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title => 'Security';
-
-  late final TranslationsSecuritySecurityLevel security_level =
-      TranslationsSecuritySecurityLevel._(_root);
-
-  late final TranslationsSecurityAuthenticationMethods authentication_methods =
-      TranslationsSecurityAuthenticationMethods._(_root);
-
-  late final TranslationsSecurityAdvancedSecurity advanced_security =
-      TranslationsSecurityAdvancedSecurity._(_root);
-
-  late final TranslationsSecurityAccountManagement account_management =
-      TranslationsSecurityAccountManagement._(_root);
-}
-
-class TranslationsSecuritySecurityLevel {
-  TranslationsSecuritySecurityLevel._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title  => 'Security Level';
-
-  String get subtitle => 'Enhance your account security';
-}
-
-class TranslationsSecurityAuthenticationMethods {
-  TranslationsSecurityAuthenticationMethods._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title => 'Authentication Methods';
-
-  String get passkey  => 'Passkey';
-
-  String get google_authenticator => 'Google Authenticator';
-
-  String get email  => 'Email';
-
-  String get phone  => 'Phone';
-}
-class TranslationsSecurityAdvancedSecurity {
-  TranslationsSecurityAdvancedSecurity._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title => 'Advanced Security';
-
-  String get devices  => 'Devices';
-
-
-  String get change_password  => 'Change Password';
-
-  String get app_lock  => 'App Lock';
-
-  String get card_privacy_control  => 'Card Privacy Control';
-}
-class TranslationsSecurityAccountManagement {
-  TranslationsSecurityAccountManagement._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title => 'Account Management';
-
-  String get account_enabled => 'Account Enabled';
-
-  String get delete_account  => 'Delete Account';
-}
-
-// Path: security.create_passkey
-class TranslationsSecurityCreatePasskeyEn {
-  TranslationsSecurityCreatePasskeyEn._(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  String get title => 'Create Passkey';
-
-  String get no_password_title => 'No password or verification code required';
-
-  String get no_password_subtitle =>
-      'Access your account with just your facial recognition or fingerprint.';
-
-  String get more_secure_title => 'More secure than password';
-
-  String get more_secure_subtitle =>
-      'Ensure assets security based on your device';
-  
-  String get cross_device_title => 'Cross-device usage';
-
-  String get cross_device_subtitle =>
-      'Use the same passkey across your synced devices.';
-
-  String get add_new_passkey => 'Add New Passkey';
-}
-
 
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
@@ -1196,48 +1224,30 @@ extension on Translations {
 			'bind_card.points.p2' => '2. Please confirm the information is correct. After successfully adding the card, your verification information will be bound to this card.',
 			'bind_card.points.p3' => '3. The activation code is on the packaging. Please do not discard the packaging before activation!',
 			'bind_card.next' => 'Next',
-'security.title' => 'Security',
-
-'security.security_level.title' => 'Security Level',
-'security.security_level.subtitle' => 'Enhance your account security',
-
-'security.authentication_methods.title' => 'Authentication Methods',
-'security.authentication_methods.passkey' => 'Passkey',
-'security.authentication_methods.google_authenticator' => 'Google Authenticator',
-'security.authentication_methods.email' => 'Email',
-'security.authentication_methods.phone' => 'Phone',
-
-'security.advanced_security.title' => 'Advanced Security',
-'security.advanced_security.devices' => 'Devices',
-'security.advanced_security.change_password' => 'Change Password',
-'security.advanced_security.app_lock' => 'App Lock',
-'security.advanced_security.card_privacy_control' => 'Card Privacy Control',
-
-'security.account_management.title' => 'Account Management',
-'security.account_management.account_enabled' => 'Account Enabled',
-'security.account_management.delete_account' => 'Delete Account',
-
-'security.create_passkey.title' => 'Create Passkey',
-
-'security.create_passkey.no_password.title' =>
-    'No password or verification code required',
-'security.create_passkey.no_password.subtitle' =>
-    'Access your account with just your facial recognition or fingerprint.',
-
-'security.create_passkey.more_secure.title' =>
-    'More secure than password',
-'security.create_passkey.more_secure.subtitle' =>
-    'Ensure assets security based on your device',
-
-'security.create_passkey.cross_device.title' =>
-    'Cross-device usage',
-'security.create_passkey.cross_device.subtitle' =>
-    'Use the same passkey across your synced devices.',
-
-'security.create_passkey.add_new_passkey' =>
-    'Add New Passkey',
-
-
+			'security.title' => 'Security',
+			'security.security_level.title' => 'Security Level',
+			'security.security_level.subtitle' => 'Enhance your account security',
+			'security.authentication_methods.title' => 'Authentication Methods',
+			'security.authentication_methods.passkey' => 'Passkey',
+			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
+			'security.authentication_methods.email' => 'Email',
+			'security.authentication_methods.phone' => 'Phone',
+			'security.advanced_security.title' => 'Advanced Security',
+			'security.advanced_security.devices' => 'Devices',
+			'security.advanced_security.change_password' => 'Change Password',
+			'security.advanced_security.app_lock' => 'App Lock',
+			'security.advanced_security.card_privacy_control' => 'Card Privacy Control',
+			'security.account_management.title' => 'Account Management',
+			'security.account_management.account_enabled' => 'Account Enabled',
+			'security.account_management.delete_account' => 'Delete Account',
+			'create_passkey.title' => 'Create Passkey',
+			'create_passkey.no_password_title' => 'No password or verification code required',
+			'create_passkey.no_password_subtitle' => 'Access your account with just your facial recognition or fingerprint.',
+			'create_passkey.more_secure_title' => 'More secure than password',
+			'create_passkey.more_secure_subtitle' => 'Ensure assets security based on your device',
+			'create_passkey.cross_device_title' => 'Cross-device usage',
+			'create_passkey.cross_device_subtitle' => 'Use the same passkey across your synced devices.',
+			'create_passkey.add_new_passkey' => 'Add New Passkey',
 			_ => null,
 		};
 	}

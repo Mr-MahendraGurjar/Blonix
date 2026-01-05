@@ -2,6 +2,7 @@ import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
+import 'package:blonix/view/screens/dashboard/cards/card_pin_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/change_card_name_dialog.dart';
 import 'package:blonix/view/screens/dashboard/cards/close_card_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/limits_screen.dart';
@@ -192,12 +193,23 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     },
                   ),
                   _buildDivider(),
-                  _buildSettingItem(
-                    iconPath: Assets.iconsSecurity,
-                    title: t.card_settings.pin_atm,
-                    onTap: () {},
-                  ),
-                  _buildDivider(),
+                  if (widget.cardData['cardCode'] == "2100") ...[
+                    _buildSettingItem(
+                      iconPath: Assets.iconsSecurity,
+                      title: t.card_settings.pin_atm,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => CardPinScreen(
+                              cardId: widget.cardData['cardId'] ?? '',
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildDivider(),
+                  ],
                   _buildSettingItem(
                     iconData: Icons.ac_unit_rounded,
                     title: t.card_settings.freeze_card,

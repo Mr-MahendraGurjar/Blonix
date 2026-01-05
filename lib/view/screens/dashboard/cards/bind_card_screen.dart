@@ -8,10 +8,7 @@ import 'package:flutter/material.dart';
 class BindCardScreen extends StatefulWidget {
   final Map<String, dynamic>? billingData;
 
-  const BindCardScreen({
-    super.key,
-    this.billingData,
-  });
+  const BindCardScreen({super.key, this.billingData});
 
   @override
   State<BindCardScreen> createState() => _BindCardScreenState();
@@ -50,117 +47,125 @@ class _BindCardScreenState extends State<BindCardScreen> {
         ),
         centerTitle: true,
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 20),
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 20),
 
-                        // Show billing address summary if available
-                        if (widget.billingData != null) ...[
-                          _buildBillingAddressSummary(),
-                          const SizedBox(height: 24),
-                        ],
+                          // Show billing address summary if available
+                          if (widget.billingData != null) ...[
+                            _buildBillingAddressSummary(),
+                            const SizedBox(height: 24),
+                          ],
 
-                        // Activation Code Field
-                        _buildInputField(
-                          label: t.bind_card.activation_code,
-                          hint: t.bind_card.activation_code_hint,
-                          controller: _activationCodeController,
-                          validator: (val) =>
-                              val == null || val.isEmpty ? "Required" : null,
-                        ),
-                        const SizedBox(height: 20),
-                        // Last Four Digits Field
-                        _buildInputField(
-                          label: t.bind_card.last_four_digits,
-                          hint: t.bind_card.last_four_digits_hint,
-                          controller: _lastFourDigitsController,
-                          keyboardType: TextInputType.number,
-                          validator: (val) {
-                            if (val == null || val.isEmpty) return "Required";
-                            if (val.length != 4) {
-                              return "Must be exactly 4 digits";
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 30),
-                        // Attention Section
-                        MyText(
-                          text: t.bind_card.attention,
-                          size: 14,
-                          color: Colors.grey,
-                          fontFamily: "SFPRODISPLAY",
-                        ),
-                        const SizedBox(height: 16),
-                        _buildAttentionPoint(t.bind_card.points.p1),
-                        const SizedBox(height: 12),
-                        _buildAttentionPoint(t.bind_card.points.p2),
-                        const SizedBox(height: 12),
-                        _buildAttentionPoint(t.bind_card.points.p3),
-                        const Spacer(),
-                        // Next Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                          // Activation Code Field
+                          _buildInputField(
+                            label: t.bind_card.activation_code,
+                            hint: t.bind_card.activation_code_hint,
+                            controller: _activationCodeController,
+                            validator: (val) =>
+                                val == null || val.isEmpty ? "Required" : null,
+                          ),
+                          const SizedBox(height: 20),
+                          // Last Four Digits Field
+                          _buildInputField(
+                            label: t.bind_card.last_four_digits,
+                            hint: t.bind_card.last_four_digits_hint,
+                            controller: _lastFourDigitsController,
+                            keyboardType: TextInputType.number,
+                            validator: (val) {
+                              if (val == null || val.isEmpty) return "Required";
+                              if (val.length != 4) {
+                                return "Must be exactly 4 digits";
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 30),
+                          // Attention Section
+                          MyText(
+                            text: t.bind_card.attention,
+                            size: 14,
+                            color: Colors.grey,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
+                          const SizedBox(height: 16),
+                          _buildAttentionPoint(t.bind_card.points.p1),
+                          const SizedBox(height: 12),
+                          _buildAttentionPoint(t.bind_card.points.p2),
+                          const SizedBox(height: 12),
+                          _buildAttentionPoint(t.bind_card.points.p3),
+                          const Spacer(),
+                          // Next Button
+                          SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                              ),
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  if (widget.billingData == null) {
+                                    CustomSnackBar.showError(
+                                      context,
+                                      message: "Billing address is required",
+                                    );
+                                    return;
+                                  }
+
+                                  // Navigate to confirmation screen
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          BindCardConfirmationScreen(
+                                            activeCode:
+                                                _activationCodeController.text,
+                                            cardNumber:
+                                                _lastFourDigitsController.text,
+                                            billingData: widget.billingData!,
+                                          ),
+                                    ),
+                                  );
+                                }
+                              },
+                              child: MyText(
+                                text: t.bind_card.next,
+                                size: 16,
+                                weight: FontWeight.w600,
+                                color: Colors.black,
+                                fontFamily: "SFPRODISPLAY",
                               ),
                             ),
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                if (widget.billingData == null) {
-                                  CustomSnackBar.showError(
-                                    context,
-                                    message: "Billing address is required",
-                                  );
-                                  return;
-                                }
-
-                                // Navigate to confirmation screen
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => BindCardConfirmationScreen(
-                                      activeCode: _activationCodeController.text,
-                                      cardNumber: _lastFourDigitsController.text,
-                                      billingData: widget.billingData!,
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                            child: MyText(
-                              text: t.bind_card.next,
-                              size: 16,
-                              weight: FontWeight.w600,
-                              color: Colors.black,
-                              fontFamily: "SFPRODISPLAY",
-                            ),
                           ),
-                        ),
-                        const SizedBox(height: 40),
-                      ],
+                          const SizedBox(height: 40),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -206,10 +211,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
                 fontFamily: "SFPRODISPLAY",
                 fontSize: 16,
               ),
-              errorStyle: const TextStyle(
-                color: kAppRedColor,
-                fontSize: 12,
-              ),
+              errorStyle: const TextStyle(color: kAppRedColor, fontSize: 12),
             ),
           ),
         ),
@@ -225,9 +227,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
       decoration: BoxDecoration(
         color: kAppGreyColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: kAppGreyColor.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: kAppGreyColor.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -269,7 +269,8 @@ class _BindCardScreenState extends State<BindCardScreen> {
             fontFamily: "SFPRODISPLAY",
           ),
           MyText(
-            text: "+${widget.billingData!['dialCode']} ${widget.billingData!['phoneNumber']}",
+            text:
+                "+${widget.billingData!['dialCode']} ${widget.billingData!['phoneNumber']}",
             size: 12,
             color: kAppGreyColor,
             fontFamily: "SFPRODISPLAY",

@@ -188,6 +188,7 @@ class ApiService {
   }
 
   Future<dynamic> forgotPasswordReset(String password, String token) async {
+    print('🔐 [API Service] Forgot Password Reset - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.forgotPasswordReset,
@@ -222,6 +223,7 @@ class ApiService {
   }
 
   Future<dynamic> logout(String token) async {
+    print('🔐 [API Service] Logout - Cookie Token: blonixcard-token=$token');
     return await post(
       ApiConstant.logout,
       {},
@@ -230,6 +232,7 @@ class ApiService {
   }
 
   Future<dynamic> getProfile(String token) async {
+    print('🔐 [API Service] Get Profile - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.get(
         ApiConstant.profile,
@@ -253,6 +256,7 @@ class ApiService {
     File frontImage,
     File? backImage,
   ) async {
+    print('🔐 [API Service] Submit KYC - Cookie Token: blonixcard-token=$token');
     try {
       final formData = FormData.fromMap({
         ...data,
@@ -283,6 +287,7 @@ class ApiService {
   }
 
   Future<dynamic> getLivenessUrl(String token) async {
+    print('🔐 [API Service] Get Liveness URL - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.get(
         ApiConstant.livenessUrl,
@@ -298,6 +303,7 @@ class ApiService {
   }
 
   Future<dynamic> getLivenessStatus(String token) async {
+    print('🔐 [API Service] Get Liveness Status - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.get(
         ApiConstant.livenessStatus,
@@ -313,6 +319,7 @@ class ApiService {
   }
 
   Future<dynamic> getKycStatus(String token) async {
+    print('🔐 [API Service] Get KYC Status - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.get(
         ApiConstant.kycStatus,
@@ -330,6 +337,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardDetail(String token, String cardId) async {
+    print('🔐 [API Service] Get Card Detail - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.cardDetail,
@@ -348,6 +356,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardPanHtml(String token, String cardId) async {
+    print('🔐 [API Service] Get Card PAN HTML - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.cardPanHtml,
@@ -366,6 +375,7 @@ class ApiService {
   }
 
   Future<dynamic> freezeCard(String token, String cardId) async {
+    print('🔐 [API Service] Freeze Card - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.freezeCard,
@@ -382,6 +392,7 @@ class ApiService {
   }
 
   Future<dynamic> unfreezeCard(String token, String cardId) async {
+    print('🔐 [API Service] Unfreeze Card - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.unfreezeCard,
@@ -404,6 +415,7 @@ class ApiService {
     String cardId,
     String amount,
   ) async {
+    print('🔐 [API Service] Recharge Card - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.rechargeCard,
@@ -422,6 +434,7 @@ class ApiService {
   }
 
   Future<dynamic> destroyCard(String token, String cardId) async {
+    print('🔐 [API Service] Destroy Card - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.destroyCard,
@@ -440,6 +453,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardLimitList(String token, String cardId) async {
+    print('🔐 [API Service] Get Card Limit List - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.cardLimitList,
@@ -458,6 +472,7 @@ class ApiService {
   }
 
   Future<dynamic> getBillDetail(String token, String orderId) async {
+    print('🔐 [API Service] Get Bill Detail - Cookie Token: blonixcard-token=$token');
     try {
       final response = await _dio.post(
         ApiConstant.billDetail,

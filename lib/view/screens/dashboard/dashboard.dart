@@ -7,7 +7,7 @@ import 'package:blonix/view/widgets/rich_texts.dart';
 import 'package:flutter/material.dart';
 
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
-import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
+
 import 'package:blonix/view/screens/dashboard/send/qr_scanner_screen.dart';
 import 'package:blonix/view/screens/hub/widgets/coming_soon_dialog.dart';
 import 'package:blonix/view/widgets/my_button.dart';
@@ -51,11 +51,19 @@ class _DashboardState extends State<Dashboard> {
         leading: IconButton(
           icon: CommonImageView(svgPath: Assets.iconsPer),
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => Profile()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Profile()),
+            );
           },
         ),
         centerTitle: true,
-        title: MyText(text: t.dashboard.title, size: 17, weight: FontWeight.w700, fontFamily: "SFPRODISPLAY"),
+        title: MyText(
+          text: t.dashboard.title,
+          size: 17,
+          weight: FontWeight.w700,
+          fontFamily: "SFPRODISPLAY",
+        ),
         actions: [
           IconButton(
             onPressed: () {},
@@ -160,7 +168,10 @@ class _DashboardState extends State<Dashboard> {
                     onTapped: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => SelectCurrency(isDepositSelected: true)),
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              SelectCurrency(isDepositSelected: true),
+                        ),
                       );
                     },
                   ),
@@ -189,7 +200,9 @@ class _DashboardState extends State<Dashboard> {
                     onTapped: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const QRScannerScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => const QRScannerScreen(),
+                        ),
                       );
                     },
                   ),
@@ -272,7 +285,8 @@ class _DashboardState extends State<Dashboard> {
                               children: [
                                 CommonImageView(
                                   height: 110,
-                                  imagePath: Assets.imagesCardBg, // Add your gradient card image
+                                  imagePath: Assets
+                                      .imagesCardBg, // Add your gradient card image
                                   fit: BoxFit.contain,
                                 ),
                               ],
@@ -289,11 +303,20 @@ class _DashboardState extends State<Dashboard> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          MyText(text: t.dashboard.apply_card.apply_for, weight: FontWeight.w500),
+                          MyText(
+                            text: t.dashboard.apply_card.apply_for,
+                            weight: FontWeight.w500,
+                          ),
                           SizedBox(height: 3),
-                          CommonImageView(imagePath: Assets.imagesAppName, height: 14),
+                          CommonImageView(
+                            imagePath: Assets.imagesAppName,
+                            height: 14,
+                          ),
                           SizedBox(height: 3),
-                          MyText(text: t.dashboard.apply_card.card_today, weight: FontWeight.w500),
+                          MyText(
+                            text: t.dashboard.apply_card.card_today,
+                            weight: FontWeight.w500,
+                          ),
                           MyText(
                             text: t.dashboard.apply_card.subtitle,
                             size: 6,
@@ -302,7 +325,10 @@ class _DashboardState extends State<Dashboard> {
                           ),
                           SizedBox(height: 3),
                           Container(
-                            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: kWhiteColor,
                               borderRadius: BorderRadius.circular(16),
@@ -343,7 +369,11 @@ class _DashboardState extends State<Dashboard> {
                         fontFamily: "SFPRODISPLAY",
                       ),
                       SizedBox(width: 4),
-                      Icon(Icons.keyboard_arrow_down, color: Colors.grey[600], size: 20),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Colors.grey[600],
+                        size: 20,
+                      ),
                     ],
                   ),
                 ],
@@ -398,7 +428,9 @@ class _DashboardState extends State<Dashboard> {
                           Container(
                             clipBehavior: Clip.hardEdge,
                             height: 120,
-                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
                             child: Row(
                               children: [
                                 Expanded(
@@ -421,15 +453,21 @@ class _DashboardState extends State<Dashboard> {
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        MyText(text: t.dashboard.team_up.deal, size: 8),
+                                        MyText(
+                                          text: t.dashboard.team_up.deal,
+                                          size: 8,
+                                        ),
                                         SizedBox(height: 3),
                                         MyText(
                                           text: t.dashboard.team_up.title,
@@ -448,7 +486,10 @@ class _DashboardState extends State<Dashboard> {
                                     ),
                                   ),
                                   Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: kWhiteColor,
                                       borderRadius: BorderRadius.circular(16),
@@ -579,7 +620,9 @@ class _DashboardState extends State<Dashboard> {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => ChooseCard(initialIndex: 1)),
+                          MaterialPageRoute(
+                            builder: (context) => ChooseCard(initialIndex: 1),
+                          ),
                         );
                       },
                     ),
@@ -596,7 +639,9 @@ class _DashboardState extends State<Dashboard> {
                     width: _currentPage == index ? 16 : 4,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: _currentPage == index ? kAppTextColor : kAppGreyColor,
+                      color: _currentPage == index
+                          ? kAppTextColor
+                          : kAppGreyColor,
                       borderRadius: BorderRadius.circular(3),
                     ),
                   ),
@@ -624,14 +669,22 @@ class _DashboardState extends State<Dashboard> {
             width: 50,
             height: 50,
             padding: EdgeInsets.symmetric(vertical: 15, horizontal: 8),
-            decoration: BoxDecoration(color: color ?? kAppGreyColor, borderRadius: BorderRadius.circular(8)),
+            decoration: BoxDecoration(
+              color: color ?? kAppGreyColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [CommonImageView(svgPath: icon)],
             ),
           ),
           SizedBox(height: 8),
-          MyText(text: label, size: 12, weight: FontWeight.w500, fontFamily: "SFPRODISPLAY"),
+          MyText(
+            text: label,
+            size: 12,
+            weight: FontWeight.w500,
+            fontFamily: "SFPRODISPLAY",
+          ),
         ],
       ),
     );
@@ -657,11 +710,21 @@ class _DashboardState extends State<Dashboard> {
             children: [
               CommonImageView(svgPath: icon),
               SizedBox(width: 8),
-              MyText(text: currency, size: 12, weight: FontWeight.w500, color: kAppGreyColor),
+              MyText(
+                text: currency,
+                size: 12,
+                weight: FontWeight.w500,
+                color: kAppGreyColor,
+              ),
             ],
           ),
           SizedBox(height: 12),
-          MyText(text: amount, size: 16, weight: FontWeight.w500, fontFamily: "SFPRODISPLAY"),
+          MyText(
+            text: amount,
+            size: 16,
+            weight: FontWeight.w500,
+            fontFamily: "SFPRODISPLAY",
+          ),
           SizedBox(height: 4),
           MyText(
             text: subtitle,
@@ -690,9 +753,19 @@ class _DashboardState extends State<Dashboard> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MyText(text: name, size: 12, weight: FontWeight.w400, fontFamily: "SFPRODISPLAY"),
+              MyText(
+                text: name,
+                size: 12,
+                weight: FontWeight.w400,
+                fontFamily: "SFPRODISPLAY",
+              ),
               SizedBox(height: 4),
-              MyText(text: date, size: 9, color: kAppGreyColor, fontFamily: "SFPRODISPLAY"),
+              MyText(
+                text: date,
+                size: 9,
+                color: kAppGreyColor,
+                fontFamily: "SFPRODISPLAY",
+              ),
             ],
           ),
           Column(
@@ -707,7 +780,12 @@ class _DashboardState extends State<Dashboard> {
               ),
               if (subtitle != null) ...[
                 SizedBox(height: 4),
-                MyText(text: subtitle, fontFamily: "SFPRODISPLAY", size: 9, color: kAppGreyColor),
+                MyText(
+                  text: subtitle,
+                  fontFamily: "SFPRODISPLAY",
+                  size: 9,
+                  color: kAppGreyColor,
+                ),
               ],
             ],
           ),

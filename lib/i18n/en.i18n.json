@@ -267,18 +267,12 @@
   },
   "create_passkey": {
     "title": "Create Passkey",
-    "no_password": {
-      "title": "No password or verification code required",
-      "subtitle": "Access your account with just your facial recognition or fingerprint."
-    },
-    "more_secure": {
-      "title": "More secure than password",
-      "subtitle": "Ensure assets security based on your device"
-    },
-    "cross_device": {
-      "title": "Cross-device usage",
-      "subtitle": "Use the same passkey across your synced devices."
-    },
+    "no_password_title": "No password or verification code required",
+    "no_password_subtitle": "Access your account with just your facial recognition or fingerprint.",
+    "more_secure_title": "More secure than password",
+    "more_secure_subtitle": "Ensure assets security based on your device",
+    "cross_device_title": "Cross-device usage",
+    "cross_device_subtitle": "Use the same passkey across your synced devices.",
     "add_new_passkey": "Add New Passkey"
   }
 }

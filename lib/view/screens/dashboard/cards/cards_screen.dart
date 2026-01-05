@@ -180,8 +180,8 @@ class _CardsScreenState extends State<CardsScreen> {
                               image: DecorationImage(
                                 image: AssetImage(
                                   card['cardCode'] == "1100"
-                                      ? Assets.imagesVirtualHorizontalCard
-                                      : Assets.imagesCardTwo,
+                                      ? Assets.virtualCardImg
+                                      : Assets.physicalCardImg,
                                 ),
                                 fit: card['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
                               ),
@@ -461,7 +461,7 @@ class _CardsScreenState extends State<CardsScreen> {
     final amount = customerPrincipal.toStringAsFixed(2);
     final formattedAmount = isSuccess ? "- $amount" : (isFailed ? "$amount" : "$amount");
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         if (orderId.isNotEmpty) {
           Navigator.push(

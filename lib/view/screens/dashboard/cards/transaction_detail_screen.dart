@@ -86,28 +86,28 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                       child: CircularProgressIndicator(color: Colors.white),
                     )
                   : _errorMessage != null
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              MyText(
-                                text: _errorMessage!,
-                                size: 14,
-                                color: Colors.red,
-                                fontFamily: "SFPRODISPLAY",
-                              ),
-                              const SizedBox(height: 16),
-                              ElevatedButton(
-                                onPressed: _loadTransactionDetail,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: kAppPrimaryColor,
-                                ),
-                                child: const Text('Retry'),
-                              ),
-                            ],
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          MyText(
+                            text: _errorMessage!,
+                            size: 14,
+                            color: Colors.red,
+                            fontFamily: "SFPRODISPLAY",
                           ),
-                        )
-                      : _buildContent(),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: _loadTransactionDetail,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: kAppPrimaryColor,
+                            ),
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    )
+                  : _buildContent(),
             ),
           ],
         ),
@@ -173,7 +173,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
     // Calculate if it's a successful transaction
     final isSuccess = status == 2 && (refund == null || refund == 0);
-    final isFailed = status >= 3 || (status == 2 && refund != null && refund > 0);
+    final isFailed =
+        status >= 3 || (status == 2 && refund != null && refund > 0);
 
     // Format amount
     final amount = customerPrincipal.toStringAsFixed(2);
@@ -185,15 +186,19 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (createTime.isNotEmpty) {
       try {
         final date = DateTime.parse(createTime.replaceAll(' ', 'T'));
-        formattedDate = "${date.year}-${_padZero(date.month)}-${_padZero(date.day)}";
-        formattedTime = "${_padZero(date.hour)}:${_padZero(date.minute)}:${_padZero(date.second)}";
+        formattedDate =
+            "${date.year}-${_padZero(date.month)}-${_padZero(date.day)}";
+        formattedTime =
+            "${_padZero(date.hour)}:${_padZero(date.minute)}:${_padZero(date.second)}";
       } catch (e) {
         formattedDate = createTime;
       }
     }
 
     // Get last 4 digits of card
-    final cardNumber = cardId.length >= 4 ? "*** ${cardId.substring(cardId.length - 4)}" : cardId;
+    final cardNumber = cardId.length >= 4
+        ? "*** ${cardId.substring(cardId.length - 4)}"
+        : cardId;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -212,7 +217,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             ),
             child: Center(
               child: MyText(
-                text: merchantName.isNotEmpty ? merchantName[0].toUpperCase() : 'T',
+                text: merchantName.isNotEmpty
+                    ? merchantName[0].toUpperCase()
+                    : 'T',
                 size: 32,
                 weight: FontWeight.bold,
                 color: Colors.white,
@@ -240,8 +247,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             color: isSuccess
                 ? const Color(0xFFE74C3C)
                 : isFailed
-                    ? const Color(0xFF888888)
-                    : const Color(0xFFFFA500),
+                ? const Color(0xFF888888)
+                : const Color(0xFFFFA500),
             fontFamily: "SFPRODISPLAY",
           ),
           const SizedBox(height: 8),
@@ -263,11 +270,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   fontFamily: "SFPRODISPLAY",
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.info_outline,
-                  size: 14,
-                  color: Colors.white,
-                ),
+                Icon(Icons.info_outline, size: 14, color: Colors.white),
               ],
             ),
           ),
@@ -278,7 +281,10 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
           _buildSection(
             title: "Payment Account",
             children: [
-              _buildDetailRow("Amount", "$customerPrincipal $principalCurrency"),
+              _buildDetailRow(
+                "Amount",
+                "$customerPrincipal $principalCurrency",
+              ),
             ],
           ),
 
@@ -323,7 +329,10 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               const SizedBox(height: 12),
               _buildDetailRow("MCC", mccCode),
               const SizedBox(height: 12),
-              _buildDetailRow("Eating Place", "$merchantCity${merchantCity.isNotEmpty ? ', ' : ''}$merchantCountry"),
+              _buildDetailRow(
+                "Eating Place",
+                "$merchantCity${merchantCity.isNotEmpty ? ', ' : ''}$merchantCountry",
+              ),
               const SizedBox(height: 12),
               _buildDetailRow("Type", eventType),
               const SizedBox(height: 12),
@@ -331,18 +340,15 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               const SizedBox(height: 12),
               _buildDetailRow("Merchant Country", merchantCountry),
               const SizedBox(height: 12),
-              _buildDetailRow(
-                "Transaction ID",
-                orderId,
-                isCopyable: true,
-              ),
+              _buildDetailRow("Transaction ID", orderId, isCopyable: true),
             ],
           ),
 
           const SizedBox(height: 24),
 
           // Sub-transactions (Detail array)
-          if (detail['detail'] != null && (detail['detail'] as List).isNotEmpty) ...[
+          if (detail['detail'] != null &&
+              (detail['detail'] as List).isNotEmpty) ...[
             _buildSection(
               title: "Transaction Events",
               children: [
@@ -353,58 +359,6 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             ),
             const SizedBox(height: 24),
           ],
-
-          // Note Section
-          _buildSection(
-            title: "Note",
-            children: [
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1C1C1E),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: MyText(
-                  text: eventType,
-                  size: 14,
-                  color: Colors.grey,
-                  fontFamily: "SFPRODISPLAY",
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 24),
-
-          // Share Button
-          GestureDetector(
-            onTap: _shareTransactionDetails,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.share, color: Colors.black, size: 20),
-                  const SizedBox(width: 8),
-                  MyText(
-                    text: "Share Transaction Details",
-                    size: 16,
-                    weight: FontWeight.w600,
-                    color: Colors.black,
-                    fontFamily: "SFPRODISPLAY",
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 40),
         ],
       ),
     );
@@ -432,15 +386,17 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             color: const Color(0xFF1C1C1E),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Column(
-            children: children,
-          ),
+          child: Column(children: children),
         ),
       ],
     );
   }
 
-  Widget _buildDetailRow(String label, String value, {bool isCopyable = false}) {
+  Widget _buildDetailRow(
+    String label,
+    String value, {
+    bool isCopyable = false,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -478,11 +434,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                       ),
                     );
                   },
-                  child: const Icon(
-                    Icons.copy,
-                    size: 16,
-                    color: Colors.grey,
-                  ),
+                  child: const Icon(Icons.copy, size: 16, color: Colors.grey),
                 ),
               ],
             ],
@@ -504,7 +456,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (createTime.isNotEmpty) {
       try {
         final date = DateTime.parse(createTime.replaceAll(' ', 'T'));
-        formattedTime = "${_padZero(date.hour)}:${_padZero(date.minute)}:${_padZero(date.second)}";
+        formattedTime =
+            "${_padZero(date.hour)}:${_padZero(date.minute)}:${_padZero(date.second)}";
       } catch (e) {
         formattedTime = createTime;
       }
@@ -565,10 +518,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               fontFamily: "SFPRODISPLAY",
             ),
           const SizedBox(height: 8),
-          Container(
-            height: 1,
-            color: const Color(0xFF2C2C2E),
-          ),
+          Container(height: 1, color: const Color(0xFF2C2C2E)),
         ],
       ),
     );
@@ -591,33 +541,4 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     }
     return eventType;
   }
-
-  void _shareTransactionDetails() {
-    if (_transactionDetail == null) return;
-
-    final detail = _transactionDetail!;
-    final merchantName = detail['merchantName'] ?? 'Unknown';
-    final customerPrincipal = detail['customerPrincipal'] ?? 0;
-    final principalCurrency = detail['principalCurrency'] ?? 'USD';
-    final createTime = detail['createTime'] ?? '';
-    final orderId = detail['orderId'] ?? '';
-
-    final shareText = '''
-Transaction Details
-------------------
-Merchant: $merchantName
-Amount: $principalCurrency $customerPrincipal
-Date: $createTime
-Transaction ID: $orderId
-''';
-
-    Clipboard.setData(ClipboardData(text: shareText));
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Transaction details copied to clipboard'),
-        duration: Duration(seconds: 2),
-      ),
-    );
-  }
 }
-

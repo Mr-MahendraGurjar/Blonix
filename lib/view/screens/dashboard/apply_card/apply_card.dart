@@ -62,6 +62,9 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
 
   @override
   Widget build(BuildContext context) {
+    // Watch the card list provider to ensure data is loaded
+    final cardListAsync = ref.watch(cardListProvider);
+    
     return Scaffold(
       body: Container(
         height: double.infinity,
@@ -173,8 +176,8 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                 child: TabBarView(
                   controller: _tabController,
                   children: [
-                    _buildCardView(virtualCardList[0], isVirtual: true),
-                    _buildCardView(physicalCardList[0], isVirtual: false),
+                    _buildCardView(virtualCardList[0], isVirtual: true, cardListAsync: cardListAsync),
+                    _buildCardView(physicalCardList[0], isVirtual: false, cardListAsync: cardListAsync),
                   ],
                 ),
               ),
@@ -185,7 +188,11 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
     );
   }
 
-  Widget _buildCardView(Map<String, String> card, {required bool isVirtual}) {
+  Widget _buildCardView(
+    Map<String, String> card, {
+    required bool isVirtual,
+    required AsyncValue<List<dynamic>> cardListAsync,
+  }) {
     return SingleChildScrollView(
       controller: widget.controller, // Use the provided scroll controller
       child: Column(
@@ -254,59 +261,69 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  onTap: () {
-                    // Get all cards from API
-                    final cardList =
-                        ref.read(cardListProvider).asData?.value ?? [];
-                    
-                    // Check for card limit based on card type
-                    if (isVirtual) {
-                      // Count virtual cards (cardCode: "1100")
-                      final virtualCardCount = cardList
-                          .where((card) => card['cardCode'] == "1100")
-                          .length;
+                  onTap: cardListAsync.isLoading
+                      ? null
+                      : () {
+                          // Get card list from the async value
+                          final cardList = cardListAsync.asData?.value ?? [];
+                          
+                          // Check for card limit based on card type
+                      if (isVirtual) {
+                            // Count virtual cards (cardCode: "1100")
+                        final virtualCardCount = cardList
+                            .where((card) => card['cardCode'] == "1100")
+                            .length;
 
-                      if (virtualCardCount >= 5) {
-                        CustomSnackBar.showError(
-                          context,
-                          message: "You can only have up to 5 virtual cards.",
-                        );
-                        return;
+                        if (virtualCardCount >= 5) {
+                          CustomSnackBar.showError(
+                            context,
+                            message: "You can only have up to 5 virtual cards.",
+                          );
+                          return;
+                        }
+                          } else {
+                            // Count physical cards (cardCode: "2100")
+                            final physicalCardCount = cardList
+                                .where((card) => card['cardCode'] == "2100")
+                                .length;
+
+                            if (physicalCardCount >= 5) {
+                              CustomSnackBar.showError(
+                                context,
+                                message: "You can only have up to 5 physical cards.",
+                              );
+                              return;
+                            }
                       }
-                    } else {
-                      // Count physical cards (cardCode: "2100")
-                      final physicalCardCount = cardList
-                          .where((card) => card['cardCode'] == "2100")
-                          .length;
 
-                      if (physicalCardCount >= 5) {
-                        CustomSnackBar.showError(
-                          context,
-                          message: "You can only have up to 5 physical cards.",
-                        );
-                        return;
-                      }
-                    }
-
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => CardApplicationOrder(
-                          isVirtual: isVirtual,
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CardApplicationOrder(
+                            isVirtual: isVirtual,
+                          ),
                         ),
-                      ),
-                    );
+                      );
                   },
                   borderRadius: BorderRadius.circular(28),
                   child: Center(
-                    child: Row(
+                    child: cardListAsync.isLoading
+                        ? SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              color: isVirtual ? kAppBGColor : kWhiteColor,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         MyText(
                           text: "Apply Card •  ",
                           size: 10,
                           weight: FontWeight.w500,
-                          color: isVirtual ? kAppBGColor : kWhiteColor,
+                                color: isVirtual ? kAppBGColor : kWhiteColor,
                           fontFamily: "SFPRODISPLAY",
                         ),
                         MyText(

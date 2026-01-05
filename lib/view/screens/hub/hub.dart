@@ -7,7 +7,7 @@ import '../../widgets/common_image.dart';
 import '../../widgets/my_text_widget.dart';
 import '../dashboard/apply_card/apply_card.dart';
 import '../dashboard/deposit/select_currency.dart';
-import '../dashboard/send/payout.dart';
+
 import '../dashboard/send/qr_scanner_screen.dart';
 import '../dashboard/send/recieve_payment.dart';
 import '../dashboard/send/send_bottom_sheet.dart';
@@ -28,7 +28,10 @@ class Hub extends StatelessWidget {
         leading: IconButton(
           icon: CommonImageView(svgPath: Assets.iconsPer),
           onPressed: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => Profile()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Profile()),
+            );
           },
         ),
         centerTitle: true,
@@ -45,7 +48,10 @@ class Hub extends StatelessWidget {
         child: Container(
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            image: DecorationImage(image: AssetImage(Assets.imagesHubBg), fit: BoxFit.fill),
+            image: DecorationImage(
+              image: AssetImage(Assets.imagesHubBg),
+              fit: BoxFit.fill,
+            ),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18.0),
@@ -55,7 +61,11 @@ class Hub extends StatelessWidget {
                 SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
-                  child: MyText(text: "Popular", size: 14, weight: FontWeight.w600),
+                  child: MyText(
+                    text: "Popular",
+                    size: 14,
+                    weight: FontWeight.w600,
+                  ),
                 ),
                 SizedBox(height: 16),
                 Row(
@@ -113,7 +123,11 @@ class Hub extends StatelessWidget {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
-                  child: MyText(text: "Card", size: 14, weight: FontWeight.w600),
+                  child: MyText(
+                    text: "Card",
+                    size: 14,
+                    weight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -125,7 +139,10 @@ class Hub extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const ChooseCard(initialIndex: 0)),
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const ChooseCard(initialIndex: 0),
+                          ),
                         );
                       },
                     ),
@@ -144,7 +161,11 @@ class Hub extends StatelessWidget {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
-                  child: MyText(text: "Transaction", size: 14, weight: FontWeight.w600),
+                  child: MyText(
+                    text: "Transaction",
+                    size: 14,
+                    weight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -156,7 +177,10 @@ class Hub extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => SelectCurrency(isDepositSelected: true)),
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                SelectCurrency(isDepositSelected: true),
+                          ),
                         );
                       },
                     ),
@@ -184,7 +208,9 @@ class Hub extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const ReceiveScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => const ReceiveScreen(),
+                          ),
                         );
                       },
                     ),
@@ -200,7 +226,9 @@ class Hub extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const QRScannerScreen()),
+                          MaterialPageRoute(
+                            builder: (context) => const QRScannerScreen(),
+                          ),
                         );
                       },
                     ),
@@ -221,7 +249,11 @@ class Hub extends StatelessWidget {
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
-                  child: MyText(text: "Support", size: 14, weight: FontWeight.w600),
+                  child: MyText(
+                    text: "Support",
+                    size: 14,
+                    weight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -230,7 +262,8 @@ class Hub extends StatelessWidget {
                     HubCard(
                       icon: Assets.iconsHo,
                       title: 'Help',
-                      onTap: () => ComingSoonDialog.show(context, "Help Center"),
+                      onTap: () =>
+                          ComingSoonDialog.show(context, "Help Center"),
                     ),
                     const SizedBox(width: 22),
                     HubCard(

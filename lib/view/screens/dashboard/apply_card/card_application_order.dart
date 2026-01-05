@@ -289,13 +289,13 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           // Navigate to different screens based on card type
                           if (widget.isVirtual) {
                             // Virtual card - show success screen
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    ApplicationSuccessScreen(cardId: cardId),
-                              ),
-                            );
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  ApplicationSuccessScreen(cardId: cardId),
+                            ),
+                          );
                           } else {
                             // Physical card - show in progress screen
                             Navigator.pushReplacement(

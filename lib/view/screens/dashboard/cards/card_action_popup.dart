@@ -85,12 +85,12 @@ class CardActionPopup extends ConsumerWidget {
                   return;
                 }
 
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CardApplicationOrder(),
-                  ),
-                );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const CardApplicationOrder(),
+                    ),
+                  );
               },
             ),
             const SizedBox(height: 12),
