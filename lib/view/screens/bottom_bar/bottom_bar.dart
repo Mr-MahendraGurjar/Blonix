@@ -130,13 +130,9 @@ class _BottomNavBarState extends State<BottomNavBar> with SingleTickerProviderSt
                     right: 16.0,
                     bottom: 10.0,
                   ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(35),
-                    color: kAppBottomNavColor,
-                    border: Border.all(
-                      color: kAppBorderColor.withValues(alpha: 0.5),
-                      width: 1,
-                    ),
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.zero,
+                    color: Colors.black,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(35),
