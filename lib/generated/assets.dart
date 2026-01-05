@@ -157,4 +157,13 @@ class Assets {
   static const String shareImage = 'assets/images/share.png';
   static const String physicalCardImg = 'assets/images/physical_card_img.png';
   static const String virtualCardImg = 'assets/images/virtual_card_img.png';
+  static const String moreIcon = 'assets/icons/share/more.svg';
+  static const String saveIcon = 'assets/icons/share/save.svg';
+  static const String telegramIcon = 'assets/icons/share/telegram.svg';
+  static const String whatsAppIcon = 'assets/icons/share/whatsapp.svg';
+  static const String xIcon = 'assets/icons/share/x.svg';
+  static const String twitterIcon = 'assets/icons/share/twitter.svg';
+  static const String instagramIcon = 'assets/icons/share/instagram.svg';
+  static const String webSiteIcon = 'assets/icons/share/web.svg';
+  static const String communityPng = 'assets/images/community_image.png';
 }

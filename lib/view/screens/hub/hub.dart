@@ -1,4 +1,5 @@
 import 'package:blonix/view/screens/dashboard/earn/withdraw_bottom_sheet.dart';
+import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
 
@@ -269,7 +270,15 @@ class Hub extends StatelessWidget {
                     HubCard(
                       icon: Assets.iconsComu,
                       title: 'Community',
-                      onTap: () => ComingSoonDialog.show(context, "Community"),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CommunityScreen(),
+                          ),
+                        );
+                      },
+                      // onTap: () => ComingSoonDialog.show(context, "Community"),
                     ),
                     const SizedBox(width: 22),
                     HubCard(

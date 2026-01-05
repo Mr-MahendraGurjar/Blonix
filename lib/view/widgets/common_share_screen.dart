@@ -141,11 +141,11 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _shareButton(context, Icons.download, 'Save'),
-                  _shareButton(context, Icons.close, 'X'),
-                  _shareButton(context, Icons.telegram, 'Telegram'),
-                  _shareButton(context, Icons.telegram, 'WhatsApp'),
-                  _shareButton(context, Icons.more_horiz, 'More'),
+                  _shareButton(context, Assets.saveIcon, 'Save'),
+                  _shareButton(context, Assets.xIcon, 'X'),
+                  _shareButton(context, Assets.telegramIcon, 'Telegram'),
+                  _shareButton(context, Assets.whatsAppIcon, 'WhatsApp'),
+                  _shareButton(context, Assets.moreIcon, 'More'),
                 ],
               ),
             ),
@@ -156,7 +156,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
   }
 
   /// 🔘 Share Icon Button
-  Widget _shareButton(BuildContext context, IconData icon, String label) {
+  Widget _shareButton(BuildContext context, String svgPath, String label) {
     return GestureDetector(
       onTap: () {
         // TODO: Implement share functionality based on button type
@@ -181,13 +181,18 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
       child: Column(
         children: [
           Container(
-            width: 52,
-            height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: kLightBlockColor,
             ),
-            child: Icon(icon, color: kWhiteColor),
+            child: Center(
+              child: CommonImageView(
+                svgPath: svgPath,
+                fit: BoxFit.contain,
+                width: 40,
+                height: 40,
+              ),
+            ),
           ),
           const SizedBox(height: 6),
           MyText(
@@ -195,6 +200,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
             size: 12,
             color: kAppGreyColor,
             fontFamily: "SFPRODISPLAY",
+            weight: FontWeight.w400,
           ),
         ],
       ),
