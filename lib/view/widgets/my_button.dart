@@ -141,17 +141,15 @@ class MyButton extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (hasIcon) ...[
-                          _buildIcon(),
-                          const SizedBox(width: 8),
-                        ],
                         MyText(
                           text: buttonText,
                           size: fontSize,
-                          fontFamily: "Raleway",
+                          fontFamily: "SFPRODISPLAY",
                           color: _getTextColor(),
                           weight: fontWeight,
                         ),
+                        const SizedBox(width: 8),
+                        if (hasIcon) ...[_buildIcon()],
                       ],
                     ),
             ),

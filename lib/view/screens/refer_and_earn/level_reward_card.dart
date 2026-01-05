@@ -91,33 +91,30 @@ class _LevelRewardsListViewState extends State<LevelRewardsListView> {
               });
             },
             itemBuilder: (context, index) {
-              return Padding(
+              return Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
+                  horizontal: 5,
                   vertical: 16,
                 ),
+                // margin: const EdgeInsets.symmetric(horizontal: 8),
                 child: LevelRewardCard(data: widget.levels[index]),
               );
             },
           ),
         ),
+
         // Page Indicators
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              widget.levels.length,
-              (index) => Container(
-                margin: const EdgeInsets.symmetric(horizontal: 4),
-                width: _currentPage == index ? 12 : 8,
-                height: _currentPage == index ? 12 : 8,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: _currentPage == index
-                      ? const Color(0xFFFF6BCB)
-                      : const Color(0xFFFF6BCB).withOpacity(0.3),
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            3, // Change this to your number of cards
+            (index) => Container(
+              margin: EdgeInsets.symmetric(horizontal: 2),
+              width: _currentPage == index ? 16 : 4,
+              height: 4,
+              decoration: BoxDecoration(
+                color: _currentPage == index ? kAppTextColor : kAppGreyColor,
+                borderRadius: BorderRadius.circular(3),
               ),
             ),
           ),
@@ -156,7 +153,7 @@ class LevelRewardCard extends StatelessWidget {
           Align(
             alignment: Alignment.topRight,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: kWhiteColor,
                 borderRadius: BorderRadius.only(
@@ -177,7 +174,7 @@ class LevelRewardCard extends StatelessWidget {
 
           // Level and Progress Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Row(
               children: [
                 // Level Icon and Text
@@ -196,7 +193,7 @@ class LevelRewardCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 10),
                 // Progress Bar
                 Expanded(
                   child: Column(
@@ -215,7 +212,7 @@ class LevelRewardCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 10),
                 // Progress Text
                 Text(
                   '${data.currentProgress} / ${data.totalProgress}',
@@ -233,10 +230,10 @@ class LevelRewardCard extends StatelessWidget {
 
           // Rewards Section
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+            padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: _buildRewardItem(
@@ -246,7 +243,7 @@ class LevelRewardCard extends StatelessWidget {
                 ),
                 Container(
                   width: 1,
-                  height: 80,
+                  height: 60,
                   color: Colors.white.withOpacity(0.3),
                 ),
                 Expanded(
@@ -257,7 +254,7 @@ class LevelRewardCard extends StatelessWidget {
                 ),
                 Container(
                   width: 1,
-                  height: 80,
+                  height: 60,
                   color: Colors.white.withOpacity(0.3),
                 ),
                 Expanded(
@@ -291,7 +288,7 @@ class LevelRewardCard extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Text(
           value,
           style: const TextStyle(

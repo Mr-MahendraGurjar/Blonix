@@ -125,9 +125,21 @@ class _BottomNavBarState extends State<BottomNavBar> with SingleTickerProviderSt
               children: [
                 Container(
                   height: barHeight,
-                  decoration: const BoxDecoration(borderRadius: BorderRadius.zero, color: Colors.black),
+                  margin: const EdgeInsets.only(
+                    left: 16.0,
+                    right: 16.0,
+                    bottom: 10.0,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(35),
+                    color: kAppBottomNavColor,
+                    border: Border.all(
+                      color: kAppBorderColor.withValues(alpha: 0.5),
+                      width: 1,
+                    ),
+                  ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: BorderRadius.circular(35),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
                       child: Row(

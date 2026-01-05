@@ -24,7 +24,7 @@ class HubCard extends StatelessWidget {
         width: 70,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(9),
-          color: kWhiteColor.withValues(alpha: 0.15),
+          color: kWhiteColor.withValues(alpha: 0.10),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

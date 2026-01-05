@@ -42,33 +42,30 @@ class SuccessScreen extends StatelessWidget {
                 fontFamily: "SFPRODISPLAY",
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 10),
-              MyText(
-                text: title,
-                size: 18,
-                weight: FontWeight.bold,
-                color: Colors.white,
-                fontFamily: "SFPRODISPLAY",
-                textAlign: TextAlign.center,
-              ),
               const SizedBox(height: 20),
               Container(
-                color: kLightBlockColor,
+                // color: kLightBlockColor,
                 padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: kLightBlockColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
                         MyText(
-                          text: "'Payment to'",
+                          text: "Payment to",
                           size: 12,
+                          fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor.withValues(alpha: 0.5),
                         ),
                         Spacer(),
                         MyText(
                           text: "miheerojha02@gmail.com",
                           size: 12,
+                          fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
                         ),
                       ],
@@ -79,12 +76,14 @@ class SuccessScreen extends StatelessWidget {
                         MyText(
                           text: "Amount",
                           size: 12,
+                          fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor.withValues(alpha: 0.5),
                         ),
                         Spacer(),
                         MyText(
                           text: "2,23,423.00 USD",
                           size: 12,
+                          fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
                         ),
                       ],
@@ -123,18 +122,37 @@ class SuccessScreen extends StatelessWidget {
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-      color: kLightBlockColor,
+      decoration: BoxDecoration(
+        color: kLightBlockColor,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      // color: kLightBlockColor,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, color: kAppGreyColor, size: 24),
-          SizedBox(width: 16),
+          // Icon(icon, color: kAppGreyColor, size: 24),
+          CommonImageView(
+            svgPath: 'assets/icons/send_bs_icon.svg',
+            height: 24,
+            width: 24,
+          ),
+          SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MyText(text: text, size: 14, weight: FontWeight.w500),
-                MyText(text: subText, size: 10, weight: FontWeight.w400),
+                MyText(
+                  text: text,
+                  fontFamily: "SFPRODISPLAY",
+                  size: 14,
+                  weight: FontWeight.w500,
+                ),
+                MyText(
+                  text: subText,
+                  size: 10,
+                  fontFamily: "SFPRODISPLAY",
+                  weight: FontWeight.w400,
+                ),
               ],
             ),
           ),

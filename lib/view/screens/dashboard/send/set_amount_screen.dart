@@ -79,7 +79,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
                 children: [
                   MyText(
                     text: "\$ ",
-                    size: 48,
+                    size: 50,
                     weight: FontWeight.bold,
                     color: kAppTextColor,
                     fontFamily: "SFPRODISPLAY",
@@ -93,7 +93,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
                         ),
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 48,
+                          fontSize: 50,
                           fontWeight: FontWeight.bold,
                           color: kAppTextColor,
                           fontFamily: "SFPRODISPLAY",

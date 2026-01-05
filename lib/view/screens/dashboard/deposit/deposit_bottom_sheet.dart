@@ -69,7 +69,8 @@ class DepositBottomSheet extends StatelessWidget {
             const SizedBox(height: 12),
 
             MyButton.icon(
-              outlineColor: kAppTextColor,
+              outlineColor: kAppDiableButtonColor,
+              backgroundColor: kAppDiableButtonColor,
               svgPath: Assets.binanceIcon,
               buttonText: "Binance Pay",
               onTap: () {},

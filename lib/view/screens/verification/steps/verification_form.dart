@@ -87,7 +87,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
               onPrimary: kWhiteColor,
               onSurface: kWhiteColor,
               surface: Color(0xFF1E1E1E),
-            ), dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
+            ),
+            dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
           ),
           child: child!,
         );
@@ -121,7 +122,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
               onPrimary: kWhiteColor,
               onSurface: kWhiteColor,
               surface: Color(0xFF1E1E1E),
-            ), dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
+            ),
+            dialogTheme: DialogThemeData(backgroundColor: Color(0xFF1E1E1E)),
           ),
           child: child!,
         );
@@ -148,14 +150,14 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
               weight: FontWeight.w700,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 8),
+            //  SizedBox(height: 8),
             MyText(
               text: t.verification.form.subtitle,
               size: 12,
               color: kAppGreyColor,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 30),
+            SizedBox(height: 20),
 
             Expanded(
               child: SingleChildScrollView(
@@ -197,7 +199,11 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                         controller: _dateController,
                         label: t.verification.form.dob,
                         hint: t.verification.form.hint.date,
-                        suffixIcon: Icon(Icons.calendar_month, color: kAppGreyColor, size: 20),
+                        suffixIcon: Icon(
+                          Icons.calendar_month,
+                          color: kAppGreyColor,
+                          size: 20,
+                        ),
                         marginBottom: 16,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
@@ -253,7 +259,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                             validator: (value) {
                               if (value == null ||
                                   value.isEmpty ||
-                                  value == t.verification.form.hint.nationality) {
+                                  value ==
+                                      t.verification.form.hint.nationality) {
                                 return "Please select Nationality";
                               }
                               return null;
@@ -322,7 +329,11 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                         label: "ID Expiration Date",
                         // Localize later
                         hint: "YYYY-MM-DD",
-                        suffixIcon: Icon(Icons.calendar_month, color: kAppGreyColor, size: 20),
+                        suffixIcon: Icon(
+                          Icons.calendar_month,
+                          color: kAppGreyColor,
+                          size: 20,
+                        ),
                         marginBottom: 16,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
@@ -349,6 +360,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
             Padding(
               padding: const EdgeInsets.only(top: 20),
               child: MyButton.filled(
+                backgroundColor: kAppGreyButtonColor,
+                textColor: kAppTextColor,
                 buttonText: t.verification.form.button,
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
