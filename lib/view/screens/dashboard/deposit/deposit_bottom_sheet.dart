@@ -7,6 +7,8 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/note_widget.dart';
 import 'package:flutter/material.dart';
 
+import '../../hub/widgets/coming_soon_dialog.dart';
+
 class DepositBottomSheet extends StatelessWidget {
   const DepositBottomSheet({super.key});
 
@@ -73,7 +75,7 @@ class DepositBottomSheet extends StatelessWidget {
               backgroundColor: kAppDiableButtonColor,
               svgPath: Assets.binanceIcon,
               buttonText: "Binance Pay",
-              onTap: () {},
+              onTap: () => ComingSoonDialog.show(context, "Binance Pay"),
             ),
             const SizedBox(height: 20),
           ],

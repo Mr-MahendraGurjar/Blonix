@@ -1,9 +1,11 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile_details.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/screens/profile/security/security.dart';
 import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
+import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,7 +114,8 @@ class _ProfileState extends ConsumerState<Profile> {
                                       url: ref
                                           .watch(authProvider)
                                           .userProfile?['profilePic'],
-                                      imagePath: Assets.imagesProfile, // Your image
+                                      imagePath:
+                                          Assets.imagesProfile, // Your image
                                       height: 80,
                                       width: 80,
                                       fit: BoxFit.cover,
@@ -189,14 +192,17 @@ class _ProfileState extends ConsumerState<Profile> {
                           },
                           borderRadius: BorderRadius.circular(8),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       MyText(
                                         text: t.profile.referral.title,
@@ -225,7 +231,9 @@ class _ProfileState extends ConsumerState<Profile> {
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.white.withValues(alpha: 0.3),
+                                        color: Colors.white.withValues(
+                                          alpha: 0.3,
+                                        ),
                                         blurRadius: 8,
                                         offset: Offset(0, 2),
                                       ),
@@ -310,9 +318,8 @@ class _ProfileState extends ConsumerState<Profile> {
                                           baseColor: statusColor.withValues(
                                             alpha: 0.4,
                                           ),
-                                          highlightColor: statusColor.withValues(
-                                            alpha: 0.1,
-                                          ),
+                                          highlightColor: statusColor
+                                              .withValues(alpha: 0.1),
                                           child: Container(
                                             width: 60,
                                             height: 10,
@@ -366,28 +373,29 @@ class _ProfileState extends ConsumerState<Profile> {
 
                     SizedBox(height: 24),
 
-                    MyText(
-                      text: t.profile.payment.header,
-                      size: 16,
-                      weight: FontWeight.w700,
-                      fontFamily: "SFPRODISPLAY",
-                    ),
-                    SizedBox(height: 12),
-                    Divider(color: kAppTextColor.withValues(alpha: 0.17)),
-                    CustomMenuListItem(
-                      icon: Assets.iconsPayment,
-                      title: t.profile.payment.priority,
-                    ),
-                    CustomMenuListItem(
-                      icon: Assets.iconsAccount,
-                      title: t.profile.payment.account_priority,
-                    ),
-                    CustomMenuListItem(
-                      icon: Assets.iconsLowBalance,
-                      title: t.profile.payment.low_balance,
-                    ),
+                    // commented out Payment Settings for time being
+                    // MyText(
+                    //   text: t.profile.payment.header,
+                    //   size: 16,
+                    //   weight: FontWeight.w700,
+                    //   fontFamily: "SFPRODISPLAY",
+                    // ),
+                    // SizedBox(height: 12),
+                    // Divider(color: kAppTextColor.withValues(alpha: 0.17)),
+                    // CustomMenuListItem(
+                    //   icon: Assets.iconsPayment,
+                    //   title: t.profile.payment.priority,
+                    // ),
+                    // CustomMenuListItem(
+                    //   icon: Assets.iconsAccount,
+                    //   title: t.profile.payment.account_priority,
+                    // ),
+                    // CustomMenuListItem(
+                    //   icon: Assets.iconsLowBalance,
+                    //   title: t.profile.payment.low_balance,
+                    // ),
 
-                    SizedBox(height: 24),
+                    // SizedBox(height: 24),
 
                     // General
                     MyText(
@@ -409,10 +417,26 @@ class _ProfileState extends ConsumerState<Profile> {
                     CustomMenuListItem(
                       icon: Assets.iconsCommunity,
                       title: t.profile.general.community,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CommunityScreen(),
+                          ),
+                        );
+                      },
                     ),
                     CustomMenuListItem(
                       icon: Assets.iconsShare,
                       title: t.profile.general.share,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CommonShareScreen(),
+                          ),
+                        );
+                      },
                     ),
 
                     SizedBox(height: 12),

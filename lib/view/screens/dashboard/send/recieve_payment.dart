@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/screens/dashboard/send/set_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/view/widgets/qr_share_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -237,6 +238,18 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                           icon: Assets.qrCodeIcon,
                           onTap: () {
                             // Share QR code functionality
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => QrShareScreen(
+                                  title: '',
+                                  subtitle: 'Scan with the BLONIX App to pay',
+                                  amount: '1,250',
+                                  tokenSymbol: selectedCurrency,
+                                  qrImagePath: Assets.imagesQrCode,
+                                ),
+                              ),
+                            );
                           },
                         ),
                       ),
