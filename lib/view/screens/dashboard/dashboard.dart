@@ -136,7 +136,7 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         ),
                         TextSpan(
-                          text: "44,346.",
+                          text: "100.",
                           style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w600,
@@ -145,7 +145,7 @@ class _DashboardState extends State<Dashboard> {
                           ),
                         ),
                         TextSpan(
-                          text: "95",
+                          text: "00",
                           style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w600,
@@ -422,7 +422,7 @@ class _DashboardState extends State<Dashboard> {
                   itemCount: 3, // Change this to your number of cards
                   itemBuilder: (context, index) {
                     return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 5.0),
                       child: Stack(
                         children: [
                           Container(

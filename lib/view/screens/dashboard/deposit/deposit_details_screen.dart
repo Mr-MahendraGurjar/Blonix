@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../widgets/qr_share_screen.dart';
+
 class DepositDetailsScreen extends StatelessWidget {
   final String network;
 
@@ -182,7 +184,18 @@ class DepositDetailsScreen extends StatelessWidget {
               backgroundColor: kWhiteColor,
               buttonText: "Share",
               onTap: () {
-                // Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => QrShareScreen(
+                      title: '',
+                      subtitle: 'Scan with the BLONIX App to pay',
+                      amount: '1,250',
+                      tokenSymbol: network,
+                      qrImagePath: Assets.imagesQrCode,
+                    ),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 20),
