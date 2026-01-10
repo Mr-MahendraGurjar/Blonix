@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/providers/mpin_provider.dart';
 import 'package:blonix/view/screens/auth/enter_mpin_screen.dart';
@@ -271,12 +272,14 @@ class _CardsScreenState extends State<CardsScreen> {
                         _buildActionButton(
                           Assets.iconsViewCard,
                           context.t.cards.actions.view,
-                          onTap: () => _handleViewCard(context, ref, currentCard),
+                          onTap: () =>
+                              _handleViewCard(context, ref, currentCard),
                         ),
                         _buildActionButton(
                           Assets.iconsSettingCard,
                           context.t.cards.actions.settings,
-                          onTap: () => _handleSettingsCard(context, ref, currentCard),
+                          onTap: () =>
+                              _handleSettingsCard(context, ref, currentCard),
                         ),
                         _buildActionButton(
                           Assets.iconsNewCard,
@@ -332,7 +335,7 @@ class _CardsScreenState extends State<CardsScreen> {
                               text: context.t.cards.transaction_history,
                               size: 18,
                               weight: FontWeight.w600,
-                              color: Colors.white,
+                              color: kWhiteColor,
                               fontFamily: "SFPRODISPLAY",
                             ),
                             Row(
@@ -340,12 +343,12 @@ class _CardsScreenState extends State<CardsScreen> {
                                 MyText(
                                   text: context.t.cards.yearly,
                                   size: 14,
-                                  color: Colors.grey,
+                                  color: kAppGreyColor,
                                   fontFamily: "SFPRODISPLAY",
                                 ),
                                 const Icon(
                                   Icons.keyboard_arrow_down,
-                                  color: Colors.grey,
+                                  color: kAppGreyColor,
                                 ),
                               ],
                             ),
@@ -362,7 +365,7 @@ class _CardsScreenState extends State<CardsScreen> {
                               child: MyText(
                                 text: context.t.cards.no_transactions,
                                 size: 14,
-                                color: Colors.grey,
+                                color: kAppGreyColor,
                                 fontFamily: "SFPRODISPLAY",
                               ),
                             ),
@@ -435,15 +438,13 @@ class _CardsScreenState extends State<CardsScreen> {
       // Show mPIN verification screen
       final verified = await Navigator.push<bool>(
         context,
-        MaterialPageRoute(
-          builder: (context) => const EnterMpinScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const EnterMpinScreen()),
       );
 
       if (verified == true && context.mounted) {
         // Small delay to ensure the previous screen is fully popped
         await Future.delayed(const Duration(milliseconds: 100));
-        
+
         if (context.mounted) {
           // Navigate to card detail screen
           Navigator.push(
@@ -496,15 +497,13 @@ class _CardsScreenState extends State<CardsScreen> {
       // Show mPIN verification screen
       final verified = await Navigator.push<bool>(
         context,
-        MaterialPageRoute(
-          builder: (context) => const EnterMpinScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const EnterMpinScreen()),
       );
 
       if (verified == true && context.mounted) {
         // Small delay to ensure the previous screen is fully popped
         await Future.delayed(const Duration(milliseconds: 100));
-        
+
         if (context.mounted) {
           // Navigate to card settings screen
           Navigator.push(
@@ -642,14 +641,14 @@ class _CardsScreenState extends State<CardsScreen> {
                     text: merchantName,
                     size: 16,
                     weight: FontWeight.w500,
-                    color: Colors.white,
+                    color: kWhiteColor,
                     fontFamily: "SFPRODISPLAY",
                   ),
                   const SizedBox(height: 4),
                   MyText(
                     text: formattedDate,
                     size: 12,
-                    color: Colors.grey,
+                    color: kAppGreyColor,
                     fontFamily: "SFPRODISPLAY",
                   ),
                   if (merchantCity.isNotEmpty) ...[
@@ -657,7 +656,7 @@ class _CardsScreenState extends State<CardsScreen> {
                     MyText(
                       text: "$merchantCity, $merchantCountry",
                       size: 10,
-                      color: Colors.grey,
+                      color: kAppGreyColor,
                       fontFamily: "SFPRODISPLAY",
                     ),
                   ],
@@ -684,7 +683,7 @@ class _CardsScreenState extends State<CardsScreen> {
                 MyText(
                   text: statusText,
                   size: 12,
-                  color: Colors.grey,
+                  color: kAppGreyColor,
                   fontFamily: "SFPRODISPLAY",
                 ),
               ],

@@ -398,22 +398,23 @@ class _DashboardState extends ConsumerState<Dashboard> {
               //     ),
               //   ],
               // ),
-        
+
               // Transaction History Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyText(
                     text: context.t.dashboard.transaction_history,
-                    size: 14,
-                    weight: FontWeight.w500,
+                    size: 18,
+                    weight: FontWeight.w600,
+                    color: kWhiteColor,
                     fontFamily: "SFPRODISPLAY",
                   ),
                   Row(
                     children: [
                       MyText(
                         text: context.t.dashboard.monthly,
-                        size: 10,
+                        size: 14,
                         weight: FontWeight.w500,
                         color: kAppGreyColor,
                         fontFamily: "SFPRODISPLAY",
@@ -421,7 +422,7 @@ class _DashboardState extends ConsumerState<Dashboard> {
                       SizedBox(width: 4),
                       Icon(
                         Icons.keyboard_arrow_down,
-                        color: Colors.grey[600],
+                        color: kAppGreyColor.withValues(alpha: 0.6),
                         size: 20,
                       ),
                     ],
@@ -801,51 +802,65 @@ class _DashboardState extends ConsumerState<Dashboard> {
     String? subtitle,
     required bool isPositive,
   }) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MyText(
-                text: name,
-                size: 12,
-                weight: FontWeight.w400,
-                fontFamily: "SFPRODISPLAY",
-              ),
-              SizedBox(height: 4),
-              MyText(
-                text: date,
-                size: 9,
-                color: kAppGreyColor,
-                fontFamily: "SFPRODISPLAY",
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              MyText(
-                text: amount,
-                size: 12,
-                weight: FontWeight.w500,
-                fontFamily: "SFPRODISPLAY",
-                color: isPositive ? kAppGreenColor : kAppRedColor,
-              ),
-              if (subtitle != null) ...[
+    return InkWell(
+      onTap: () {
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(
+        //     builder: (context) => TransactionDetailScreen(
+        //       orderId: "CT2601070555236184",  // Example order ID for time being
+        //       transaction: transaction,
+        //     ),
+        //   ),
+        // );
+      },
+      child: Padding(
+        padding: EdgeInsets.only(bottom: 20),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyText(
+                  text: name,
+                  size: 16,
+                  weight: FontWeight.w500,
+                  color: kWhiteColor,
+                  fontFamily: "SFPRODISPLAY",
+                ),
                 SizedBox(height: 4),
                 MyText(
-                  text: subtitle,
-                  fontFamily: "SFPRODISPLAY",
-                  size: 9,
+                  text: date,
+                  size: 12,
                   color: kAppGreyColor,
+                  fontFamily: "SFPRODISPLAY",
                 ),
               ],
-            ],
-          ),
-        ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                MyText(
+                  text: amount,
+                  size: 16,
+                  weight: FontWeight.w600,
+                  fontFamily: "SFPRODISPLAY",
+                  color: isPositive ? kAppGreenColor : kAppRedColor,
+                ),
+                if (subtitle != null) ...[
+                  SizedBox(height: 4),
+                  MyText(
+                    text: subtitle,
+                    fontFamily: "SFPRODISPLAY",
+                    size: 12,
+                    color: kAppGreyColor,
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

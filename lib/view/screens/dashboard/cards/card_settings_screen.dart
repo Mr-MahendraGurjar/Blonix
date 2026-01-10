@@ -86,7 +86,10 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        CustomSnackBar.showError(
+          context,
+          message: t.apply_card.something_went_wrong,
+        );
       }
     } finally {
       if (mounted) {
@@ -134,8 +137,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 image: DecorationImage(
                   image: AssetImage(
                     widget.cardData['cardCode'] == "1100"
-                        ? Assets.imagesVirtualHorizontalCard
-                        : Assets.imagesCardTwo,
+                        ? Assets.virtualCardImg
+                        : Assets.imagesVirtualHorizontalCard,
                   ),
                   fit: widget.cardData['cardCode'] == "1100"
                       ? BoxFit.contain
