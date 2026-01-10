@@ -328,13 +328,13 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                     const SizedBox(height: 30),
                     if (_cardNumber != null) ...[
                       _buildCopyAction(
-                        label: context.t.cards.details.copy_number,
-                        value: _cardNumber!.replaceAll(' ', ''),
+                        label: context.t.cards.details.copy_expiry,
+                        value: _expiry ?? "",
                       ),
                       const SizedBox(height: 12),
                       _buildCopyAction(
-                        label: context.t.cards.details.copy_expiry,
-                        value: _expiry ?? "",
+                        label: context.t.cards.details.copy_number,
+                        value: _cardNumber!.replaceAll(' ', ''),
                       ),
                       const SizedBox(height: 12),
                       _buildCopyAction(

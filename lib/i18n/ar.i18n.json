@@ -541,9 +541,9 @@
       "title": "تفاصيل البطاقة",
       "security_info_title": "معلومات الأمان",
       "security_info_desc": "يتم استرداد هذه التفاصيل بأمان وهي مرئية فقط حتى تغادر هذه الشاشة.",
-      "copy_number": "نسخ رقم البطاقة",
-      "copy_expiry": "نسخ تاريخ انتهاء الصلاحية",
-      "copy_cvv": "نسخ CVV",
+      "copy_number": "رقم البطاقة",
+      "copy_expiry": "تاريخ انتهاء الصلاحية",
+      "copy_cvv": "رمز CVV",
       "copied_success": "تم نسخ $label إلى الحافظة"
     },
     "days": {

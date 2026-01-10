@@ -541,9 +541,9 @@
       "title": "Detalhes do Cartão",
       "security_info_title": "Informações de Segurança",
       "security_info_desc": "Esses detalhes são recuperados com segurança e são visíveis apenas até você sair desta tela.",
-      "copy_number": "Copiar Número do Cartão",
-      "copy_expiry": "Copiar Data de Validade",
-      "copy_cvv": "Copiar CVV",
+      "copy_number": "Número do Cartão",
+      "copy_expiry": "Data de Validade",
+      "copy_cvv": "Código CVV",
       "copied_success": "$label copiado para a área de transferência"
     },
     "days": {

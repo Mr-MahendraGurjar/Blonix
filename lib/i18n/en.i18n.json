@@ -630,9 +630,9 @@
       "title": "Card Details",
       "security_info_title": "Security Information",
       "security_info_desc": "These details are retrieved securely and are only visible until you leave this screen.",
-      "copy_number": "Copy Card Number",
-      "copy_expiry": "Copy Expiry Date",
-      "copy_cvv": "Copy CVV",
+      "copy_number": "Card Number",
+      "copy_expiry": "Expiry Date",
+      "copy_cvv": "CVV Code",
       "copied_success": "$label copied to clipboard"
     },
     "days": {

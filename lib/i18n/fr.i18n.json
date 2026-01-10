@@ -541,9 +541,9 @@
       "title": "Détails de la Carte",
       "security_info_title": "Informations de Sécurité",
       "security_info_desc": "Ces détails sont récupérés en toute sécurité et ne sont visibles que jusqu'à ce que vous quittiez cet écran.",
-      "copy_number": "Copier le Numéro de Carte",
-      "copy_expiry": "Copier la Date d'Expiration",
-      "copy_cvv": "Copier le CVV",
+      "copy_number": "Numéro de Carte",
+      "copy_expiry": "Date d'Expiration",
+      "copy_cvv": "Code CVV",
       "copied_success": "$label copié dans le presse-papiers"
     },
     "days": {
