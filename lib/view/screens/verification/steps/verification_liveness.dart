@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -171,14 +172,14 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
             child: Column(
               children: [
                 MyText(
-                  text: "Liveness Check",
+                  text: context.t.verification.steps.liveness_check,
                   size: 24,
                   weight: FontWeight.w700,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 8),
                 MyText(
-                  text: "Please follow the instructions on the screen.",
+                  text: context.t.verification.steps.follow_instructions,
                   size: 12,
                   color: kAppGreyColor,
                   textAlign: TextAlign.center,

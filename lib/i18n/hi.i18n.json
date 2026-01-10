@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "Blonix में आपका स्वागत है"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "तेज़ और आसान क्रिप्टो\nभुगतान समाधान।",
+      "description": "डिजिटल बैंकों के माध्यम से\nखर्च के तरीके और वित्तीय प्रबंधन"
+    },
+    "page2": {
+      "title": "सुरक्षित लेनदेन\nआपकी उंगलियों पर",
+      "description": "डिजिटल बैंकों के माध्यम से\nखर्च के तरीके और वित्तीय प्रबंधन"
+    },
+    "page3": {
+      "title": "अपने क्रिप्टो पोर्टफोलियो\nको आसानी से प्रबंधित करें",
+      "description": "डिजिटल बैंकों के माध्यम से\nखर्च के तरीके और वित्तीय प्रबंधन"
+    }
+  },
+  "buttons": {
+    "get_started": "शुरू करें",
+    "login": "लॉग इन",
+    "continue_action": "जारी रखें",
+    "sign_up": "साइन अप",
+    "register": "रजिस्टर",
+    "send": "भेजें",
+    "deposit": "जमा",
+    "scan": "स्कैन",
+    "earn": "कमाएं",
+    "more": "अधिक",
+    "apply_now": "अभी आवेदन करें",
+    "go_referral": "रेफरल पर जाएं",
+    "cancel": "रद्द करें",
+    "logout": "लॉग आउट",
+    "withdraw": "निकालें"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "अपने खाते में साइन इन करें",
+      "subtitle": "लॉग इन करने के लिए अपना ईमेल और पासवर्ड दर्ज करें",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "ईमेल",
+      "password_hint": "***********",
+      "password_label": "पासवर्ड",
+      "forgot_password": "पासवर्ड भूल गए?",
+      "no_account": "खाता नहीं है?  ",
+      "or_login_with": "या इसके साथ लॉग इन करें",
+      "google_title": "Google",
+      "phone_title": "फ़ोन नंबर",
+      "validators": {
+        "email_required": "कृपया अपना ईमेल दर्ज करें",
+        "email_invalid": "कृपया एक मान्य ईमेल दर्ज करें",
+        "password_required": "कृपया अपना पासवर्ड दर्ज करें"
+      }
+    },
+    "sign_up": {
+      "title": "साइन अप",
+      "subtitle": "जारी रखने के लिए एक खाता बनाएँ!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "पासवर्ड दोहराएं",
+      "already_account": "क्या आपके पास पहले से एक खाता है? ",
+      "or_sign_up_with": "या इसके साथ साइन अप करें",
+      "validators": {
+        "password_length": "पासवर्ड कम से कम 6 वर्णों का होना चाहिए",
+        "repeat_password_required": "कृपया अपना पासवर्ड दोहराएं",
+        "password_mismatch": "पासवर्ड मेल नहीं खाते"
+      }
+    },
+    "logout_dialog": {
+      "title": "लॉग आउट",
+      "content": "क्या आप वाकई लॉग आउट करना चाहते हैं?"
+    },
+    "biometric": {
+      "title": "Blonix अनलॉक करें",
+      "subtitle": "अपने खाते तक पहुँचने के लिए $biometricType का उपयोग करें",
+      "types": {
+        "face_id": "फेस आईडी",
+        "fingerprint": "फिंगरप्रिंट",
+        "biometric": "बायोमेट्रिक"
+      },
+      "error_auth": "प्रमाणीकरण विफल। कृपया पुन: प्रयास करें।",
+      "error_generic": "एक त्रुटि हुई। कृपया पुन: प्रयास करें।",
+      "try_again": "पुनः प्रयास करें"
+    },
+    "forgot_password": {
+      "title": "पासवर्ड भूल गए",
+      "subtitle": "पासवर्ड रीसेट के लिए ओटीपी प्राप्त करने के लिए अपना ईमेल दर्ज करें",
+      "send_otp": "ओटीपी भेजें"
+    },
+    "otp": {
+      "title": "सत्यापन",
+      "subtitle": "हमने आपके ईमेल पर सत्यापन कोड भेज दिया है",
+      "validator": "कृपया एक मान्य 6-अंकीय कोड दर्ज करें",
+      "error_missing_password": "पंजीकरण के लिए पासवर्ड गायब है"
+    },
+    "reset_password": {
+      "title": "पासवर्ड रीसेट करें",
+      "subtitle": "नया पासवर्ड दर्ज करें और लॉग इन करें",
+      "new_password_label": "नया पासवर्ड",
+      "confirm_password_label": "*नए पासवर्ड की पुष्टि करें",
+      "change_button": "पासवर्ड बदलें",
+      "validators": {
+        "required": "कृपया अपना नया पासवर्ड दर्ज करें",
+        "confirm_required": "कृपया अपना पासवर्ड सत्यापित करें",
+        "mismatch": "पासवर्ड मेल नहीं खाते"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "मेरा डैशबोर्ड",
+    "total_balance": "कुल शेष",
+    "transaction_history": "लेनदेन इतिहास",
+    "monthly": "मासिक",
+    "apply_card": {
+      "apply_for": "आवेदन करें",
+      "card_today": "कार्ड आज ही!",
+      "subtitle": "आज ही अपनी क्रिप्टो खर्च यात्रा शुरू करें",
+      "title": "कार्ड चुनें",
+      "virtual_card": {
+        "title": "वर्चुअल कार्ड",
+        "subtitle": "ऑनलाइन या स्टोर में संपर्क रहित भुगतान करें"
+      },
+      "physical_card": {
+        "title": "भौतिक कार्ड",
+        "subtitle": "टैप करें और भुगतान करें • एटीएम निकासी"
+      },
+      "apply_button": "कार्ड आवेदन • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।",
+        "physical_limit": "आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।"
+      }
+    },
+    "physical_card": {
+      "title": "अपना भौतिक कार्ड अभी प्राप्त करें!",
+      "subtitle": "हमारे पास आपके चुनने के लिए 20+ कार्ड हैं। अभी अपना कार्ड चुनें!"
+    },
+    "team_up": {
+      "deal": "टीम डील",
+      "title": "टीम बनाएं\n30% छूट",
+      "subtitle": "अपने दोस्तों के साथ जुड़ें और साथ में छूट का आनंद लें"
+    },
+    "deposit": {
+      "title": "जमा",
+      "amount_label": "जमा राशि",
+      "enter_amount": "राशि दर्ज करें",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "पैसे भेजें",
+      "get_code": "कोड प्राप्त करें",
+      "code_subtitle": "जमा करने के लिए क्यूआर कोड स्कैन करें",
+      "copy_address": "पता कॉपी करें",
+      "save_image": "छवि सहेजें",
+      "deposit_code_title": "जमा कोड",
+      "enter_code_label": "जमा कोड दर्ज करें",
+      "code_hint": "कोड",
+      "coming_soon": "जल्द ही आ रहा है",
+      "select_currency": {
+        "title": "मुद्रा चुनें",
+        "tabs": {
+          "all": "सभी",
+          "crypto": "क्रिप्टो",
+          "local": "स्थानीय मुद्रा"
+        },
+        "local_desc": {
+          "sort_code": "सॉर्ट कोड और खाता संख्या",
+          "iban": "IBAN और Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Blonix उपयोगकर्ता को भेजा गया",
+      "new_recipient": "नया प्राप्तकर्ता",
+      "recent_recipient": "हाल का प्राप्तकर्ता",
+      "no_data": "कोई डेटा नहीं",
+      "next": "अगला",
+      "receive": "प्राप्त करें",
+      "transfer_amount": {
+        "title": "हस्तांतरण राशि",
+        "available": "उपलब्ध शेष",
+        "add_note": "नोट जोड़ें",
+        "confirm": "पुष्टि करें"
+      },
+      "recipient": "प्राप्तकर्ता",
+      "success_title": "सफलतापूर्वक भेजा गया",
+      "send_to_blonix_user": {
+        "title": "Blonix उपयोगकर्ता को भेजें",
+        "subtitle": "तेज़ आंतरिक स्थानांतरण, UID/ईमेल/फ़ोन के माध्यम से भेजें"
+      },
+      "payout": {
+        "title": "फिएट भुगतान",
+        "subtitle": "क्रिप्टो भेजें और अपने बैंक खाते या ई-वॉलेट में फिएट प्राप्त करें",
+        "amount_label": "भेजने की राशि",
+        "recipient_label": "प्राप्तकर्ता को मिलता है",
+        "receive_with": "के साथ प्राप्त करें",
+        "select_recipient": "प्राप्तकर्ता चुनें/जोड़ें",
+        "fee": "शुल्क",
+        "estimated_arrival": "अनुमानित आगमन ",
+        "check_recipient": "जांचने के लिए प्राप्तकर्ता चुनें",
+        "error_amount": "कृपया एक वैध राशि दर्ज करें",
+        "available": "उपलब्ध 0 USDT"
+      },
+      "add_recipient": "प्राप्तकर्ता जोड़ें",
+      "recipient_name": "प्राप्तकर्ता का नाम",
+      "enter_name": "नाम दर्ज करें",
+      "bank_name": "बैंक का नाम",
+      "enter_bank_name": "बैंक का नाम दर्ज करें",
+      "swift_code": "SWIFT कोड",
+      "enter_swift_code": "SWIFT कोड दर्ज करें",
+      "account_number": "खाता संख्या",
+      "enter_account_number": "खाता संख्या दर्ज करें"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "निकालें",
+      "enter_amount": "राशि दर्ज करें",
+      "select_network": "नेटवर्क चुनें",
+      "success_title": "निकासी सफल",
+      "success_subtitle": "आपका निकासी अनुरोध सफलतापूर्वक संसाधित किया गया है।",
+      "on_chain": {
+        "title": "ऑन-चेन निकासी",
+        "subtitle": "बाहरी वॉलेट पते पर क्रिप्टो हस्तांतरित करें"
+      },
+      "fiat": {
+        "title": "फिएट भुगतान",
+        "subtitle": "क्रिप्टो निकालें और अपने बैंक खाते में फिएट प्राप्त करें"
+      }
+    }
+  },
+  "profile": {
+    "title": "प्रोफ़ाइल",
+    "loading": "लोड हो रहा है...",
+    "referral": {
+      "title": "रेफरल",
+      "subtitle": "रेफर करें और 40% तक कमीशन कमाएं।"
+    },
+    "security": {
+      "header": "सुरक्षा सेटिंग्स",
+      "title": "सुरक्षा",
+      "status": "मध्यम",
+      "app_lock_desc": "ऐप लॉक बायोमेट्रिक अनलॉकिंग और जेस्चर पासवर्ड का समर्थन करता है। हम आपके द्वारा सक्षम किए गए अनलॉकिंग विधि का उपयोग आपकी अनुमतियों को सत्यापित करने के लिए करेंगे।"
+    },
+    "payment": {
+      "header": "भुगतान सेटिंग्स",
+      "priority": "भुगतान प्राथमिकता",
+      "account_priority": "खाता प्राथमिकता",
+      "low_balance": "कम शेष चेतावनी"
+    },
+    "general": {
+      "header": "सामान्य",
+      "settings": "सेटिंग्स",
+      "language": "भाषा",
+      "support": "सहायता केंद्र",
+      "community": "समुदाय",
+      "share": "साझा करें",
+      "about": "हमारे बारे में"
+    },
+    "action": {
+      "logout": "लॉग आउट"
+    },
+    "change_email": "ईमेल बदलें",
+    "new_email_address": "नया ईमेल पता",
+    "enter_new_email": "नया ईमेल दर्ज करें",
+    "otp_code": "ओटीपी कोड",
+    "send_otp": "ओटीपी भेजें",
+    "verify_update": "सत्यापित करें और अपडेट करें",
+    "uid": "यूआईडी",
+    "set_nickname": "उपनाम सेट करें",
+    "enter_nickname": "उपनाम दर्ज करें",
+    "identity_verification": "पहचान सत्यापन",
+    "account_verification": "खाता सत्यापन",
+    "save": "सहेजें",
+    "delete_account": "खाता हटाएं",
+    "profile": "प्रोफ़ाइल",
+    "no_nickname": "कोई उपनाम नहीं",
+    "uid_label": "UID :",
+    "uid_copied": "UID क्लिपबोर्ड पर कॉपी किया गया"
+  },
+  "verification": {
+    "title": "खाता सत्यापन",
+    "intro": {
+      "title": "आईडी, फेस स्कैन,\nदस्तावेज़ सत्यापन\nके लिए तैयार हो जाओ",
+      "id_scan_title": "आईडी स्कैन",
+      "id_scan_desc": "कृपया एक स्पष्ट और पूरी छवि कैप्चर करें",
+      "face_scan_title": "फेस स्कैन",
+      "face_scan_desc": "सुनिश्चित करें कि आपकी सेल्फी आपकी आईडी फोटो से स्पष्ट रूप से मेल खाती है",
+      "button": "सत्यापन शुरू करें"
+    },
+    "form": {
+      "title": "आईडी स्कैन करें",
+      "subtitle": "कृपया निम्नलिखित विवरण दर्ज करें",
+      "first_name": "पहला नाम",
+      "last_name": "अंतिम नाम",
+      "dob": "जन्म तिथि",
+      "nationality": "राष्ट्रीयता",
+      "id_type": "आईडी प्रकार",
+      "id_number": "आईडी नंबर",
+      "address": "पता",
+      "city": "शहर",
+      "country": "देश",
+      "post_code": "पोस्टल कोड",
+      "hint": {
+        "first_name": "पहला नाम दर्ज करें",
+        "last_name": "अंतिम नाम दर्ज करें",
+        "date": "तिलथि चुनें",
+        "nationality": "राष्ट्रीयता चुनें",
+        "id_type": "आईडी प्रकार चुनें",
+        "id_number": "आईडी नंबर दर्ज करें",
+        "address": "पता दर्ज करें",
+        "city": "शहर दर्ज करें",
+        "country": "देश दर्ज करें",
+        "post_code": "पोस्टल कोड दर्ज करें"
+      },
+      "button": "जारी रखें"
+    },
+    "scan": {
+      "title_id": "आईडी स्कैन करें",
+      "desc_id": "कृपया एक स्पष्ट और पूरी छवि कैप्चर करें",
+      "title_face": "फेस स्कैन",
+      "desc_face": "सुनिश्चित करें कि आपकी सेल्फी आपकी आईडी फोटो से स्पष्ट रूप से मेल खाती है",
+      "step_front": "सामने की ओर",
+      "step_back": "पीछे की ओर",
+      "upload_hint": "अपनी आईडी की एक स्पष्ट सामने की तस्वीर अपलोड करें",
+      "confirm": "क्या आप छवि के साथ जारी रखना चाहेंगे?",
+      "capture_image": "छवि कैप्चर करें",
+      "capture_face": "चेहरा कैप्चर करें",
+      "take_again": "फिर से लें",
+      "continue_action": "जारी रखें",
+      "upload_id_back": "कृपया ID का पिछला चित्र अपलोड करें",
+      "upload_id_front": "कृपया ID का सामने का चित्र अपलोड करें"
+    },
+    "steps": {
+      "follow_steps": "अपने खाते को सत्यापित करने के लिए चरणों का पालन करें",
+      "personal_information": "व्यक्तिगत जानकारी",
+      "continue": "जारी रखें",
+      "start_over": "शुरू से शुरू करें",
+      "liveness_check": "लाइवनेस जांच",
+      "follow_instructions": "कृपया स्क्रीन पर दिए गए निर्देशों का पालन करें।",
+      "camera": "कैमरा",
+      "gallery": "गैलरी",
+      "coming_soon": "जल्द ही आ रहा है",
+      "step_coming_soon": "चरण {currentStep} जल्द आ रहा है",
+      "verified": "सत्यापित",
+      "in_progress": "प्रगति में",
+      "verified_success": "आपकी पहचान सफलतापूर्वक सत्यापित हो गई है।",
+      "verification_under_process": "सत्यापन प्रक्रिया में है, हम जल्द ही आपको सूचित करेंगे",
+      "facial_recognition": "चेहरा पहचान",
+      "continue_action": "जारी रखें",
+      "kyc_submitted_successfully": "KYC सफलतापूर्वक जमा किया गया"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "समाप्ति तिथि",
+    "card_holder": "कार्ड धारक",
+    "cvv_code": "सीवीवी कोड",
+    "virtual_card": "वर्चुअल कार्ड",
+    "physical_card": "भौतिक कार्ड"
+  },
+  "card_settings": {
+    "title": "सेटिंग्स",
+    "virtual_card": "वर्चुअल कार्ड",
+    "physical_card": "भौतिक कार्ड",
+    "card_number_cvv": "कार्ड नंबर और सीवीवी",
+    "pin_atm": "पिन / एटीएम निकासी पासवर्ड",
+    "freeze_card": "कार्ड फ्रीज करें",
+    "limit": "सीमा",
+    "change_card_name": "कार्ड का नाम बदलें",
+    "close_card": "कार्ड बंद करें"
+  },
+  "limits": {
+    "title": "सीमाएं",
+    "non_atm": "गैर-एटीएम लेनदेन",
+    "per_transaction": "प्रति लेनदेन सीमा",
+    "daily": "दैनिक सीमा",
+    "monthly": "मासिक सीमा",
+    "yearly_limit": "वार्षिक सीमा",
+    "failed_to_load": "सीमाएं लोड करने में विफल"
+  },
+  "close_card": {
+    "title": " अपना कार्ड बंद करें",
+    "attention": "ध्यान दें:",
+    "point_1": "1. कार्ड बंद करने का कार्य अपरिवर्तनीय है",
+    "point_2": "2. कार्ड बंद करने के लिए 2 USD का हैंडलिंग शुल्क लिया जाएगा",
+    "point_3": "3. कृपया ध्यान दें कि कार्ड बंद करने से पहले, शुल्क का भुगतान करने के लिए कार्ड शेष 2 USD रखा जाना चाहिए, अन्यथा कार्ड बंद नहीं हो पाएगा",
+    "confirm": "पुष्टि करें",
+    "closed_successfully": "कार्ड सफलतापूर्वक बंद कर दिया गया"
+  },
+  "change_card_name": {
+    "title": "कार्ड का नाम बदलें",
+    "description": "आप इस कार्ड का नाम संपादित कर सकते हैं, कृपया नीचे दर्ज करें",
+    "label": "कार्ड का नाम",
+    "confirm": "पुष्टि करें",
+    "cancel": "रद्द करें"
+  },
+  "bind_card": {
+    "title": "अपना कार्ड बाइंड करें",
+    "activation_code": "सक्रियण कोड",
+    "activation_code_hint": "कृपया दर्ज करें",
+    "last_four_digits": "कार्ड के अंतिम चार अंक",
+    "last_four_digits_hint": "कृपया दर्ज करें",
+    "attention": "ध्यान दें",
+    "points": {
+      "p1": "1. कार्ड बाइंड करने के बाद, यह अपने आप सक्रिय हो जाएगा। कृपया अपर्याप्त शेष राशि और जोखिम नियंत्रण ट्रिगर के कारण लेनदेन की विफलता से बचने के लिए उपयोग करने से पहले टॉप अप करें।",
+      "p2": "2. कृपया सुनिश्चित करें कि जानकारी सही है। कार्ड सफलतापूर्वक जोड़ने के बाद, आपकी सत्यापन जानकारी इस कार्ड से बाइंड हो जाएगी।",
+      "p3": "3. सक्रियण कोड पैकेजिंग पर है। कृपया सक्रियण से पहले पैकेजिंग को फेंके नहीं!"
+    },
+    "next": "अगला",
+    "confirm_title": "कार्ड बाइंड करने की पुष्टि करें",
+    "card_details": "कार्ड विवरण",
+    "card_number": "कार्ड नंबर",
+    "contact_info": "संपर्क जानकारी",
+    "verify_info": "कृपया सुनिश्चित करें कि सभी जानकारी सही है। कार्ड को सफलतापूर्वक बाइंड करने के बाद, आपकी जानकारी इस कार्ड से लिंक हो जाएगी।",
+    "bind_btn": "कार्ड बाइंड करें",
+    "bound_success": "कार्ड सफलतापूर्वक बाइंड और सक्रिय हो गया!",
+    "failed_card_id": "कार्ड ID पुनर्प्राप्त करने में विफल",
+    "dont_go_back": "कृपया अपने कार्ड प्रक्रिया तक वापस न जाएं",
+    "exact_4_digits": "ठीक 4 अंक होने चाहिए",
+    "billing_req": "बिलिंग पता आवश्यक है"
+  },
+  "security": {
+    "title": "सुरक्षा",
+    "security_level": {
+      "title": "सुरक्षा स्तर",
+      "subtitle": "अपने खाते की सुरक्षा बढ़ाएं"
+    },
+    "authentication_methods": {
+      "title": "प्रमाणीकरण विधियाँ",
+      "passkey": "पासकी",
+      "google_authenticator": "Google Authenticator",
+      "email": "ईमेल",
+      "phone": "फ़ोन"
+    },
+    "advanced_security": {
+      "title": "उन्नत सुरक्षा",
+      "devices": "उपकरण",
+      "change_password": "पासवर्ड बदलें",
+      "change_password_security_warning": "अतिरिक्त सुरक्षा के लिए, निकासी और आंतरिक स्थानांतरण अक्षम कर दिया जाएगा और 24 घंटे के लिए 1000 USD लेनदेन सीमा निर्धारित की जाएगी।",
+      "old_password": "पुराना पासवर्ड",
+      "new_password": "नया पासवर्ड",
+      "new_password_confirmed": "नया पासवर्ड पुष्टि",
+      "old_password_required": "पासवर्ड आवश्यक है",
+      "new_password_required": "पासवर्ड आवश्यक है",
+      "confirm_password_required": "पासवर्ड की पुष्टि करें आवश्यक है",
+      "password_min_length": "पासवर्ड कम से कम 6 अक्षर का होना चाहिए",
+      "passwords_do_not_match": "पासवर्ड मेल नहीं खाते",
+      "please_fill_all_fields": "कृपया सभी फ़ील्ड भरें",
+      "app_lock": "ऐप लॉक",
+      "card_privacy_control": "कार्ड गोपनीयता नियंत्रण",
+      "device": "डिवाइस",
+      "no_devices_found": "कोई डिवाइस नहीं मिला",
+      "device_warning": "यदि आपको कोई असामान्य गतिविधि दिखाई देती है, तो खाता सुरक्षा सुनिश्चित करने के लिए तुरंत अपना पासवर्ड अपडेट करें। अपडेट करने के बाद, आप सभी डिवाइस से लॉग आउट हो जाएंगे।",
+      "remove_device_confirm": "क्या आप वाकई इस डिवाइस को हटाना चाहते हैं? यह कार्रवाई पूर्ववत नहीं की जा सकती।",
+      "remove_device": "डिवाइस हटाएं",
+      "removing": "हटा रहे हैं...",
+      "remove": "हटाएं",
+      "logout_from_all_devices": "सभी डिवाइस से लॉग आउट करें",
+      "app_lock_desc": "ऐप लॉक बायोमेट्रिक अनलॉकिंग और जेस्चर पासवर्ड का समर्थन करता है। हम आपके द्वारा सक्षम किए गए अनलॉकिंग विधि का उपयोग आपकी अनुमतियों को सत्यापित करने के लिए करेंगे।",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "खाता प्रबंधन",
+      "account_enabled": "खाता सक्षम",
+      "delete_account": "खाता हटाएं"
+    }
+  },
+  "create_passkey": {
+    "title": "पासकी बनाएं",
+    "no_password_title": "कोई पासवर्ड या सत्यापन कोड आवश्यक नहीं",
+    "no_password_subtitle": "केवल अपने चेहरे की पहचान या फिंगरप्रिंट के साथ अपने खाते तक पहुंचें।",
+    "more_secure_title": "पासवर्ड से अधिक सुरक्षित",
+    "more_secure_subtitle": "अपने डिवाइस के आधार पर संपत्ति की सुरक्षा सुनिश्चित करें",
+    "cross_device_title": "क्रॉस-डिवाइस उपयोग",
+    "cross_device_subtitle": "अपने सिंक किए गए डिवाइस पर उसी पासकी का उपयोग करें।",
+    "add_new_passkey": "नई पासकी जोड़ें"
+  },
+  "cards": {
+    "title": "कार्ड",
+    "virtual_card": "वर्चुअल कार्ड",
+    "physical_card": "भौतिक कार्ड",
+    "card_balance": "कार्ड शेष",
+    "no_transactions": "अभी तक कोई लेनदेन नहीं",
+    "load_more": "और लोड करें",
+    "transaction_history": "लेनदेन इतिहास",
+    "yearly": "वार्षिक",
+    "actions": {
+      "top_up": "टॉप-अप",
+      "view": "देखें",
+      "settings": "सेटिंग्स",
+      "new_card": "नया कार्ड"
+    },
+    "top_up": {
+      "title": "टॉप-अप",
+      "amount_label": "टॉप-अप राशि",
+      "min_amount": "न्यूनतम 10 USD",
+      "fees": "शुल्क",
+      "received_amount": "प्राप्त राशि",
+      "confirm": "पुष्टि करें",
+      "max": "अधिकतम",
+      "success": "जमा सफल",
+      "error_generic": "कुछ गलत हो गया"
+    },
+    "details": {
+      "title": "कार्ड विवरण",
+      "security_info_title": "सुरक्षा जानकारी",
+      "security_info_desc": "ये विवरण सुरक्षित रूप से प्राप्त किए गए हैं और केवल तब तक दिखाई देते हैं जब तक आप इस स्क्रीन को छोड़ नहीं देते।",
+      "copy_number": "कार्ड नंबर कॉपी करें",
+      "copy_expiry": "समाप्ति तिथि कॉपी करें",
+      "copy_cvv": "CVV कॉपी करें",
+      "copied_success": "$label क्लिपबोर्ड पर कॉपी किया गया"
+    },
+    "days": {
+      "monday": "सोमवार",
+      "tuesday": "मंगलवार",
+      "wednesday": "बुधवार",
+      "thursday": "गुरुवार",
+      "friday": "शुक्रवार",
+      "saturday": "शनिवार",
+      "sunday": "रविवार"
+    },
+    "months": {
+      "jan": "जन",
+      "feb": "फर",
+      "mar": "मार",
+      "apr": "अप्रै",
+      "may": "मई",
+      "jun": "जून",
+      "jul": "जुल",
+      "aug": "अग",
+      "sep": "सितं",
+      "oct": "अक्टू",
+      "nov": "नवं",
+      "dec": "दिसं"
+    },
+    "transaction_status": {
+      "authorization": "अधिकृत",
+      "completed": "पूर्ण",
+      "refunded": "वापस किया गया",
+      "failed": "असफल"
+    },
+    "card_pin": {
+      "title": "कार्ड पिन",
+      "error_loading": "पिन लोड करने में त्रुटि",
+      "attention": "ध्यान",
+      "pin_required": "एटीएम निकासी या ऑफलाइन लेनदेन के लिए पिन आवश्यक है।",
+      "do_not_share": "अपनी कार्ड सुरक्षा की सुरक्षा के लिए, अपना पिन दूसरों के साथ साझा न करें।",
+      "change_limit": "पिन कोड हर 6 महीने में केवल एक बार बदला जा सकता है।",
+      "change_pin": "पिन बदलें"
+    },
+    "transaction_detail": {
+      "title": "लेनदेन विवरण",
+      "no_details": "कोई लेनदेन विवरण उपलब्ध नहीं है",
+      "retry": "पुनः प्रयास करें",
+      "session_expired": "सत्र समाप्त हो गया",
+      "payment_account": "भुगतान खाता",
+      "payment_method": "भुगतान विधि",
+      "credit_account": "क्रेडिट खाता",
+      "transaction_events": "लेनदेन इवेंट्स",
+      "date": "तारीख",
+      "card_number": "कार्ड नंबर",
+      "mcc": "MCC",
+      "eating_place": "खाने की जगह",
+      "type": "प्रकार",
+      "channel": "चैनल",
+      "merchant_country": "व्यापारी देश",
+      "transaction_id": "लेनदेन ID",
+      "principal": "मूलधन",
+      "reversal": "उत्क्रमण",
+      "refund": "वापसी"
+    },
+    "card_actions": {
+      "apply_physical": "भौतिक कार्ड के लिए आवेदन करें",
+      "apply_physical_subtitle": "अपने भौतिक कार्ड को ऑनलाइन चिह्नित करें\nएटीएम निकासी और पीओएस लेनदेन का समर्थन करता है",
+      "apply_virtual": "वर्चुअल कार्ड के लिए आवेदन करें",
+      "apply_virtual_subtitle": "वर्चुअल कार्ड के लिए ऑनलाइन आवेदन करें",
+      "bind_physical": "भौतिक कार्ड बाइंड करें",
+      "bind_physical_subtitle": "ऑफलाइन एजेंट से प्राप्त कार्ड को\nसक्रिय करें"
+    }
+  },
+  "bottom_nav": {
+    "home": "होम",
+    "card": "कार्ड",
+    "benefits": "लाभ",
+    "hub": "हब"
+  },
+  "hub": {
+    "categories": {
+      "popular": "लोकप्रिय",
+      "card": "कार्ड",
+      "transaction": "लेनदेन",
+      "support": "सहायता"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "रेफरल",
+      "gift": "उपहार",
+      "vouchers": "वाउचर",
+      "credit": "क्रेडिट",
+      "withdraw": "निकासी",
+      "apply": "आवेदन करें",
+      "priority": "प्राथमिकता",
+      "deposit": "जमा",
+      "earn": "कमाएं",
+      "send": "भेजें",
+      "receive": "प्राप्त करें",
+      "scan": "स्कैन करें",
+      "convert": "कन्वर्ट करें",
+      "alert": "अलर्ट",
+      "help": "मदद",
+      "community": "समुदाय",
+      "chat": "चैट"
+    },
+    "coming_soon": "जल्द ही आ रहा है",
+    "got_it": "समझ गया",
+    "working_hard": "हम जल्द ही इस सुविधा को आपके लिए लाने के लिए कड़ी मेहनत कर रहे हैं। अपडेट के लिए बने रहें!"
+  },
+  "success_screen": {
+    "payment_to": "भुगतान करने के लिए",
+    "amount": "राशि",
+    "transition_info": "संक्रमण जानकारी",
+    "view_details": "अपने संक्रमण विवरण देखें",
+    "back_home": "होम पर वापस जाएं"
+  },
+  "benefits": {
+    "title": "लाभ",
+    "send_amount": "राशि भेजें",
+    "share_qr": "QR कोड साझा करें",
+    "hot_picks": "हॉट पिक्स",
+    "refer_earn": "रेफर करें\nऔर कमाएं",
+    "commission": "40% तक\nकमीशन!",
+    "total_earned": "कुल कमाई (USDT)",
+    "friends_referred": "रेफर किए गए दोस्त",
+    "exclusive_offers": "विशेष ऑफर",
+    "limited_sale": "सीमित बिक्री \n30% छूट",
+    "lets_invite": "चलो आमंत्रित करें",
+    "referral_challenge": "रेफरल\nचैलेंज",
+    "limited_offer": "सीमित ऑफर",
+    "use_p2p": "P2P का उपयोग करें",
+    "get_free": "मुफ्त प्राप्त करें",
+    "card": "कार्ड",
+    "p2p_desc": "हमारा Blonix कार्ड मुफ्त में पाने के लिए\nसीमित समय का ऑफर!",
+    "last_period": "अंतिम अवधि: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "कार्ड आवेदन आदेश",
+    "in_progress": "प्रगति में",
+    "in_progress_desc": "आपका आवेदन प्रक्रिया में है, आपको जल्द ही एक अपडेट मिलेगा",
+    "back_home": "होम पर वापस जाएं",
+    "success": "आवेदन सफल",
+    "success_desc": "आपका आवेदन सफलतापूर्वक पूर्ण हो गया है,\nआप अपने BLONIX कार्ड का उपयोग शुरू कर सकते हैं",
+    "view_card": "कार्ड देखें",
+    "billing_address": "बिलिंग पता",
+    "postal_address": "डाक पता",
+    "country_region": "देश या क्षेत्र",
+    "search": "खोजें",
+    "start_typing": "खोजने के लिए टाइप करना शुरू करें",
+    "title_label": "शीर्षक",
+    "first_name": "पहला नाम",
+    "last_name": "अंतिम नाम",
+    "city": "शहर (अंग्रेजी)",
+    "province": "प्रांत/राज्य",
+    "email": "ईमेल",
+    "required": "आवश्यक",
+    "invalid_email": "अमान्य ईमेल",
+    "address_label": "पता (अंग्रेजी)",
+    "postal_code": "पोस्टल कोड",
+    "phone_number": "फ़ोन नंबर",
+    "continue_btn": "जारी रखें",
+    "pay": "भुगतान करें",
+    "type": "प्रकार",
+    "virtual_card": "वर्चुअल कार्ड",
+    "physical_card": "भौतिक कार्ड",
+    "subtotal": "उप-योग",
+    "promo_code": "प्रोमो कोड",
+    "enter_promo": "प्रोमो कोड दर्ज करें",
+    "discount": "छूट",
+    "total": "कुल",
+    "add_billing_err": "कृपया बिलिंग पता जोड़ें",
+    "add_postal_err": "कृपया डाक पता जोड़ें",
+    "success_msg": "कार्ड आवेदन सफलतापूर्वक जमा किया गया",
+    "add_billing_address": "कृपया बिलिंग पता जोड़ें",
+    "add_postal_address": "कृपया डाक पता जोड़ें",
+    "auth_token_missing": "प्रमाणीकरण टोकन गायब है",
+    "user_email_missing": "उपयोगकर्ता ईमेल गायब है। कृपया प्रोफ़ाइल अपडेट करें या बिलिंग पते में दर्ज करें।",
+    "something_went_wrong": "कुछ गलत हो गया"
+  },
+  "common": {
+    "retry": "पुनः प्रयास करें",
+    "unknown": "अज्ञात",
+    "copied_to_clipboard": "क्लिपबोर्ड पर कॉपी किया गया",
+    "error": "त्रुटि",
+    "ok": "ठीक है",
+    "gallery": "गैलरी",
+    "camera": "कैमरा",
+    "share": "साझा करें",
+    "save": "सहेजें",
+    "more": "अधिक",
+    "failed_to_pick_image": "छवि चुनने में विफल",
+    "email_not_found": "ईमेल नहीं मिला",
+    "email_session_lost": "ईमेल सत्र खो गया",
+    "please_enter_email": "कृपया अपना ईमेल दर्ज करें",
+    "error_prefix": "त्रुटि",
+    "image_saved_to_gallery": "छवि गैलरी में सहेजी गई",
+    "failed_to_save_image": "छवि सहेजने में विफल",
+    "passwords_do_not_match": "पासवर्ड मेल नहीं खाते",
+    "session_expired": "सत्र समाप्त हो गया",
+    "nickname_cannot_be_empty": "उपनाम खाली नहीं हो सकता",
+    "approved": "अनुमोदित",
+    "new_password_length": "नया पासवर्ड कम से कम 6 वर्णों का होना चाहिए"
+  },
+  "deposit": {
+    "deposit_usd": "USD जमा करें",
+    "select_method": "एक विधि चुनें",
+    "deposited_note": "जमा किया गया USD निकासी के लिए उपलब्ध नहीं है",
+    "on_chain_deposit": "ऑन-चेन जमा",
+    "binance_pay": "Binance Pay",
+    "network": "नेटवर्क",
+    "share": "साझा करें",
+    "select_network": "नेटवर्क चुनें",
+    "fee": "शुल्क",
+    "est_arrival": "अनुमानित आगमन",
+    "address": "पता",
+    "address_copied": "पता क्लिपबोर्ड पर कॉपी किया गया",
+    "minimum_deposit": "न्यूनतम जमा",
+    "contract_address": "अनुबंध पता",
+    "send_only_network": "केवल {network} संपत्ति इस पते पर भेजें। अन्य संपत्ति भेजने से स्थायी नुकसान हो सकता है।"
+  },
+  "send": {
+    "scan_qr_code": "QR कोड स्कैन करें",
+    "scan_qr_to_transfer": "स्थानांतरित करने के लिए QR कोड स्कैन करें",
+    "receive": "प्राप्त करें",
+    "gallery": "गैलरी",
+    "select_country": "देश चुनें",
+    "bank_account": "बैंक खाता",
+    "country_region": "देश/क्षेत्र",
+    "next": "अगला",
+    "set_amount": "राशि निर्धारित करें",
+    "continue_action": "जारी रखें",
+    "share_qr_code": "QR कोड साझा करें",
+    "scan_to_pay": "भुगतान करने के लिए Blonix ऐप से स्कैन करें",
+    "receive_crypto_wallet": "अपने वॉलेट में Blonix उपयोगकर्ताओं से क्रिप्टो प्राप्त करें",
+    "receive_crypto_pay": "भुगतान करने के लिए Blonix ऐप से क्रिप्टो प्राप्त करें",
+    "edit_amount": "राशि संपादित करें",
+    "add_recipient": "प्राप्तकर्ता जोड़ें",
+    "recipient_name": "प्राप्तकर्ता का नाम",
+    "enter_name": "नाम दर्ज करें",
+    "bank_name": "बैंक का नाम",
+    "enter_bank_name": "बैंक का नाम दर्ज करें",
+    "swift_code": "SWIFT कोड",
+    "enter_swift_code": "SWIFT कोड दर्ज करें",
+    "account_number": "खाता संख्या",
+    "enter_account_number": "खाता संख्या दर्ज करें",
+    "share_labels": {
+      "save": "सहेजें",
+      "x": "X",
+      "telegram": "टेलीग्राम",
+      "whatsapp": "व्हाट्सऐप",
+      "more": "अधिक"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "सहेजें",
+    "payment_qr_code_subject": "BLONIX भुगतान QR कोड",
+    "pay_me_via_blonix": "BLONIX के माध्यम से मुझे {amount} {tokenSymbol} भुगतान करें"
+  },
+  "referral": {
+    "invite_friends": "दोस्तों को आमंत्रित करें",
+    "invite_now": "अभी आमंत्रित करें",
+    "how_to_refer": "कैसे रेफर करें",
+    "refer_earn_up_to": "रेफर करें और कमाएं \nतक ",
+    "commission_label": "कमीशन",
+    "share_referral_link": "अपना रेफरल लिंक साझा करें और USDT पुरस्कार कमाना शुरू करें",
+    "claim": "दावा करें",
+    "ready_to_claim": "दावा करने के लिए तैयार",
+    "referral_code": "रेफरल कोड",
+    "referral_link": "रेफरल लिंक",
+    "referral_rules": "रेफरल नियम"
+  }
+}

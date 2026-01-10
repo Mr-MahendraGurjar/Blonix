@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "مرحبا بكم في Blonix"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "حل دفع كريبتو\nسريع وسهل.",
+      "description": "طرق الإنفاق والإدارة المالية\nمن خلال البنوك الرقمية"
+    },
+    "page2": {
+      "title": "معاملات آمنة\nفي متناول يدك",
+      "description": "طرق الإنفاق والإدارة المالية\nمن خلال البنوك الرقمية"
+    },
+    "page3": {
+      "title": "إدارة محفظة\nالكريبتو الخاصة بك بسهولة",
+      "description": "طرق الإنفاق والإدارة المالية\nمن خلال البنوك الرقمية"
+    }
+  },
+  "buttons": {
+    "get_started": "البدء",
+    "login": "تسجيل الدخول",
+    "continue_action": "استمرار",
+    "sign_up": "اشتراك",
+    "register": "تسجيل",
+    "send": "إرسال",
+    "deposit": "إيداع",
+    "scan": "مسح",
+    "earn": "كسب",
+    "more": "المزيد",
+    "apply_now": "قدم الآن",
+    "go_referral": "الذهاب للإحالة",
+    "cancel": "إلغاء",
+    "logout": "تسجيل الخروج",
+    "withdraw": "سحب"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "سجّل الدخول إلى حسابك",
+      "subtitle": "أدخل بريدك الإلكتروني وكلمة المرور لتسجيل الدخول",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "البريد الإلكتروني",
+      "password_hint": "***********",
+      "password_label": "كلمة المرور",
+      "forgot_password": "نسيت كلمة المرور؟",
+      "no_account": "ليس لديك حساب؟  ",
+      "or_login_with": "أو سجل الدخول بـ",
+      "google_title": "جوجل",
+      "phone_title": "رقم الهاتف",
+      "validators": {
+        "email_required": "يرجى إدخال بريدك الإلكتروني",
+        "email_invalid": "يرجى إدخال بريد إلكتروني صالح",
+        "password_required": "يرجى إدخال كلمة المرور"
+      }
+    },
+    "sign_up": {
+      "title": "اشتراك",
+      "subtitle": "أنشئ حساباً للمتابعة!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "تكرار كلمة المرور",
+      "already_account": "لديك حساب بالفعل؟ ",
+      "or_sign_up_with": "أو اشترك بـ",
+      "validators": {
+        "password_length": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+        "repeat_password_required": "يرجى تكرار كلمة المرور",
+        "password_mismatch": "كلمات المرور غير متطابقة"
+      }
+    },
+    "logout_dialog": {
+      "title": "تسجيل الخروج",
+      "content": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
+    },
+    "biometric": {
+      "title": "فتح Blonix",
+      "subtitle": "استخدم $biometricType للوصول إلى حسابك",
+      "types": {
+        "face_id": "بصمة الوجه",
+        "fingerprint": "بصمة الإصبع",
+        "biometric": "بيوميتري"
+      },
+      "error_auth": "فشلت المصادقة. يرجى المحاولة مرة أخرى.",
+      "error_generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "try_again": "حاول مرة أخرى"
+    },
+    "forgot_password": {
+      "title": "نسيت كلمة المرور",
+      "subtitle": "أدخل بريدك الإلكتروني لاستلام رمز OTP لإعادة تعيين كلمة المرور",
+      "send_otp": "إرسال OTP"
+    },
+    "otp": {
+      "title": "التحقق",
+      "subtitle": "لقد أرسلنا رمز التحقق إلى بريدك الإلكتروني",
+      "validator": "يرجى إدخال رمز صالح من 6 أرقام",
+      "error_missing_password": "كلمة المرور مفقودة للتسجيل"
+    },
+    "reset_password": {
+      "title": "إعادة تعيين كلمة المرور",
+      "subtitle": "أدخل كلمة مرور جديدة وقم بتسجيل الدخول",
+      "new_password_label": "كلمة مرور جديدة",
+      "confirm_password_label": "*تأكيد كلمة المرور الجديدة",
+      "change_button": "تغيير كلمة المرور",
+      "validators": {
+        "required": "يرجى إدخال كلمة المرور الجديدة",
+        "confirm_required": "يرجى تأكيد كلمة المرور",
+        "mismatch": "كلمات المرور غير متطابقة"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "total_balance": "إجمالي الرصيد",
+    "transaction_history": "سجل المعاملات",
+    "monthly": "شهري",
+    "apply_card": {
+      "apply_for": "تقديم بطلب لـ",
+      "card_today": "بطاقة اليوم!",
+      "subtitle": "ابدأ رحلة إنفاق الكريبتو اليوم",
+      "title": "اختر البطاقة",
+      "virtual_card": {
+        "title": "بطاقة افتراضية",
+        "subtitle": "دفع بدون تلامس عبر الإنترنت أو في المتجر"
+      },
+      "physical_card": {
+        "title": "بطاقة فعلية",
+        "subtitle": "انقر وادفع • سحب صراف آلي"
+      },
+      "apply_button": "طلب بطاقة • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.",
+        "physical_limit": "يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط."
+      }
+    },
+    "physical_card": {
+      "title": "احصل على بطاقتك الفعلية الآن!",
+      "subtitle": "لدينا أكثر من 20 بطاقة لتختار منها. اختر بطاقتك الآن!"
+    },
+    "team_up": {
+      "deal": "صفقة الفريق",
+      "title": "تعاون للحصول على\nخصم 30٪",
+      "subtitle": "انضم مع أصدقائك واستمتعوا بالخصومات معًا"
+    },
+    "deposit": {
+      "title": "إيداع",
+      "amount_label": "مبلغ الإيداع",
+      "enter_amount": "أدخل المبلغ",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "إرسال المال",
+      "get_code": "احصل على الرمز",
+      "code_subtitle": "امسح رمز الاستجابة السريعة للإيداع",
+      "copy_address": "نسخ العنوان",
+      "save_image": "حفظ الصورة",
+      "deposit_code_title": "رمز الإيداع",
+      "enter_code_label": "أدخل رمز الإيداع",
+      "code_hint": "رمز",
+      "coming_soon": "قريباً",
+      "select_currency": {
+        "title": "اختر العملة",
+        "tabs": {
+          "all": "الكل",
+          "crypto": "كريبتو",
+          "local": "العملة المحلية"
+        },
+        "local_desc": {
+          "sort_code": "رمز الفرز ورقم الحساب",
+          "iban": "IBAN و Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "أرسل إلى مستخدم Blonix",
+      "new_recipient": "مستلم جديد",
+      "recent_recipient": "مستلم حديث",
+      "no_data": "لا توجد بيانات",
+      "next": "التالي",
+      "receive": "استلام",
+      "transfer_amount": {
+        "title": "مبلغ التحويل",
+        "available": "الرصيد المتاح",
+        "add_note": "إضافة ملاحظة",
+        "confirm": "تأكيد"
+      },
+      "recipient": "المستلم",
+      "success_title": "تم الإرسال بنجاح",
+      "send_to_blonix_user": {
+        "title": "إرسال إلى مستخدم Blonix",
+        "subtitle": "تحويل داخلي سريع، أرسل عبر UID/البريد الإلكتروني/الهاتف"
+      },
+      "payout": {
+        "title": "دفع نقدي",
+        "subtitle": "أرسل العملات المشفرة واحصل على العملات النقدية في حسابك المصرفي أو محفظتك الإلكترونية",
+        "amount_label": "المبلغ المرسل",
+        "recipient_label": "ما يحصل عليه المستلم",
+        "receive_with": "استلام مع",
+        "select_recipient": "اختر/أضف مستلماً",
+        "fee": "الرسوم",
+        "estimated_arrival": "الوصول المتوقع ",
+        "check_recipient": "اختر مستلماً للتحقق",
+        "error_amount": "يرجى إدخال مبلغ صالح",
+        "available": "متاح 0 USDT"
+      },
+      "add_recipient": "إضافة مستلم",
+      "recipient_name": "اسم المستلم",
+      "enter_name": "أدخل الاسم",
+      "bank_name": "اسم البنك",
+      "enter_bank_name": "أدخل اسم البنك",
+      "swift_code": "رمز SWIFT",
+      "enter_swift_code": "أدخل رمز SWIFT",
+      "account_number": "رقم الحساب",
+      "enter_account_number": "أدخل رقم الحساب"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "سحب",
+      "enter_amount": "أدخل المبلغ",
+      "select_network": "اختر الشبكة",
+      "success_title": "تم السحب بنجاح",
+      "success_subtitle": "تمت معالجة طلب السحب الخاص بك بنجاح.",
+      "on_chain": {
+        "title": "سحب على السلسلة",
+        "subtitle": "تحويل الكريبتو إلى عنوان محفظة خارجية"
+      },
+      "fiat": {
+        "title": "دفع نقدي",
+        "subtitle": "سحب الكريبتو واستلام النقد في حسابك المصرفي"
+      }
+    }
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "loading": "جار التحميل...",
+    "referral": {
+      "title": "إحالة",
+      "subtitle": "أحل واكسب ما يصل إلى 40٪ عمولة."
+    },
+    "security": {
+      "header": "إعدادات الأمان",
+      "title": "الأمان",
+      "status": "متوسط",
+      "app_lock_desc": "يدعم قفل التطبيق فتح القفل البيومتري وكلمة مرور الإيماءة. سنستخدم طريقة فتح القفل التي تمكنها للتحقق من أذوناتك."
+    },
+    "payment": {
+      "header": "إعدادات الدفع",
+      "priority": "أولوية الدفع",
+      "account_priority": "أولوية الحساب",
+      "low_balance": "تنبيه الرصيد المنخفض"
+    },
+    "general": {
+      "header": "عام",
+      "settings": "الإعدادات",
+      "language": "اللغة",
+      "support": "مركز الدعم",
+      "community": "المجتمع",
+      "share": "مشاركة",
+      "about": "معلومات عنا"
+    },
+    "action": {
+      "logout": "تسجيل الخروج"
+    },
+    "change_email": "تغيير البريد الإلكتروني",
+    "new_email_address": "عنوان بريد إلكتروني جديد",
+    "enter_new_email": "أدخل بريدًا إلكترونيًا جديدًا",
+    "otp_code": "رمز OTP",
+    "send_otp": "إرسال OTP",
+    "verify_update": "التحقق والتحديث",
+    "uid": "UID",
+    "set_nickname": "تعيين لقب",
+    "enter_nickname": "أدخل اللقب",
+    "identity_verification": "التحقق من الهوية",
+    "account_verification": "التحقق من الحساب",
+    "save": "حفظ",
+    "delete_account": "حذف الحساب",
+    "profile": "الملف الشخصي",
+    "no_nickname": "لا يوجد لقب",
+    "uid_label": "UID :",
+    "uid_copied": "تم نسخ UID إلى الحافظة"
+  },
+  "verification": {
+    "title": "التحقق من الحساب",
+    "intro": {
+      "title": "استعد للهوية،\nمسح الوجه، التحقق\nمن المستندات",
+      "id_scan_title": "مسح الهوية",
+      "id_scan_desc": "يرجى التقاط صورة واضحة وكاملة",
+      "face_scan_title": "مسح الوجه",
+      "face_scan_desc": "تأكد من أن صورتك الذاتية تطابق صورة هويتك بوضوح",
+      "button": "بدء التحقق"
+    },
+    "form": {
+      "title": "مسح الهوية",
+      "subtitle": "يرجى إدخال التفاصيل التالية",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "dob": "تاريخ الميلاد",
+      "nationality": "الجنسية",
+      "id_type": "نوع الهوية",
+      "id_number": "رقم الهوية",
+      "address": "العنوان",
+      "city": "المدينة",
+      "country": "البلد",
+      "post_code": "الرمز البريدي",
+      "hint": {
+        "first_name": "أدخل الاسم الأول",
+        "last_name": "أدخل اسم العائلة",
+        "date": "اختر التاريخ",
+        "nationality": "اختر الجنسية",
+        "id_type": "اختر نوع الهوية",
+        "id_number": "أدخل رقم الهوية",
+        "address": "أدخل العنوان",
+        "city": "أدخل المدينة",
+        "country": "أدخل البلد",
+        "post_code": "أدخل الرمز البريدي"
+      },
+      "button": "متابعة"
+    },
+    "scan": {
+      "title_id": "مسح الهوية",
+      "desc_id": "يرجى التقاط صورة واضحة وكاملة",
+      "title_face": "مسح الوجه",
+      "desc_face": "تأكد من أن صورتك الذاتية تطابق صورة هويتك بوضوح",
+      "step_front": "الجانب الأمامي",
+      "step_back": "الجانب الخلفي",
+      "upload_hint": "حمل صورة أمامية واضحة لهويتك",
+      "confirm": "هل تود المتابعة بالصورة؟",
+      "capture_image": "التقاط صورة",
+      "capture_face": "التقاط وجه",
+      "take_again": "التقاط مرة أخرى",
+      "continue_action": "متابعة",
+      "upload_id_back": "الرجاء تحميل صورة ظهر الهوية",
+      "upload_id_front": "الرجاء تحميل صورة وجه الهوية"
+    },
+    "steps": {
+      "follow_steps": "اتبع الخطوات للتحقق من حسابك",
+      "personal_information": "المعلومات الشخصية",
+      "continue": "متابعة",
+      "start_over": "ابدأ من جديد",
+      "liveness_check": "فحص الحياة",
+      "follow_instructions": "يرجى اتباع التعليمات على الشاشة.",
+      "camera": "الكاميرا",
+      "gallery": "المعرض",
+      "coming_soon": "قريباً",
+      "step_coming_soon": "الخطوة {currentStep} قريباً",
+      "verified": "تم التحقق",
+      "in_progress": "قيد المعالجة",
+      "verified_success": "تم التحقق من هويتك بنجاح.",
+      "verification_under_process": "التحقق قيد المعالجة، سنخطرك قريباً",
+      "facial_recognition": "التعرف على الوجه",
+      "continue_action": "متابعة",
+      "kyc_submitted_successfully": "تم إرسال KYC بنجاح"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "تاريخ الانتهاء",
+    "card_holder": "حامل البطاقة",
+    "cvv_code": "رمز CVV",
+    "virtual_card": "بطاقة افتراضية",
+    "physical_card": "بطاقة فعلية"
+  },
+  "card_settings": {
+    "title": "الإعدادات",
+    "virtual_card": "بطاقة افتراضية",
+    "physical_card": "بطاقة فعلية",
+    "card_number_cvv": "رقم البطاقة و CVV",
+    "pin_atm": "PIN / كلمة سر سحب الصراف الآلي",
+    "freeze_card": "تجميد البطاقة",
+    "limit": "الحد",
+    "change_card_name": "تغيير اسم البطاقة",
+    "close_card": "إغلاق البطاقة"
+  },
+  "limits": {
+    "title": "الحدود",
+    "non_atm": "معاملات غير الصراف الآلي",
+    "per_transaction": "حد المعاملة الواحدة",
+    "daily": "الحد اليومي",
+    "monthly": "الحد الشهري",
+    "yearly_limit": "الحد السنوي",
+    "failed_to_load": "فشل تحميل الحدود"
+  },
+  "close_card": {
+    "title": "إغلاق بطاقتك",
+    "attention": "انتباه:",
+    "point_1": "1. عملية إغلاق البطاقة لا رجعة فيها",
+    "point_2": "2. سيتم فرض رسوم معالجة قدرها 2 دولار لإغلاق البطاقة",
+    "point_3": "3. يرجى ملاحظة أنه قبل إغلاق البطاقة، يجب الحفاظ على رصيد البطاقة عند 2 دولار لدفع الرسوم، وإلا ستفشل عملية إغلاق البطاقة",
+    "confirm": "تأكيد",
+    "closed_successfully": "تم إغلاق البطاقة بنجاح"
+  },
+  "change_card_name": {
+    "title": "تغيير اسم البطاقة",
+    "description": "يمكنك تعديل اسم هذه البطاقة، يرجى الإدخال أدناه",
+    "label": "اسم البطاقة",
+    "confirm": "تأكيد",
+    "cancel": "إلغاء"
+  },
+  "bind_card": {
+    "title": "ربط بطاقتك",
+    "activation_code": "رمز التفعيل",
+    "activation_code_hint": "يرجى الإدخال",
+    "last_four_digits": "آخر أربعة أرقام من البطاقة",
+    "last_four_digits_hint": "يرجى الإدخال",
+    "attention": "انتباه",
+    "points": {
+      "p1": "1. بعد ربط البطاقة، سيتم تفعيلها تلقائيًا. يرجى شحن الرصيد قبل الاستخدام لتجنب فشل المعاملة بسبب عدم كفاية الرصيد وتفعيل مراقبة المخاطر.",
+      "p2": "2. يرجى التأكد من صحة المعلومات. بعد إضافة البطاقة بنجاح، سيتم ربط معلومات التحقق الخاصة بك بهذه البطاقة.",
+      "p3": "3. رمز التفعيل موجود على العبوة. يرجى عدم التخلص من العبوة قبل التفعيل!"
+    },
+    "next": "التالي",
+    "confirm_title": "تأكيد ربط البطاقة",
+    "card_details": "تفاصيل البطاقة",
+    "card_number": "رقم البطاقة",
+    "contact_info": "معلومات الاتصال",
+    "verify_info": "يرجى التحقق من صحة جميع المعلومات. بعد ربط البطاقة بنجاح، سيتم ربط معلوماتك بهذه البطاقة.",
+    "bind_btn": "ربط البطاقة",
+    "bound_success": "تم ربط البطاقة وتفعيلها بنجاح!",
+    "failed_card_id": "فشل في استرداد معرف البطاقة",
+    "dont_go_back": "يرجى عدم العودة حتى اكتمال عملية البطاقة",
+    "exact_4_digits": "يجب أن يكون بالضبط 4 أرقام",
+    "billing_req": "عنوان الفواتير مطلوب"
+  },
+  "security": {
+    "title": "الأمان",
+    "security_level": {
+      "title": "مستوى الأمان",
+      "subtitle": "عزز أمان حسابك"
+    },
+    "authentication_methods": {
+      "title": "طرق المصادقة",
+      "passkey": "مفتاح المرور",
+      "google_authenticator": "Google Authenticator",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف"
+    },
+    "advanced_security": {
+      "title": "أمان متقدم",
+      "devices": "الأجهزة",
+      "change_password": "تغيير كلمة المرور",
+      "change_password_security_warning": "للمزيد من الأمان، سيتم تعطيل السحب والتحويل الداخلي وستتم تعيين حد معاملة بقيمة 1000 دولار لمدة 24 ساعة.",
+      "old_password": "كلمة المرور القديمة",
+      "new_password": "كلمة المرور الجديدة",
+      "new_password_confirmed": "تأكيد كلمة المرور الجديدة",
+      "old_password_required": "كلمة المرور مطلوبة",
+      "new_password_required": "كلمة المرور مطلوبة",
+      "confirm_password_required": "تأكيد كلمة المرور مطلوب",
+      "password_min_length": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+      "passwords_do_not_match": "كلمات المرور غير متطابقة",
+      "please_fill_all_fields": "يرجى ملء جميع الحقول",
+      "app_lock": "قفل التطبيق",
+      "card_privacy_control": "التحكم في خصوصية البطاقة",
+      "device": "الجهاز",
+      "no_devices_found": "لم يتم العثور على أجهزة",
+      "device_warning": "إذا اكتشفت أي نشاط غير عادي، قم بتحديث كلمة المرور الخاصة بك على الفور لضمان أمان الحساب. بعد التحديث، سيتم تسجيل خروجك من جميع الأجهزة.",
+      "remove_device_confirm": "هل أنت متأكد من أنك تريد إزالة هذا الجهاز؟ لا يمكن التراجع عن هذا الإجراء.",
+      "remove_device": "إزالة الجهاز",
+      "removing": "جارٍ الإزالة...",
+      "remove": "إزالة",
+      "logout_from_all_devices": "تسجيل الخروج من جميع الأجهزة",
+      "app_lock_desc": "قفل التطبيق يدعم فتح القفل البيومتري وكلمة مرور الإيماءة. سنستخدم طريقة فتح القفل التي تمكنها للتحقق من أذوناتك.",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "إدارة الحساب",
+      "account_enabled": "الحساب مفعل",
+      "delete_account": "حذف الحساب"
+    }
+  },
+  "create_passkey": {
+    "title": "إنشاء مفتاح مرور",
+    "no_password_title": "لا يلزم كلمة مرور أو رمز تحقق",
+    "no_password_subtitle": "الوصول إلى حسابك فقط من خلال التعرف على الوجه أو بصمة الإصبع.",
+    "more_secure_title": "أكثر أمانًا من كلمة المرور",
+    "more_secure_subtitle": "ضمان أمان الأصول بناءً على جهازك",
+    "cross_device_title": "الاستخدام عبر الأجهزة",
+    "cross_device_subtitle": "استخدم نفس مفتاح المرور عبر أجهزتك المتزامنة.",
+    "add_new_passkey": "إضافة مفتاح مرور جديد"
+  },
+  "cards": {
+    "title": "البطاقات",
+    "virtual_card": "بطاقة افتراضية",
+    "physical_card": "بطاقة مادية",
+    "card_balance": "رصيد البطاقة",
+    "no_transactions": "لا توجد معاملات حتى الآن",
+    "load_more": "تحميل المزيد",
+    "transaction_history": "سجل المعاملات",
+    "yearly": "سنوي",
+    "actions": {
+      "top_up": "شحن",
+      "view": "عرض",
+      "settings": "الإعدادات",
+      "new_card": "بطاقة جديدة"
+    },
+    "top_up": {
+      "title": "شحن",
+      "amount_label": "مبلغ الشحن",
+      "min_amount": "الحد الأدنى 10 USD",
+      "fees": "الرسوم",
+      "received_amount": "المبلغ المستلم",
+      "confirm": "تأكيد",
+      "max": "الحد الأقصى",
+      "success": "تم الإيداع بنجاح",
+      "error_generic": "حدث خطأ ما"
+    },
+    "details": {
+      "title": "تفاصيل البطاقة",
+      "security_info_title": "معلومات الأمان",
+      "security_info_desc": "يتم استرداد هذه التفاصيل بأمان وهي مرئية فقط حتى تغادر هذه الشاشة.",
+      "copy_number": "نسخ رقم البطاقة",
+      "copy_expiry": "نسخ تاريخ انتهاء الصلاحية",
+      "copy_cvv": "نسخ CVV",
+      "copied_success": "تم نسخ $label إلى الحافظة"
+    },
+    "days": {
+      "monday": "الاثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة",
+      "saturday": "السبت",
+      "sunday": "الأحد"
+    },
+    "months": {
+      "jan": "يناير",
+      "feb": "فبراير",
+      "mar": "مارس",
+      "apr": "أبريل",
+      "may": "مايو",
+      "jun": "يونيو",
+      "jul": "يوليو",
+      "aug": "أغسطس",
+      "sep": "سبتمبر",
+      "oct": "أكتوبر",
+      "nov": "نوفمبر",
+      "dec": "ديسمبر"
+    },
+    "transaction_status": {
+      "authorization": "التفويض",
+      "completed": "مكتمل",
+      "refunded": "مسترد",
+      "failed": "فشل"
+    },
+    "card_pin": {
+      "title": "رمز PIN للبطاقة",
+      "error_loading": "خطأ في تحميل PIN",
+      "attention": "انتباه",
+      "pin_required": "PIN مطلوب لعمليات السحب من أجهزة الصراف الآلي أو المعاملات غير المتصلة.",
+      "do_not_share": "لحماية أمان بطاقتك، لا تشارك PIN الخاص بك مع الآخرين.",
+      "change_limit": "يمكن تغيير رمز PIN مرة واحدة كل 6 أشهر.",
+      "change_pin": "تغيير PIN"
+    },
+    "transaction_detail": {
+      "title": "تفاصيل المعاملة",
+      "no_details": "لا توجد تفاصيل معاملة متاحة",
+      "retry": "إعادة المحاولة",
+      "session_expired": "انتهت الجلسة",
+      "payment_account": "حساب الدفع",
+      "payment_method": "طريقة الدفع",
+      "credit_account": "حساب الائتمان",
+      "transaction_events": "أحداث المعاملة",
+      "date": "التاريخ",
+      "card_number": "رقم البطاقة",
+      "mcc": "MCC",
+      "eating_place": "مكان الطعام",
+      "type": "النوع",
+      "channel": "القناة",
+      "merchant_country": "دولة التاجر",
+      "transaction_id": "معرف المعاملة",
+      "principal": "الأصل",
+      "reversal": "التراجع",
+      "refund": "استرداد"
+    },
+    "card_actions": {
+      "apply_physical": "التقدم للحصول على بطاقة مادية",
+      "apply_physical_subtitle": "قم بتسجيل بطاقتك المادية عبر الإنترنت\nيدعم عمليات السحب من أجهزة الصراف الآلي ومعاملات نقاط البيع",
+      "apply_virtual": "التقدم للحصول على بطاقة افتراضية",
+      "apply_virtual_subtitle": "التقدم للحصول على بطاقة افتراضية عبر الإنترنت",
+      "bind_physical": "ربط البطاقة المادية",
+      "bind_physical_subtitle": "تفعيل بطاقة تم الحصول عليها من\nوكيل غير متصل بالإنترنت"
+    }
+  },
+  "bottom_nav": {
+    "home": "الرئيسية",
+    "card": "البطاقة",
+    "benefits": "المزايا",
+    "hub": "المحور"
+  },
+  "hub": {
+    "categories": {
+      "popular": "شائع",
+      "card": "البطاقة",
+      "transaction": "المعاملة",
+      "support": "الدعم"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "الإحالة",
+      "gift": "هدية",
+      "vouchers": "قسائم",
+      "credit": "ائتمان",
+      "withdraw": "سحب",
+      "apply": "تطبيق",
+      "priority": "أولوية",
+      "deposit": "إيداع",
+      "earn": "كسب",
+      "send": "إرسال",
+      "receive": "استلام",
+      "scan": "مسح",
+      "convert": "تحويل",
+      "alert": "تنبيه",
+      "help": "مساعدة",
+      "community": "المجتمع",
+      "chat": "دردشة"
+    },
+    "coming_soon": "قريباً",
+    "got_it": "فهمت",
+    "working_hard": "نحن نعمل بجد لجلب هذه الميزة لك قريباً. ترقبوا التحديثات!"
+  },
+  "success_screen": {
+    "payment_to": "الدفع إلى",
+    "amount": "المبلغ",
+    "transition_info": "معلومات التحويل",
+    "view_details": "عرض تفاصيل التحويل",
+    "back_home": "العودة للرئيسية"
+  },
+  "benefits": {
+    "title": "المزايا",
+    "send_amount": "مبلغ الإرسال",
+    "share_qr": "مشاركة رمز QR",
+    "hot_picks": "الاختيارات الساخنة",
+    "refer_earn": "أحل\nواكسب",
+    "commission": "حتى 40%\nعمولة!",
+    "total_earned": "إجمالي الأرباح (USDT)",
+    "friends_referred": "الأصدقاء المحالون",
+    "exclusive_offers": "عروض حصرية",
+    "limited_sale": "بيع محدود\nخصم 30%",
+    "lets_invite": "دعنا ندعو",
+    "referral_challenge": "تحدي\nالإحالة",
+    "limited_offer": "عرض محدود",
+    "use_p2p": "استخدم P2P",
+    "get_free": "احصل مجاناً",
+    "card": "البطاقة",
+    "p2p_desc": "عرض محدود الوقت للحصول على\nبطاقة Blonix مجاناً!",
+    "last_period": "الفترة الأخيرة: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "طلب تطبيق البطاقة",
+    "in_progress": "قيد المعالجة",
+    "in_progress_desc": "طلبك قيد المعالجة، سوف تتلقى تحديثاً قريباً",
+    "back_home": "العودة للرئيسية",
+    "success": "نجح الطلب",
+    "success_desc": "تم إكمال طلبك بنجاح،\nيمكنك البدء في استخدام بطاقة BLONIX الخاصة بك",
+    "view_card": "عرض البطاقة",
+    "billing_address": "عنوان الفواتير",
+    "postal_address": "العنوان البريدي",
+    "country_region": "البلد أو المنطقة",
+    "search": "بحث",
+    "start_typing": "ابدأ الكتابة للبحث",
+    "title_label": "اللقب",
+    "first_name": "الاسم الأول",
+    "last_name": "اسم العائلة",
+    "city": "المدينة (بالإنجليزية)",
+    "province": "المحافظة/الولاية",
+    "email": "البريد الإلكتروني",
+    "required": "مطلوب",
+    "invalid_email": "بريد إلكتروني غير صالح",
+    "address_label": "العنوان (بالإنجليزية)",
+    "postal_code": "الرمز البريدي",
+    "phone_number": "رقم الهاتف",
+    "continue_btn": "متابعة",
+    "pay": "دفع",
+    "type": "النوع",
+    "virtual_card": "بطاقة افتراضية",
+    "physical_card": "بطاقة مادية",
+    "subtotal": "المجموع الفرعي",
+    "promo_code": "رمز ترويجي",
+    "enter_promo": "أدخل الرمز الترويجي",
+    "discount": "خصم",
+    "total": "الإجمالي",
+    "add_billing_err": "يرجى إضافة عنوان الفواتير",
+    "add_postal_err": "يرجى إضافة العنوان البريدي",
+    "success_msg": "تم تقديم طلب البطاقة بنجاح",
+    "add_billing_address": "يرجى إضافة عنوان الفواتير",
+    "add_postal_address": "يرجى إضافة العنوان البريدي",
+    "auth_token_missing": "رمز المصادقة مفقود",
+    "user_email_missing": "بريد المستخدم الإلكتروني مفقود. يرجى تحديث الملف الشخصي أو إدخاله في عنوان الفواتير.",
+    "something_went_wrong": "حدث خطأ ما"
+  },
+  "common": {
+    "retry": "إعادة المحاولة",
+    "unknown": "غير معروف",
+    "copied_to_clipboard": "تم النسخ إلى الحافظة",
+    "error": "خطأ",
+    "ok": "موافق",
+    "gallery": "المعرض",
+    "camera": "الكاميرا",
+    "share": "مشاركة",
+    "save": "حفظ",
+    "more": "المزيد",
+    "failed_to_pick_image": "فشل في اختيار الصورة",
+    "email_not_found": "البريد الإلكتروني غير موجود",
+    "email_session_lost": "فقدت جلسة البريد الإلكتروني",
+    "please_enter_email": "الرجاء إدخال بريدك الإلكتروني",
+    "error_prefix": "خطأ",
+    "image_saved_to_gallery": "تم حفظ الصورة في المعرض",
+    "failed_to_save_image": "فشل حفظ الصورة",
+    "passwords_do_not_match": "كلمات المرور غير متطابقة",
+    "session_expired": "انتهت الجلسة",
+    "nickname_cannot_be_empty": "لا يمكن أن يكون اللقب فارغًا",
+    "approved": "موافق عليه",
+    "new_password_length": "يجب أن يكون كلمة المرور الجديدة 6 أحرف على الأقل"
+  },
+  "deposit": {
+    "deposit_usd": "إيداع USD",
+    "select_method": "اختر طريقة",
+    "deposited_note": "USD المودع غير متاح للسحب",
+    "on_chain_deposit": "إيداع على السلسلة",
+    "binance_pay": "Binance Pay",
+    "network": "الشبكة",
+    "share": "مشاركة",
+    "select_network": "اختر الشبكة",
+    "fee": "الرسوم",
+    "est_arrival": "الوصول المقدر",
+    "address": "العنوان",
+    "address_copied": "تم نسخ العنوان إلى الحافظة",
+    "minimum_deposit": "الحد الأدنى للإيداع",
+    "contract_address": "عنوان العقد",
+    "send_only_network": "أرسل فقط أصول {network} إلى هذا العنوان. قد يؤدي إرسال أصول أخرى إلى خسارة دائمة."
+  },
+  "send": {
+    "scan_qr_code": "مسح رمز QR",
+    "scan_qr_to_transfer": "امسح رمز QR للتحويل",
+    "receive": "استلام",
+    "gallery": "المعرض",
+    "select_country": "اختر البلد",
+    "bank_account": "الحساب المصرفي",
+    "country_region": "البلد/المنطقة",
+    "next": "التالي",
+    "set_amount": "تعيين المبلغ",
+    "continue_action": "متابعة",
+    "share_qr_code": "مشاركة رمز QR",
+    "scan_to_pay": "امسح باستخدام تطبيق Blonix للدفع",
+    "receive_crypto_wallet": "استلم العملات المشفرة من مستخدمي Blonix في محفظتك",
+    "receive_crypto_pay": "استلم العملات المشفرة من تطبيق Blonix للدفع",
+    "edit_amount": "تعديل المبلغ",
+    "add_recipient": "إضافة مستلم",
+    "recipient_name": "اسم المستلم",
+    "enter_name": "أدخل الاسم",
+    "bank_name": "اسم البنك",
+    "enter_bank_name": "أدخل اسم البنك",
+    "swift_code": "رمز SWIFT",
+    "enter_swift_code": "أدخل رمز SWIFT",
+    "account_number": "رقم الحساب",
+    "enter_account_number": "أدخل رقم الحساب",
+    "share_labels": {
+      "save": "حفظ",
+      "x": "X",
+      "telegram": "تيليجرام",
+      "whatsapp": "واتساب",
+      "more": "المزيد"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "حفظ",
+    "payment_qr_code_subject": "رمز QR لدفع BLONIX",
+    "pay_me_via_blonix": "ادفع لي {amount} {tokenSymbol} عبر BLONIX"
+  },
+  "referral": {
+    "invite_friends": "دعوة الأصدقاء",
+    "invite_now": "ادع الآن",
+    "how_to_refer": "كيفية الإحالة",
+    "refer_earn_up_to": "أحل واكسب حتى \n",
+    "commission_label": "العمولة",
+    "share_referral_link": "شارك رابط الإحالة الخاص بك وابدأ في كسب مكافآت USDT",
+    "claim": "المطالبة",
+    "ready_to_claim": "جاهز للمطالبة",
+    "referral_code": "رمز الإحالة",
+    "referral_link": "رابط الإحالة",
+    "referral_rules": "قواعد الإحالة"
+  }
+}

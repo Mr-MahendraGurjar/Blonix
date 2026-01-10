@@ -41,7 +41,7 @@ class _CloseCardScreenState extends State<CloseCardScreen> {
       if (mounted) {
         // Handle response structure: {status: success, message: ..., data: {...}}
         final status = response['status'];
-        final message = response['message'] ?? "Card closed successfully";
+        final message = response['message'] ?? t.close_card.closed_successfully;
 
         if (status == "success") {
           CustomSnackBar.showSuccess(context, message: message);
@@ -56,7 +56,7 @@ class _CloseCardScreenState extends State<CloseCardScreen> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       if (mounted) {

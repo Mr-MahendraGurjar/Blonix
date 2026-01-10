@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/screens/dashboard/deposit/widgets/select_network_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class SelectNetworkScreen extends StatefulWidget {
@@ -33,7 +34,7 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
           icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
         ),
         title: MyText(
-          text: "Select Network",
+          text: context.t.deposit.select_network,
           size: 15,
           weight: FontWeight.w500,
         ),

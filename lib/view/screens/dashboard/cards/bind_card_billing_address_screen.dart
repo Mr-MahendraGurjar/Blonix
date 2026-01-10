@@ -7,6 +7,7 @@ import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class BindCardBillingAddressScreen extends StatefulWidget {
@@ -61,8 +62,8 @@ class _BindCardBillingAddressScreenState
           icon: const Icon(Icons.arrow_back_ios, color: kWhiteColor, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const MyText(
-          text: "Billing Address",
+        title: MyText(
+          text: context.t.apply_card.billing_address,
           size: 18,
           weight: FontWeight.w600,
           color: kWhiteColor,
@@ -82,7 +83,7 @@ class _BindCardBillingAddressScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Country or Region
-                      _buildLabel("Country or Region"),
+                      _buildLabel(context.t.apply_card.country_region),
                       const SizedBox(height: 8),
                       GestureDetector(
                         onTap: () {
@@ -98,17 +99,19 @@ class _BindCardBillingAddressScreenState
                             countryListTheme: CountryListThemeData(
                               backgroundColor: kAppBGColor,
                               textStyle: const TextStyle(color: kWhiteColor),
-                              searchTextStyle:
-                                  const TextStyle(color: kWhiteColor),
+                              searchTextStyle: const TextStyle(
+                                color: kWhiteColor,
+                              ),
                               borderRadius: const BorderRadius.only(
                                 topLeft: Radius.circular(20.0),
                                 topRight: Radius.circular(20.0),
                               ),
                               inputDecoration: InputDecoration(
-                                labelText: 'Search',
-                                labelStyle:
-                                    const TextStyle(color: kAppGreyColor),
-                                hintText: 'Start typing to search',
+                                labelText: context.t.apply_card.search,
+                                labelStyle: const TextStyle(
+                                  color: kAppGreyColor,
+                                ),
+                                hintText: context.t.apply_card.start_typing,
                                 hintStyle: TextStyle(
                                   color: kAppGreyColor.withValues(alpha: 0.5),
                                 ),
@@ -118,9 +121,7 @@ class _BindCardBillingAddressScreenState
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderSide: BorderSide(
-                                    color: kAppGreyColor.withValues(
-                                      alpha: 0.2,
-                                    ),
+                                    color: kAppGreyColor.withValues(alpha: 0.2),
                                   ),
                                 ),
                                 focusedBorder: const OutlineInputBorder(
@@ -130,9 +131,7 @@ class _BindCardBillingAddressScreenState
                                 ),
                                 border: OutlineInputBorder(
                                   borderSide: BorderSide(
-                                    color: kAppGreyColor.withValues(
-                                      alpha: 0.2,
-                                    ),
+                                    color: kAppGreyColor.withValues(alpha: 0.2),
                                   ),
                                 ),
                               ),
@@ -169,13 +168,14 @@ class _BindCardBillingAddressScreenState
                       MyTextField(
                         controller: _cityController,
                         hint: "e.g. Mumbai",
-                        label: "City (English)",
+                        label: context.t.apply_card.city,
                         marginBottom: 0,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
                         textInputAction: TextInputAction.next,
-                        validator: (val) =>
-                            val == null || val.isEmpty ? "Required" : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? context.t.apply_card.required
+                            : null,
                       ),
                       const SizedBox(height: 16),
 
@@ -183,13 +183,14 @@ class _BindCardBillingAddressScreenState
                       MyTextField(
                         controller: _addressController,
                         hint: "e.g. 123 Main Street",
-                        label: "Address (English)",
+                        label: context.t.apply_card.address_label,
                         marginBottom: 0,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
                         textInputAction: TextInputAction.next,
-                        validator: (val) =>
-                            val == null || val.isEmpty ? "Required" : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? context.t.apply_card.required
+                            : null,
                       ),
                       const SizedBox(height: 16),
 
@@ -197,14 +198,15 @@ class _BindCardBillingAddressScreenState
                       MyTextField(
                         controller: _postalCodeController,
                         hint: "000000",
-                        label: "Postal Code",
+                        label: context.t.apply_card.postal_code,
                         keyboardType: TextInputType.number,
                         marginBottom: 0,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
                         textInputAction: TextInputAction.next,
-                        validator: (val) =>
-                            val == null || val.isEmpty ? "Required" : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? context.t.apply_card.required
+                            : null,
                       ),
                       const SizedBox(height: 16),
 
@@ -212,17 +214,18 @@ class _BindCardBillingAddressScreenState
                       MyTextField(
                         controller: _emailController,
                         hint: "name@example.com",
-                        label: "Email",
+                        label: context.t.apply_card.email,
                         keyboardType: TextInputType.emailAddress,
                         marginBottom: 0,
                         isFilled: false,
                         fbordercolor: kAppGreyColor,
                         textInputAction: TextInputAction.next,
                         validator: (val) {
-                          if (val == null || val.isEmpty) return "Required";
+                          if (val == null || val.isEmpty)
+                            return context.t.apply_card.required;
                           final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
                           if (!emailRegex.hasMatch(val)) {
-                            return "Invalid email";
+                            return context.t.apply_card.invalid_email;
                           }
                           return null;
                         },
@@ -230,7 +233,7 @@ class _BindCardBillingAddressScreenState
                       const SizedBox(height: 20),
 
                       // Phone Number
-                      _buildLabel("Phone Number"),
+                      _buildLabel(context.t.apply_card.phone_number),
                       const SizedBox(height: 8),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -251,8 +254,9 @@ class _BindCardBillingAddressScreenState
                                 },
                                 countryListTheme: CountryListThemeData(
                                   backgroundColor: kAppBGColor,
-                                  textStyle:
-                                      const TextStyle(color: kWhiteColor),
+                                  textStyle: const TextStyle(
+                                    color: kWhiteColor,
+                                  ),
                                   searchTextStyle: const TextStyle(
                                     color: kWhiteColor,
                                   ),
@@ -261,14 +265,15 @@ class _BindCardBillingAddressScreenState
                                     topRight: Radius.circular(20.0),
                                   ),
                                   inputDecoration: InputDecoration(
-                                    labelText: 'Search',
+                                    labelText: context.t.apply_card.search,
                                     labelStyle: const TextStyle(
                                       color: kAppGreyColor,
                                     ),
-                                    hintText: 'Start typing to search',
+                                    hintText: context.t.apply_card.start_typing,
                                     hintStyle: TextStyle(
-                                      color:
-                                          kAppGreyColor.withValues(alpha: 0.5),
+                                      color: kAppGreyColor.withValues(
+                                        alpha: 0.5,
+                                      ),
                                     ),
                                     prefixIcon: const Icon(
                                       Icons.search,
@@ -342,7 +347,7 @@ class _BindCardBillingAddressScreenState
                               fbordercolor: kAppGreyColor,
                               textInputAction: TextInputAction.done,
                               validator: (val) => val == null || val.isEmpty
-                                  ? "Required"
+                                  ? context.t.apply_card.required
                                   : null,
                             ),
                           ),
@@ -360,7 +365,7 @@ class _BindCardBillingAddressScreenState
           Padding(
             padding: const EdgeInsets.all(20),
             child: MyButton.filled(
-              buttonText: "Continue",
+              buttonText: context.t.apply_card.continue_btn,
               onTap: () {
                 if (_formKey.currentState!.validate()) {
                   // Form is valid - create billing data matching API requirements
@@ -380,9 +385,8 @@ class _BindCardBillingAddressScreenState
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => BindCardScreen(
-                        billingData: billingData,
-                      ),
+                      builder: (context) =>
+                          BindCardScreen(billingData: billingData),
                     ),
                   );
                 }
@@ -406,4 +410,3 @@ class _BindCardBillingAddressScreenState
     );
   }
 }
-

@@ -4,6 +4,7 @@ import 'package:blonix/view/widgets/currency_selector.dart';
 import 'package:flutter/material.dart';
 
 import '../../../widgets/my_button.dart';
+import '../../../../i18n/strings.g.dart';
 import 'success_screen.dart';
 
 class TransferAmountScreen extends StatefulWidget {
@@ -38,7 +39,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
         ),
         centerTitle: true,
         title: MyText(
-          text: "Transfer Amount",
+          text: t.dashboard.send.transfer_amount.title,
           size: 15,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -137,7 +138,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MyText(
-                          text: "Recipient",
+                          text: t.dashboard.send.recipient,
                           size: 10,
                           color: Colors.white.withValues(alpha: 0.7),
                           fontFamily: "SFPRODISPLAY",
@@ -158,7 +159,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
               Spacer(),
               // Send Money Button
               MyButton.icon(
-                buttonText: "Send Money",
+                buttonText: t.dashboard.deposit.button, // "Send Money"
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
                 iconData: Icons.send,
@@ -168,7 +169,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                     context,
                     MaterialPageRoute(
                       builder: (context) =>
-                          SuccessScreen(title: "Send Successfully"),
+                          SuccessScreen(title: t.dashboard.send.success_title),
                     ),
                   );
                 },

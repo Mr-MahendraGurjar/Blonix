@@ -128,7 +128,7 @@ class _VerificationBottomSheetState
                                 child: MyText(
                                   text: currentStep == 5
                                       ? "" // Hide title on status screen matched
-                                      : t.verification.title,
+                                      : context.t.verification.title,
                                   size: 13,
                                   weight: FontWeight.w600,
                                   color: kAppGreyColor,
@@ -179,9 +179,9 @@ class _VerificationBottomSheetState
       case 2:
         return VerificationScan(
           key: ValueKey(currentStep),
-          title: t.verification.scan.title_id,
-          description: t.verification.scan.desc_id,
-          stepName: t.verification.scan.step_front,
+          title: context.t.verification.scan.title_id,
+          description: context.t.verification.scan.desc_id,
+          stepName: context.t.verification.scan.step_front,
           onNext: () {
             // Check if Passport, if so skip back scan and submit
             final isPassport =
@@ -199,9 +199,9 @@ class _VerificationBottomSheetState
         return VerificationScan(
           key: ValueKey(currentStep),
           title:
-              t.verification.scan.title_id, // Reuse ID title or add back title
-          description: t.verification.scan.desc_id,
-          stepName: "Back Side", // Or localize
+              context.t.verification.scan.title_id, // Reuse ID title or add back title
+          description: context.t.verification.scan.desc_id,
+          stepName: context.t.verification.scan.step_back,
           isBackScan: true,
           onNext: () async {
             // This triggers submitKyc, which will then trigger fetchLivenessUrl
@@ -238,7 +238,7 @@ class _VerificationBottomSheetState
           },
         );
       default:
-        return Center(child: MyText(text: "Step $currentStep Coming Soon"));
+        return Center(child: MyText(text: context.t.verification.steps.step_coming_soon.replaceAll('{currentStep}', currentStep.toString())));
     }
   }
 }

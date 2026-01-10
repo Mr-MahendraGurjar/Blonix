@@ -5,6 +5,7 @@ import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/note_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -38,8 +39,7 @@ class DepositDetailsScreen extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             NoteWidget(
-              title:
-                  "Send only $network assets to this address. Sending other assets may result in permanent loss.",
+              title: context.t.deposit.send_only_network.replaceAll('{network}', network),
             ),
             const SizedBox(height: 20),
             Container(
@@ -68,7 +68,7 @@ class DepositDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyText(
-                    text: "Network",
+                    text: context.t.deposit.network,
                     size: 12,
                     color: kAppTextColor.withValues(alpha: 0.7),
                   ),
@@ -104,7 +104,7 @@ class DepositDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyText(
-                    text: 'Address',
+                    text: context.t.deposit.address,
                     size: 12,
                     color: kAppTextColor.withValues(alpha: 0.7),
                   ),
@@ -124,8 +124,8 @@ class DepositDetailsScreen extends StatelessWidget {
                             ClipboardData(text: depositAddress),
                           );
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Address copied to clipboard'),
+                            SnackBar(
+                              content: Text(context.t.deposit.address_copied),
                             ),
                           );
                         },
@@ -141,7 +141,7 @@ class DepositDetailsScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: MyText(
-                    text: 'Minimum Deposit',
+                    text: context.t.deposit.minimum_deposit,
                     size: 12,
                     weight: FontWeight.w400,
                     color: kAppTextColor,
@@ -161,7 +161,7 @@ class DepositDetailsScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: MyText(
-                    text: 'Contract Address',
+                    text: context.t.deposit.contract_address,
                     size: 12,
                     weight: FontWeight.w400,
                     color: kAppTextColor,
@@ -182,7 +182,7 @@ class DepositDetailsScreen extends StatelessWidget {
             MyButton.filled(
               outlineColor: kWhiteColor,
               backgroundColor: kWhiteColor,
-              buttonText: "Share",
+              buttonText: context.t.deposit.share,
               onTap: () {
                 Navigator.push(
                   context,

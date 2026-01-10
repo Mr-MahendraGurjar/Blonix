@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../constant/app_colors.dart';
 import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
-import '../../widgets/my_text_widget.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class Benefits extends StatelessWidget {
   const Benefits({super.key, this.controller});
@@ -26,7 +27,7 @@ class Benefits extends StatelessWidget {
         ),
         centerTitle: true,
         title: MyText(
-          text: "Benefits",
+          text: context.t.benefits.title,
           size: 17,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -61,7 +62,7 @@ class Benefits extends StatelessWidget {
                       // Send Amount Button with Glass Effect
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: "Send Amount",
+                          text: context.t.benefits.send_amount,
                           isDark: true,
                           onTap: () {
                             // Navigate to send screen
@@ -74,7 +75,7 @@ class Benefits extends StatelessWidget {
                       // Share QR Code Button with Glass Effect
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: "Share QR Code",
+                          text: context.t.benefits.share_qr,
                           isDark: false,
                           icon: Assets.qrCodeIcon,
                           onTap: () {
@@ -88,7 +89,7 @@ class Benefits extends StatelessWidget {
               ),
               SizedBox(height: 16),
               MyText(
-                text: "Hot Picks",
+                text: context.t.benefits.hot_picks,
                 size: 14,
                 weight: FontWeight.w500,
                 fontFamily: "SFPRODISPLAY",
@@ -138,7 +139,7 @@ class Benefits extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MyText(
-                  text: "Refer\n& Earn",
+                  text: context.t.benefits.refer_earn,
                   size: 30,
                   weight: FontWeight.w700,
                   lineHeight: 1.1,
@@ -148,7 +149,7 @@ class Benefits extends StatelessWidget {
                 SizedBox(height: 8),
 
                 MyText(
-                  text: "Upto 40%\nCommission!",
+                  text: context.t.benefits.commission,
                   size: 14,
                   weight: FontWeight.w700,
                   fontFamily: "SFPRODISPLAY",
@@ -179,7 +180,7 @@ class Benefits extends StatelessWidget {
                           ),
                           SizedBox(width: 4),
                           MyText(
-                            text: "Total Earned (USDT)",
+                            text: context.t.benefits.total_earned,
                             size: 8,
                             fontFamily: "SFPRODISPLAY",
                             color: kAppGreyColor,
@@ -216,7 +217,7 @@ class Benefits extends StatelessWidget {
                           ),
                           SizedBox(width: 4),
                           MyText(
-                            text: "Friends Referred",
+                            text: context.t.benefits.friends_referred,
                             size: 8,
                             fontFamily: "SFPRODISPLAY",
                             color: kAppGreyColor,
@@ -265,7 +266,7 @@ class Benefits extends StatelessWidget {
                       Container(height: 0.6, width: 40, color: kAppBGColor),
                       SizedBox(width: 6),
                       MyText(
-                        text: "Exclusive Offers",
+                        text: context.t.benefits.exclusive_offers,
                         size: 10,
                         weight: FontWeight.w500,
                         color: kAppBGColor,
@@ -276,7 +277,7 @@ class Benefits extends StatelessWidget {
                   SizedBox(height: 4),
 
                   MyText(
-                    text: "Limited Sale \n30% off",
+                    text: context.t.benefits.limited_sale,
                     size: 19,
                     weight: FontWeight.w700,
                     lineHeight: 1.1,
@@ -319,7 +320,7 @@ class Benefits extends StatelessWidget {
                       Container(height: 0.6, width: 40, color: kAppBGColor),
                       SizedBox(width: 6),
                       MyText(
-                        text: "Let’s Invite",
+                        text: context.t.benefits.lets_invite,
                         size: 10,
                         weight: FontWeight.w500,
                         color: kAppBGColor,
@@ -330,7 +331,7 @@ class Benefits extends StatelessWidget {
                   SizedBox(height: 4),
 
                   MyText(
-                    text: "Referral\nChallenge",
+                    text: context.t.benefits.referral_challenge,
                     size: 19,
                     weight: FontWeight.w700,
                     lineHeight: 1.1,
@@ -368,7 +369,7 @@ class Benefits extends StatelessWidget {
                     Container(height: 0.6, width: 40, color: Colors.white),
                     SizedBox(width: 8),
                     MyText(
-                      text: "Limited Offer",
+                      text: context.t.benefits.limited_offer,
                       size: 10,
                       weight: FontWeight.w600,
                       color: kAppGreyColor,
@@ -379,14 +380,14 @@ class Benefits extends StatelessWidget {
                 SizedBox(height: 12),
 
                 MyText(
-                  text: "Use P2P",
+                  text: context.t.benefits.use_p2p,
                   size: 18,
                   weight: FontWeight.w700,
                   lineHeight: 1.2,
                 ),
 
                 MyText(
-                  text: "Get Free",
+                  text: context.t.benefits.get_free,
                   size: 23,
                   weight: FontWeight.w800,
                   color: Colors.white,
@@ -396,7 +397,7 @@ class Benefits extends StatelessWidget {
                 CommonImageView(imagePath: Assets.imagesAppName, height: 19),
 
                 MyText(
-                  text: "Card",
+                  text: context.t.benefits.card,
                   size: 23,
                   weight: FontWeight.w800,
                   color: Colors.white,
@@ -406,8 +407,7 @@ class Benefits extends StatelessWidget {
                 SizedBox(height: 16),
 
                 MyText(
-                  text:
-                      "Limited time offer to get the our\nBlonix Card for FREE!",
+                  text: context.t.benefits.p2p_desc,
                   size: 10,
                   color: kAppGreyColor,
                 ),
@@ -423,7 +423,7 @@ class Benefits extends StatelessWidget {
                     ),
                   ),
                   child: MyText(
-                    text: "Last Period: 25 - 12 - 2025",
+                    text: context.t.benefits.last_period,
                     size: 12,
                     weight: FontWeight.w500,
                     color: Colors.white,

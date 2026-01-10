@@ -4,6 +4,7 @@ import 'package:blonix/view/screens/refer_and_earn/referal_code_link_widget.dart
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/my_button.dart';
 import '../../widgets/rich_texts.dart';
@@ -51,7 +52,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
 
                       // Title
                       MyText(
-                        text: "Invite Friends",
+                        text: context.t.referral.invite_friends,
                         size: 20,
                         weight: FontWeight.w700,
                         color: kWhiteColor,
@@ -79,12 +80,12 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                         child: Column(
                           children: [
                             ReferalCodeLinkWidget(
-                              title: 'Referral Code',
+                              title: context.t.referral.referral_code,
                               value: 'i1230ts',
                             ),
                             const SizedBox(height: 10),
                             ReferalCodeLinkWidget(
-                              title: 'Referral Link',
+                              title: context.t.referral.referral_link,
                               value: 'hyyps://url.fk/i/en/i12dew3',
                             ),
                           ],
@@ -94,7 +95,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                       _buildHowToReferWidget(),
                       const SizedBox(height: 10),
                       MyButton.filled(
-                        buttonText: "Invite Now",
+                        buttonText: context.t.referral.invite_now,
                         backgroundColor: kWhiteColor,
                         onTap: () {
                           Navigator.push(
@@ -132,14 +133,14 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MyText(
-            text: "How to Refer",
+            text: context.t.referral.how_to_refer,
             size: 24,
             fontFamily: "SFPRODISPLAY",
             weight: FontWeight.w700,
           ),
           const SizedBox(height: 5),
           ReferStepsComponetWidget(
-            title: "Share",
+            title: context.t.common.share,
             description: "Send your referral link or code to friends.",
             iconpath: Assets.shareReferIcon,
           ),
@@ -181,7 +182,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
               Texts(
                 children: [
                   TextSpan(
-                    text: "Refer & Earn Up \nto ",
+                    text: context.t.referral.refer_earn_up_to,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
@@ -200,7 +201,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                   ),
 
                   TextSpan(
-                    text: "Commission",
+                    text: context.t.referral.commission_label,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
@@ -220,7 +221,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
           ),
           const SizedBox(height: 10),
           MyText(
-            text: "Share your referral link and start earning USDT rewards",
+            text: context.t.referral.share_referral_link,
             size: 12,
             color: kAppGreyColor,
             fontFamily: "SFPRODISPLAY",
@@ -228,7 +229,7 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
             weight: FontWeight.w400,
           ),
           Text(
-            'Referral Rules',
+            context.t.referral.referral_rules,
             style: TextStyle(
               decoration: TextDecoration.underline,
               color: kAppGreyColor,

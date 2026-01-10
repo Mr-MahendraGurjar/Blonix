@@ -5,6 +5,7 @@ import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/note_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 import '../../hub/widgets/coming_soon_dialog.dart';
@@ -37,7 +38,7 @@ class DepositBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            MyText(text: "Deposit USD", size: 10, color: kAppGreyColor),
+            MyText(text: context.t.deposit.deposit_usd, size: 10, color: kAppGreyColor),
             const SizedBox(height: 20),
             CommonImageView(
               height: 47,
@@ -45,19 +46,19 @@ class DepositBottomSheet extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             MyText(
-              text: "Select a Method",
+              text: context.t.deposit.select_method,
               size: 24,
               weight: FontWeight.w700,
               fontFamily: "SFPRODISPLAY",
             ),
 
             const SizedBox(height: 16),
-            NoteWidget(title: "Deposited USD is not available for withdrawal"),
+            NoteWidget(title: context.t.deposit.deposited_note),
             const SizedBox(height: 20),
             MyButton.icon(
               outlineColor: kAppTextColor,
               svgPath: Assets.chainIcon,
-              buttonText: "On Chain Deposit",
+              buttonText: context.t.deposit.on_chain_deposit,
               onTap: () {
                 Navigator.push(
                   context,
@@ -74,8 +75,8 @@ class DepositBottomSheet extends StatelessWidget {
               outlineColor: kAppDiableButtonColor,
               backgroundColor: kAppDiableButtonColor,
               svgPath: Assets.binanceIcon,
-              buttonText: "Binance Pay",
-              onTap: () => ComingSoonDialog.show(context, "Binance Pay"),
+              buttonText: context.t.deposit.binance_pay,
+              onTap: () => ComingSoonDialog.show(context, context.t.deposit.binance_pay),
             ),
             const SizedBox(height: 20),
           ],

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../../../../generated/assets.dart';
 
 import '../../../widgets/my_text_widget.dart';
+import '../../../../i18n/strings.g.dart';
 
 class Deposit extends StatefulWidget {
   const Deposit({super.key});
@@ -53,7 +54,7 @@ class _DepositState extends State<Deposit> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppbar(
-        title: "Deposit",
+        title: t.dashboard.deposit.title,
         context: context,
         actions: [
           IconButton(
@@ -80,7 +81,7 @@ class _DepositState extends State<Deposit> {
 
                   // Deposit Amount Label
                   MyText(
-                    text: "Deposit Amount",
+                    text: t.dashboard.deposit.amount_label,
                     size: 16,
                     weight: FontWeight.w500,
                     fontFamily: "SFPRODISPLAY",
@@ -155,7 +156,7 @@ class _DepositState extends State<Deposit> {
 
                   // Min - Max Range
                   MyText(
-                    text: "0.01 USD - 50000 USD",
+                    text: t.dashboard.deposit.min_max_limit,
                     size: 10,
                     color: kAppGreyColor,
                   ),
@@ -184,7 +185,7 @@ class _DepositState extends State<Deposit> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyText(
-                        text: "Send Money",
+                        text: t.dashboard.deposit.button,
                         size: 12,
                         weight: FontWeight.w500,
                         color: kAppTextColor,

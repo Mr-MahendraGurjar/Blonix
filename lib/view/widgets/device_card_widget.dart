@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/models/device_model.dart';
 import 'package:blonix/providers/device_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
@@ -119,7 +120,7 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
                           ),
                         const SizedBox(width: 8),
                         MyText(
-                          text: _isRemoving ? 'Removing...' : 'Remove Device',
+                          text: _isRemoving ? t.security.advanced_security.removing : t.security.advanced_security.remove_device,
                           size: 14,
                           weight: FontWeight.w600,
                           color: Colors.white,
@@ -155,21 +156,20 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
         backgroundColor: const Color(0xFF1E1E1E),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: MyText(
-          text: 'Remove Device',
+          text: t.security.advanced_security.remove_device,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
         ),
         content: MyText(
-          text:
-              'Are you sure you want to remove this device? This action cannot be undone.',
+          text: t.security.advanced_security.remove_device_confirm,
           size: 14,
           color: kAppTextColor,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: MyText(text: 'Cancel', size: 14, color: kAppTextColor),
+            child: MyText(text: t.buttons.cancel, size: 14, color: kAppTextColor),
           ),
           TextButton(
             onPressed: () async {
@@ -193,7 +193,7 @@ class _DeviceCardWidgetState extends ConsumerState<DeviceCardWidget> {
               }
             },
             child: MyText(
-              text: 'Remove',
+              text: t.security.advanced_security.remove,
               size: 14,
               color: Colors.red,
               weight: FontWeight.w600,

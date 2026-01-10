@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 import '../../../../generated/assets.dart';
+import '../../../../i18n/strings.g.dart';
 import '../../../widgets/common_image.dart';
 import 'recieve_payment.dart';
 import 'qr_scanner_screen.dart';
@@ -23,7 +24,11 @@ class SentToBlonixUser extends StatefulWidget {
 class _SentToBlonixUserState extends State<SentToBlonixUser> {
   int selectedTabIndex = 0;
   final TextEditingController uidController = TextEditingController();
-  final List<String> tabs = ['UID', 'Email', 'Phone'];
+  final List<String> tabs = [
+    'UID',
+    'Email',
+    'Phone',
+  ]; // Keeping these hardcoded or localized? Probably generic.
 
   @override
   void initState() {
@@ -81,7 +86,10 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
-            child: _buildGlassButton(text: "Recieve", onTap: () {}),
+            child: _buildGlassButton(
+              text: t.dashboard.send.receive,
+              onTap: () {},
+            ),
           ),
         ],
       ),
@@ -94,7 +102,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               SizedBox(height: 20),
               // Title
               MyText(
-                text: "Sent to Blonix User",
+                text: t.dashboard.send.title,
                 size: 29,
                 weight: FontWeight.w500,
                 color: Colors.white,
@@ -119,14 +127,14 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
 
               // New Recipient Label
               MyTextField(
-                label: "New Recipient",
+                label: t.dashboard.send.new_recipient,
                 hint: tabs[selectedTabIndex],
                 controller: uidController,
               ),
               SizedBox(height: 24),
 
               MyButton.filled(
-                buttonText: "Next",
+                buttonText: t.dashboard.send.next,
                 onTap: () {
                   if (_isInputValid()) {
                     Navigator.push(
@@ -154,7 +162,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       MyText(
-                        text: "Recent Recipient",
+                        text: t.dashboard.send.recent_recipient,
                         size: 10,
                         fontFamily: "SFPRODISPLAY",
                       ),
@@ -172,7 +180,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                               SizedBox(height: 10),
 
                               MyText(
-                                text: "No Data",
+                                text: t.dashboard.send.no_data,
                                 size: 10,
                                 weight: FontWeight.w500,
                                 color: kAppGreyColor,
@@ -277,6 +285,10 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               decoration: BoxDecoration(
                 color: Color(0xff2C2C2E).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(28),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  width: 0.5,
+                ),
               ),
               child: Row(
                 children: List.generate(tabs.length, (index) {
@@ -299,7 +311,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                         ),
                         child: Center(
                           child: MyText(
-                            text: tabs[index],
+                            text: tabs[index], // Keeping these generic
                             size: 14,
                             weight: FontWeight.w500,
                             color: isSelected
@@ -363,6 +375,10 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                 decoration: BoxDecoration(
                   color: Color(0xff2C2C2E).withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(28),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.1),
+                    width: 0.5,
+                  ),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

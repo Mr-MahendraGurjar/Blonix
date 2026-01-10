@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "ยินดีต้อนรับสู่ Blonix"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "โซลูชันการชำระเงิน\nคริปโตที่รวดเร็วและง่ายดาย",
+      "description": "วิธีการใช้จ่ายและการจัดการทางการเงิน\nผ่านธนาคารดิจิทัล"
+    },
+    "page2": {
+      "title": "ธุรกรรมที่ปลอดภัย\nเพียงปลายนิ้วสัมผัส",
+      "description": "วิธีการใช้จ่ายและการจัดการทางการเงิน\nผ่านธนาคารดิจิทัล"
+    },
+    "page3": {
+      "title": "จัดการพอร์ตโฟลิโอ\nคริปโตของคุณอย่างง่ายดาย",
+      "description": "วิธีการใช้จ่ายและการจัดการทางการเงิน\nผ่านธนาคารดิจิทัล"
+    }
+  },
+  "buttons": {
+    "get_started": "เริ่มต้นใช้งาน",
+    "login": "เข้าสู่ระบบ",
+    "continue_action": "ดำเนินการต่อ",
+    "sign_up": "สมัครสมาชิก",
+    "register": "ลงทะเบียน",
+    "send": "ส่ง",
+    "deposit": "ฝาก",
+    "scan": "สแกน",
+    "earn": "รับรายได้",
+    "more": "เพิ่มเติม",
+    "apply_now": "สมัครเลย",
+    "go_referral": "ไปที่การแนะนำ",
+    "cancel": "ยกเลิก",
+    "logout": "ออกจากระบบ",
+    "withdraw": "ถอน"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "ลงชื่อเข้าใช้บัญชีของคุณ",
+      "subtitle": "ป้อนอีเมลและรหัสผ่านของคุณเพื่อเข้าสู่ระบบ",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "อีเมล",
+      "password_hint": "***********",
+      "password_label": "รหัสผ่าน",
+      "forgot_password": "ลืมรหัสผ่าน?",
+      "no_account": "ยังไม่มีบัญชีใช่ไหม? ",
+      "or_login_with": "หรือเข้าสู่ระบบด้วย",
+      "google_title": "Google",
+      "phone_title": "หมายเลขโทรศัพท์",
+      "validators": {
+        "email_required": "กรุณาป้อนอีเมลของคุณ",
+        "email_invalid": "กรุณาป้อนอีเมลที่ถูกต้อง",
+        "password_required": "กรุณาป้อนรหัสผ่านของคุณ"
+      }
+    },
+    "sign_up": {
+      "title": "สมัครสมาชิก",
+      "subtitle": "สร้างบัญชีเพื่อดำเนินการต่อ!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "รหัสผ่านอีกครั้ง",
+      "already_account": "มีบัญชีอยู่แล้วใช่ไหม? ",
+      "or_sign_up_with": "หรือสมัครด้วย",
+      "validators": {
+        "password_length": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",
+        "repeat_password_required": "กรุณาป้อนรหัสผ่านอีกครั้ง",
+        "password_mismatch": "รหัสผ่านไม่ตรงกัน"
+      }
+    },
+    "logout_dialog": {
+      "title": "ออกจากระบบ",
+      "content": "คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?"
+    },
+    "biometric": {
+      "title": "ปลดล็อก Blonix",
+      "subtitle": "ใช้ $biometricType เพื่อเข้าถึงบัญชีของคุณ",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "ลายนิ้วมือ",
+        "biometric": "ไบโอเมตริกซ์"
+      },
+      "error_auth": "การตรวจสอบสิทธิ์ล้มเหลว กรุณาลองใหม่อีกครั้ง",
+      "error_generic": "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+      "try_again": "ลองใหม่อีกครั้ง"
+    },
+    "forgot_password": {
+      "title": "ลืมรหัสผ่าน",
+      "subtitle": "ป้อนอีเมลของคุณเพื่อรับ OTP สำหรับการรีเซ็ตรหัสผ่าน",
+      "send_otp": "ส่ง OTP"
+    },
+    "otp": {
+      "title": "การตรวจสอบ",
+      "subtitle": "เราได้ส่งรหัสตรวจสอบไปยังอีเมลของคุณแล้ว",
+      "validator": "กรุณาป้อนรหัส 6 หลักที่ถูกต้อง",
+      "error_missing_password": "รหัสผ่านสำหรับการลงทะเบียนหายไป"
+    },
+    "reset_password": {
+      "title": "รีเซ็ตรหัสผ่าน",
+      "subtitle": "ป้อนรหัสผ่านใหม่และเข้าสู่ระบบ",
+      "new_password_label": "รหัสผ่านใหม่",
+      "confirm_password_label": "*ยืนยันรหัสผ่านใหม่",
+      "change_button": "เปลี่ยนรหัสผ่าน",
+      "validators": {
+        "required": "กรุณาป้อนรหัสผ่านใหม่ของคุณ",
+        "confirm_required": "กรุณายืนยันรหัสผ่านของคุณ",
+        "mismatch": "รหัสผ่านไม่ตรงกัน"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "แดชบอร์ดของฉัน",
+    "total_balance": "ยอดเงินรวม",
+    "transaction_history": "ประวัติธุรกรรม",
+    "monthly": "รายเดือน",
+    "apply_card": {
+      "apply_for": "สมัคร",
+      "card_today": "บัตรวันนี้!",
+      "subtitle": "เริ่มต้นการใช้จ่ายคริปโตของคุณวันนี้",
+      "title": "เลือกบัตร",
+      "virtual_card": {
+        "title": "บัตรเสมือน",
+        "subtitle": "ชำระเงินแบบไร้สัมผัสออนไลน์หรือในร้านค้า"
+      },
+      "physical_card": {
+        "title": "บัตรจริง",
+        "subtitle": "แตะและชำระเงิน • ถอนเงิน ATM"
+      },
+      "apply_button": "สมัครบัตร • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น",
+        "physical_limit": "คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น"
+      }
+    },
+    "physical_card": {
+      "title": "รับบัตรจริงของคุณตอนนี้!",
+      "subtitle": "เรามีบัตรมากกว่า 20 ใบให้คุณเลือก เลือกบัตรของคุณตอนนี้เลย!"
+    },
+    "team_up": {
+      "deal": "ดีลทีม",
+      "title": "รวมทีมเพื่อ\nรับส่วนลด 30%",
+      "subtitle": "เข้าร่วมกับเพื่อนของคุณและเพลิดเพลินกับส่วนลดด้วยกัน"
+    },
+    "deposit": {
+      "title": "ฝาก",
+      "amount_label": "จำนวนเงินฝาก",
+      "enter_amount": "ป้อนจำนวนเงิน",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "ส่งเงิน",
+      "get_code": "รับรหัส",
+      "code_subtitle": "สแกนรหัส QR เพื่อฝากเงิน",
+      "copy_address": "คัดลอกที่อยู่",
+      "save_image": "บันทึกรูปภาพ",
+      "deposit_code_title": "รหัสฝากเงิน",
+      "enter_code_label": "ป้อนรหัสฝากเงิน",
+      "code_hint": "รหัส",
+      "coming_soon": "เร็วๆ นี้",
+      "select_currency": {
+        "title": "เลือกสกุลเงิน",
+        "tabs": {
+          "all": "ทั้งหมด",
+          "crypto": "คริปโต",
+          "local": "สกุลเงินท้องถิ่น"
+        },
+        "local_desc": {
+          "sort_code": "รหัสจัดเรียงและหมายเลขบัญชี",
+          "iban": "IBAN และ Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "ส่งไปยังผู้ใช้ Blonix",
+      "new_recipient": "ผู้รับใหม่",
+      "recent_recipient": "ผู้รับล่าสุด",
+      "no_data": "ไม่มีข้อมูล",
+      "next": "ถัดไป",
+      "receive": "รับ",
+      "transfer_amount": {
+        "title": "จำนวนเงินโอน",
+        "available": "ยอดเงินคงเหลือ",
+        "add_note": "เพิ่มบันทึก",
+        "confirm": "ยืนยัน"
+      },
+      "recipient": "ผู้รับ",
+      "success_title": "ส่งสำเร็จ",
+      "send_to_blonix_user": {
+        "title": "ส่งไปยังผู้ใช้ Blonix",
+        "subtitle": "การโอนภายในอย่างรวดเร็ว ส่งผ่าน UID/อีเมล/โทรศัพท์"
+      },
+      "payout": {
+        "title": "การจ่ายเงิน Fiat",
+        "subtitle": "ส่งคริปโตและรับ fiat ไปยังบัญชีธนาคารหรือกระเป๋าเงินอิเล็กทรอนิกส์ของคุณ",
+        "amount_label": "จำนวนเงินที่ส่ง",
+        "recipient_label": "ผู้รับได้รับ",
+        "receive_with": "รับด้วย",
+        "select_recipient": "เลือก/เพิ่มผู้รับ",
+        "fee": "ค่าธรรมเนียม",
+        "estimated_arrival": "เวลาที่คาดว่าจะถึง ",
+        "check_recipient": "เลือกผู้รับเพื่อตรวจสอบ",
+        "error_amount": "กรุณาใส่จำนวนเงินที่ถูกต้อง",
+        "available": "ใช้ได้ 0 USDT"
+      },
+      "add_recipient": "เพิ่มผู้รับ",
+      "recipient_name": "ชื่อผู้รับ",
+      "enter_name": "ป้อนชื่อ",
+      "bank_name": "ชื่อธนาคาร",
+      "enter_bank_name": "ป้อนชื่อธนาคาร",
+      "swift_code": "รหัส SWIFT",
+      "enter_swift_code": "ป้อนรหัส SWIFT",
+      "account_number": "หมายเลขบัญชี",
+      "enter_account_number": "ป้อนหมายเลขบัญชี"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "ถอน",
+      "enter_amount": "ป้อนจำนวนเงิน",
+      "select_network": "เลือกเครือข่าย",
+      "success_title": "ถอนเงินสำเร็จ",
+      "success_subtitle": "คำขอถอนเงินของคุณได้รับการดำเนินการสำเร็จแล้ว",
+      "on_chain": {
+        "title": "ถอนเงินบนเครือข่าย",
+        "subtitle": "โอนคริปโตไปยังที่อยู่กระเป๋าเงินภายนอก"
+      },
+      "fiat": {
+        "title": "การชำระเงิน Fiat",
+        "subtitle": "ถอนคริปโตและรับเงิน fiat ในบัญชีธนาคารของคุณ"
+      }
+    }
+  },
+  "profile": {
+    "title": "โปรไฟล์",
+    "loading": "กำลังโหลด...",
+    "referral": {
+      "title": "แนะนำเพื่อน",
+      "subtitle": "แนะนำและรับค่าคอมมิชชั่นสูงสุด 40%"
+    },
+    "security": {
+      "header": "การตั้งค่าความปลอดภัย",
+      "title": "ความปลอดภัย",
+      "status": "ปานกลาง",
+      "app_lock_desc": "App Lock รองรับการปลดล็อกด้วยไบโอเมตริกซ์และรหัสผ่านแบบท่าทาง เราจะใช้วิธีการปลดล็อกที่คุณเปิดใช้งานเพื่อตรวจสอบสิทธิ์ของคุณ"
+    },
+    "payment": {
+      "header": "การตั้งค่าการชำระเงิน",
+      "priority": "ลำดับความสำคัญการชำระเงิน",
+      "account_priority": "ลำดับความสำคัญของบัญชี",
+      "low_balance": "แจ้งเตือนยอดเงินต่ำ"
+    },
+    "general": {
+      "header": "ทั่วไป",
+      "settings": "การตั้งค่า",
+      "language": "ภาษา",
+      "support": "ศูนย์ช่วยเหลือ",
+      "community": "ชุมชน",
+      "share": "แชร์",
+      "about": "เกี่ยวกับเรา"
+    },
+    "action": {
+      "logout": "ออกจากระบบ"
+    },
+    "change_email": "เปลี่ยนอีเมล",
+    "new_email_address": "ที่อยู่อีเมลใหม่",
+    "enter_new_email": "ป้อนอีเมลใหม่",
+    "otp_code": "รหัส OTP",
+    "send_otp": "ส่ง OTP",
+    "verify_update": "ยืนยันและอัปเดต",
+    "uid": "UID",
+    "set_nickname": "ตั้งชื่อเล่น",
+    "enter_nickname": "ป้อนชื่อเล่น",
+    "identity_verification": "การยืนยันตัวตน",
+    "account_verification": "การยืนยันบัญชี",
+    "save": "บันทึก",
+    "delete_account": "ลบบัญชี",
+    "profile": "โปรไฟล์",
+    "no_nickname": "ไม่มีชื่อเล่น",
+    "uid_label": "UID :",
+    "uid_copied": "คัดลอก UID ไปยังคลิปบอร์ดแล้ว"
+  },
+  "verification": {
+    "title": "การตรวจสอบบัญชี",
+    "intro": {
+      "title": "เตรียมพร้อมสำหรับ ID,\nสแกนใบหน้า, ตรวจสอบ\nเอกสาร",
+      "id_scan_title": "สแกน ID",
+      "id_scan_desc": "กรุณาถ่ายภาพให้ชัดเจนและครบถ้วน",
+      "face_scan_title": "สแกนใบหน้า",
+      "face_scan_desc": "ตรวจสอบให้แน่ใจว่าเซลฟี่ของคุณตรงกับภาพถ่าย ID ของคุณอย่างชัดเจน",
+      "button": "เริ่มการตรวจสอบ"
+    },
+    "form": {
+      "title": "สแกน ID",
+      "subtitle": "กรุณาป้อนรายละเอียดต่อไปนี้",
+      "first_name": "ชื่อจริง",
+      "last_name": "นามสกุล",
+      "dob": "วันเกิด",
+      "nationality": "สัญชาติ",
+      "id_type": "ประเภท ID",
+      "id_number": "หมายเลข ID",
+      "address": "ที่อยู่",
+      "city": "เมือง",
+      "country": "ประเทศ",
+      "post_code": "รหัสไปรษณีย์",
+      "hint": {
+        "first_name": "ป้อนชื่อจริง",
+        "last_name": "ป้อนนามสกุล",
+        "date": "เลือกวันที่",
+        "nationality": "เลือกสัญชาติ",
+        "id_type": "เลือกประเภท ID",
+        "id_number": "ป้อนหมายเลข ID",
+        "address": "ป้อนที่อยู่",
+        "city": "ป้อนเมือง",
+        "country": "ป้อนประเทศ",
+        "post_code": "ป้อนรหัสไปรษณีย์"
+      },
+      "button": "ดำเนินการต่อ"
+    },
+    "scan": {
+      "title_id": "สแกน ID",
+      "desc_id": "กรุณาถ่ายภาพให้ชัดเจนและครบถ้วน",
+      "title_face": "สแกนใบหน้า",
+      "desc_face": "ตรวจสอบให้แน่ใจว่าเซลฟี่ของคุณตรงกับภาพถ่าย ID ของคุณอย่างชัดเจน",
+      "step_front": "ด้านหน้า",
+      "step_back": "ด้านหลัง",
+      "upload_hint": "อัปโหลดภาพด้านหน้า ID ของคุณที่ชัดเจน",
+      "confirm": "คุณต้องการดำเนินการต่อด้วยภาพนี้หรือไม่?",
+      "capture_image": "ถ่ายภาพ",
+      "capture_face": "ถ่ายใบหน้า",
+      "take_again": "ถ่ายใหม่",
+      "continue_action": "ดำเนินการต่อ",
+      "upload_id_back": "กรุณาอัปโหลดภาพด้านหลังบัตรประจำตัว",
+      "upload_id_front": "กรุณาอัปโหลดภาพด้านหน้าบัตรประจำตัว"
+    },
+    "steps": {
+      "follow_steps": "ทำตามขั้นตอนเพื่อยืนยันบัญชีของคุณ",
+      "personal_information": "ข้อมูลส่วนตัว",
+      "continue": "ดำเนินการต่อ",
+      "start_over": "เริ่มใหม่",
+      "liveness_check": "ตรวจสอบความมีชีวิต",
+      "follow_instructions": "กรุณาทำตามคำแนะนำบนหน้าจอ",
+      "camera": "กล้อง",
+      "gallery": "แกลเลอรี",
+      "coming_soon": "เร็วๆ นี้",
+      "step_coming_soon": "ขั้นตอน {currentStep} เร็วๆ นี้",
+      "verified": "ยืนยันแล้ว",
+      "in_progress": "กำลังดำเนินการ",
+      "verified_success": "ยืนยันตัวตนของคุณสำเร็จแล้ว",
+      "verification_under_process": "การยืนยันอยู่ระหว่างดำเนินการ เราจะแจ้งให้คุณทราบเร็วๆ นี้",
+      "facial_recognition": "การจดจำใบหน้า",
+      "continue_action": "ดำเนินการต่อ",
+      "kyc_submitted_successfully": "ส่ง KYC สำเร็จแล้ว"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "วันหมดอายุ",
+    "card_holder": "ผู้ถือบัตร",
+    "cvv_code": "รหัส CVV",
+    "virtual_card": "บัตรเสมือน",
+    "physical_card": "บัตรจริง"
+  },
+  "card_settings": {
+    "title": "การตั้งค่า",
+    "virtual_card": "บัตรเสมือน",
+    "physical_card": "บัตรจริง",
+    "card_number_cvv": "หมายเลขบัตรและ CVV",
+    "pin_atm": "รหัส PIN / รหัสผ่านถอนเงิน ATM",
+    "freeze_card": "อายัดบัตร",
+    "limit": "วงเงิน",
+    "change_card_name": "เปลี่ยนชื่อบัตร",
+    "close_card": "ปิดบัตร"
+  },
+  "limits": {
+    "title": "วงเงิน",
+    "non_atm": "ธุรกรรมที่ไม่ใช่ ATM",
+    "per_transaction": "วงเงินต่อรายการ",
+    "daily": "วงเงินรายวัน",
+    "monthly": "วงเงินรายเดือน",
+    "yearly_limit": "ขีดจำกัดรายปี",
+    "failed_to_load": "โหลดขีดจำกัดล้มเหลว"
+  },
+  "close_card": {
+    "title": "ปิดบัตรของคุณ",
+    "attention": "ข้อควรระวัง:",
+    "point_1": "1. การดำเนินการปิดบัตรไม่สามารถย้อนกลับได้",
+    "point_2": "2. จะมีค่าธรรมเนียมการดำเนินการ 2 USD สำหรับการปิดบัตร",
+    "point_3": "3. โปรดทราบว่าก่อนปิดบัตร ยอดเงินในบัตรต้องมีอย่างน้อย 2 USD เพื่อชำระค่าธรรมเนียม มิฉะนั้นการปิดบัตรจะล้มเหลว",
+    "confirm": "ยืนยัน",
+    "closed_successfully": "ปิดการ์ดสำเร็จ"
+  },
+  "change_card_name": {
+    "title": "เปลี่ยนชื่อบัตร",
+    "description": "คุณสามารถแก้ไขชื่อบัตรนี้ได้ กรุณาป้อนด้านล่าง",
+    "label": "ชื่อบัตร",
+    "confirm": "ยืนยัน",
+    "cancel": "ยกเลิก"
+  },
+  "bind_card": {
+    "title": "ผูกบัตรของคุณ",
+    "activation_code": "รหัสเปิดใช้งาน",
+    "activation_code_hint": "กรุณาป้อน",
+    "last_four_digits": "เลขท้าย 4 ตัวของบัตร",
+    "last_four_digits_hint": "กรุณาป้อน",
+    "attention": "ข้อควรระวัง",
+    "points": {
+      "p1": "1. หลังจากผูกบัตรแล้ว บัตรจะเปิดใช้งานโดยอัตโนมัติ กรุณาเติมเงินก่อนใช้งานเพื่อหลีกเลี่ยงความล้มเหลวในการทำธุรกรรมเนื่องจากยอดเงินไม่เพียงพอและการเรียกใช้การควบคุมความเสี่ยง",
+      "p2": "2. กรุณายืนยันว่าข้อมูลถูกต้อง หลังจากเพิ่มบัตรสำเร็จ ข้อมูลการตรวจสอบของคุณจะถูกผูกกับบัตรนี้",
+      "p3": "3. รหัสเปิดใช้งานอยู่บนบรรจุภัณฑ์ กรุณาอย่าทิ้งบรรจุภัณฑ์ก่อนการเปิดใช้งาน!"
+    },
+    "next": "ถัดไป",
+    "confirm_title": "ยืนยันการผูกบัตร",
+    "card_details": "รายละเอียดบัตร",
+    "card_number": "หมายเลขบัตร",
+    "contact_info": "ข้อมูลติดต่อ",
+    "verify_info": "กรุณาตรวจสอบว่าข้อมูลทั้งหมดถูกต้อง หลังจากผูกบัตรสำเร็จแล้ว ข้อมูลของคุณจะถูกเชื่อมโยงกับบัตรนี้",
+    "bind_btn": "ผูกบัตร",
+    "bound_success": "บัตรถูกผูกและเปิดใช้งานสำเร็จแล้ว!",
+    "failed_card_id": "ไม่สามารถดึง ID บัตรได้",
+    "dont_go_back": "กรุณาอย่ากลับจนกว่ากระบวนการบัตรจะเสร็จสมบูรณ์",
+    "exact_4_digits": "ต้องเป็นตัวเลข 4 หลักเท่านั้น",
+    "billing_req": "ที่อยู่เรียกเก็บเงินจำเป็นต้องมี"
+  },
+  "security": {
+    "title": "ความปลอดภัย",
+    "security_level": {
+      "title": "ระดับความปลอดภัย",
+      "subtitle": "เพิ่มความปลอดภัยให้กับบัญชีของคุณ"
+    },
+    "authentication_methods": {
+      "title": "วิธีการตรวจสอบสิทธิ์",
+      "passkey": "พาสคีย์",
+      "google_authenticator": "Google Authenticator",
+      "email": "อีเมล",
+      "phone": "โทรศัพท์"
+    },
+    "advanced_security": {
+      "title": "ความปลอดภัยขั้นสูง",
+      "devices": "อุปกรณ์",
+      "change_password": "เปลี่ยนรหัสผ่าน",
+      "app_lock": "ล็อกแอป",
+      "card_privacy_control": "การควบคุมความเป็นส่วนตัวของบัตร",
+      "device": "อุปกรณ์",
+      "no_devices_found": "ไม่พบอุปกรณ์",
+      "device_warning": "หากคุณตรวจพบกิจกรรมผิดปกติ ให้อัปเดตรหัสผ่านทันทีเพื่อความปลอดภัยของบัญชี หลังจากอัปเดต คุณจะถูกออกจากระบบจากอุปกรณ์ทั้งหมด",
+      "remove_device_confirm": "คุณแน่ใจหรือไม่ว่าต้องการลบอุปกรณ์นี้? การดำเนินการนี้ไม่สามารถยกเลิกได้",
+      "remove_device": "ลบอุปกรณ์",
+      "removing": "กำลังลบ...",
+      "remove": "ลบ",
+      "logout_from_all_devices": "ออกจากระบบจากอุปกรณ์ทั้งหมด",
+      "app_lock_desc": "การล็อคแอปรองรับการปลดล็อคด้วยไบโอเมตริกซ์และรหัสผ่านแบบท่าทาง เราจะใช้วิธีการปลดล็อคที่คุณเปิดใช้งานเพื่อยืนยันสิทธิ์ของคุณ",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "การจัดการบัญชี",
+      "account_enabled": "บัญชีเปิดใช้งานแล้ว",
+      "delete_account": "ลบบัญชี"
+    }
+  },
+  "create_passkey": {
+    "title": "สร้างพาสคีย์",
+    "no_password_title": "ไม่ต้องใช้รหัสผ่านหรือรหัสยืนยัน",
+    "no_password_subtitle": "เข้าถึงบัญชีของคุณด้วยการจดจำใบหน้าหรือลายนิ้วมือเท่านั้น",
+    "more_secure_title": "ปลอดภัยกว่ารหัสผ่าน",
+    "more_secure_subtitle": "รับรองความปลอดภัยของสินทรัพย์ตามอุปกรณ์ของคุณ",
+    "cross_device_title": "การใช้งานข้ามอุปกรณ์",
+    "cross_device_subtitle": "ใช้พาสคีย์เดียวกันบนอุปกรณ์ที่ซิงค์ของคุณ",
+    "add_new_passkey": "เพิ่มพาสคีย์ใหม่"
+  },
+  "cards": {
+    "title": "บัตร",
+    "virtual_card": "บัตรเสมือน",
+    "physical_card": "บัตรจริง",
+    "card_balance": "ยอดเงินในบัตร",
+    "no_transactions": "ยังไม่มีธุรกรรม",
+    "load_more": "โหลดเพิ่มเติม",
+    "transaction_history": "ประวัติธุรกรรม",
+    "yearly": "รายปี",
+    "actions": {
+      "top_up": "เติมเงิน",
+      "view": "ดู",
+      "settings": "การตั้งค่า",
+      "new_card": "บัตรใหม่"
+    },
+    "top_up": {
+      "title": "เติมเงิน",
+      "amount_label": "จำนวนเงินที่เติม",
+      "min_amount": "ขั้นต่ำ 10 USD",
+      "fees": "ค่าธรรมเนียม",
+      "received_amount": "จำนวนเงินที่ได้รับ",
+      "confirm": "ยืนยัน",
+      "max": "สูงสุด",
+      "success": "ฝากเงินสำเร็จ",
+      "error_generic": "เกิดข้อผิดพลาด"
+    },
+    "details": {
+      "title": "รายละเอียดบัตร",
+      "security_info_title": "ข้อมูลความปลอดภัย",
+      "security_info_desc": "รายละเอียดเหล่านี้ถูกดึงมาอย่างปลอดภัยและจะมองเห็นได้เฉพาะเมื่อคุณออกจากหน้าจอนี้",
+      "copy_number": "คัดลอกหมายเลขบัตร",
+      "copy_expiry": "คัดลอกวันหมดอายุ",
+      "copy_cvv": "คัดลอก CVV",
+      "copied_success": "คัดลอก $label ไปยังคลิปบอร์ดแล้ว"
+    },
+    "days": {
+      "monday": "จันทร์",
+      "tuesday": "อังคาร",
+      "wednesday": "พุธ",
+      "thursday": "พฤหัสบดี",
+      "friday": "ศุกร์",
+      "saturday": "เสาร์",
+      "sunday": "อาทิตย์"
+    },
+    "months": {
+      "jan": "ม.ค.",
+      "feb": "ก.พ.",
+      "mar": "มี.ค.",
+      "apr": "เม.ย.",
+      "may": "พ.ค.",
+      "jun": "มิ.ย.",
+      "jul": "ก.ค.",
+      "aug": "ส.ค.",
+      "sep": "ก.ย.",
+      "oct": "ต.ค.",
+      "nov": "พ.ย.",
+      "dec": "ธ.ค."
+    },
+    "transaction_status": {
+      "authorization": "การอนุมัติ",
+      "completed": "เสร็จสมบูรณ์",
+      "refunded": "คืนเงินแล้ว",
+      "failed": "ล้มเหลว"
+    },
+    "card_pin": {
+      "title": "PIN บัตร",
+      "error_loading": "ข้อผิดพลาดในการโหลด PIN",
+      "attention": "คำเตือน",
+      "pin_required": "PIN จำเป็นสำหรับการถอนเงินจากตู้ ATM หรือธุรกรรมออฟไลน์",
+      "do_not_share": "เพื่อปกป้องความปลอดภัยของบัตรของคุณ อย่าแชร์ PIN กับผู้อื่น",
+      "change_limit": "รหัส PIN สามารถเปลี่ยนได้เพียงครั้งเดียวทุก 6 เดือน",
+      "change_pin": "เปลี่ยน PIN"
+    },
+    "transaction_detail": {
+      "title": "รายละเอียดธุรกรรม",
+      "no_details": "ไม่มีรายละเอียดธุรกรรม",
+      "retry": "ลองอีกครั้ง",
+      "session_expired": "เซสชันหมดอายุ",
+      "payment_account": "บัญชีการชำระเงิน",
+      "payment_method": "วิธีการชำระเงิน",
+      "credit_account": "บัญชีเครดิต",
+      "transaction_events": "เหตุการณ์ธุรกรรม",
+      "date": "วันที่",
+      "card_number": "หมายเลขบัตร",
+      "mcc": "MCC",
+      "eating_place": "สถานที่รับประทานอาหาร",
+      "type": "ประเภท",
+      "channel": "ช่องทาง",
+      "merchant_country": "ประเทศผู้ค้า",
+      "transaction_id": "รหัสธุรกรรม",
+      "principal": "เงินต้น",
+      "reversal": "การยกเลิก",
+      "refund": "การคืนเงิน"
+    },
+    "card_actions": {
+      "apply_physical": "สมัครบัตรจริง",
+      "apply_physical_subtitle": "ลงทะเบียนบัตรจริงของคุณออนไลน์\nรองรับการถอนเงินจากตู้ ATM และ\nธุรกรรม POS",
+      "apply_virtual": "สมัครบัตรเสมือน",
+      "apply_virtual_subtitle": "สมัครบัตรเสมือนออนไลน์",
+      "bind_physical": "เชื่อมโยงบัตรจริง",
+      "bind_physical_subtitle": "เปิดใช้งานบัตรที่ได้รับจาก\nตัวแทนออฟไลน์"
+    }
+  },
+  "bottom_nav": {
+    "home": "หน้าแรก",
+    "card": "บัตร",
+    "benefits": "สิทธิประโยชน์",
+    "hub": "ศูนย์กลาง"
+  },
+  "hub": {
+    "categories": {
+      "popular": "ยอดนิยม",
+      "card": "บัตร",
+      "transaction": "ธุรกรรม",
+      "support": "สนับสนุน"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "แนะนำ",
+      "gift": "ของขวัญ",
+      "vouchers": "คูปอง",
+      "credit": "เครดิต",
+      "withdraw": "ถอน",
+      "apply": "สมัคร",
+      "priority": "ลำดับความสำคัญ",
+      "deposit": "ฝาก",
+      "earn": "รับ",
+      "send": "ส่ง",
+      "receive": "รับ",
+      "scan": "สแกน",
+      "convert": "แปลง",
+      "alert": "แจ้งเตือน",
+      "help": "ช่วยเหลือ",
+      "community": "ชุมชน",
+      "chat": "แชท"
+    },
+    "coming_soon": "เร็วๆ นี้",
+    "got_it": "เข้าใจแล้ว",
+    "working_hard": "เรากำลังทำงานอย่างหนักเพื่อนำคุณสมบัตินี้มาให้คุณเร็วๆ นี้ ติดตามอัปเดต!"
+  },
+  "success_screen": {
+    "payment_to": "ชำระเงินให้",
+    "amount": "จำนวนเงิน",
+    "transition_info": "ข้อมูลการเปลี่ยนผ่าน",
+    "view_details": "ดูรายละเอียดการเปลี่ยนผ่านของคุณ",
+    "back_home": "กลับหน้าแรก"
+  },
+  "benefits": {
+    "title": "สิทธิประโยชน์",
+    "send_amount": "จำนวนเงินที่ส่ง",
+    "share_qr": "แชร์ QR Code",
+    "hot_picks": "ตัวเลือกยอดนิยม",
+    "refer_earn": "แนะนำ\nและรับรายได้",
+    "commission": "สูงสุด 40%\nค่าคอมมิชชั่น!",
+    "total_earned": "รายได้รวม (USDT)",
+    "friends_referred": "เพื่อนที่แนะนำ",
+    "exclusive_offers": "ข้อเสนอพิเศษ",
+    "limited_sale": "การขายจำกัด \nลด 30%",
+    "lets_invite": "เชิญกันเลย",
+    "referral_challenge": "การแนะนำ\nความท้าทาย",
+    "limited_offer": "ข้อเสนอจำกัด",
+    "use_p2p": "ใช้ P2P",
+    "get_free": "รับฟรี",
+    "card": "บัตร",
+    "p2p_desc": "ข้อเสนอจำกัดเวลาสำหรับการรับ\nบัตร Blonix ของเราฟรี!",
+    "last_period": "ระยะเวลาสุดท้าย: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "คำสั่งสมัครบัตร",
+    "in_progress": "กำลังดำเนินการ",
+    "in_progress_desc": "การสมัครของคุณอยู่ระหว่างดำเนินการ คุณจะได้รับอัปเดตเร็วๆ นี้",
+    "back_home": "กลับหน้าหลัก",
+    "success": "สมัครสำเร็จ",
+    "success_desc": "การสมัครของคุณเสร็จสมบูรณ์แล้ว\nคุณสามารถเริ่มใช้บัตร BLONIX ของคุณได้",
+    "view_card": "ดูบัตร",
+    "billing_address": "ที่อยู่เรียกเก็บเงิน",
+    "postal_address": "ที่อยู่ไปรษณีย์",
+    "country_region": "ประเทศหรือภูมิภาค",
+    "search": "ค้นหา",
+    "start_typing": "เริ่มพิมพ์เพื่อค้นหา",
+    "title_label": "คำนำหน้า",
+    "first_name": "ชื่อ",
+    "last_name": "นามสกุล",
+    "city": "เมือง (ภาษาอังกฤษ)",
+    "province": "จังหวัด/รัฐ",
+    "email": "อีเมล",
+    "required": "จำเป็น",
+    "invalid_email": "อีเมลไม่ถูกต้อง",
+    "address_label": "ที่อยู่ (ภาษาอังกฤษ)",
+    "postal_code": "รหัสไปรษณีย์",
+    "phone_number": "เบอร์โทรศัพท์",
+    "continue_btn": "ดำเนินการต่อ",
+    "pay": "จ่าย",
+    "type": "ประเภท",
+    "virtual_card": "บัตรเสมือน",
+    "physical_card": "บัตรจริง",
+    "subtotal": "ยอดรวมย่อย",
+    "promo_code": "รหัสโปรโมชัน",
+    "enter_promo": "ใส่รหัสโปรโมชัน",
+    "discount": "ส่วนลด",
+    "total": "รวม",
+    "add_billing_err": "กรุณาเพิ่มที่อยู่เรียกเก็บเงิน",
+    "add_postal_err": "กรุณาเพิ่มที่อยู่ไปรษณีย์",
+    "success_msg": "การสมัครบัตรส่งสำเร็จแล้ว",
+    "add_billing_address": "กรุณาเพิ่มที่อยู่เรียกเก็บเงิน",
+    "add_postal_address": "กรุณาเพิ่มที่อยู่ไปรษณีย์",
+    "auth_token_missing": "ไม่พบโทเคนการยืนยันตัวตน",
+    "user_email_missing": "ไม่พบอีเมลผู้ใช้ กรุณาอัปเดตโปรไฟล์หรือป้อนในที่อยู่เรียกเก็บเงิน",
+    "something_went_wrong": "เกิดข้อผิดพลาด"
+  },
+  "common": {
+    "retry": "ลองอีกครั้ง",
+    "unknown": "ไม่ทราบ",
+    "copied_to_clipboard": "คัดลอกไปยังคลิปบอร์ดแล้ว",
+    "error": "ข้อผิดพลาด",
+    "ok": "ตกลง",
+    "gallery": "แกลเลอรี",
+    "camera": "กล้อง",
+    "share": "แชร์",
+    "save": "บันทึก",
+    "more": "เพิ่มเติม",
+    "failed_to_pick_image": "ไม่สามารถเลือกรูปภาพได้",
+    "email_not_found": "ไม่พบอีเมล",
+    "email_session_lost": "สูญเสียเซสชันอีเมล",
+    "please_enter_email": "กรุณากรอกอีเมลของคุณ",
+    "error_prefix": "ข้อผิดพลาด",
+    "image_saved_to_gallery": "บันทึกรูปภาพในแกลเลอรีแล้ว",
+    "failed_to_save_image": "บันทึกรูปภาพไม่สำเร็จ",
+    "passwords_do_not_match": "รหัสผ่านไม่ตรงกัน",
+    "session_expired": "เซสชันหมดอายุ",
+    "nickname_cannot_be_empty": "ชื่อเล่นไม่สามารถว่างได้",
+    "approved": "อนุมัติแล้ว",
+    "new_password_length": "รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร"
+  },
+  "deposit": {
+    "deposit_usd": "ฝาก USD",
+    "select_method": "เลือกวิธีการ",
+    "deposited_note": "USD ที่ฝากไว้ไม่สามารถถอนได้",
+    "on_chain_deposit": "ฝากบนเชน",
+    "binance_pay": "Binance Pay",
+    "network": "เครือข่าย",
+    "share": "แชร์",
+    "select_network": "เลือกเครือข่าย",
+    "fee": "ค่าธรรมเนียม",
+    "est_arrival": "เวลาที่คาดว่าจะถึง",
+    "address": "ที่อยู่",
+    "address_copied": "คัดลอกที่อยู่ไปยังคลิปบอร์ดแล้ว",
+    "minimum_deposit": "เงินฝากขั้นต่ำ",
+    "contract_address": "ที่อยู่สัญญา",
+    "send_only_network": "ส่งเฉพาะสินทรัพย์ {network} ไปยังที่อยู่นี้ การส่งสินทรัพย์อื่นอาจส่งผลให้เกิดการสูญเสียถาวร"
+  },
+  "send": {
+    "scan_qr_code": "สแกน QR Code",
+    "scan_qr_to_transfer": "สแกน QR Code เพื่อโอน",
+    "receive": "รับ",
+    "gallery": "แกลเลอรี",
+    "select_country": "เลือกประเทศ",
+    "bank_account": "บัญชีธนาคาร",
+    "country_region": "ประเทศ/ภูมิภาค",
+    "next": "ถัดไป",
+    "set_amount": "ตั้งจำนวนเงิน",
+    "continue_action": "ดำเนินการต่อ",
+    "share_qr_code": "แชร์ QR Code",
+    "scan_to_pay": "สแกนด้วยแอป Blonix เพื่อชำระเงิน",
+    "receive_crypto_wallet": "รับคริปโตจากผู้ใช้ Blonix ในกระเป๋าเงินของคุณ",
+    "receive_crypto_pay": "รับคริปโตจากแอป Blonix เพื่อชำระเงิน",
+    "edit_amount": "แก้ไขจำนวนเงิน",
+    "add_recipient": "เพิ่มผู้รับ",
+    "recipient_name": "ชื่อผู้รับ",
+    "enter_name": "ป้อนชื่อ",
+    "bank_name": "ชื่อธนาคาร",
+    "enter_bank_name": "ป้อนชื่อธนาคาร",
+    "swift_code": "รหัส SWIFT",
+    "enter_swift_code": "ป้อนรหัส SWIFT",
+    "account_number": "หมายเลขบัญชี",
+    "enter_account_number": "ป้อนหมายเลขบัญชี",
+    "share_labels": {
+      "save": "บันทึก",
+      "x": "X",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "more": "เพิ่มเติม"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "บันทึก",
+    "payment_qr_code_subject": "รหัส QR การชำระเงิน BLONIX",
+    "pay_me_via_blonix": "จ่ายให้ฉัน {amount} {tokenSymbol} ผ่าน BLONIX"
+  },
+  "referral": {
+    "invite_friends": "เชิญเพื่อน",
+    "invite_now": "เชิญตอนนี้",
+    "how_to_refer": "วิธีแนะนำ",
+    "refer_earn_up_to": "แนะนำและรับรายได้สูงสุด \n",
+    "commission_label": "ค่าคอมมิชชั่น",
+    "share_referral_link": "แชร์ลิงก์แนะนำของคุณและเริ่มรับรางวัล USDT",
+    "claim": "เรียกร้อง",
+    "ready_to_claim": "พร้อมเรียกร้อง",
+    "referral_code": "รหัสแนะนำ",
+    "referral_link": "ลิงก์แนะนำ",
+    "referral_rules": "กฎการแนะนำ"
+  }
+}

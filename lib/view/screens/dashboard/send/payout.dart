@@ -75,7 +75,7 @@ class _PayoutState extends State<Payout> {
         ),
         centerTitle: true,
         title: MyText(
-          text: t.send.payout.title,
+          text: t.dashboard.send.payout.title,
           size: 14,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -111,7 +111,7 @@ class _PayoutState extends State<Payout> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyText(
-                                  text: t.send.payout.amount_label,
+                                  text: t.dashboard.send.payout.amount_label,
                                   size: 16,
                                   weight: FontWeight.w500,
                                   fontFamily: "SFPRODISPLAY",
@@ -181,7 +181,7 @@ class _PayoutState extends State<Payout> {
                         SizedBox(height: 18),
 
                         MyText(
-                          text: t.send.payout.available,
+                          text: t.dashboard.send.payout.available,
                           size: 10,
                           color: kAppGreyColor,
                         ),
@@ -195,7 +195,7 @@ class _PayoutState extends State<Payout> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyText(
-                                  text: t.send.payout.recipient_label,
+                                  text: t.dashboard.send.payout.recipient_label,
                                   size: 16,
                                   weight: FontWeight.w500,
                                   fontFamily: "SFPRODISPLAY",
@@ -219,7 +219,7 @@ class _PayoutState extends State<Payout> {
                         SizedBox(height: 18),
 
                         MyText(
-                          text: t.send.payout.receive_with,
+                          text: t.dashboard.send.payout.receive_with,
                           size: 10,
                           weight: FontWeight.w500,
                           color: kAppGreyColor,
@@ -248,7 +248,11 @@ class _PayoutState extends State<Payout> {
                                     ),
                                     SizedBox(width: 8),
                                     MyText(
-                                      text: t.send.payout.select_recipient,
+                                      text: t
+                                          .dashboard
+                                          .send
+                                          .payout
+                                          .select_recipient,
                                       size: 12,
                                       weight: FontWeight.w500,
                                     ),
@@ -271,7 +275,7 @@ class _PayoutState extends State<Payout> {
                         Row(
                           children: [
                             MyText(
-                              text: t.send.payout.fee,
+                              text: t.dashboard.send.payout.fee,
                               size: 8,
                               weight: FontWeight.w400,
                               color: kAppGreyColor,
@@ -292,7 +296,7 @@ class _PayoutState extends State<Payout> {
                         Row(
                           children: [
                             MyText(
-                              text: t.send.payout.estimated_arrival,
+                              text: t.dashboard.send.payout.estimated_arrival,
                               size: 8,
                               weight: FontWeight.w400,
                               color: kAppGreyColor,
@@ -300,7 +304,7 @@ class _PayoutState extends State<Payout> {
                             ),
                             SizedBox(width: 4),
                             MyText(
-                              text: t.send.payout.check_recipient,
+                              text: t.dashboard.send.payout.check_recipient,
                               size: 8,
                               weight: FontWeight.w400,
                               fontFamily: "SFPRODISPLAY",
@@ -324,7 +328,7 @@ class _PayoutState extends State<Payout> {
                       // Show error
                       CustomSnackBar.showError(
                         context,
-                        message: t.send.payout.error_amount,
+                        message: t.dashboard.send.payout.error_amount,
                       );
                     }
                   },

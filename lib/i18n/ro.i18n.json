@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "Bun venit la Blonix"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "Soluție de plată\ncrypto rapidă și ușoară.",
+      "description": "Metode de cheltuieli și management financiar\nprin bănci digitale"
+    },
+    "page2": {
+      "title": "Tranzacții sigure\nla îndemâna ta",
+      "description": "Metode de cheltuieli și management financiar\nprin bănci digitale"
+    },
+    "page3": {
+      "title": "Gestionează-ți portofoliul\ncrypto cu ușurință",
+      "description": "Metode de cheltuieli și management financiar\nprin bănci digitale"
+    }
+  },
+  "buttons": {
+    "get_started": "Începe",
+    "login": "Autentificare",
+    "continue_action": "Continuă",
+    "sign_up": "Înscrie-te",
+    "register": "Înregistrare",
+    "send": "Trimite",
+    "deposit": "Depune",
+    "scan": "Scanează",
+    "earn": "Câștigă",
+    "more": "Mai mult",
+    "apply_now": "Aplică Acum",
+    "go_referral": "Mergi la Recomandări",
+    "cancel": "Anulează",
+    "logout": "Deconectare",
+    "withdraw": "Retrage"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "Autentifică-te în contul tău",
+      "subtitle": "Introdu email-ul și parola pentru a te autentifica",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "Email",
+      "password_hint": "***********",
+      "password_label": "Parolă",
+      "forgot_password": "Ai uitat parola?",
+      "no_account": "Nu ai un cont? ",
+      "or_login_with": "Sau autentifică-te cu",
+      "google_title": "Google",
+      "phone_title": "Număr de Telefon",
+      "validators": {
+        "email_required": "Te rugăm să introduci emailul",
+        "email_invalid": "Te rugăm să introduci un email valid",
+        "password_required": "Te rugăm să introduci parola"
+      }
+    },
+    "sign_up": {
+      "title": "Înscrie-te",
+      "subtitle": "Creează un cont pentru a continua!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "Repetă Parola",
+      "already_account": "Ai deja un cont? ",
+      "or_sign_up_with": "Sau înscrie-te cu",
+      "validators": {
+        "password_length": "Parola trebuie să aibă cel puțin 6 caractere",
+        "repeat_password_required": "Te rugăm să repeți parola",
+        "password_mismatch": "Parolele nu se potrivesc"
+      }
+    },
+    "logout_dialog": {
+      "title": "Deconectare",
+      "content": "Ești sigur că vrei să te deconectezi?"
+    },
+    "biometric": {
+      "title": "Deblochează Blonix",
+      "subtitle": "Folosește $biometricType pentru a accesa contul",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "Amprentă",
+        "biometric": "Biometric"
+      },
+      "error_auth": "Autentificarea a eșuat. Te rugăm să încerci din nou.",
+      "error_generic": "A apărut o eroare. Te rugăm să încerci din nou.",
+      "try_again": "Încearcă din nou"
+    },
+    "forgot_password": {
+      "title": "Parolă Uitată",
+      "subtitle": "Introdu email-ul pentru a primi un OTP pentru resetarea parolei",
+      "send_otp": "Trimite OTP"
+    },
+    "otp": {
+      "title": "Verificare",
+      "subtitle": "Ți-am trimis codul de verificare pe email",
+      "validator": "Te rugăm să introduci un cod valid din 6 cifre",
+      "error_missing_password": "Parola lipsește pentru înregistrare"
+    },
+    "reset_password": {
+      "title": "Resetează Parola",
+      "subtitle": "Introdu o nouă parolă și autentifică-te",
+      "new_password_label": "Parolă Nouă",
+      "confirm_password_label": "*Confirmă Parola Nouă",
+      "change_button": "Schimbă Parola",
+      "validators": {
+        "required": "Te rugăm să introduci noua parolă",
+        "confirm_required": "Te rugăm să confirmi parola",
+        "mismatch": "Parolele nu se potrivesc"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Panoul Meu",
+    "total_balance": "SOLD TOTAL",
+    "transaction_history": "Istoric Tranzacții",
+    "monthly": "Lunar",
+    "apply_card": {
+      "apply_for": "Aplică pentru",
+      "card_today": "Card Astăzi!",
+      "subtitle": "Începe călătoria ta de cheltuieli crypto astăzi",
+      "title": "Alege Card",
+      "virtual_card": {
+        "title": "Card Virtual",
+        "subtitle": "Plătește contactless online sau în magazin"
+      },
+      "physical_card": {
+        "title": "Card Fizic",
+        "subtitle": "Atinge & Plătește • Retragere ATM"
+      },
+      "apply_button": "Aplică Card • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "Poți avea doar până la 5 carduri virtuale.",
+        "physical_limit": "Poți avea doar până la 5 carduri fizice."
+      }
+    },
+    "physical_card": {
+      "title": "Obține cardul fizic acum!",
+      "subtitle": "Avem peste 20 de carduri din care să alegi. Selectează-ți cardul acum!"
+    },
+    "team_up": {
+      "deal": "Ofertă de Echipă",
+      "title": "Faceți echipă pentru\n30% reducere",
+      "subtitle": "Alătură-te prietenilor tăi și bucurați-vă de reduceri împreună"
+    },
+    "deposit": {
+      "title": "Depunere",
+      "amount_label": "Sumă Depunere",
+      "enter_amount": "Introdu Suma",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "Trimite Bani",
+      "get_code": "Obține Cod",
+      "code_subtitle": "Scanează codul QR pentru a depune",
+      "copy_address": "Copiază Adresa",
+      "save_image": "Salvează Imaginea",
+      "deposit_code_title": "Cod Depunere",
+      "enter_code_label": "Introduceți Codul de Depunere",
+      "code_hint": "cod",
+      "coming_soon": "În Curând",
+      "select_currency": {
+        "title": "Selectați Moneda",
+        "tabs": {
+          "all": "Toate",
+          "crypto": "Cripto",
+          "local": "Monedă Locală"
+        },
+        "local_desc": {
+          "sort_code": "Cod Sortare și Număr Cont",
+          "iban": "IBAN și Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Trimite către Utilizator Blonix",
+      "new_recipient": "Destinatar Nou",
+      "recent_recipient": "Destinatar Recent",
+      "no_data": "Fără Date",
+      "next": "Următorul",
+      "receive": "Primește",
+      "transfer_amount": {
+        "title": "Sumă Transfer",
+        "available": "Sold Disponibil",
+        "add_note": "Adaugă Notă",
+        "confirm": "Confirmă"
+      },
+      "recipient": "Destinatar",
+      "success_title": "Trimis cu succes",
+      "send_to_blonix_user": {
+        "title": "Trimite către Utilizator Blonix",
+        "subtitle": "Transfer intern rapid, trimite via UID/Email/Telefon"
+      },
+      "payout": {
+        "title": "Plată Fiat",
+        "subtitle": "Trimite Cripto și primește fiat în contul tău bancar sau portofel electronic",
+        "amount_label": "Sumă de Trimis",
+        "recipient_label": "Destinatarul Primește",
+        "receive_with": "Primește cu",
+        "select_recipient": "Selectează/adaugă un destinatar",
+        "fee": "Taxă",
+        "estimated_arrival": "Sosire Estimată ",
+        "check_recipient": "Selectează destinatar pentru verificare",
+        "error_amount": "Te rugăm să introduci o sumă validă",
+        "available": "Disponibil 0 USDT"
+      },
+      "add_recipient": "Adaugă Destinatar",
+      "recipient_name": "Nume Destinatar",
+      "enter_name": "Introduceți Numele",
+      "bank_name": "Nume Bancă",
+      "enter_bank_name": "Introduceți Numele Băncii",
+      "swift_code": "Cod SWIFT",
+      "enter_swift_code": "Introduceți Codul SWIFT",
+      "account_number": "Număr Cont",
+      "enter_account_number": "Introduceți Numărul Contului"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "Retrage",
+      "enter_amount": "Introdu Suma",
+      "select_network": "Selectează Rețeaua",
+      "success_title": "Retragere Reușită",
+      "success_subtitle": "Cererea ta de retragere a fost procesată cu succes.",
+      "on_chain": {
+        "title": "Retragere on-chain",
+        "subtitle": "Transferă crypto către o adresă de portofel externă"
+      },
+      "fiat": {
+        "title": "Plată Fiat",
+        "subtitle": "Retrage Crypto și primește fiat în contul tău bancar"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "loading": "Se încarcă...",
+    "referral": {
+      "title": "Recomandare",
+      "subtitle": "Recomandă & Câștigă până la 40% Comision."
+    },
+    "security": {
+      "header": "Setări de Securitate",
+      "title": "Securitate",
+      "status": "Mediu",
+      "app_lock_desc": "App Lock suportă deblocarea biometrică și parola gestuală. Vom folosi metoda de deblocare pe care o activați pentru a verifica permisiunile dvs."
+    },
+    "payment": {
+      "header": "Setări de Plată",
+      "priority": "Prioritate Plată",
+      "account_priority": "Prioritate Cont",
+      "low_balance": "Alertă Sold Scăzut"
+    },
+    "general": {
+      "header": "General",
+      "settings": "Setări",
+      "language": "Limbă",
+      "support": "Centru de Suport",
+      "community": "Comunitate",
+      "share": "Partajează",
+      "about": "Despre Noi"
+    },
+    "action": {
+      "logout": "Deconectare"
+    },
+    "change_email": "Schimbă Email",
+    "new_email_address": "Adresă Email Nouă",
+    "enter_new_email": "Introdu email nou",
+    "otp_code": "Cod OTP",
+    "send_otp": "Trimite OTP",
+    "verify_update": "Verifică și Actualizează",
+    "uid": "UID",
+    "set_nickname": "Setează Pseudonim",
+    "enter_nickname": "Introdu pseudonim",
+    "identity_verification": "Verificare Identitate",
+    "account_verification": "Verificare Cont",
+    "save": "Salvează",
+    "delete_account": "Șterge Cont",
+    "profile": "Profil",
+    "no_nickname": "Fără Pseudonim",
+    "uid_label": "UID :",
+    "uid_copied": "UID copiat în clipboard"
+  },
+  "verification": {
+    "title": "Verificare Cont",
+    "intro": {
+      "title": "Pregătește-te pentru ID,\nScanare Facială, Verificare\nDocumente",
+      "id_scan_title": "Scanare ID",
+      "id_scan_desc": "Te rugăm să capturezi o imagine clară și completă",
+      "face_scan_title": "Scanare Facială",
+      "face_scan_desc": "Asigură-te că selfie-ul tău se potrivește clar cu poza din ID",
+      "button": "Începe Verificarea"
+    },
+    "form": {
+      "title": "Scanează ID",
+      "subtitle": "Te rugăm să introduci următoarele detalii",
+      "first_name": "Prenume",
+      "last_name": "Nume",
+      "dob": "Data Nașterii",
+      "nationality": "Naționalitate",
+      "id_type": "Tip ID",
+      "id_number": "Număr ID",
+      "address": "Adresă",
+      "city": "Oraș",
+      "country": "Țară",
+      "post_code": "Cod Poștal",
+      "hint": {
+        "first_name": "Introdu Prenume",
+        "last_name": "Introdu Nume",
+        "date": "Selectează Data",
+        "nationality": "Selectează Naționalitatea",
+        "id_type": "Selectează Tip ID",
+        "id_number": "Introdu Număr ID",
+        "address": "Introdu Adresa",
+        "city": "Introdu Orașul",
+        "country": "Introdu Țara",
+        "post_code": "Introdu Codul Poștal"
+      },
+      "button": "Continuă"
+    },
+    "scan": {
+      "title_id": "Scanează ID",
+      "desc_id": "Te rugăm să capturezi o imagine clară și completă",
+      "title_face": "Scanare Facială",
+      "desc_face": "Asigură-te că selfie-ul tău se potrivește clar cu poza din ID",
+      "step_front": "Partea din Față",
+      "step_back": "Partea din Spate",
+      "upload_hint": "Încarcă o poză clară a feței ID-ului tău",
+      "confirm": "Dorești să continui cu imaginea?",
+      "capture_image": "Capturează Imagine",
+      "capture_face": "Capturează Față",
+      "take_again": "Fă din Nou",
+      "continue_action": "Continuă",
+      "upload_id_back": "Vă rugăm să încărcați imaginea din spatele actului de identitate",
+      "upload_id_front": "Vă rugăm să încărcați imaginea din fața actului de identitate"
+    },
+    "steps": {
+      "follow_steps": "Urmează pașii pentru a-ți verifica contul",
+      "personal_information": "Informații personale",
+      "continue": "Continuă",
+      "start_over": "Începe din nou",
+      "liveness_check": "Verificare Viață",
+      "follow_instructions": "Te rugăm să urmezi instrucțiunile de pe ecran.",
+      "camera": "Cameră",
+      "gallery": "Galerie",
+      "coming_soon": "În curând",
+      "step_coming_soon": "Pasul {currentStep} În curând",
+      "verified": "Verificat",
+      "in_progress": "În Proces",
+      "verified_success": "Identitatea ta a fost verificată cu succes.",
+      "verification_under_process": "Verificarea este în proces, te vom notifica în curând",
+      "facial_recognition": "Recunoaștere Facială",
+      "continue_action": "Continuă",
+      "kyc_submitted_successfully": "KYC trimis cu succes"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "Data Expirării",
+    "card_holder": "Titular Card",
+    "cvv_code": "Cod CVV",
+    "virtual_card": "Card Virtual",
+    "physical_card": "Card Fizic"
+  },
+  "card_settings": {
+    "title": "Setări",
+    "virtual_card": "Card Virtual",
+    "physical_card": "Card Fizic",
+    "card_number_cvv": "Număr Card și CVV",
+    "pin_atm": "PIN / Parolă Retragere ATM",
+    "freeze_card": "Îngheață Card",
+    "limit": "Limită",
+    "change_card_name": "Schimbă Nume Card",
+    "close_card": "Închide Card"
+  },
+  "limits": {
+    "title": "Limite",
+    "non_atm": "Tranzacții Non-ATM",
+    "per_transaction": "Limită pe Tranzacție",
+    "daily": "Limită Zilnică",
+    "monthly": "Limită Lunară",
+    "yearly_limit": "Limită Anuală",
+    "failed_to_load": "Eșec la încărcarea limitelor"
+  },
+  "close_card": {
+    "title": "Închide Cardul Tău",
+    "attention": "Atenție:",
+    "point_1": "1. Operațiunea de închidere a cardului este ireversibilă",
+    "point_2": "2. Se va percepe o taxă de procesare de 2 USD pentru închiderea cardului",
+    "point_3": "3. Te rugăm să reții că înainte de a închide cardul, soldul cardului trebuie menținut la 2 USD pentru a plăti taxa, altfel închiderea cardului va eșua",
+    "confirm": "Confirmă",
+    "closed_successfully": "Cardul a fost închis cu succes"
+  },
+  "change_card_name": {
+    "title": "Schimbă Nume Card",
+    "description": "Poți edita numele acestui card, te rugăm să introduci mai jos",
+    "label": "Nume Card",
+    "confirm": "Confirmă",
+    "cancel": "Anulează"
+  },
+  "bind_card": {
+    "title": "Leagă Cardul Tău",
+    "activation_code": "Cod Activare",
+    "activation_code_hint": "Te rugăm să Introduci",
+    "last_four_digits": "Ultimele patru cifre ale cardului",
+    "last_four_digits_hint": "Te rugăm să Introduci",
+    "attention": "Atenție",
+    "points": {
+      "p1": "1. După legarea cardului, acesta va fi activat automat. Te rugăm să încarci înainte de utilizare pentru a evita eșecul tranzacției din cauza soldului insuficient și declanșarea controlului riscului.",
+      "p2": "2. Te rugăm să confirmi că informațiile sunt corecte. După adăugarea cu succes a cardului, informațiile tale de verificare vor fi legate de acest card.",
+      "p3": "3. Codul de activare este pe ambalaj. Te rugăm să nu arunci ambalajul înainte de activare!"
+    },
+    "next": "Următorul",
+    "confirm_title": "Confirmă Legarea Cardului",
+    "card_details": "Detalii Card",
+    "card_number": "Număr Card",
+    "contact_info": "Informații de Contact",
+    "verify_info": "Te rugăm să verifici că toate informațiile sunt corecte. După legarea cu succes a cardului, informațiile tale vor fi legate de acest card.",
+    "bind_btn": "Leagă Cardul",
+    "bound_success": "Cardul a fost legat și activat cu succes!",
+    "failed_card_id": "Eșec la recuperarea ID-ului cardului",
+    "dont_go_back": "Te rugăm să nu te întorci până când procesul cardului se termină",
+    "exact_4_digits": "Trebuie să fie exact 4 cifre",
+    "billing_req": "Adresa de facturare este obligatorie"
+  },
+  "security": {
+    "title": "Securitate",
+    "security_level": {
+      "title": "Nivel Securitate",
+      "subtitle": "Îmbunătățește securitatea contului tău"
+    },
+    "authentication_methods": {
+      "title": "Metode Autentificare",
+      "passkey": "Cheie de Acces",
+      "google_authenticator": "Google Authenticator",
+      "email": "Email",
+      "phone": "Telefon"
+    },
+    "advanced_security": {
+      "title": "Securitate Avansată",
+      "devices": "Dispozitive",
+      "change_password": "Schimbă Parola",
+      "app_lock": "Blocare Aplicație",
+      "card_privacy_control": "Control Confidențialitate Card",
+      "device": "Dispozitiv",
+      "no_devices_found": "Nu s-au găsit dispozitive",
+      "device_warning": "Dacă detectați orice activitate neobișnuită, actualizați parola imediat pentru a asigura securitatea contului. După actualizare, veți fi deconectat de pe toate dispozitivele.",
+      "remove_device_confirm": "Sigur doriți să eliminați acest dispozitiv? Această acțiune nu poate fi anulată.",
+      "remove_device": "Elimină Dispozitiv",
+      "removing": "Eliminare...",
+      "remove": "Elimină",
+      "logout_from_all_devices": "Deconectare de pe toate dispozitivele",
+      "app_lock_desc": "Blocarea aplicației suportă deblocarea biometrică și parola gestuală. Vom folosi metoda de deblocare pe care o activați pentru a vă verifica permisiunile.",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "Management Cont",
+      "account_enabled": "Cont Activat",
+      "delete_account": "Șterge Cont"
+    }
+  },
+  "create_passkey": {
+    "title": "Creează Cheie de Acces",
+    "no_password_title": "Nu este necesară parolă sau cod de verificare",
+    "no_password_subtitle": "Accesează-ți contul doar cu recunoașterea facială sau amprenta.",
+    "more_secure_title": "Mai sigur decât o parolă",
+    "more_secure_subtitle": "Asigură securitatea activelor pe baza dispozitivului tău",
+    "cross_device_title": "Utilizare pe mai multe dispozitive",
+    "cross_device_subtitle": "Folosește aceeași cheie de acces pe dispozitivele tale sincronizate.",
+    "add_new_passkey": "Adaugă Cheie de Acces Nouă"
+  },
+  "cards": {
+    "title": "Carduri",
+    "virtual_card": "Card Virtual",
+    "physical_card": "Card Fizic",
+    "card_balance": "SOLD CARD",
+    "no_transactions": "Nu există tranzacții încă",
+    "load_more": "Încarcă Mai Mult",
+    "transaction_history": "Istoric Tranzacții",
+    "yearly": "Anual",
+    "actions": {
+      "top_up": "Reîncarcă",
+      "view": "Vezi",
+      "settings": "Setări",
+      "new_card": "Card Nou"
+    },
+    "top_up": {
+      "title": "Reîncarcă",
+      "amount_label": "Suma Reîncărcare",
+      "min_amount": "Min. 10 USD",
+      "fees": "Taxe",
+      "received_amount": "Suma Primită",
+      "confirm": "Confirmă",
+      "max": "Max",
+      "success": "Depunere Reușită",
+      "error_generic": "Ceva a mers greșit"
+    },
+    "details": {
+      "title": "Detalii Card",
+      "security_info_title": "Informații de Securitate",
+      "security_info_desc": "Aceste detalii sunt preluate în siguranță și sunt vizibile doar până când părăsiți acest ecran.",
+      "copy_number": "Copiază Numărul Cardului",
+      "copy_expiry": "Copiază Data Expirării",
+      "copy_cvv": "Copiază CVV",
+      "copied_success": "$label copiat în clipboard"
+    },
+    "days": {
+      "monday": "Luni",
+      "tuesday": "Marți",
+      "wednesday": "Miercuri",
+      "thursday": "Joi",
+      "friday": "Vineri",
+      "saturday": "Sâmbătă",
+      "sunday": "Duminică"
+    },
+    "months": {
+      "jan": "Ian",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "Mai",
+      "jun": "Iun",
+      "jul": "Iul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    },
+    "transaction_status": {
+      "authorization": "Autorizare",
+      "completed": "Finalizat",
+      "refunded": "Rambursat",
+      "failed": "Eșuat"
+    },
+    "card_pin": {
+      "title": "PIN Card",
+      "error_loading": "Eroare la încărcarea PIN",
+      "attention": "Atenție",
+      "pin_required": "PIN-ul este necesar pentru retragerile de la ATM sau tranzacțiile offline.",
+      "do_not_share": "Pentru a-ți proteja securitatea cardului, nu-ți partaja PIN-ul cu alții.",
+      "change_limit": "Codul PIN poate fi schimbat o singură dată la fiecare 6 luni.",
+      "change_pin": "Schimbă PIN"
+    },
+    "transaction_detail": {
+      "title": "Detalii Tranzacție",
+      "no_details": "Nu sunt disponibile detalii despre tranzacție",
+      "retry": "Încearcă din nou",
+      "session_expired": "Sesiunea a expirat",
+      "payment_account": "Cont de Plată",
+      "payment_method": "Metodă de Plată",
+      "credit_account": "Cont de Credit",
+      "transaction_events": "Evenimente Tranzacție",
+      "date": "Data",
+      "card_number": "Număr Card",
+      "mcc": "MCC",
+      "eating_place": "Loc de Mâncare",
+      "type": "Tip",
+      "channel": "Canal",
+      "merchant_country": "Țara Comerciantului",
+      "transaction_id": "ID Tranzacție",
+      "principal": "Principal",
+      "reversal": "Anulare",
+      "refund": "Rambursare"
+    },
+    "card_actions": {
+      "apply_physical": "Aplică pentru Card Fizic",
+      "apply_physical_subtitle": "Înregistrează-ți cardul fizic online\nSuportă retrageri ATM și\ntranzacții POS",
+      "apply_virtual": "Aplică pentru Card Virtual",
+      "apply_virtual_subtitle": "Aplică pentru card virtual online",
+      "bind_physical": "Leagă Card Fizic",
+      "bind_physical_subtitle": "Activează un card obținut de la un\nagent offline"
+    }
+  },
+  "bottom_nav": {
+    "home": "Acasă",
+    "card": "Card",
+    "benefits": "Beneficii",
+    "hub": "Centru"
+  },
+  "hub": {
+    "categories": {
+      "popular": "Popular",
+      "card": "Card",
+      "transaction": "Tranzacție",
+      "support": "Suport"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "Recomandare",
+      "gift": "Cadou",
+      "vouchers": "Vouchere",
+      "credit": "Credit",
+      "withdraw": "Retragere",
+      "apply": "Aplică",
+      "priority": "Prioritate",
+      "deposit": "Depunere",
+      "earn": "Câștigă",
+      "send": "Trimite",
+      "receive": "Primește",
+      "scan": "Scanează",
+      "convert": "Convertește",
+      "alert": "Alertă",
+      "help": "Ajutor",
+      "community": "Comunitate",
+      "chat": "Chat"
+    },
+    "coming_soon": "În curând",
+    "got_it": "Am înțeles",
+    "working_hard": "Lucrăm din greu pentru a vă aduce această funcție în curând. Rămâneți la curent cu actualizările!"
+  },
+  "success_screen": {
+    "payment_to": "Plată către",
+    "amount": "Sumă",
+    "transition_info": "Informații Tranziție",
+    "view_details": "Vezi detaliile tranziției tale",
+    "back_home": "Înapoi Acasă"
+  },
+  "benefits": {
+    "title": "Beneficii",
+    "send_amount": "Sumă de Trimis",
+    "share_qr": "Partajează Codul QR",
+    "hot_picks": "Alegeri Populare",
+    "refer_earn": "Recomandă\n& Câștigă",
+    "commission": "Până la 40%\nComision!",
+    "total_earned": "Total Câștigat (USDT)",
+    "friends_referred": "Prieteni Recomandați",
+    "exclusive_offers": "Oferte Exclusiviste",
+    "limited_sale": "Vânzare Limitată \n30% reducere",
+    "lets_invite": "Să Invităm",
+    "referral_challenge": "Provocare\nRecomandări",
+    "limited_offer": "Ofertă Limitată",
+    "use_p2p": "Folosește P2P",
+    "get_free": "Obține Gratuit",
+    "card": "Card",
+    "p2p_desc": "Ofertă pentru timp limitat pentru a obține\nCardul nostru Blonix GRATUIT!",
+    "last_period": "Ultima Perioadă: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "Comandă Aplicare Card",
+    "in_progress": "În Proces",
+    "in_progress_desc": "Aplicația ta este în proces, vei primi o actualizare în curând",
+    "back_home": "Înapoi Acasă",
+    "success": "Aplicație Reușită",
+    "success_desc": "Aplicația ta este completată cu succes,\npoți începe să folosești Cardul BLONIX",
+    "view_card": "Vezi Cardul",
+    "billing_address": "Adresă de Facturare",
+    "postal_address": "Adresă Postală",
+    "country_region": "Țară sau Regiune",
+    "search": "Caută",
+    "start_typing": "Începe să scrii pentru a căuta",
+    "title_label": "Titlu",
+    "first_name": "Prenume",
+    "last_name": "Nume",
+    "city": "Oraș (Engleză)",
+    "province": "Provincie/Județ",
+    "email": "Email",
+    "required": "Obligatoriu",
+    "invalid_email": "Email invalid",
+    "address_label": "Adresă (Engleză)",
+    "postal_code": "Cod Poștal",
+    "phone_number": "Număr de Telefon",
+    "continue_btn": "Continuă",
+    "pay": "Plătește",
+    "type": "Tip",
+    "virtual_card": "Card Virtual",
+    "physical_card": "Card Fizic",
+    "subtotal": "Subtotal",
+    "promo_code": "Cod Promoțional",
+    "enter_promo": "Introdu codul promoțional",
+    "discount": "Reducere",
+    "total": "Total",
+    "add_billing_err": "Te rugăm să adaugi adresa de facturare",
+    "add_postal_err": "Te rugăm să adaugi adresa poștală",
+    "success_msg": "Aplicarea cardului a fost trimisă cu succes",
+    "add_billing_address": "Te rugăm să adaugi adresa de facturare",
+    "add_postal_address": "Te rugăm să adaugi adresa poștală",
+    "auth_token_missing": "Token de autentificare lipsă",
+    "user_email_missing": "Emailul utilizatorului lipsește. Te rugăm să actualizezi profilul sau să introduci în adresa de facturare.",
+    "something_went_wrong": "Ceva a mers greșit"
+  },
+  "common": {
+    "retry": "Încearcă din nou",
+    "unknown": "Necunoscut",
+    "copied_to_clipboard": "Copiat în clipboard",
+    "error": "Eroare",
+    "ok": "OK",
+    "gallery": "Galerie",
+    "camera": "Cameră",
+    "share": "Distribuie",
+    "save": "Salvează",
+    "more": "Mai mult",
+    "failed_to_pick_image": "Eșec la selectarea imaginii",
+    "email_not_found": "E-mail negăsit",
+    "email_session_lost": "Sesiunea de e-mail pierdută",
+    "please_enter_email": "Vă rugăm să introduceți e-mailul dvs.",
+    "error_prefix": "Eroare",
+    "image_saved_to_gallery": "Imagine salvată în galerie",
+    "failed_to_save_image": "Eșec la salvarea imaginii",
+    "passwords_do_not_match": "Parolele nu se potrivesc",
+    "session_expired": "Sesiunea a expirat",
+    "nickname_cannot_be_empty": "Pseudonimul nu poate fi gol",
+    "approved": "Aprobat",
+    "new_password_length": "Noua parolă trebuie să aibă cel puțin 6 caractere"
+  },
+  "deposit": {
+    "deposit_usd": "Depune USD",
+    "select_method": "Selectează o Metodă",
+    "deposited_note": "USD depus nu este disponibil pentru retragere",
+    "on_chain_deposit": "Depunere On-Chain",
+    "binance_pay": "Binance Pay",
+    "network": "Rețea",
+    "share": "Partajează",
+    "select_network": "Selectează Rețeaua",
+    "fee": "Taxă",
+    "est_arrival": "Sosire estimată",
+    "address": "Adresă",
+    "address_copied": "Adresa copiată în clipboard",
+    "minimum_deposit": "Depozit Minim",
+    "contract_address": "Adresă Contract",
+    "send_only_network": "Trimite doar active {network} la această adresă. Trimiterea altor active poate rezulta în pierdere permanentă."
+  },
+  "send": {
+    "scan_qr_code": "Scanează Codul QR",
+    "scan_qr_to_transfer": "Scanează codul QR pentru a transfera",
+    "receive": "Primește",
+    "gallery": "Galerie",
+    "select_country": "Selectează Țara",
+    "bank_account": "Cont Bancar",
+    "country_region": "Țară/Regiune",
+    "next": "Următorul",
+    "set_amount": "Setează Suma",
+    "continue_action": "Continuă",
+    "share_qr_code": "Partajează Codul QR",
+    "scan_to_pay": "Scanează cu aplicația Blonix pentru a plăti",
+    "receive_crypto_wallet": "Primește cripto de la utilizatorii Blonix în portofelul tău",
+    "receive_crypto_pay": "Primește cripto din aplicația Blonix pentru a plăti",
+    "edit_amount": "Editează Suma",
+    "add_recipient": "Adaugă Destinatar",
+    "recipient_name": "Nume Destinatar",
+    "enter_name": "Introduceți Numele",
+    "bank_name": "Nume Bancă",
+    "enter_bank_name": "Introduceți Numele Băncii",
+    "swift_code": "Cod SWIFT",
+    "enter_swift_code": "Introduceți Codul SWIFT",
+    "account_number": "Număr Cont",
+    "enter_account_number": "Introduceți Numărul Contului",
+    "share_labels": {
+      "save": "Salvează",
+      "x": "X",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "more": "Mai mult"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "Salvează",
+    "payment_qr_code_subject": "Cod QR de plată BLONIX",
+    "pay_me_via_blonix": "Plătește-mi {amount} {tokenSymbol} prin BLONIX"
+  },
+  "referral": {
+    "invite_friends": "Invită Prieteni",
+    "invite_now": "Invită Acum",
+    "how_to_refer": "Cum să Recomanzi",
+    "refer_earn_up_to": "Recomandă și Câștigă Până la \n",
+    "commission_label": "Comision",
+    "share_referral_link": "Partajează link-ul tău de recomandare și începe să câștigi recompense USDT",
+    "claim": "Revendică",
+    "ready_to_claim": "Gata de Revendicat",
+    "referral_code": "Cod de Recomandare",
+    "referral_link": "Link de Recomandare",
+    "referral_rules": "Reguli de Recomandare"
+  }
+}

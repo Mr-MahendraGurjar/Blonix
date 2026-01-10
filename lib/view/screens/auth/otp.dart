@@ -1,6 +1,8 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/providers/mpin_provider.dart';
 import 'package:blonix/view/screens/auth/biometric_auth_screen.dart';
+import 'package:blonix/view/screens/auth/mpin_screen.dart';
 import 'package:blonix/view/screens/auth/reset_password.dart';
 import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/widgets/common_image.dart';
@@ -14,16 +16,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 
 import '../../../generated/assets.dart';
+import '../../../i18n/strings.g.dart';
 
 class Otp extends ConsumerStatefulWidget {
   final bool isForgotPassword;
   final bool isLogin;
+  final bool isPhoneLogin;
   final String? password; // Add password parameter
 
   const Otp({
     super.key,
     this.isForgotPassword = false,
     this.isLogin = false,
+    this.isPhoneLogin = false,
     this.password,
   });
 
@@ -75,7 +80,7 @@ class _OtpState extends ConsumerState<Otp> {
                   ),
                   SizedBox(height: 25),
                   MyText(
-                    text: "Verification",
+                    text: t.auth.otp.title,
                     size: 26,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -84,7 +89,9 @@ class _OtpState extends ConsumerState<Otp> {
                   ),
                   SizedBox(height: 10),
                   MyText(
-                    text: "We’ve sent you the verification code on your email",
+                    text: widget.isPhoneLogin
+                        ? t.auth.phone_login.otp_subtitle
+                        : t.auth.otp.subtitle,
                     size: 12,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -98,7 +105,7 @@ class _OtpState extends ConsumerState<Otp> {
                     onCompleted: (val) {},
                     validator: (value) {
                       if (value == null || value.length < 6) {
-                        return 'Please enter a valid 6-digit code';
+                        return t.auth.otp.validator;
                       }
                       return null;
                     },
@@ -107,8 +114,8 @@ class _OtpState extends ConsumerState<Otp> {
                   Align(
                     alignment: Alignment.center,
                     child: EasyButton(
-                      idleStateWidget: const MyText(
-                        text: 'Continue',
+                      idleStateWidget: MyText(
+                        text: t.buttons.continue_action,
                         size: 12,
                         weight: FontWeight.w600,
                         color: Colors.black,
@@ -143,28 +150,53 @@ class _OtpState extends ConsumerState<Otp> {
                               }
                             }
                           } else if (widget.isLogin) {
-                            final success = await authNotifier.verifyLoginOtp(
-                              context,
-                              _otpController.text,
-                            );
+                            bool success;
+                            if (widget.isPhoneLogin) {
+                              success = await authNotifier.verifyPhoneLoginOtp(
+                                context,
+                                _otpController.text,
+                              );
+                            } else {
+                              success = await authNotifier.verifyLoginOtp(
+                                context,
+                                _otpController.text,
+                              );
+                            }
                             if (success) {
                               if (context.mounted) {
-                                Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const BiometricAuthScreen(
-                                      child: BottomNavBar(),
+                                // Check mPIN status after successful login
+                                final mpinNotifier = ref.read(mpinProvider.notifier);
+                                final pinEnabled = await mpinNotifier.checkPinStatus();
+                                
+                                if (!pinEnabled) {
+                                  // mPIN not set, show setup screen
+                                  Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const MpinScreen(canSkip: true),
                                     ),
-                                  ),
-                                  (route) => false,
-                                );
+                                    (route) => false,
+                                  );
+                                } else {
+                                  // mPIN is set, proceed to dashboard
+                                  Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const BiometricAuthScreen(
+                                            child: BottomNavBar(),
+                                          ),
+                                    ),
+                                    (route) => false,
+                                  );
+                                }
                               }
                             }
                           } else {
                             if (widget.password == null) {
                               CustomSnackBar.showError(
                                 context,
-                                message: 'Password missing for registration',
+                                message: t.auth.otp.error_missing_password,
                               );
                               return;
                             }
@@ -178,9 +210,7 @@ class _OtpState extends ConsumerState<Otp> {
                                 Navigator.pushAndRemoveUntil(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => const BiometricAuthScreen(
-                                      child: BottomNavBar(),
-                                    ),
+                                    builder: (context) => const MpinScreen(),
                                   ),
                                   (route) => false,
                                 );

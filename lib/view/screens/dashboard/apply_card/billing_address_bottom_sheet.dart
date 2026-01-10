@@ -6,6 +6,7 @@ import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class BillingAddressBottomSheet extends StatefulWidget {
@@ -45,10 +46,8 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
     super.initState();
     final data = widget.initialData;
     final addressKey = widget.isPhysicalCard ? 'address' : 'billingAddress';
-    
-    _cityController = TextEditingController(
-      text: data?[addressKey]?['city'],
-    );
+
+    _cityController = TextEditingController(text: data?[addressKey]?['city']);
     _addressController = TextEditingController(
       text: data?[addressKey]?['address'],
     );
@@ -152,7 +151,9 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                   Expanded(
                     child: Center(
                       child: MyText(
-                        text: widget.isPhysicalCard ? "Postal Address" : "Billing Address",
+                        text: widget.isPhysicalCard
+                            ? context.t.apply_card.postal_address
+                            : context.t.apply_card.billing_address,
                         size: 16,
                         weight: FontWeight.w600,
                         color: kWhiteColor,
@@ -174,7 +175,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Country or Region
-                        _buildLabel("Country or Region"),
+                        _buildLabel(context.t.apply_card.country_region),
                         const SizedBox(height: 8),
                         GestureDetector(
                           onTap: () {
@@ -196,9 +197,9 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                                   topRight: Radius.circular(20.0),
                                 ),
                                 inputDecoration: InputDecoration(
-                                  labelText: 'Search',
+                                  labelText: context.t.apply_card.search,
                                   labelStyle: TextStyle(color: kAppGreyColor),
-                                  hintText: 'Start typing to search',
+                                  hintText: context.t.apply_card.start_typing,
                                   hintStyle: TextStyle(
                                     color: kAppGreyColor.withValues(alpha: 0.5),
                                   ),
@@ -258,7 +259,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         // Physical Card specific fields
                         if (widget.isPhysicalCard) ...[
                           // Recipient Title
-                          _buildLabel("Title"),
+                          _buildLabel(context.t.apply_card.title_label),
                           const SizedBox(height: 8),
                           Container(
                             height: 52,
@@ -303,7 +304,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           MyTextField(
                             controller: _firstNameController,
                             hint: "e.g. John",
-                            label: "First Name",
+                            label: context.t.apply_card.first_name,
                             marginBottom: 0,
                             isFilled: false,
                             fbordercolor: kAppGreyColor,
@@ -317,7 +318,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           MyTextField(
                             controller: _lastNameController,
                             hint: "e.g. Doe",
-                            label: "Last Name",
+                            label: context.t.apply_card.last_name,
                             marginBottom: 0,
                             isFilled: false,
                             fbordercolor: kAppGreyColor,
@@ -332,7 +333,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         MyTextField(
                           controller: _cityController,
                           hint: "e.g. Mumbai",
-                          label: "City (English)",
+                          label: context.t.apply_card.city,
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
@@ -347,7 +348,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                           MyTextField(
                             controller: _provinceController,
                             hint: "e.g. Maharashtra",
-                            label: "Province/State",
+                            label: context.t.apply_card.province,
                             marginBottom: 0,
                             isFilled: false,
                             fbordercolor: kAppGreyColor,
@@ -362,17 +363,18 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         MyTextField(
                           controller: _emailController,
                           hint: "name@example.com",
-                          label: "Email",
+                          label: context.t.apply_card.email,
                           keyboardType: TextInputType.emailAddress,
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
                           textInputAction: TextInputAction.next,
                           validator: (val) {
-                            if (val == null || val.isEmpty) return "Required";
+                            if (val == null || val.isEmpty)
+                              return context.t.apply_card.required;
                             final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
                             if (!emailRegex.hasMatch(val)) {
-                              return "Invalid email";
+                              return context.t.apply_card.invalid_email;
                             }
                             return null;
                           },
@@ -383,7 +385,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         MyTextField(
                           controller: _addressController,
                           hint: "e.g. Street 123",
-                          label: "Address (English)",
+                          label: context.t.apply_card.address_label,
                           marginBottom: 0,
                           isFilled: false,
                           fbordercolor: kAppGreyColor,
@@ -397,7 +399,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         MyTextField(
                           controller: _postalCodeController,
                           hint: "000000",
-                          label: "Postal Code",
+                          label: context.t.apply_card.postal_code,
                           keyboardType: TextInputType.number,
                           marginBottom: 0,
                           isFilled: false,
@@ -409,7 +411,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         const SizedBox(height: 20),
 
                         // Phone Number
-                        _buildLabel("Phone Number"),
+                        _buildLabel(context.t.apply_card.phone_number),
                         const SizedBox(height: 8),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -443,11 +445,11 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                                       topRight: Radius.circular(20.0),
                                     ),
                                     inputDecoration: InputDecoration(
-                                      labelText: 'Search',
+                                      labelText: context.t.apply_card.search,
                                       labelStyle: TextStyle(
                                         color: kAppGreyColor,
                                       ),
-                                      hintText: 'Start typing to search',
+                                      hintText: context.t.apply_card.start_typing,
                                       hintStyle: TextStyle(
                                         color: kAppGreyColor.withValues(
                                           alpha: 0.5,
@@ -525,7 +527,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                                 fbordercolor: kAppGreyColor,
                                 textInputAction: TextInputAction.done,
                                 validator: (val) => val == null || val.isEmpty
-                                    ? "Required"
+                                    ? context.t.apply_card.required
                                     : null,
                               ),
                             ),
@@ -539,7 +541,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
               const SizedBox(height: 10),
               // Sticky Continue Button
               MyButton.filled(
-                buttonText: "Continue",
+                buttonText: context.t.apply_card.continue_btn,
                 onTap: () {
                   if (_formKey.currentState!.validate()) {
                     // Form is valid
@@ -553,7 +555,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         "lastName": _lastNameController.text,
                         "province": _provinceController.text,
                         "recipientTitle": _recipientTitle,
-                      }
+                      },
                     };
 
                     final result = {

@@ -1,5 +1,6 @@
 import 'package:blonix/view/screens/dashboard/cards/limits_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 import 'package:blonix/generated/assets.dart';
@@ -7,13 +8,13 @@ import 'package:blonix/view/widgets/common_image.dart';
 
 class DepositSuccessfulScreen extends StatelessWidget {
   final double amount;
-  final String currency;
+  final String? currency;
   final String? cardId;
 
   const DepositSuccessfulScreen({
     super.key,
     required this.amount,
-    this.currency = "USD",
+    this.currency,
     this.cardId,
   });
 
@@ -55,13 +56,13 @@ class DepositSuccessfulScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     MyText(
-                      text: "Amount",
+                      text: context.t.success_screen.amount,
                       size: 14,
                       color: Colors.grey,
                       fontFamily: "SFPRODISPLAY",
                     ),
                     MyText(
-                      text: "$amount $currency",
+                      text: "$amount ${currency ?? context.t.dashboard.apply_card.price.split(' ').last}",
                       size: 16,
                       weight: FontWeight.w600,
                       color: Colors.white,
@@ -106,7 +107,7 @@ class DepositSuccessfulScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MyText(
-                            text: "Transition Information",
+                            text: context.t.success_screen.transition_info,
                             size: 16,
                             weight: FontWeight.w600,
                             color: Colors.white,
@@ -114,7 +115,7 @@ class DepositSuccessfulScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           MyText(
-                            text: "View your transition details",
+                            text: context.t.success_screen.view_details,
                             size: 12,
                             color: Colors.grey,
                             fontFamily: "SFPRODISPLAY",
@@ -147,7 +148,7 @@ class DepositSuccessfulScreen extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: MyText(
-                    text: "Back Home",
+                    text: context.t.success_screen.back_home,
                     size: 16,
                     weight: FontWeight.w500,
                     color: Colors.black,

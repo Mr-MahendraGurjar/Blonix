@@ -3,6 +3,7 @@ import 'package:blonix/providers/auth_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/view/screens/auth/forget_password.dart';
 import 'package:blonix/view/screens/auth/otp.dart';
+import 'package:blonix/view/screens/auth/phone_login_screen.dart';
 import 'package:blonix/view/screens/auth/sign_up.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:easy_loading_button/easy_loading_button.dart';
@@ -109,8 +110,8 @@ class _SignInState extends ConsumerState<SignIn> {
                     MyTextField(
                       autovalidateMode: AutovalidateMode.onUnfocus,
                       controller: _passwordController,
-                      hint: "***********",
-                      label: "Password",
+                      hint: t.auth.sign_in.password_hint,
+                      label: t.auth.sign_in.password_label,
                       isObSecure: authState.isObscure,
                       suffixIcon: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -291,7 +292,14 @@ class _SignInState extends ConsumerState<SignIn> {
                         child: _socialWidget(
                           icon: Assets.imagesDeviceMobile,
                           title: t.auth.sign_in.phone_title,
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const PhoneLoginScreen(),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],

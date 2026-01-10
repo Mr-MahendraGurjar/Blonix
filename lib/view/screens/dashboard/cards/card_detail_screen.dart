@@ -9,6 +9,7 @@ import 'package:lottie/lottie.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class CardDetailScreen extends ConsumerStatefulWidget {
   final String cardId;
@@ -218,7 +219,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: MyText(
-          text: "Card Details",
+          text: context.t.cards.details.title,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
@@ -336,20 +337,23 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                     const SizedBox(height: 30),
                     if (_cardNumber != null) ...[
                       _buildCopyAction(
-                        label: "Copy Card Number",
+                        label: context.t.cards.details.copy_number,
                         value: _cardNumber!.replaceAll(' ', ''),
                       ),
                       const SizedBox(height: 12),
                       _buildCopyAction(
-                        label: "Copy Expiry Date",
+                        label: context.t.cards.details.copy_expiry,
                         value: _expiry ?? "",
                       ),
                       const SizedBox(height: 12),
-                      _buildCopyAction(label: "Copy CVV", value: _cvv ?? ""),
+                      _buildCopyAction(
+                        label: context.t.cards.details.copy_cvv,
+                        value: _cvv ?? "",
+                      ),
                       const SizedBox(height: 30),
                     ],
                     MyText(
-                      text: "Security Information",
+                      text: context.t.cards.details.security_info_title,
                       size: 16,
                       weight: FontWeight.w600,
                       color: Colors.white,
@@ -357,8 +361,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                     ),
                     const SizedBox(height: 12),
                     MyText(
-                      text:
-                          "These details are retrieved securely and are only visible until you leave this screen.",
+                      text: context.t.cards.details.security_info_desc,
                       size: 13,
                       color: Colors.grey,
                       textAlign: TextAlign.center,
@@ -386,7 +389,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
             Clipboard.setData(ClipboardData(text: value));
             CustomSnackBar.showSuccess(
               context,
-              message: "$label copied to clipboard",
+              message: context.t.cards.details.copied_success(label: label),
             );
           },
           borderRadius: BorderRadius.circular(12),

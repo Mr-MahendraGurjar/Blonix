@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class VerificationStatus extends StatelessWidget {
@@ -52,7 +53,7 @@ class VerificationStatus extends StatelessWidget {
 
           // Title
           MyText(
-            text: isSuccess ? "Verified" : "In Progress",
+            text: isSuccess ? context.t.verification.steps.verified : context.t.verification.steps.in_progress,
             size: 28,
             weight: FontWeight.w700,
             textAlign: TextAlign.center,
@@ -64,8 +65,8 @@ class VerificationStatus extends StatelessWidget {
           // Description
           MyText(
             text: isSuccess
-                ? "Your identity has been verified successfully."
-                : "Verification is under process, we'll notify you soon",
+                ? context.t.verification.steps.verified_success
+                : context.t.verification.steps.verification_under_process,
             size: 14,
             color: kAppGreyColor,
             textAlign: TextAlign.center,
@@ -85,11 +86,11 @@ class VerificationStatus extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  MyText(text: "Follow the steps to verify your account", size: 14, color: kAppGreyColor),
+                  MyText(text: context.t.verification.steps.follow_steps, size: 14, color: kAppGreyColor),
                   SizedBox(height: 20),
                   _buildStepRow(
                     icon: Icons.assignment_outlined,
-                    text: "Personal information",
+                    text: context.t.verification.steps.personal_information,
                     subWidget: Container(
                       margin: EdgeInsets.only(top: 4),
                       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -111,7 +112,7 @@ class VerificationStatus extends StatelessWidget {
                   SizedBox(height: 20),
                   _buildStepRow(
                     icon: Icons.face_retouching_natural,
-                    text: "Facial Recognition",
+                    text: context.t.verification.steps.facial_recognition,
                     isCompleted: true, // Since we are in status screen
                   ),
                 ],
@@ -122,7 +123,7 @@ class VerificationStatus extends StatelessWidget {
 
           // Buttons
           MyButton.filled(
-            buttonText: "Continue",
+            buttonText: context.t.verification.steps.continue_action,
             onTap: onDone,
             backgroundColor: kWhiteColor,
             textColor: Colors.black,

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../generated/assets.dart';
+import '../../../i18n/strings.g.dart';
 
 class ResetPassword extends ConsumerStatefulWidget {
   const ResetPassword({super.key});
@@ -58,7 +59,7 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                   ),
                   SizedBox(height: 25),
                   MyText(
-                    text: "Forgot Password",
+                    text: t.auth.reset_password.title,
                     size: 26,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -66,7 +67,7 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                   ),
                   SizedBox(height: 10),
                   MyText(
-                    text: "Enter a New Password and Log In",
+                    text: t.auth.reset_password.subtitle,
                     size: 12,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -75,8 +76,8 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                   MyTextField(
                     autovalidateMode: AutovalidateMode.onUnfocus,
                     controller: _passwordController,
-                    hint: "***********",
-                    label: "New Password",
+                    hint: t.auth.sign_in.password_hint,
+                    label: t.auth.reset_password.new_password_label,
                     isObSecure: authState.isObscure,
                     suffixIcon: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -93,7 +94,7 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                     suffixTap: authNotifier.togglePasswordVisibility,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your new password';
+                        return t.auth.reset_password.validators.required;
                       }
                       return null;
                     },
@@ -101,8 +102,8 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                   MyTextField(
                     autovalidateMode: AutovalidateMode.onUnfocus,
                     controller: _repeatPasswordController,
-                    hint: "***********",
-                    label: "*New Password Confirmed",
+                    hint: t.auth.sign_in.password_hint,
+                    label: t.auth.reset_password.confirm_password_label,
                     isObSecure: authState.isRepeatObscure,
                     suffixIcon: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -119,10 +120,14 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                     suffixTap: authNotifier.toggleRepeatPasswordVisibility,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please confirm your password';
+                        return t
+                            .auth
+                            .reset_password
+                            .validators
+                            .confirm_required;
                       }
                       if (value != _passwordController.text) {
-                        return 'Passwords do not match';
+                        return t.auth.reset_password.validators.mismatch;
                       }
                       return null;
                     },
@@ -131,8 +136,8 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                   Align(
                     alignment: Alignment.center,
                     child: EasyButton(
-                      idleStateWidget: const MyText(
-                        text: 'Change Password',
+                      idleStateWidget: MyText(
+                        text: t.auth.reset_password.change_button,
                         size: 12,
                         weight: FontWeight.w600,
                         color: Colors.black,
@@ -159,9 +164,10 @@ class _ResetPasswordState extends ConsumerState<ResetPassword> {
                               Navigator.pushAndRemoveUntil(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const BiometricAuthScreen(
-                                    child: BottomNavBar(),
-                                  ),
+                                  builder: (context) =>
+                                      const BiometricAuthScreen(
+                                        child: BottomNavBar(),
+                                      ),
                                 ),
                                 (route) => false,
                               );

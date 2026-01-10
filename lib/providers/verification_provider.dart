@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:blonix/data/repository/verification_repository.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -127,13 +128,13 @@ class VerificationNotifier extends Notifier<VerificationState> {
     if (state.idFrontImage == null) {
       CustomSnackBar.showError(
         context,
-        message: 'Please upload ID Front image',
+        message: t.verification.scan.upload_id_front,
       );
       return false;
     }
 
     if (!isPassport && state.idBackImage == null) {
-      CustomSnackBar.showError(context, message: 'Please upload ID Back image');
+      CustomSnackBar.showError(context, message: t.verification.scan.upload_id_back);
       return false;
     }
 
@@ -164,7 +165,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       if (context.mounted) {
         CustomSnackBar.showSuccess(
           context,
-          message: 'KYC Submitted Successfully',
+          message: t.verification.steps.kyc_submitted_successfully,
         );
         // Step 4: Fetch Liveness URL
         await fetchLivenessUrl(context);
@@ -172,7 +173,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -197,7 +198,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 4);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -305,7 +306,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       // If 'not_submitted', do nothing (stay on form step 0/1)
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -330,7 +331,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 5);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       state = state.copyWith(isLoading: false);

@@ -86,7 +86,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
       });
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
       }
     } finally {
       if (mounted) {

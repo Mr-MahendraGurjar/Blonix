@@ -1,10 +1,13 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/providers/banner_provider.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
+import 'package:blonix/view/widgets/banner_carousel.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/rich_texts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 
@@ -16,17 +19,17 @@ import '../../../i18n/strings.g.dart';
 import 'earn/withdraw_bottom_sheet.dart';
 import 'send/send_bottom_sheet.dart';
 
-class Dashboard extends StatefulWidget {
+class Dashboard extends ConsumerStatefulWidget {
   const Dashboard({super.key, this.controller, this.onTabChange});
 
   final ScrollController? controller;
   final Function(int)? onTabChange;
 
   @override
-  State<Dashboard> createState() => _DashboardState();
+  ConsumerState<Dashboard> createState() => _DashboardState();
 }
 
-class _DashboardState extends State<Dashboard> {
+class _DashboardState extends ConsumerState<Dashboard> {
   late PageController _pageController;
   int _currentPage = 0;
   bool _isBalanceHidden = false;
@@ -35,6 +38,10 @@ class _DashboardState extends State<Dashboard> {
   void initState() {
     super.initState();
     _pageController = PageController();
+    // Fetch banners when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(bannerProvider.notifier).fetchBanners('card-promo');
+    });
   }
 
   @override
@@ -59,7 +66,7 @@ class _DashboardState extends State<Dashboard> {
         ),
         centerTitle: true,
         title: MyText(
-          text: t.dashboard.title,
+          text: context.t.dashboard.title,
           size: 17,
           weight: FontWeight.w700,
           fontFamily: "SFPRODISPLAY",
@@ -82,7 +89,7 @@ class _DashboardState extends State<Dashboard> {
               Row(
                 children: [
                   MyText(
-                    text: t.dashboard.total_balance,
+                    text: context.t.dashboard.total_balance,
                     size: 13,
                     weight: FontWeight.w600,
                     color: kAppGreyColor,
@@ -155,7 +162,7 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ],
                     ),
-              SizedBox(height: 36),
+              SizedBox(height: 24),
 
               // Action Buttons Row
               Row(
@@ -163,7 +170,7 @@ class _DashboardState extends State<Dashboard> {
                 children: [
                   _buildActionButton(
                     icon: Assets.iconsAdd,
-                    label: t.buttons.deposit,
+                    label: context.t.buttons.deposit,
                     color: kAppPrimaryColor,
                     onTapped: () {
                       Navigator.push(
@@ -177,7 +184,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsSend,
-                    label: t.buttons.send,
+                    label: context.t.buttons.send,
                     color: Colors.grey[800]!,
                     onTapped: () async {
                       // Navigator.push(
@@ -195,7 +202,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsScan,
-                    label: t.buttons.scan,
+                    label: context.t.buttons.scan,
                     color: Colors.grey[800]!,
                     onTapped: () {
                       Navigator.push(
@@ -208,7 +215,7 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsWith,
-                    label: "Withdraw",
+                    label: context.t.buttons.withdraw,
                     color: Colors.grey[800]!,
                     onTapped: () async {
                       await showModalBottomSheet(
@@ -222,13 +229,13 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   _buildActionButton(
                     icon: Assets.iconsMore,
-                    label: t.buttons.more,
+                    label: context.t.buttons.more,
                     color: Colors.grey[800]!,
                     onTapped: () {
                       if (widget.onTabChange != null) {
                         widget.onTabChange!(3);
                       } else {
-                        ComingSoonDialog.show(context, "More");
+                        ComingSoonDialog.show(context, context.t.buttons.more);
                       }
                     },
                   ),
@@ -262,99 +269,142 @@ class _DashboardState extends State<Dashboard> {
 
               SizedBox(height: 24),
 
-              Stack(
-                children: [
-                  GestureDetector(
+              // Banner Carousel
+              Consumer(
+                builder: (context, ref, _) {
+                  final bannerState = ref.watch(bannerProvider);
+
+                  if (bannerState.isLoading) {
+                    return const SizedBox(
+                      height: 180,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: kAppPrimaryColor,
+                        ),
+                      ),
+                    );
+                  }
+
+                  if (bannerState.error != null) {
+                    return const SizedBox.shrink();
+                  }
+
+                  if (bannerState.banners.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+
+                  final imageUrls = bannerState.banners
+                      .map((banner) => banner.imageUrl)
+                      .toList();
+
+                  return InkWell(
                     onTap: () {
                       if (widget.onTabChange != null) {
                         widget.onTabChange!(1);
                       }
                     },
-                    child: Container(
-                      height: 120,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(6),
-                        color: Color(0xff8C8C8C).withValues(alpha: 0.15),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CommonImageView(
-                                  height: 110,
-                                  imagePath: Assets
-                                      .imagesCardBg, // Add your gradient card image
-                                  fit: BoxFit.contain,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                    child: BannerCarousel(
+                      imageUrls: imageUrls,
+                      height: 160,
+                      autoScrollDuration: const Duration(seconds: 3),
                     ),
-                  ),
-                  Positioned.fill(
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 13.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          MyText(
-                            text: t.dashboard.apply_card.apply_for,
-                            weight: FontWeight.w500,
-                          ),
-                          SizedBox(height: 3),
-                          CommonImageView(
-                            imagePath: Assets.imagesAppName,
-                            height: 14,
-                          ),
-                          SizedBox(height: 3),
-                          MyText(
-                            text: t.dashboard.apply_card.card_today,
-                            weight: FontWeight.w500,
-                          ),
-                          MyText(
-                            text: t.dashboard.apply_card.subtitle,
-                            size: 6,
-                            fontFamily: "SFPRODISPLAY",
-                            color: kAppGreyColor,
-                          ),
-                          SizedBox(height: 3),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: kWhiteColor,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: MyText(
-                              text: t.buttons.apply_now,
-                              size: 10,
-                              weight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+                  );
+                },
               ),
 
-              SizedBox(height: 32),
+              SizedBox(height: 24),
 
+              // Stack(
+              //   children: [
+              //     GestureDetector(
+              //       onTap: () {
+              //         if (widget.onTabChange != null) {
+              //           widget.onTabChange!(1);
+              //         }
+              //       },
+              //       child: Container(
+              //         height: 120,
+              //         decoration: BoxDecoration(
+              //           borderRadius: BorderRadius.circular(6),
+              //           color: Color(0xff8C8C8C).withValues(alpha: 0.15),
+              //         ),
+              //         child: Row(
+              //           children: [
+              //             Expanded(
+              //               child: Column(
+              //                 mainAxisAlignment: MainAxisAlignment.end,
+              //                 crossAxisAlignment: CrossAxisAlignment.start,
+              //                 children: [
+              //                   CommonImageView(
+              //                     height: 110,
+              //                     imagePath: Assets
+              //                         .imagesCardBg, // Add your gradient card image
+              //                     fit: BoxFit.contain,
+              //                   ),
+              //                 ],
+              //               ),
+              //             ),
+              //           ],
+              //         ),
+              //       ),
+              //     ),
+              //     Positioned.fill(
+              //       child: Padding(
+              //         padding: const EdgeInsets.only(right: 13.0),
+              //         child: Column(
+              //           crossAxisAlignment: CrossAxisAlignment.end,
+              //           mainAxisAlignment: MainAxisAlignment.center,
+              //           children: [
+              //             MyText(
+              //               text: context.t.dashboard.apply_card.apply_for,
+              //               weight: FontWeight.w500,
+              //             ),
+              //             SizedBox(height: 3),
+              //             CommonImageView(
+              //               imagePath: Assets.imagesAppName,
+              //               height: 14,
+              //             ),
+              //             SizedBox(height: 3),
+              //             MyText(
+              //               text: context.t.dashboard.apply_card.card_today,
+              //               weight: FontWeight.w500,
+              //             ),
+              //             MyText(
+              //               text: context.t.dashboard.apply_card.subtitle,
+              //               size: 6,
+              //               fontFamily: "SFPRODISPLAY",
+              //               color: kAppGreyColor,
+              //             ),
+              //             SizedBox(height: 3),
+              //             Container(
+              //               padding: EdgeInsets.symmetric(
+              //                 horizontal: 16,
+              //                 vertical: 4,
+              //               ),
+              //               decoration: BoxDecoration(
+              //                 color: kWhiteColor,
+              //                 borderRadius: BorderRadius.circular(16),
+              //               ),
+              //               child: MyText(
+              //                 text: context.t.buttons.apply_now,
+              //                 size: 10,
+              //                 weight: FontWeight.w600,
+              //                 color: Colors.black,
+              //               ),
+              //             ),
+              //           ],
+              //         ),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+        
               // Transaction History Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyText(
-                    text: t.dashboard.transaction_history,
+                    text: context.t.dashboard.transaction_history,
                     size: 14,
                     weight: FontWeight.w500,
                     fontFamily: "SFPRODISPLAY",
@@ -362,7 +412,7 @@ class _DashboardState extends State<Dashboard> {
                   Row(
                     children: [
                       MyText(
-                        text: t.dashboard.monthly,
+                        text: context.t.dashboard.monthly,
                         size: 10,
                         weight: FontWeight.w500,
                         color: kAppGreyColor,
@@ -465,18 +515,24 @@ class _DashboardState extends State<Dashboard> {
                                           MainAxisAlignment.center,
                                       children: [
                                         MyText(
-                                          text: t.dashboard.team_up.deal,
+                                          text:
+                                              context.t.dashboard.team_up.deal,
                                           size: 8,
                                         ),
                                         SizedBox(height: 3),
                                         MyText(
-                                          text: t.dashboard.team_up.title,
+                                          text:
+                                              context.t.dashboard.team_up.title,
                                           size: 15,
                                           weight: FontWeight.w600,
                                         ),
                                         SizedBox(height: 3),
                                         MyText(
-                                          text: t.dashboard.team_up.subtitle,
+                                          text: context
+                                              .t
+                                              .dashboard
+                                              .team_up
+                                              .subtitle,
                                           size: 6,
                                           fontFamily: "SFPRODISPLAY",
                                           color: kAppGreyColor,
@@ -495,7 +551,7 @@ class _DashboardState extends State<Dashboard> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: MyText(
-                                      text: t.buttons.apply_now,
+                                      text: context.t.buttons.apply_now,
                                       size: 10,
                                       weight: FontWeight.w600,
                                       color: Colors.black,
@@ -537,7 +593,7 @@ class _DashboardState extends State<Dashboard> {
               //               CommonImageView(svgPath: Assets.iconsSend),
               //               SizedBox(width: 8),
               //               MyText(
-              //                 text: t.buttons.send,
+              //                 text: context.t.buttons.send,
               //                 color: kWhiteColor,
               //                 size: 14,
               //                 weight: FontWeight.w700,
@@ -569,7 +625,7 @@ class _DashboardState extends State<Dashboard> {
               //               CommonImageView(svgPath: Assets.iconsDep),
               //               SizedBox(width: 8),
               //               MyText(
-              //                 text: t.buttons.deposit,
+              //                 text: context.t.buttons.deposit,
               //                 color: kAppPrimaryColor,
               //                 size: 14,
               //                 weight: FontWeight.w700,
@@ -601,14 +657,14 @@ class _DashboardState extends State<Dashboard> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     MyText(
-                      text: t.dashboard.physical_card.title,
+                      text: context.t.dashboard.physical_card.title,
                       size: 14,
                       weight: FontWeight.w700,
                       color: Colors.black,
                     ),
                     SizedBox(height: 5),
                     MyText(
-                      text: t.dashboard.physical_card.subtitle,
+                      text: context.t.dashboard.physical_card.subtitle,
                       size: 10,
                       weight: FontWeight.w400,
                       color: kAppGreyColor,
@@ -616,7 +672,7 @@ class _DashboardState extends State<Dashboard> {
                     SizedBox(height: 15),
                     MyButton.filled(
                       height: 35,
-                      buttonText: t.buttons.apply_now,
+                      buttonText: context.t.buttons.apply_now,
                       onTap: () {
                         Navigator.push(
                           context,

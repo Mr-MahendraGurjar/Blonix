@@ -14,6 +14,7 @@ import '../dashboard/send/recieve_payment.dart';
 import '../dashboard/send/send_bottom_sheet.dart';
 import 'widgets/coming_soon_dialog.dart';
 import 'widgets/hub_card.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class Hub extends StatelessWidget {
   const Hub({super.key, this.controller, this.onTabChange});
@@ -63,7 +64,7 @@ class Hub extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
-                    text: "Popular",
+                    text: context.t.hub.categories.popular,
                     size: 14,
                     weight: FontWeight.w600,
                   ),
@@ -74,12 +75,15 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsP2pIc,
-                      title: 'P2P',
-                      onTap: () => ComingSoonDialog.show(context, "P2P"),
+                      title: context.t.hub.items.p2p,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.p2p,
+                      ),
                     ),
                     HubCard(
                       icon: Assets.iconsReferl,
-                      title: 'Referral',
+                      title: context.t.hub.items.referral,
                       onTap: () {
                         if (onTabChange != null) {
                           onTabChange!(2);
@@ -88,13 +92,19 @@ class Hub extends StatelessWidget {
                     ),
                     HubCard(
                       icon: Assets.iconsGift,
-                      title: 'Gift',
-                      onTap: () => ComingSoonDialog.show(context, "Gift"),
+                      title: context.t.hub.items.gift,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.gift,
+                      ),
                     ),
                     HubCard(
                       icon: Assets.iconsVoucher,
-                      title: 'Vouchers',
-                      onTap: () => ComingSoonDialog.show(context, "Vouchers"),
+                      title: context.t.hub.items.vouchers,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.vouchers,
+                      ),
                     ),
                   ],
                 ),
@@ -104,13 +114,16 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsCredit,
-                      title: 'Credit',
-                      onTap: () => ComingSoonDialog.show(context, "Credit"),
+                      title: context.t.hub.items.credit,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.credit,
+                      ),
                     ),
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsWith,
-                      title: 'Withdraw',
+                      title: context.t.hub.items.withdraw,
                       onTap: () => showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
@@ -125,7 +138,7 @@ class Hub extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
-                    text: "Card",
+                    text: context.t.hub.categories.card,
                     size: 14,
                     weight: FontWeight.w600,
                   ),
@@ -136,7 +149,7 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsApply,
-                      title: 'Apply',
+                      title: context.t.hub.items.apply,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -150,7 +163,7 @@ class Hub extends StatelessWidget {
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsPriority,
-                      title: 'Priority',
+                      title: context.t.hub.items.priority,
                       onTap: () {
                         if (onTabChange != null) {
                           onTabChange!(1);
@@ -163,7 +176,7 @@ class Hub extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
-                    text: "Transaction",
+                    text: context.t.hub.categories.transaction,
                     size: 14,
                     weight: FontWeight.w600,
                   ),
@@ -174,7 +187,7 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsDep,
-                      title: 'Deposit',
+                      title: context.t.hub.items.deposit,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -187,12 +200,15 @@ class Hub extends StatelessWidget {
                     ),
                     HubCard(
                       icon: Assets.iconsEar,
-                      title: 'Earn',
-                      onTap: () => ComingSoonDialog.show(context, "Earn"),
+                      title: context.t.hub.items.earn,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.earn,
+                      ),
                     ),
                     HubCard(
                       icon: Assets.iconsSe,
-                      title: 'Send',
+                      title: context.t.hub.items.send,
                       onTap: () {
                         showModalBottomSheet(
                           context: context,
@@ -205,7 +221,7 @@ class Hub extends StatelessWidget {
                     ),
                     HubCard(
                       icon: Assets.iconsRe,
-                      title: 'Receive',
+                      title: context.t.hub.items.receive,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -223,7 +239,7 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsSc,
-                      title: 'Scan',
+                      title: context.t.hub.items.scan,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -236,14 +252,20 @@ class Hub extends StatelessWidget {
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsCo,
-                      title: 'Convert',
-                      onTap: () => ComingSoonDialog.show(context, "Convert"),
+                      title: context.t.hub.items.convert,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.convert,
+                      ),
                     ),
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsAl,
-                      title: 'Alert',
-                      onTap: () => ComingSoonDialog.show(context, "Alert"),
+                      title: context.t.hub.items.alert,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.alert,
+                      ),
                     ),
                   ],
                 ),
@@ -251,7 +273,7 @@ class Hub extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
-                    text: "Support",
+                    text: context.t.hub.categories.support,
                     size: 14,
                     weight: FontWeight.w600,
                   ),
@@ -262,14 +284,16 @@ class Hub extends StatelessWidget {
                   children: [
                     HubCard(
                       icon: Assets.iconsHo,
-                      title: 'Help',
-                      onTap: () =>
-                          ComingSoonDialog.show(context, "Help Center"),
+                      title: context.t.hub.items.help,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.help,
+                      ),
                     ),
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsComu,
-                      title: 'Community',
+                      title: context.t.hub.items.community,
                       onTap: () {
                         Navigator.push(
                           context,
@@ -283,8 +307,11 @@ class Hub extends StatelessWidget {
                     const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsCh,
-                      title: 'Chat',
-                      onTap: () => ComingSoonDialog.show(context, "Live Chat"),
+                      title: context.t.hub.items.chat,
+                      onTap: () => ComingSoonDialog.show(
+                        context,
+                        context.t.hub.items.chat,
+                      ),
                     ),
                   ],
                 ),

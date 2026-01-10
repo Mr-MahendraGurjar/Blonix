@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
@@ -14,7 +15,7 @@ class ApplicationInProgressScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: customAppbar(context: context, title: "Card Application Order"),
+      appBar: customAppbar(context: context, title: context.t.apply_card.title),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
         child: Column(
@@ -43,7 +44,7 @@ class ApplicationInProgressScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
             MyText(
-              text: "In Progress",
+              text: context.t.apply_card.in_progress,
               size: 24,
               weight: FontWeight.w700,
               color: kWhiteColor,
@@ -52,8 +53,7 @@ class ApplicationInProgressScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             MyText(
-              text:
-                  "Your application is in process, you will receive an update soon",
+              text: context.t.apply_card.in_progress_desc,
               size: 14,
               weight: FontWeight.w400,
               color: kAppGreyColor,
@@ -62,7 +62,7 @@ class ApplicationInProgressScreen extends ConsumerWidget {
             ),
             const Spacer(),
             MyButton.filled(
-              buttonText: "Back Home",
+              buttonText: context.t.apply_card.back_home,
               onTap: () {
                 if (cardId != null) {
                   ref.read(cardIdToSelectProvider.notifier).selectCard(cardId);
@@ -80,4 +80,3 @@ class ApplicationInProgressScreen extends ConsumerWidget {
     );
   }
 }
-

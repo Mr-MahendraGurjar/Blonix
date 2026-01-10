@@ -3,6 +3,7 @@ import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 import '../../../widgets/common_image.dart';
 import '../../../../generated/assets.dart';
@@ -10,7 +11,17 @@ import '../../../../generated/assets.dart';
 class SuccessScreen extends StatelessWidget {
   final String title;
   final String? subtitle;
-  const SuccessScreen({super.key, required this.title, this.subtitle});
+  final String? paymentTo;
+  final String? amount;
+  final String? currency;
+  const SuccessScreen({
+    super.key, 
+    required this.title, 
+    this.subtitle,
+    this.paymentTo,
+    this.amount,
+    this.currency,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +67,14 @@ class SuccessScreen extends StatelessWidget {
                     Row(
                       children: [
                         MyText(
-                          text: "Payment to",
+                          text: context.t.success_screen.payment_to,
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor.withValues(alpha: 0.5),
                         ),
                         Spacer(),
                         MyText(
-                          text: "miheerojha02@gmail.com",
+                          text: paymentTo ?? "miheerojha02@gmail.com",
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
@@ -74,14 +85,16 @@ class SuccessScreen extends StatelessWidget {
                     Row(
                       children: [
                         MyText(
-                          text: "Amount",
+                          text: context.t.success_screen.amount,
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor.withValues(alpha: 0.5),
                         ),
                         Spacer(),
                         MyText(
-                          text: "2,23,423.00 USD",
+                          text: amount != null && currency != null 
+                              ? "$amount $currency" 
+                              : "2,23,423.00 USD",
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
@@ -95,13 +108,13 @@ class SuccessScreen extends StatelessWidget {
               const SizedBox(height: 20),
               _buildStepRow(
                 icon: Icons.person_add_alt,
-                text: "Transition Information",
-                subText: "View your transition details",
+                text: context.t.success_screen.transition_info,
+                subText: context.t.success_screen.view_details,
               ),
               Spacer(),
               // Back Home Button
               MyButton.filled(
-                buttonText: "Back Home",
+                buttonText: context.t.success_screen.back_home,
                 backgroundColor: kWhiteColor,
                 onTap: () {
                   // Navigate back to dashboard or home

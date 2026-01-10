@@ -13,6 +13,8 @@ class ApiConstant {
   static const String checkEmail = '/user/auth/check-email';
   static const String loginSendOtp = '/user/auth/login/send-otp';
   static const String loginVerify = '/user/auth/login/verify';
+  static const String phoneLoginSendOtp = '/user/auth/phone/send-otp';
+  static const String phoneLoginVerify = '/user/auth/phone/verify';
   static const String logout = '/user/auth/logout';
   static const String profile = '/user/profile';
   static const String changePassword = '/user/profile/change-password';
@@ -38,7 +40,18 @@ class ApiConstant {
   static const String cardLimitList = '/card/card-limit-list';
   static const String billDetail = '/card/bill-detail';
   static const String bindCard = '/card/bind-card';
+  static const String cardPricing = '/card/pricing';
 
   // Device Endpoints
   static const String devices = '/devices';
+
+  // Security PIN Endpoints
+  static const String setSecurityPin = '/user/settings/security-pin/set';
+  static const String securityPinStatus = '/user/settings/security-pin/status';
+  static const String verifySecurityPin = '/user/settings/security-pin/verify';
+  static const String forgotSecurityPinSendOtp = '/user/settings/security-pin/forgot/send-otp';
+  static const String forgotSecurityPinReset = '/user/settings/security-pin/forgot/reset';
+
+  // Banner Endpoints
+  static const String banners = '/upload/banners';
 }

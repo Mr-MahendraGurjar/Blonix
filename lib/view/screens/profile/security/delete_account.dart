@@ -3,6 +3,7 @@ import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/auth/sign_in.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,7 +35,7 @@ class DeleteAccount extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyText(
-                text: "Delete Account",
+                text: context.t.profile.delete_account,
                 size: 28,
                 weight: FontWeight.w700,
                 color: Colors.white,
@@ -75,7 +76,7 @@ class DeleteAccount extends ConsumerWidget {
               Spacer(),
 
               MyButton.filled(
-                buttonText: "Delete Account",
+                buttonText: context.t.profile.delete_account,
                 textColor: kWhiteColor,
                 isLoading: authState.isLoading,
                 backgroundColor: Color(0xFFFF3B30), // Red color

@@ -47,7 +47,7 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
           icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
         ),
         title: MyText(
-          text: t.security.advanced_security.change_password,
+          text: context.t.security.advanced_security.change_password,
           size: 15,
           weight: FontWeight.w500,
         ),
@@ -82,7 +82,7 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                           SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'For added security, withdrawal and internal transfer will be disabled and \$1000 transaction limit will be set for 24 hours.',
+                              context.t.security.advanced_security.change_password_security_warning,
                               style: TextStyle(
                                 color: Colors.grey,
                                 fontSize: 10,
@@ -95,7 +95,7 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                     const SizedBox(height: 20),
 
                     MyTextField(
-                      label: "*Old Password",
+                      label: "*${context.t.security.advanced_security.old_password}",
                       controller: _oldPasswordController,
                       isObSecure: authState.isOldPasswordObscure,
                       maxLines: 1,
@@ -111,13 +111,13 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                       suffixTap: authNotifier.toggleOldPasswordVisibility,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Password is required";
+                          return context.t.security.advanced_security.old_password_required;
                         }
                         return null;
                       },
                     ),
                     MyTextField(
-                      label: "*New Password",
+                      label: "*${context.t.security.advanced_security.new_password}",
                       controller: _newPasswordController,
                       isObSecure: authState.isObscure,
                       maxLines: 1,
@@ -133,16 +133,16 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                       suffixTap: authNotifier.togglePasswordVisibility,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Password is required";
+                          return context.t.security.advanced_security.new_password_required;
                         }
                         if (value.length < 6) {
-                          return "Password must be at least 6 characters";
+                          return context.t.security.advanced_security.password_min_length;
                         }
                         return null;
                       },
                     ),
                     MyTextField(
-                      label: "*New Password Confirmed",
+                      label: "*${context.t.security.advanced_security.new_password_confirmed}",
                       controller: _newConfirmPasswordController,
                       isObSecure: authState.isRepeatObscure,
                       maxLines: 1,
@@ -158,10 +158,10 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                       suffixTap: authNotifier.toggleRepeatPasswordVisibility,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Confirm password is required";
+                          return context.t.security.advanced_security.confirm_password_required;
                         }
                         if (value != _newPasswordController.text) {
-                          return "Passwords do not match";
+                          return context.t.security.advanced_security.passwords_do_not_match;
                         }
                         return null;
                       },
@@ -174,7 +174,7 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                             ),
                           )
                         : MyButton.filled(
-                            buttonText: "Save",
+                            buttonText: context.t.profile.save,
                             onTap: () {
                               if (_oldPasswordController.text.isNotEmpty &&
                                   _newPasswordController.text.isNotEmpty &&
@@ -190,7 +190,7 @@ class _ChangePasswordState extends ConsumerState<ChangePassword> {
                               } else {
                                 CustomSnackBar.showError(
                                   context,
-                                  message: "Please fill all fields",
+                                  message: context.t.security.advanced_security.please_fill_all_fields,
                                 );
                               }
                             },

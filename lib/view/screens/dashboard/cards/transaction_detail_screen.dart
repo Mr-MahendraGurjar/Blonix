@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/data/network/api_service.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,7 +45,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
       if (token == null) {
         setState(() {
-          _errorMessage = 'Session expired';
+          _errorMessage = context.t.cards.transaction_detail.session_expired;
           _isLoading = false;
         });
         return;
@@ -59,7 +60,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         });
       } else {
         setState(() {
-          _errorMessage = response['message'] ?? 'Failed to load details';
+          _errorMessage = response['message'] ?? context.t.cards.transaction_detail.no_details;
           _isLoading = false;
         });
       }
@@ -102,7 +103,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: kAppPrimaryColor,
                             ),
-                            child: const Text('Retry'),
+                            child: Text(context.t.common.retry),
                           ),
                         ],
                       ),
@@ -128,10 +129,10 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               size: 20,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Center(
               child: MyText(
-                text: "Transaction Details",
+                text: context.t.cards.transaction_detail.title,
                 size: 20,
                 weight: FontWeight.w600,
                 color: Colors.white,
@@ -147,9 +148,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
   Widget _buildContent() {
     if (_transactionDetail == null) {
-      return const Center(
+      return Center(
         child: MyText(
-          text: "No transaction details available",
+          text: context.t.cards.transaction_detail.no_details,
           size: 14,
           color: Colors.grey,
           fontFamily: "SFPRODISPLAY",
@@ -158,7 +159,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     }
 
     final detail = _transactionDetail!;
-    final merchantName = detail['merchantName'] ?? 'Unknown';
+    final merchantName = detail['merchantName'] ?? context.t.common.unknown;
     final merchantCity = detail['merchantCity'] ?? '';
     final merchantCountry = detail['merchantCountry'] ?? '';
     final customerPrincipal = detail['customerPrincipal'] ?? 0;
@@ -279,10 +280,10 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
           // Payment Account Section
           _buildSection(
-            title: "Payment Account",
+            title: context.t.cards.transaction_detail.payment_account,
             children: [
               _buildDetailRow(
-                "Amount",
+                context.t.success_screen.amount,
                 "$customerPrincipal $principalCurrency",
               ),
             ],
@@ -292,14 +293,14 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
           // Payment Method Section
           _buildSection(
-            title: "Payment Method",
+            title: context.t.cards.transaction_detail.payment_method,
             children: [
               Row(
                 children: [
                   Icon(Icons.credit_card, color: Colors.grey, size: 20),
                   const SizedBox(width: 8),
                   MyText(
-                    text: "Credit Account",
+                    text: context.t.cards.transaction_detail.credit_account,
                     size: 14,
                     color: Colors.white,
                     fontFamily: "SFPRODISPLAY",
@@ -321,26 +322,26 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
           // Transaction Details Section
           _buildSection(
-            title: "Transaction Details",
+            title: context.t.cards.transaction_detail.title,
             children: [
-              _buildDetailRow("Date", "$formattedDate $formattedTime"),
+              _buildDetailRow(context.t.cards.transaction_detail.date, "$formattedDate $formattedTime"),
               const SizedBox(height: 12),
-              _buildDetailRow("Card Number", cardNumber),
+              _buildDetailRow(context.t.cards.transaction_detail.card_number, cardNumber),
               const SizedBox(height: 12),
-              _buildDetailRow("MCC", mccCode),
+              _buildDetailRow(context.t.cards.transaction_detail.mcc, mccCode),
               const SizedBox(height: 12),
               _buildDetailRow(
-                "Eating Place",
+                context.t.cards.transaction_detail.eating_place,
                 "$merchantCity${merchantCity.isNotEmpty ? ', ' : ''}$merchantCountry",
               ),
               const SizedBox(height: 12),
-              _buildDetailRow("Type", eventType),
+              _buildDetailRow(context.t.cards.transaction_detail.type, eventType),
               const SizedBox(height: 12),
-              _buildDetailRow("Channel", "POS"),
+              _buildDetailRow(context.t.cards.transaction_detail.channel, "POS"),
               const SizedBox(height: 12),
-              _buildDetailRow("Merchant Country", merchantCountry),
+              _buildDetailRow(context.t.cards.transaction_detail.merchant_country, merchantCountry),
               const SizedBox(height: 12),
-              _buildDetailRow("Transaction ID", orderId, isCopyable: true),
+              _buildDetailRow(context.t.cards.transaction_detail.transaction_id, orderId, isCopyable: true),
             ],
           ),
 
@@ -350,7 +351,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
           if (detail['detail'] != null &&
               (detail['detail'] as List).isNotEmpty) ...[
             _buildSection(
-              title: "Transaction Events",
+              title: context.t.cards.transaction_detail.transaction_events,
               children: [
                 ...(detail['detail'] as List).map((subTransaction) {
                   return _buildSubTransactionItem(subTransaction);
@@ -428,9 +429,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   onTap: () {
                     Clipboard.setData(ClipboardData(text: value));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Copied to clipboard'),
-                        duration: Duration(seconds: 2),
+                      SnackBar(
+                        content: Text(context.t.common.copied_to_clipboard),
+                        duration: const Duration(seconds: 2),
                       ),
                     );
                   },
@@ -498,21 +499,21 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
           const SizedBox(height: 4),
           if (principal > 0)
             MyText(
-              text: "Principal: $principal",
+              text: "${context.t.cards.transaction_detail.principal}: $principal",
               size: 12,
               color: Colors.grey,
               fontFamily: "SFPRODISPLAY",
             ),
           if (reversal > 0)
             MyText(
-              text: "Reversal: $reversal",
+              text: "${context.t.cards.transaction_detail.reversal}: $reversal",
               size: 12,
               color: Colors.grey,
               fontFamily: "SFPRODISPLAY",
             ),
           if (refund > 0)
             MyText(
-              text: "Refund: $refund",
+              text: "${context.t.cards.transaction_detail.refund}: $refund",
               size: 12,
               color: Colors.grey,
               fontFamily: "SFPRODISPLAY",
@@ -530,14 +531,14 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
   String _getStatusText(int status, String eventType, dynamic refund) {
     if (status == 1) {
-      return 'Authorization';
+      return context.t.cards.transaction_status.authorization;
     } else if (status == 2) {
       if (refund != null && refund > 0) {
-        return 'Refunded';
+        return context.t.cards.transaction_status.refunded;
       }
-      return 'Completed';
+      return context.t.cards.transaction_status.completed;
     } else if (status == 3) {
-      return 'Failed';
+      return context.t.cards.transaction_status.failed;
     }
     return eventType;
   }

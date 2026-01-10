@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,8 +24,8 @@ class CardPinScreen extends ConsumerWidget {
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
-        title: const MyText(
-          text: "Card Pin",
+        title: MyText(
+          text: context.t.cards.card_pin.title,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
@@ -85,7 +86,7 @@ class CardPinScreen extends ConsumerWidget {
                     ),
                     error: (err, stack) => Center(
                       child: MyText(
-                        text: "Error loading PIN",
+                        text: context.t.cards.card_pin.error_loading,
                         size: 14,
                         color: kAppRedColor,
                         fontFamily: "SFPRODISPLAY",
@@ -108,10 +109,10 @@ class CardPinScreen extends ConsumerWidget {
             const SizedBox(height: 30),
 
             // Attention Section
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
               child: MyText(
-                text: "Attention",
+                text: context.t.cards.card_pin.attention,
                 size: 16,
                 weight: FontWeight.w600,
                 color: Colors.white,
@@ -121,15 +122,15 @@ class CardPinScreen extends ConsumerWidget {
             const SizedBox(height: 16),
 
             _buildAttentionPoint(
-              "PIN is required for ATM withdrawals or offline transactions.",
+              context.t.cards.card_pin.pin_required,
             ),
             const SizedBox(height: 8),
             _buildAttentionPoint(
-              "To protect your card security, do not share you PIN with others.",
+              context.t.cards.card_pin.do_not_share,
             ),
             const SizedBox(height: 8),
             _buildAttentionPoint(
-              "The PIN Code can on be changes once every 6 months.",
+              context.t.cards.card_pin.change_limit,
               color: kAppRedColor,
             ),
 

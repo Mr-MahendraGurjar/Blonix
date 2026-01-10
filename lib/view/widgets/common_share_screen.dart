@@ -2,16 +2,17 @@ import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import '../screens/refer_and_earn/referal_code_link_widget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -51,7 +52,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kAppBGColor,
-      appBar: customAppbar(title: 'Share', context: context),
+      appBar: customAppbar(title: t.common.share, context: context),
       body: SafeArea(
         child: Column(
           children: [
@@ -154,11 +155,11 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _shareButton(context, Assets.saveIcon, 'Save'),
-                  _shareButton(context, Assets.xIcon, 'X'),
-                  _shareButton(context, Assets.telegramIcon, 'Telegram'),
-                  _shareButton(context, Assets.whatsAppIcon, 'WhatsApp'),
-                  _shareButton(context, Assets.moreIcon, 'More'),
+                  _shareButton(context, Assets.saveIcon, t.send.share_labels.save),
+                  _shareButton(context, Assets.xIcon, t.send.share_labels.x),
+                  _shareButton(context, Assets.telegramIcon, t.send.share_labels.telegram),
+                  _shareButton(context, Assets.whatsAppIcon, t.send.share_labels.whatsapp),
+                  _shareButton(context, Assets.moreIcon, t.send.share_labels.more),
                 ],
               ),
             ),
@@ -203,25 +204,25 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
 
   Future<void> _handleShareAction(BuildContext context, String action) async {
     try {
-      switch (action) {
-        case 'Save':
-          await _saveToGallery(context);
-          break;
-        case 'X':
-          await _shareToTwitter(context);
-          break;
-        case 'Telegram':
-          await _shareToTelegram(context);
-          break;
-        case 'WhatsApp':
-          await _shareToWhatsApp(context);
-          break;
-        case 'More':
-          await _shareMore(context);
-          break;
+      final saveLabel = t.send.share_labels.save;
+      final xLabel = t.send.share_labels.x;
+      final telegramLabel = t.send.share_labels.telegram;
+      final whatsappLabel = t.send.share_labels.whatsapp;
+      final moreLabel = t.send.share_labels.more;
+      
+      if (action == saveLabel) {
+        await _saveToGallery(context);
+      } else if (action == xLabel) {
+        await _shareToTwitter(context);
+      } else if (action == telegramLabel) {
+        await _shareToTelegram(context);
+      } else if (action == whatsappLabel) {
+        await _shareToWhatsApp(context);
+      } else if (action == moreLabel) {
+        await _shareMore(context);
       }
     } catch (e) {
-      _showErrorSnackbar(context, 'Error: ${e.toString()}');
+      _showErrorSnackbar(context, '${t.common.error_prefix}: ${e.toString()}');
     }
   }
 
@@ -259,19 +260,19 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
       final pngBytes = byteData!.buffer.asUint8List();
 
       // Save to gallery
-      final result = await ImageGallerySaver.saveImage(
+      final result = await ImageGallerySaverPlus.saveImage(
         pngBytes,
         quality: 100,
         name: 'blonix_share_${DateTime.now().millisecondsSinceEpoch}',
       );
 
       if (result['isSuccess']) {
-        _showSuccessSnackbar(context, 'Image saved to gallery');
+        _showSuccessSnackbar(context, t.common.image_saved_to_gallery);
       } else {
-        _showErrorSnackbar(context, 'Failed to save image');
+        _showErrorSnackbar(context, t.common.failed_to_save_image);
       }
     } catch (e) {
-      _showErrorSnackbar(context, 'Error saving image: ${e.toString()}');
+      _showErrorSnackbar(context, '${t.common.error}: saving image: ${e.toString()}');
     }
   }
 

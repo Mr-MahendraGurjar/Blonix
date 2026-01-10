@@ -1,4 +1,5 @@
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui';
 
@@ -56,7 +57,7 @@ class ComingSoonDialog extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               MyText(
-                text: "Coming Soon",
+                text: context.t.hub.coming_soon,
                 size: 24,
                 weight: FontWeight.w800,
                 color: const Color(0xFFFF4D9E),
@@ -64,8 +65,7 @@ class ComingSoonDialog extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               MyText(
-                text:
-                    "We're working hard to bring this feature to you soon. Stay tuned for updates!",
+                text: context.t.hub.working_hard,
                 size: 14,
                 color: Colors.grey,
                 textAlign: TextAlign.center,
@@ -85,7 +85,7 @@ class ComingSoonDialog extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: MyText(
-                    text: "Got it",
+                    text: context.t.hub.got_it,
                     size: 16,
                     weight: FontWeight.bold,
                     color: Colors.white,

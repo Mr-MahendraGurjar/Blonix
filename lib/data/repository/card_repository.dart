@@ -1,3 +1,4 @@
+import 'package:blonix/constant/api_constant.dart';
 import 'package:blonix/data/network/api_service.dart';
 import 'package:dio/dio.dart';
 
@@ -215,5 +216,21 @@ class CardRepository {
         },
       ),
     );
+  }
+
+  Future<dynamic> getCardPricing(String token) async {
+    try {
+      final response = await _apiService.get(
+        ApiConstant.cardPricing,
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+          },
+        ),
+      );
+      return response.data;
+    } catch (e) {
+      rethrow;
+    }
   }
 }

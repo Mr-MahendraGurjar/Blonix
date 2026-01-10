@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/screens/dashboard/send/send_blinox_user.dart';
 import 'package:blonix/view/widgets/custom_select_type_widget.dart';
 import 'package:flutter/material.dart';
@@ -47,9 +48,8 @@ class SendBottomSheet extends StatelessWidget {
                         SizedBox(height: 20),
                         CustomSelectTypeWidget(
                           svgPath: 'assets/icons/send_bs_icon.svg',
-                          title: 'Send to Blonix User',
-                          subtitle:
-                              'Fast internal transfer, send via UID/Email/Phone',
+                          title: context.t.dashboard.send.send_to_blonix_user.title,
+                          subtitle: context.t.dashboard.send.send_to_blonix_user.subtitle,
                           isComingSoon: false,
                           onTap: () {
                             Navigator.push(
@@ -63,9 +63,8 @@ class SendBottomSheet extends StatelessWidget {
                         SizedBox(height: 10),
                         CustomSelectTypeWidget(
                           svgPath: 'assets/icons/fiat_payout_bs_icon.svg',
-                          title: 'Fiat Payout',
-                          subtitle:
-                              'Send Crypto and receive fiat to your bank account or e-wallet',
+                          title: context.t.dashboard.send.payout.title,
+                          subtitle: context.t.dashboard.send.payout.subtitle,
                           isComingSoon: true,
                           onTap: () {},
                         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../constant/app_colors.dart';
+import '../../../../i18n/strings.g.dart';
 import '../../../widgets/custom_appbar.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text_field.dart';
@@ -63,7 +64,7 @@ class _AddRecipientState extends State<AddRecipient> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     MyText(
-                      text: "Select Country",
+                      text: context.t.send.select_country,
                       size: 16,
                       weight: FontWeight.w600,
                       color: Colors.white,
@@ -148,7 +149,7 @@ class _AddRecipientState extends State<AddRecipient> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: customAppbar(context: context, title: "Add Recipient"),
+      appBar: customAppbar(context: context, title: context.t.send.add_recipient),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -157,7 +158,7 @@ class _AddRecipientState extends State<AddRecipient> {
             children: [
               // Bank Account Header
               MyText(
-                text: "Bank Account",
+                text: context.t.send.bank_account,
                 size: 20,
                 weight: FontWeight.w600,
                 color: Colors.white,
@@ -167,7 +168,7 @@ class _AddRecipientState extends State<AddRecipient> {
 
               // Country/Region Dropdown
               MyText(
-                text: "Country/Region",
+                text: context.t.send.country_region,
                 weight: FontWeight.w400,
                 color: kAppGreyColor,
 
@@ -211,29 +212,29 @@ class _AddRecipientState extends State<AddRecipient> {
               // Recipient Name Field
               MyTextField(
                 controller: recipientNameController,
-                label: "Recipient Name",
-                hint: "Enter Name",
+                label: context.t.send.recipient_name,
+                hint: context.t.send.enter_name,
               ),
 
               // Bank Name Field
               MyTextField(
                 controller: bankNameController,
-                label: "Bank Name",
-                hint: "Enter Bank Name",
+                label: context.t.send.bank_name,
+                hint: context.t.send.enter_bank_name,
               ),
 
               // SWIFT Code Field
               MyTextField(
                 controller: swiftCodeController,
-                label: "SWIFT Code",
-                hint: "Enter SWIFT Code",
+                label: context.t.send.swift_code,
+                hint: context.t.send.enter_swift_code,
               ),
 
               // Account Number Field
               MyTextField(
                 controller: accountNumberController,
-                label: "Account Number",
-                hint: "Enter Account Number",
+                label: context.t.send.account_number,
+                hint: context.t.send.enter_account_number,
               ),
             ],
           ),
@@ -242,7 +243,7 @@ class _AddRecipientState extends State<AddRecipient> {
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(20.0),
         child: MyButton.filled(
-          buttonText: "Next",
+          buttonText: context.t.send.next,
           onTap: () {
             Navigator.push(
               context,

@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/app_lock_provider.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -38,17 +39,17 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    
+
     // Track when app goes to background (not just inactive from biometric dialog)
     if (state == AppLifecycleState.paused) {
       _didPauseApp = true;
     }
-    
+
     // Only re-authenticate if app truly went to background and came back
     // Don't re-authenticate if we're currently authenticating (biometric dialog showing)
-    if (state == AppLifecycleState.resumed && 
-        _isAuthenticated && 
-        _didPauseApp && 
+    if (state == AppLifecycleState.resumed &&
+        _isAuthenticated &&
+        _didPauseApp &&
         !_isAuthenticating) {
       _didPauseApp = false;
       setState(() {
@@ -61,8 +62,9 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
 
   Future<void> _checkAndAuthenticate() async {
     // Check if biometric auth is required
-    final isRequired =
-        await ref.read(appLockProvider.notifier).isBiometricAuthRequired();
+    final isRequired = await ref
+        .read(appLockProvider.notifier)
+        .isBiometricAuthRequired();
 
     if (!isRequired) {
       if (mounted) {
@@ -91,8 +93,9 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
     }
 
     try {
-      final authenticated =
-          await ref.read(appLockProvider.notifier).authenticate();
+      final authenticated = await ref
+          .read(appLockProvider.notifier)
+          .authenticate();
 
       if (mounted) {
         if (authenticated) {
@@ -102,7 +105,7 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
           });
         } else {
           setState(() {
-            _errorMessage = 'Authentication failed. Please try again.';
+            _errorMessage = t.auth.biometric.error_auth;
             _isAuthenticating = false;
           });
         }
@@ -110,7 +113,7 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = 'An error occurred. Please try again.';
+          _errorMessage = t.auth.biometric.error_generic;
           _isAuthenticating = false;
         });
       }
@@ -120,20 +123,22 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
   String _getBiometricLabel() {
     final appLockState = ref.watch(appLockProvider);
     if (appLockState.availableBiometrics.contains(BiometricType.face)) {
-      return 'Face ID';
-    } else if (appLockState.availableBiometrics
-        .contains(BiometricType.fingerprint)) {
-      return 'Fingerprint';
+      return t.auth.biometric.types.face_id;
+    } else if (appLockState.availableBiometrics.contains(
+      BiometricType.fingerprint,
+    )) {
+      return t.auth.biometric.types.fingerprint;
     }
-    return 'Biometric';
+    return t.auth.biometric.types.biometric;
   }
 
   IconData _getBiometricIcon() {
     final appLockState = ref.watch(appLockProvider);
     if (appLockState.availableBiometrics.contains(BiometricType.face)) {
       return Icons.face;
-    } else if (appLockState.availableBiometrics
-        .contains(BiometricType.fingerprint)) {
+    } else if (appLockState.availableBiometrics.contains(
+      BiometricType.fingerprint,
+    )) {
       return Icons.fingerprint;
     }
     return Icons.lock;
@@ -172,7 +177,7 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
 
                 // Title
                 MyText(
-                  text: 'Unlock Blonix',
+                  text: t.auth.biometric.title,
                   size: 24,
                   weight: FontWeight.bold,
                   color: Colors.white,
@@ -181,7 +186,9 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
 
                 // Subtitle
                 MyText(
-                  text: 'Use ${_getBiometricLabel()} to access your account',
+                  text: t.auth.biometric.subtitle(
+                    biometricType: _getBiometricLabel(),
+                  ),
                   size: 15,
                   color: kAppTextColor,
                   textAlign: TextAlign.center,
@@ -194,7 +201,9 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
                     children: [
                       CircularProgressIndicator(
                         strokeWidth: 3,
-                        valueColor: AlwaysStoppedAnimation<Color>(kAppGreenColor),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          kAppGreenColor,
+                        ),
                       ),
                       SizedBox(height: 16),
                     ],
@@ -259,7 +268,7 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
                           ),
                           const SizedBox(width: 12),
                           MyText(
-                            text: 'Try Again',
+                            text: t.auth.biometric.try_again,
                             size: 16,
                             weight: FontWeight.w600,
                             color: Colors.white,
@@ -276,4 +285,3 @@ class _BiometricAuthScreenState extends ConsumerState<BiometricAuthScreen>
     );
   }
 }
-

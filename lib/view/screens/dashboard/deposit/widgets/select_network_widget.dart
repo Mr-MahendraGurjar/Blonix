@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/screens/dashboard/deposit/deposit_details_screen.dart';
 import 'package:blonix/view/screens/dashboard/earn/withdraw_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class SelectNetworkWidget extends StatelessWidget {
@@ -70,7 +71,7 @@ class SelectNetworkWidget extends StatelessWidget {
                   Row(
                     children: [
                       MyText(
-                        text: "Fee",
+                        text: context.t.deposit.fee,
                         size: 12,
                         color: kAppTextColor.withValues(alpha: 0.5),
                       ),
@@ -82,7 +83,7 @@ class SelectNetworkWidget extends StatelessWidget {
                   Row(
                     children: [
                       MyText(
-                        text: "Est. arrival",
+                        text: context.t.deposit.est_arrival,
                         size: 12,
                         color: kAppTextColor.withValues(alpha: 0.5),
                       ),

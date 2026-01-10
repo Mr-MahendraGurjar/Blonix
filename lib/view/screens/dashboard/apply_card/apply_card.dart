@@ -1,10 +1,12 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/providers/card_pricing_provider.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/card_application_order.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../generated/assets.dart';
+import '../../../../i18n/strings.g.dart';
 import '../../../widgets/my_text_widget.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
@@ -28,21 +30,6 @@ class ChooseCard extends ConsumerStatefulWidget {
 class _ChooseCardState extends ConsumerState<ChooseCard>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<Map<String, String>> virtualCardList = [
-    {
-      'image': Assets.imagesPhysical,
-      'title': 'Virtual Card',
-      'subtitle': 'Pay contactless online or in-store',
-    },
-  ];
-
-  final List<Map<String, String>> physicalCardList = [
-    {
-      'image': Assets.imagesVirtualCard,
-      'title': 'Physical Card',
-      'subtitle': 'Tap & Pay • ATM withdrawal ',
-    },
-  ];
 
   @override
   void initState() {
@@ -52,6 +39,10 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
       vsync: this,
       initialIndex: widget.initialIndex,
     );
+    // Fetch card pricing when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(cardPricingProvider.notifier).fetchCardPricing();
+    });
   }
 
   @override
@@ -60,11 +51,25 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
     super.dispose();
   }
 
+  Map<String, String> get _virtualCardData => {
+    'image': Assets.imagesPhysical,
+    'title': t.dashboard.apply_card.virtual_card.title,
+    'subtitle': t.dashboard.apply_card.virtual_card.subtitle,
+  };
+
+  Map<String, String> get _physicalCardData => {
+    'image': Assets.imagesVirtualCard,
+    'title': t.dashboard.apply_card.physical_card.title,
+    'subtitle': t.dashboard.apply_card.physical_card.subtitle,
+  };
+
   @override
   Widget build(BuildContext context) {
     // Watch the card list provider to ensure data is loaded
     final cardListAsync = ref.watch(cardListProvider);
-    
+    // Watch the card pricing provider
+    final cardPricingState = ref.watch(cardPricingProvider);
+
     return Scaffold(
       body: Container(
         height: double.infinity,
@@ -86,36 +91,13 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // GestureDetector(
-                    //   onTap: () {
-                    //     if (widget.onTabChange != null) {
-                    //       widget.onTabChange!(0);
-                    //     } else {
-                    //       Navigator.pop(context);
-                    //     }
-                    //   },
-                    //   child: Container(
-                    //     height: 40,
-                    //     width: 40,
-                    //     decoration: BoxDecoration(
-                    //       color: kWhiteColor.withValues(alpha: 0.1),
-                    //       shape: BoxShape.circle,
-                    //     ),
-                    //     child: const Icon(
-                    //       Icons.arrow_back,
-                    //       color: Colors.white,
-                    //       size: 20,
-                    //     ),
-                    //   ),
-                    // ),
                     MyText(
-                      text: "Choose Card",
+                      text: t.dashboard.apply_card.title,
                       size: 19,
                       weight: FontWeight.w700,
                       color: kWhiteColor,
                       fontFamily: "SFPRODISPLAY",
                     ),
-                    // const SizedBox(width: 40), // Balance the row
                   ],
                 ),
               ),
@@ -161,8 +143,8 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                         fontFamily: "SFPRODISPLAY",
                       ),
                       tabs: [
-                        Tab(text: 'Virtual Card'),
-                        Tab(text: 'Physical Card'),
+                        Tab(text: t.dashboard.apply_card.virtual_card.title),
+                        Tab(text: t.dashboard.apply_card.physical_card.title),
                       ],
                     ),
                   ),
@@ -176,8 +158,18 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                 child: TabBarView(
                   controller: _tabController,
                   children: [
-                    _buildCardView(virtualCardList[0], isVirtual: true, cardListAsync: cardListAsync),
-                    _buildCardView(physicalCardList[0], isVirtual: false, cardListAsync: cardListAsync),
+                    _buildCardView(
+                      _virtualCardData,
+                      isVirtual: true,
+                      cardListAsync: cardListAsync,
+                      cardPricingState: cardPricingState,
+                    ),
+                    _buildCardView(
+                      _physicalCardData,
+                      isVirtual: false,
+                      cardListAsync: cardListAsync,
+                      cardPricingState: cardPricingState,
+                    ),
                   ],
                 ),
               ),
@@ -192,7 +184,13 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
     Map<String, String> card, {
     required bool isVirtual,
     required AsyncValue<List<dynamic>> cardListAsync,
+    required CardPricingState cardPricingState,
   }) {
+    // Get the price for the current card type
+    final pricing = isVirtual 
+        ? cardPricingState.virtualCard 
+        : cardPricingState.physicalCard;
+    final price = pricing?.price ?? 0;
     return SingleChildScrollView(
       controller: widget.controller, // Use the provided scroll controller
       child: Column(
@@ -266,21 +264,22 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                       : () {
                           // Get card list from the async value
                           final cardList = cardListAsync.asData?.value ?? [];
-                          
-                          // Check for card limit based on card type
-                      if (isVirtual) {
-                            // Count virtual cards (cardCode: "1100")
-                        final virtualCardCount = cardList
-                            .where((card) => card['cardCode'] == "1100")
-                            .length;
 
-                        if (virtualCardCount >= 5) {
-                          CustomSnackBar.showError(
-                            context,
-                            message: "You can only have up to 5 virtual cards.",
-                          );
-                          return;
-                        }
+                          // Check for card limit based on card type
+                          if (isVirtual) {
+                            // Count virtual cards (cardCode: "1100")
+                            final virtualCardCount = cardList
+                                .where((card) => card['cardCode'] == "1100")
+                                .length;
+
+                            if (virtualCardCount >= 5) {
+                              CustomSnackBar.showError(
+                                context,
+                                message:
+                                    t.dashboard.apply_card.errors.virtual_limit,
+                              );
+                              return;
+                            }
                           } else {
                             // Count physical cards (cardCode: "2100")
                             final physicalCardCount = cardList
@@ -290,21 +289,24 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                             if (physicalCardCount >= 5) {
                               CustomSnackBar.showError(
                                 context,
-                                message: "You can only have up to 5 physical cards.",
+                                message: t
+                                    .dashboard
+                                    .apply_card
+                                    .errors
+                                    .physical_limit,
                               );
                               return;
                             }
-                      }
+                          }
 
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CardApplicationOrder(
-                            isVirtual: isVirtual,
-                          ),
-                        ),
-                      );
-                  },
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  CardApplicationOrder(isVirtual: isVirtual),
+                            ),
+                          );
+                        },
                   borderRadius: BorderRadius.circular(28),
                   child: Center(
                     child: cardListAsync.isLoading
@@ -317,24 +319,24 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                             ),
                           )
                         : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        MyText(
-                          text: "Apply Card •  ",
-                          size: 10,
-                          weight: FontWeight.w500,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              MyText(
+                                text: t.dashboard.apply_card.apply_button,
+                                size: 10,
+                                weight: FontWeight.w500,
                                 color: isVirtual ? kAppBGColor : kWhiteColor,
-                          fontFamily: "SFPRODISPLAY",
-                        ),
-                        MyText(
-                          text: "10 USD",
-                          size: 10,
-                          weight: FontWeight.w500,
-                          color: kAppGreyColor,
-                          fontFamily: "SFPRODISPLAY",
-                        ),
-                      ],
-                    ),
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                              MyText(
+                                text: " $price USD",
+                                size: 10,
+                                weight: FontWeight.w500,
+                                color: kAppGreyColor,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ],
+                          ),
                   ),
                 ),
               ),

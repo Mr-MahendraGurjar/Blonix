@@ -2,6 +2,20 @@
   "welcome": {
     "title": "Welcome to Blonix"
   },
+  "onboarding": {
+    "page1": {
+      "title": "Fast and easy crypto\npayment solution.",
+      "description": "Spending methods and financial management\nthrough digital banks"
+    },
+    "page2": {
+      "title": "Secure transactions\nat your fingertips",
+      "description": "Spending methods and financial management\nthrough digital banks"
+    },
+    "page3": {
+      "title": "Manage your crypto\nportfolio easily",
+      "description": "Spending methods and financial management\nthrough digital banks"
+    }
+  },
   "buttons": {
     "get_started": "Get Started",
     "login": "Log In",
@@ -16,7 +30,8 @@
     "apply_now": "Apply Now",
     "go_referral": "Go Referral",
     "cancel": "Cancel",
-    "logout": "Logout"
+    "logout": "Logout",
+    "withdraw": "Withdraw"
   },
   "auth": {
     "sign_in": {
@@ -53,6 +68,80 @@
     "logout_dialog": {
       "title": "Logout",
       "content": "Are you sure you want to logout?"
+    },
+    "biometric": {
+      "title": "Unlock Blonix",
+      "subtitle": "Use $biometricType to access your account",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "Fingerprint",
+        "biometric": "Biometric"
+      },
+      "error_auth": "Authentication failed. Please try again.",
+      "error_generic": "An error occurred. Please try again.",
+      "try_again": "Try Again"
+    },
+    "forgot_password": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email to receive an OTP for password reset",
+      "send_otp": "Send OTP"
+    },
+    "otp": {
+      "title": "Verification",
+      "subtitle": "We’ve sent you the verification code on your email",
+      "validator": "Please enter a valid 6-digit code",
+      "error_missing_password": "Password missing for registration"
+    },
+    "reset_password": {
+      "title": "Forgot Password",
+      "subtitle": "Enter a New Password and Log In",
+      "new_password_label": "New Password",
+      "confirm_password_label": "*New Password Confirmed",
+      "change_button": "Change Password",
+      "validators": {
+        "required": "Please enter your new password",
+        "confirm_required": "Please confirm your password",
+        "mismatch": "Passwords do not match"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
     }
   },
   "dashboard": {
@@ -62,8 +151,23 @@
     "monthly": "Monthly",
     "apply_card": {
       "apply_for": "Apply for",
-      "card_today": "Card Today",
-      "subtitle": "Start your crypto spending Journey Today"
+      "card_today": "Card Today!",
+      "subtitle": "Start your crypto spending Journey Today",
+      "title": "Choose Card",
+      "virtual_card": {
+        "title": "Virtual Card",
+        "subtitle": "Pay contactless online or in-store"
+      },
+      "physical_card": {
+        "title": "Physical Card",
+        "subtitle": "Tap & Pay • ATM withdrawal "
+      },
+      "apply_button": "Apply Card • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "You can only have up to 5 virtual cards.",
+        "physical_limit": "You can only have up to 5 physical cards."
+      }
     },
     "physical_card": {
       "title": "Get your physical card now!",
@@ -73,6 +177,83 @@
       "deal": "Team Up Deal",
       "title": "Team Up for\n30% off",
       "subtitle": "Join with you friends and enjoy discounts together"
+    },
+    "deposit": {
+      "title": "Deposit",
+      "amount_label": "Deposit Amount",
+      "enter_amount": "Enter Amount",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "Send Money",
+      "get_code": "Get Code",
+      "code_subtitle": "Scan QR code to deposit",
+      "copy_address": "Copy Address",
+      "save_image": "Save Image",
+      "deposit_code_title": "Deposit Code",
+      "enter_code_label": "Enter Deposit Code",
+      "code_hint": "code",
+      "coming_soon": "Coming Soon",
+      "select_currency": {
+        "title": "Select Currency",
+        "tabs": {
+          "all": "All",
+          "crypto": "Crypto",
+          "local": "Local Currency"
+        },
+        "local_desc": {
+          "sort_code": "Sort Code and Account Number",
+          "iban": "IBAN and Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Sent to Blonix User",
+      "new_recipient": "New Recipient",
+      "recent_recipient": "Recent Recipient",
+      "no_data": "No Data",
+      "next": "Next",
+      "receive": "Receive",
+      "recipient": "Recipient",
+      "success_title": "Send Successfully",
+      "send_to_blonix_user": {
+        "title": "Send to Blonix User",
+        "subtitle": "Fast internal transfer, send via UID/Email/Phone"
+      },
+      "transfer_amount": {
+        "title": "Transfer Amount",
+        "available": "Available Balance",
+        "add_note": "Add Note",
+        "confirm": "Confirm"
+      },
+      "payout": {
+        "title": "Fiat Payout",
+        "subtitle": "Send Crypto and receive fiat to your bank account or e-wallet",
+        "amount_label": "Amount to Send",
+        "recipient_label": "Recipient Gets",
+        "receive_with": "Receive with",
+        "select_recipient": "Select/add a recipient",
+        "fee": "Fee",
+        "estimated_arrival": "Estimated Arrival ",
+        "check_recipient": "Select recipient to check",
+        "error_amount": "Please enter a valid amount",
+        "available": "Available 0 USDT"
+      }
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "Withdraw",
+      "enter_amount": "Enter Amount",
+      "select_network": "Select Network",
+      "success_title": "Withdrawal Successful",
+      "success_subtitle": "Your withdrawal request has been processed successfully.",
+      "on_chain": {
+        "title": "Withdraw on-chain",
+        "subtitle": "Transfer crypto to an external wallet address"
+      },
+      "fiat": {
+        "title": "Fiat Payout",
+        "subtitle": "Withdraw Crypto and receive fiat to your bank account"
+      }
     }
   },
   "profile": {
@@ -96,6 +277,7 @@
     "general": {
       "header": "General",
       "settings": "Settings",
+      "language": "Language",
       "support": "Support Center",
       "community": "Community",
       "share": "Share",
@@ -103,36 +285,24 @@
     },
     "action": {
       "logout": "Log Out"
-    }
-  },
-  "deposit": {
-    "coming_soon": "Coming Soon",
-    "select_currency": {
-      "title": "Select Currency",
-      "tabs": {
-        "all": "All",
-        "crypto": "Crypto",
-        "local": "Local Currency"
-      },
-      "local_desc": {
-        "sort_code": "Sort Code and Account Number",
-        "iban": "IBAN and Swift/BIC"
-      }
-    }
-  },
-  "send": {
-    "payout": {
-      "title": "Fiat Payout",
-      "amount_label": "Amount to Send",
-      "recipient_label": "Recipient Gets",
-      "receive_with": "Receive with",
-      "select_recipient": "Select/add a recipient",
-      "fee": "Fee",
-      "estimated_arrival": "Estimated Arrival ",
-      "check_recipient": "Select recipient to check",
-      "error_amount": "Please enter a valid amount",
-      "available": "Available 0 USDT"
-    }
+    },
+    "change_email": "Change Email",
+    "new_email_address": "New Email Address",
+    "enter_new_email": "Enter new email",
+    "otp_code": "OTP Code",
+    "send_otp": "Send OTP",
+    "verify_update": "Verify & Update",
+    "uid": "UID",
+    "uid_label": "UID :",
+    "uid_copied": "UID copied to clipboard",
+    "set_nickname": "Set Nickname",
+    "enter_nickname": "Enter Nickname",
+    "no_nickname": "No Nickname",
+    "identity_verification": "Identity Verification",
+    "account_verification": "Account Verification",
+    "save": "Save",
+    "delete_account": "Delete Account",
+    "profile": "Profile"
   },
   "verification": {
     "title": "Account Verification",
@@ -177,12 +347,33 @@
       "title_face": "Face Scan",
       "desc_face": "Make sure your selfie clearly matches your ID photo",
       "step_front": "Front Side",
+      "step_back": "Back Side",
       "upload_hint": "Upload a clear front picture of your ID",
+      "upload_id_front": "Please upload ID Front image",
+      "upload_id_back": "Please upload ID Back image",
       "confirm": "Would like to continue with the image?",
       "capture_image": "Capture Image",
       "capture_face": "Capture Face",
       "take_again": "Take Again",
       "continue_action": "Continue"
+    },
+    "steps": {
+      "follow_steps": "Follow the steps to verify your account",
+      "personal_information": "Personal information",
+      "continue_action": "Continue",
+      "kyc_submitted_successfully": "KYC Submitted Successfully",
+      "start_over": "Start Over",
+      "liveness_check": "Liveness Check",
+      "follow_instructions": "Please follow the instructions on the screen.",
+      "camera": "Camera",
+      "gallery": "Gallery",
+      "coming_soon": "Coming Soon",
+      "step_coming_soon": "Step {currentStep} Coming Soon",
+      "verified": "Verified",
+      "in_progress": "In Progress",
+      "verified_success": "Your identity has been verified successfully.",
+      "verification_under_process": "Verification is under process, we'll notify you soon",
+      "facial_recognition": "Facial Recognition"
     }
   },
   "card_detail": {
@@ -208,10 +399,13 @@
     "non_atm": "Non-ATM Transactions",
     "per_transaction": "Per Transaction Limit",
     "daily": "Daily Limit",
-    "monthly": "Monthly Limit"
+    "monthly": "Monthly Limit",
+    "yearly_limit": "Yearly Limit",
+    "failed_to_load": "Failed to load limits"
   },
   "close_card": {
     "title": "Close Your Card",
+    "closed_successfully": "Card closed successfully",
     "attention": "Attention:",
     "point_1": "1. The operation of closing the card is irreversible",
     "point_2": "2. A handling fee of 2 USD will be charged for closing the card",
@@ -226,18 +420,29 @@
     "cancel": "Cancel"
   },
   "bind_card": {
-    "title": "Bind Your Card",
+    "title": "Bind Card",
     "activation_code": "Activation Code",
-    "activation_code_hint": "Please Enter",
-    "last_four_digits": "Last four digits of card",
-    "last_four_digits_hint": "Please Enter",
+    "activation_code_hint": "Enter activation code",
+    "last_four_digits": "Last Four Digits",
+    "last_four_digits_hint": "Enter last 4 digits",
     "attention": "Attention",
     "points": {
-      "p1": "1. After Binding the card ., it will be automatically activated. Please Top up before use to avoid transaction failure due to insufficient balance and triggering risk control.",
-      "p2": "2. Please confirm the information is correct. After successfully adding the card, your verification information will be bound to this card.",
-      "p3": "3. The activation code is on the packaging. Please do not discard the packaging before activation!"
+      "p1": "1. Please confirm that the card information is correct.",
+      "p2": "2. After binding successfully, your KYC information will be synchronized to the card.",
+      "p3": "3. One user can only bind one card."
     },
-    "next": "Next"
+    "next": "Next",
+    "confirm_title": "Confirm Bind Card",
+    "card_details": "Card Details",
+    "card_number": "Card Number",
+    "contact_info": "Contact Information",
+    "verify_info": "Please verify all information is correct. After successfully binding the card, your information will be linked to this card.",
+    "bind_btn": "Bind Card",
+    "bound_success": "Card bound and activated successfully!",
+    "failed_card_id": "Failed to retrieve card ID",
+    "dont_go_back": "Kindly don't go back till your card process",
+    "exact_4_digits": "Must be exactly 4 digits",
+    "billing_req": "Billing address is required"
   },
   "security": {
     "title": "Security",
@@ -255,8 +460,28 @@
     "advanced_security": {
       "title": "Advanced Security",
       "devices": "Devices",
+      "device": "Device",
+      "no_devices_found": "No devices found",
+      "device_warning": "If you detect any unusual activity, update your password immediately to ensure account security. After updating, you'll be logged out of all devices.",
+      "remove_device_confirm": "Are you sure you want to remove this device? This action cannot be undone.",
+      "remove_device": "Remove Device",
+      "removing": "Removing...",
+      "remove": "Remove",
+      "logout_from_all_devices": "Logout from All Devices",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You'll need to log in again on those devices. Are you sure?",
       "change_password": "Change Password",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
       "app_lock": "App Lock",
+      "app_lock_desc": "App Lock supports biometric unlocking and gesture password. We will use the unlocking method you enable to verify your permissions.",
       "card_privacy_control": "Card Privacy Control"
     },
     "account_management": {
@@ -264,6 +489,106 @@
       "account_enabled": "Account Enabled",
       "delete_account": "Delete Account"
     }
+  },
+  "bottom_nav": {
+    "home": "Home",
+    "card": "Card",
+    "benefits": "Benefits",
+    "hub": "Hub"
+  },
+  "hub": {
+    "categories": {
+      "popular": "Popular",
+      "card": "Card",
+      "transaction": "Transaction",
+      "support": "Support"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "Referral",
+      "gift": "Gift",
+      "vouchers": "Vouchers",
+      "credit": "Credit",
+      "withdraw": "Withdraw",
+      "apply": "Apply",
+      "priority": "Priority",
+      "deposit": "Deposit",
+      "earn": "Earn",
+      "send": "Send",
+      "receive": "Receive",
+      "scan": "Scan",
+      "convert": "Convert",
+      "alert": "Alert",
+      "help": "Help",
+      "community": "Community",
+      "chat": "Chat"
+    },
+    "coming_soon": "Coming Soon",
+    "got_it": "Got it",
+    "working_hard": "We're working hard to bring this feature to you soon. Stay tuned for updates!"
+  },
+  "benefits": {
+    "title": "Benefits",
+    "send_amount": "Send Amount",
+    "share_qr": "Share QR Code",
+    "hot_picks": "Hot Picks",
+    "refer_earn": "Refer\n& Earn",
+    "commission": "Upto 40%\nCommission!",
+    "total_earned": "Total Earned (USDT)",
+    "friends_referred": "Friends Referred",
+    "exclusive_offers": "Exclusive Offers",
+    "limited_sale": "Limited Sale \n30% off",
+    "lets_invite": "Let’s Invite",
+    "referral_challenge": "Referral\nChallenge",
+    "limited_offer": "Limited Offer",
+    "use_p2p": "Use P2P",
+    "get_free": "Get Free",
+    "card": "Card",
+    "p2p_desc": "Limited time offer to get the our\nBlonix Card for FREE!",
+    "last_period": "Last Period: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "Card Application Order",
+    "in_progress": "In Progress",
+    "in_progress_desc": "Your application is in process, you will receive an update soon",
+    "back_home": "Back Home",
+    "success": "Application Successful",
+    "success_desc": "Your application is successfully complete,\nyou can start using your BLONIX Card",
+    "view_card": "View Card",
+    "billing_address": "Billing Address",
+    "postal_address": "Postal Address",
+    "country_region": "Country or Region",
+    "search": "Search",
+    "start_typing": "Start typing to search",
+    "title_label": "Title",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "city": "City (English)",
+    "province": "Province/State",
+    "email": "Email",
+    "required": "Required",
+    "invalid_email": "Invalid email",
+    "address_label": "Address (English)",
+    "postal_code": "Postal Code",
+    "phone_number": "Phone Number",
+    "continue_btn": "Continue",
+    "pay": "Pay",
+    "type": "Type",
+    "virtual_card": "Virtual Card",
+    "physical_card": "Physical Card",
+    "subtotal": "Subtotal",
+    "promo_code": "Promo Code",
+    "enter_promo": "Enter promo code",
+    "discount": "Discount",
+    "total": "Total",
+    "add_billing_err": "Please add billing address",
+    "add_postal_err": "Please add postal address",
+    "add_billing_address": "Please add billing address",
+    "add_postal_address": "Please add postal address",
+    "auth_token_missing": "Authentication token missing",
+    "user_email_missing": "User email missing. Please update profile or enter in billing address.",
+    "something_went_wrong": "Something went wrong",
+    "success_msg": "Card application submitted successfully"
   },
   "create_passkey": {
     "title": "Create Passkey",
@@ -274,5 +599,206 @@
     "cross_device_title": "Cross-device usage",
     "cross_device_subtitle": "Use the same passkey across your synced devices.",
     "add_new_passkey": "Add New Passkey"
+  },
+  "cards": {
+    "title": "Cards",
+    "virtual_card": "Virtual Card",
+    "physical_card": "Physical Card",
+    "card_balance": "CARD BALANCE",
+    "no_transactions": "No transactions yet",
+    "load_more": "Load More",
+    "transaction_history": "Transaction History",
+    "yearly": "Yearly",
+    "actions": {
+      "top_up": "Top-up",
+      "view": "View",
+      "settings": "Settings",
+      "new_card": "New Card"
+    },
+    "top_up": {
+      "title": "Top-Up",
+      "amount_label": "Top-Up Amount",
+      "min_amount": "Min. 10 USD",
+      "fees": "Fees",
+      "received_amount": "Received Amount",
+      "confirm": "Confirm",
+      "max": "Max",
+      "success": "Deposit Successful",
+      "error_generic": "Something went wrong"
+    },
+    "details": {
+      "title": "Card Details",
+      "security_info_title": "Security Information",
+      "security_info_desc": "These details are retrieved securely and are only visible until you leave this screen.",
+      "copy_number": "Copy Card Number",
+      "copy_expiry": "Copy Expiry Date",
+      "copy_cvv": "Copy CVV",
+      "copied_success": "$label copied to clipboard"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    },
+    "transaction_status": {
+      "authorization": "Authorization",
+      "completed": "Completed",
+      "refunded": "Refunded",
+      "failed": "Failed"
+    },
+    "card_pin": {
+      "title": "Card Pin",
+      "error_loading": "Error loading PIN",
+      "attention": "Attention",
+      "pin_required": "PIN is required for ATM withdrawals or offline transactions.",
+      "do_not_share": "To protect your card security, do not share you PIN with others.",
+      "change_limit": "The PIN Code can on be changes once every 6 months.",
+      "change_pin": "Change PIN"
+    },
+    "transaction_detail": {
+      "title": "Transaction Details",
+      "no_details": "No transaction details available",
+      "retry": "Retry",
+      "session_expired": "Session expired",
+      "payment_account": "Payment Account",
+      "payment_method": "Payment Method",
+      "credit_account": "Credit Account",
+      "transaction_events": "Transaction Events",
+      "date": "Date",
+      "card_number": "Card Number",
+      "mcc": "MCC",
+      "eating_place": "Eating Place",
+      "type": "Type",
+      "channel": "Channel",
+      "merchant_country": "Merchant Country",
+      "transaction_id": "Transaction ID",
+      "principal": "Principal",
+      "reversal": "Reversal",
+      "refund": "Refund"
+    },
+    "card_actions": {
+      "apply_physical": "Apply for Physical Card",
+      "apply_physical_subtitle": "Mark your physical card online\nSupport ATM Withdrawals and POS\ntransactions",
+      "apply_virtual": "Apply for Virtual Card",
+      "apply_virtual_subtitle": "Apply for virtual card online",
+      "bind_physical": "Bind Physical Card",
+      "bind_physical_subtitle": "Activate a card obtained from an\noffline agent"
+    }
+  },
+  "common": {
+    "retry": "Retry",
+    "unknown": "Unknown",
+    "copied_to_clipboard": "Copied to clipboard",
+    "error": "Error",
+    "ok": "OK",
+    "gallery": "Gallery",
+    "camera": "Camera",
+    "share": "Share",
+    "save": "Save",
+    "more": "More",
+    "failed_to_pick_image": "Failed to pick image",
+    "email_not_found": "Email not found",
+    "email_session_lost": "Email session lost",
+    "please_enter_email": "Please enter your email",
+    "error_prefix": "Error",
+    "image_saved_to_gallery": "Image saved to gallery",
+    "failed_to_save_image": "Failed to save image",
+    "passwords_do_not_match": "Passwords do not match",
+    "session_expired": "Session expired",
+    "nickname_cannot_be_empty": "Nickname cannot be empty",
+    "approved": "Approved",
+    "new_password_length": "New password must be at least 6 characters"
+  },
+  "deposit": {
+    "deposit_usd": "Deposit USD",
+    "select_method": "Select a Method",
+    "deposited_note": "Deposited USD is not available for withdrawal",
+    "on_chain_deposit": "On Chain Deposit",
+    "binance_pay": "Binance Pay",
+    "network": "Network",
+    "share": "Share",
+    "select_network": "Select Network",
+    "fee": "Fee",
+    "est_arrival": "Est. arrival",
+    "address": "Address",
+    "address_copied": "Address copied to clipboard",
+    "minimum_deposit": "Minimum Deposit",
+    "contract_address": "Contract Address",
+    "send_only_network": "Send only {network} assets to this address. Sending other assets may result in permanent loss."
+  },
+  "send": {
+    "scan_qr_code": "Scan QR Code",
+    "scan_qr_to_transfer": "Scan the QR code to transfer",
+    "receive": "Receive",
+    "gallery": "Gallery",
+    "select_country": "Select Country",
+    "bank_account": "Bank Account",
+    "country_region": "Country/Region",
+    "next": "Next",
+    "set_amount": "Set Amount",
+    "continue_action": "Continue",
+    "share_qr_code": "Share QR Code",
+    "scan_to_pay": "Scan with the Blonix app to pay",
+    "receive_crypto_wallet": "Receive crypto from Blonix users in your wallet",
+    "receive_crypto_pay": "Receive crypto from Blonix app to pay",
+    "edit_amount": "Edit Amount",
+    "add_recipient": "Add Recipient",
+    "recipient_name": "Recipient Name",
+    "enter_name": "Enter Name",
+    "bank_name": "Bank Name",
+    "enter_bank_name": "Enter Bank Name",
+    "swift_code": "SWIFT Code",
+    "enter_swift_code": "Enter SWIFT Code",
+    "account_number": "Account Number",
+    "enter_account_number": "Enter Account Number",
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "Scan with the BLONIX App to pay",
+    "payment_qr_code_subject": "BLONIX Payment QR Code",
+    "pay_me_via_blonix": "Pay me {amount} {tokenSymbol} via BLONIX",
+    "share_labels": {
+      "save": "Save",
+      "x": "X",
+      "telegram": "Telegram",
+      "whatsapp": "Whatsapp",
+      "more": "More"
+    }
+  },
+  "referral": {
+    "invite_friends": "Invite Friends",
+    "invite_now": "Invite Now",
+    "how_to_refer": "How to Refer",
+    "refer_earn_up_to": "Refer & Earn Up \nto ",
+    "commission_label": "Commission",
+    "share_referral_link": "Share your referral link and start earning USDT rewards",
+    "claim": "Claim",
+    "ready_to_claim": "Ready To Claim",
+    "referral_code": "Referral Code",
+    "referral_link": "Referral Link",
+    "referral_rules": "Referral Rules"
+  },
+  "success_screen": {
+    "payment_to": "Payment to",
+    "amount": "Amount",
+    "transition_info": "Transition Information",
+    "view_details": "View your transition details",
+    "back_home": "Back Home"
   }
 }

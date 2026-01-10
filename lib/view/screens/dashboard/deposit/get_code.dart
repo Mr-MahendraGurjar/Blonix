@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text_widget.dart';
+import '../../../../i18n/strings.g.dart';
 
 class GetCode extends StatefulWidget {
   const GetCode({super.key});
@@ -32,7 +33,7 @@ class _GetCodeState extends State<GetCode> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppbar(
-        title: "Deposit Code",
+        title: t.dashboard.deposit.deposit_code_title,
         context: context,
         actions: [
           IconButton(
@@ -53,7 +54,7 @@ class _GetCodeState extends State<GetCode> {
 
                   // Deposit Amount Label
                   MyText(
-                    text: "Enter Deposit Code",
+                    text: t.dashboard.deposit.enter_code_label,
                     size: 16,
                     weight: FontWeight.w500,
                     fontFamily: "SFPRODISPLAY",
@@ -85,7 +86,7 @@ class _GetCodeState extends State<GetCode> {
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
-                        hintText: 'code',
+                        hintText: t.dashboard.deposit.code_hint,
                         hintStyle: TextStyle(
                           fontSize: 43,
                           fontFamily: "SFPRODISPLAY",
@@ -121,7 +122,7 @@ class _GetCodeState extends State<GetCode> {
             Padding(
               padding: const EdgeInsets.all(20.0),
               child: MyButton.filled(
-                buttonText: "Next",
+                buttonText: t.dashboard.send.next,
                 onTap: () {},
                 backgroundColor: kAppGreyColor,
               ),

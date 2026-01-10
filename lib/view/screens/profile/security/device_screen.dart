@@ -2,6 +2,7 @@
 
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/models/device_model.dart';
 import 'package:blonix/providers/device_provider.dart';
 import 'package:blonix/view/widgets/device_card_widget.dart';
@@ -72,7 +73,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
           },
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
-        title: MyText(text: 'Device', size: 15, weight: FontWeight.w500, color: Colors.white),
+        title: MyText(text: context.t.security.advanced_security.device, size: 15, weight: FontWeight.w500, color: Colors.white),
         actions: [
           IconButton(
             onPressed: () {},
@@ -88,8 +89,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
           children: [
             // Warning Banner
             NoteWidget(
-              title:
-                  'If you detect any unusual activity, update your password immediately to ensure account security. After updating, you\'ll be logged out of all devices.',
+              title: context.t.security.advanced_security.device_warning,
             ),
             // Device List
             Expanded(
@@ -102,7 +102,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                         children: [
                           Icon(Icons.devices_outlined, size: 64, color: kAppTextColor),
                           const SizedBox(height: 16),
-                          MyText(text: 'No devices found', size: 16, color: kAppTextColor),
+                          MyText(text: context.t.security.advanced_security.no_devices_found, size: 16, color: kAppTextColor),
                         ],
                       ),
                     )
@@ -143,7 +143,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                               ),
                               const SizedBox(width: 12),
                               MyText(
-                                text: 'Logging out...',
+                                text: context.t.security.advanced_security.removing,
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.white,
@@ -156,7 +156,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                               const Icon(Icons.logout, size: 20, color: Colors.white),
                               const SizedBox(width: 8),
                               MyText(
-                                text: 'Logout from All Devices',
+                                text: context.t.security.advanced_security.logout_from_all_devices,
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.white,
@@ -179,21 +179,20 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
         backgroundColor: const Color(0xFF1E1E1E),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: MyText(
-          text: 'Logout from All Devices',
+          text: context.t.security.advanced_security.logout_from_all_devices,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
         ),
         content: MyText(
-          text:
-              'This will log you out from all devices except the current one. You\'ll need to log in again on those devices. Are you sure?',
+          text: context.t.security.advanced_security.logout_all_devices_confirm,
           size: 14,
           color: kAppTextColor,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: MyText(text: 'Cancel', size: 14, color: kAppTextColor),
+            child: MyText(text: context.t.buttons.cancel, size: 14, color: kAppTextColor),
           ),
           TextButton(
             onPressed: () async {
@@ -222,7 +221,7 @@ class _DeviceScreenState extends ConsumerState<DeviceScreen> {
                 }
               }
             },
-            child: MyText(text: 'Logout', size: 14, color: Colors.red, weight: FontWeight.w600),
+            child: MyText(text: context.t.buttons.logout, size: 14, color: Colors.red, weight: FontWeight.w600),
           ),
         ],
       ),

@@ -4,6 +4,7 @@ import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_pin_code.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -72,7 +73,7 @@ class _UpdateEmailScreenState extends ConsumerState<UpdateEmailScreen> {
           icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
         title: MyText(
-          text: "Change Email",
+          text: context.t.profile.change_email,
           size: 16,
           weight: FontWeight.w500,
           color: Colors.white,
@@ -85,11 +86,11 @@ class _UpdateEmailScreenState extends ConsumerState<UpdateEmailScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 20),
-              MyText(text: "New Email Address", size: 14, color: kAppGreyColor),
+              MyText(text: context.t.profile.new_email_address, size: 14, color: kAppGreyColor),
               SizedBox(height: 8),
               MyTextField(
                 controller: _emailController,
-                hint: "Enter new email",
+                hint: context.t.profile.enter_new_email,
                 readOnly: _isOtpSent, // Disable editing after OTP sent
                 filledColor: kLightBlockColor,
                 hintColor: kAppGreyColor,
@@ -99,7 +100,7 @@ class _UpdateEmailScreenState extends ConsumerState<UpdateEmailScreen> {
 
               if (_isOtpSent) ...[
                 SizedBox(height: 20),
-                MyText(text: "OTP Code", size: 14, color: kAppGreyColor),
+                MyText(text: context.t.profile.otp_code, size: 14, color: kAppGreyColor),
                 SizedBox(height: 8),
                 MyPinCode(
                   controller: _otpController,
@@ -118,12 +119,12 @@ class _UpdateEmailScreenState extends ConsumerState<UpdateEmailScreen> {
 
               !_isOtpSent
                   ? MyButton.filled(
-                      buttonText: "Send OTP",
+                      buttonText: context.t.profile.send_otp,
                       isLoading: authState.isLoading,
                       onTap: _handleSendOtp,
                     )
                   : MyButton.filled(
-                      buttonText: "Verify & Update",
+                      buttonText: context.t.profile.verify_update,
                       isLoading: authState.isLoading,
                       onTap: _handleVerify,
                     ),

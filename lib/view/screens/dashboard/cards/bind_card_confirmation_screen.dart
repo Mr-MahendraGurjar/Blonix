@@ -5,6 +5,7 @@ import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,8 +43,8 @@ class _BindCardConfirmationScreenState
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const MyText(
-          text: "Confirm Bind Card",
+        title: MyText(
+          text: context.t.bind_card.confirm_title,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
@@ -60,28 +61,34 @@ class _BindCardConfirmationScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Card Details Section
-                  _buildSectionTitle("Card Details"),
+                  _buildSectionTitle(context.t.bind_card.card_details),
                   const SizedBox(height: 16),
-                  _buildDetailRow("Activation Code", widget.activeCode),
+                  _buildDetailRow(
+                    context.t.bind_card.activation_code,
+                    widget.activeCode,
+                  ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
-                    "Card Number",
+                    context.t.bind_card.card_number,
                     _maskCardNumber(widget.cardNumber),
                   ),
                   const SizedBox(height: 24),
 
                   // Billing Address Section
-                  _buildSectionTitle("Billing Address"),
+                  _buildSectionTitle(context.t.apply_card.billing_address),
                   const SizedBox(height: 16),
                   _buildDetailRow(
-                    "Address",
+                    context.t.apply_card.address_label,
                     widget.billingData['address'] ?? '',
                   ),
                   const SizedBox(height: 12),
-                  _buildDetailRow("City", widget.billingData['city'] ?? ''),
+                  _buildDetailRow(
+                    context.t.apply_card.city,
+                    widget.billingData['city'] ?? '',
+                  ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
-                    "Postal Code",
+                    context.t.apply_card.postal_code,
                     widget.billingData['postCode'] ?? '',
                   ),
                   const SizedBox(height: 12),
@@ -92,9 +99,12 @@ class _BindCardConfirmationScreenState
                   const SizedBox(height: 24),
 
                   // Contact Information Section
-                  _buildSectionTitle("Contact Information"),
+                  _buildSectionTitle(context.t.bind_card.contact_info),
                   const SizedBox(height: 16),
-                  _buildDetailRow("Email", widget.billingData['email'] ?? ''),
+                  _buildDetailRow(
+                    context.t.apply_card.email,
+                    widget.billingData['email'] ?? '',
+                  ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
                     "Phone",
@@ -119,8 +129,7 @@ class _BindCardConfirmationScreenState
                         const SizedBox(width: 12),
                         Expanded(
                           child: MyText(
-                            text:
-                                "Please verify all information is correct. After successfully binding the card, your information will be linked to this card.",
+                            text: context.t.bind_card.verify_info,
                             size: 12,
                             color: Colors.white70,
                             fontFamily: "SFPRODISPLAY",
@@ -138,7 +147,7 @@ class _BindCardConfirmationScreenState
           Padding(
             padding: const EdgeInsets.all(20),
             child: MyButton.filled(
-              buttonText: "Bind Card",
+              buttonText: context.t.bind_card.bind_btn,
               isLoading: _isLoading,
               onTap: _bindCard,
               backgroundColor: kAppSecondaryColor,
@@ -201,7 +210,10 @@ class _BindCardConfirmationScreenState
       final token = prefs.getString('token');
 
       if (token == null) {
-        throw Exception("Authentication token missing");
+        throw Exception(
+          context.t.apply_card.auth_token_missing ??
+              "Authentication token missing",
+        );
       }
 
       final bindResponse = await _cardRepository.bindCard(
@@ -240,7 +252,7 @@ class _BindCardConfirmationScreenState
 
           CustomSnackBar.showSuccess(
             context,
-            message: "Card bound and activated successfully!",
+            message: context.t.bind_card.bound_success,
           );
 
           // Navigate back to cards screen
@@ -250,7 +262,7 @@ class _BindCardConfirmationScreenState
         if (mounted) {
           CustomSnackBar.showError(
             context,
-            message: "Failed to retrieve card ID",
+            message: context.t.bind_card.failed_card_id,
           );
         }
       }
@@ -260,7 +272,8 @@ class _BindCardConfirmationScreenState
           Navigator.of(context).pop();
         }
 
-        String message = "Failed to process";
+        String message =
+            context.t.apply_card.something_went_wrong ?? "Failed to process";
         if (e is DioException) {
           message = e.response?.data?['message'] ?? message;
         } else {
@@ -301,8 +314,8 @@ class _BindCardConfirmationScreenState
                     height: 150,
                   ),
                   const SizedBox(height: 20),
-                  const MyText(
-                    text: "Kindly don't go back till your card process",
+                  MyText(
+                    text: context.t.bind_card.dont_go_back,
                     size: 16,
                     weight: FontWeight.w600,
                     color: Colors.white,

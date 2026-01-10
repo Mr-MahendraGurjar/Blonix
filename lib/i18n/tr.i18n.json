@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "Blonix'e Hoş Geldiniz"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "Hızlı ve Kolay Kripto\nÖdeme Çözümü.",
+      "description": "Harcama yöntemleri ve finans yönetimi\ndijital bankalar aracılığıyla"
+    },
+    "page2": {
+      "title": "Güvenli İşlemler\nParmaklarınızın Ucunda",
+      "description": "Harcama yöntemleri ve finans yönetimi\ndijital bankalar aracılığıyla"
+    },
+    "page3": {
+      "title": "Kripto Portföyünüzü\nKolayca Yönetin",
+      "description": "Harcama yöntemleri ve finans yönetimi\ndijital bankalar aracılığıyla"
+    }
+  },
+  "buttons": {
+    "get_started": "Başlayın",
+    "login": "Giriş Yap",
+    "continue_action": "Devam Et",
+    "sign_up": "Kayıt Ol",
+    "register": "Kaydol",
+    "send": "Gönder",
+    "deposit": "Yatır",
+    "scan": "Tara",
+    "earn": "Kazan",
+    "more": "Daha Fazla",
+    "apply_now": "Şimdi Başvur",
+    "go_referral": "Referansa Git",
+    "cancel": "İptal",
+    "logout": "Çıkış Yap",
+    "withdraw": "Çek"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "Hesabınıza Giriş Yapın",
+      "subtitle": "Giriş yapmak için e-posta ve şifrenizi girin",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "E-posta",
+      "password_hint": "***********",
+      "password_label": "Şifre",
+      "forgot_password": "Şifrenizi mi unuttunuz?",
+      "no_account": "Hesabınız yok mu? ",
+      "or_login_with": "Veya şununla giriş yapın",
+      "google_title": "Google",
+      "phone_title": "Telefon Numarası",
+      "validators": {
+        "email_required": "Lütfen e-postanızı girin",
+        "email_invalid": "Lütfen geçerli bir e-posta girin",
+        "password_required": "Lütfen şifrenizi girin"
+      }
+    },
+    "sign_up": {
+      "title": "Kayıt Ol",
+      "subtitle": "Devam etmek için bir hesap oluşturun!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "Şifreyi Tekrarla",
+      "already_account": "Zaten hesabınız var mı? ",
+      "or_sign_up_with": "Veya şununla kayıt olun",
+      "validators": {
+        "password_length": "Şifre en az 6 karakter olmalıdır",
+        "repeat_password_required": "Lütfen şifrenizi tekrarlayın",
+        "password_mismatch": "Şifreler eşleşmiyor"
+      }
+    },
+    "logout_dialog": {
+      "title": "Çıkış Yap",
+      "content": "Çıkış yapmak istediğinizden emin misiniz?"
+    },
+    "biometric": {
+      "title": "Blonix Kilidini Aç",
+      "subtitle": "Hesabınıza erişmek için $biometricType kullanın",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "Parmak İzi",
+        "biometric": "Biyometrik"
+      },
+      "error_auth": "Kimlik doğrulama başarısız. Lütfen tekrar deneyin.",
+      "error_generic": "Bir hata oluştu. Lütfen tekrar deneyin.",
+      "try_again": "Tekrar Dene"
+    },
+    "forgot_password": {
+      "title": "Şifremi Unuttum",
+      "subtitle": "Şifre sıfırlama için OTP almak üzere e-postanızı girin",
+      "send_otp": "OTP Gönder"
+    },
+    "otp": {
+      "title": "Doğrulama",
+      "subtitle": "Doğrulama kodunu e-postanıza gönderdik",
+      "validator": "Lütfen geçerli bir 6 haneli kod girin",
+      "error_missing_password": "Kayıt için şifre eksik"
+    },
+    "reset_password": {
+      "title": "Şifreyi Sıfırla",
+      "subtitle": "Yeni bir şifre girin ve giriş yapın",
+      "new_password_label": "Yeni Şifre",
+      "confirm_password_label": "*Yeni Şifreyi Onayla",
+      "change_button": "Şifreyi Değiştir",
+      "validators": {
+        "required": "Lütfen yeni şifrenizi girin",
+        "confirm_required": "Lütfen şifrenizi onaylayın",
+        "mismatch": "Şifreler eşleşmiyor"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Panelim",
+    "total_balance": "TOPLAM BAKİYE",
+    "transaction_history": "İşlem Geçmişi",
+    "monthly": "Aylık",
+    "apply_card": {
+      "apply_for": "Başvur",
+      "card_today": "Kart Bugün!",
+      "subtitle": "Kripto harcama yolculuğunuza bugün başlayın",
+      "title": "Kart Seç",
+      "virtual_card": {
+        "title": "Sanal Kart",
+        "subtitle": "Çevrimiçi veya mağazada temassız ödeme"
+      },
+      "physical_card": {
+        "title": "Fiziksel Kart",
+        "subtitle": "Dokun ve Öde • ATM Çekimi"
+      },
+      "apply_button": "Kart Başvurusu • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "Sadece en fazla 5 sanal karta sahip olabilirsiniz.",
+        "physical_limit": "Sadece en fazla 5 fiziksel karta sahip olabilirsiniz."
+      }
+    },
+    "physical_card": {
+      "title": "Fiziksel kartınızı şimdi alın!",
+      "subtitle": "Seçebileceğiniz 20'den fazla kartımız var. Kartınızı şimdi seçin!"
+    },
+    "team_up": {
+      "deal": "Takım Fırsatı",
+      "title": "Takım Olun\n%30 İndirim",
+      "subtitle": "Arkadaşlarınızla katılın ve birlikte indirimlerin tadını çıkarın"
+    },
+    "deposit": {
+      "title": "Yatır",
+      "amount_label": "Yatırma Tutarı",
+      "enter_amount": "Tutar Girin",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "Para Gönder",
+      "get_code": "Kod Al",
+      "code_subtitle": "Yatırmak için QR kodunu tarayın",
+      "copy_address": "Adresi Kopyala",
+      "save_image": "Resmi Kaydet",
+      "deposit_code_title": "Yatırma Kodu",
+      "enter_code_label": "Yatırma Kodunu Girin",
+      "code_hint": "kod",
+      "coming_soon": "Yakında",
+      "select_currency": {
+        "title": "Para Birimi Seçin",
+        "tabs": {
+          "all": "Tümü",
+          "crypto": "Kripto",
+          "local": "Yerel Para Birimi"
+        },
+        "local_desc": {
+          "sort_code": "Sıralama Kodu ve Hesap Numarası",
+          "iban": "IBAN ve Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Blonix Kullanıcısına Gönderildi",
+      "new_recipient": "Yeni Alıcı",
+      "recent_recipient": "Son Alıcı",
+      "no_data": "Veri Yok",
+      "next": "İleri",
+      "receive": "Al",
+      "transfer_amount": {
+        "title": "Transfer Tutarı",
+        "available": "Kullanılabilir Bakiye",
+        "add_note": "Not Ekle",
+        "confirm": "Onayla"
+      },
+      "recipient": "Alıcı",
+      "success_title": "Başarıyla gönderildi",
+      "send_to_blonix_user": {
+        "title": "Blonix Kullanıcısına Gönder",
+        "subtitle": "Hızlı dahili transfer, UID/E-posta/Telefon ile gönder"
+      },
+      "payout": {
+        "title": "Fiat Ödeme",
+        "subtitle": "Kripto gönderin ve banka hesabınıza veya elektronik cüzdanınıza fiat alın",
+        "amount_label": "Gönderilecek Tutar",
+        "recipient_label": "Alıcı Alır",
+        "receive_with": "ile Al",
+        "select_recipient": "Alıcı seç/ekle",
+        "fee": "Ücret",
+        "estimated_arrival": "Tahmini Varış ",
+        "check_recipient": "Kontrol etmek için alıcı seç",
+        "error_amount": "Lütfen geçerli bir tutar girin",
+        "available": "Kullanılabilir 0 USDT"
+      },
+      "add_recipient": "Alıcı Ekle",
+      "recipient_name": "Alıcı Adı",
+      "enter_name": "Ad Girin",
+      "bank_name": "Banka Adı",
+      "enter_bank_name": "Banka Adını Girin",
+      "swift_code": "SWIFT Kodu",
+      "enter_swift_code": "SWIFT Kodunu Girin",
+      "account_number": "Hesap Numarası",
+      "enter_account_number": "Hesap Numarasını Girin"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "Çek",
+      "enter_amount": "Tutar Girin",
+      "select_network": "Ağ Seçin",
+      "success_title": "Çekim Başarılı",
+      "success_subtitle": "Çekim talebiniz başarıyla işlendi.",
+      "on_chain": {
+        "title": "On-chain Çekim",
+        "subtitle": "Kriptoyu harici cüzdan adresine transfer et"
+      },
+      "fiat": {
+        "title": "Fiat Ödeme",
+        "subtitle": "Kripto çekin ve banka hesabınıza fiat alın"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "loading": "Yükleniyor...",
+    "referral": {
+      "title": "Referans",
+      "subtitle": "Tavsiye Et ve %40'a Varan Komisyon Kazan."
+    },
+    "security": {
+      "header": "Güvenlik Ayarları",
+      "title": "Güvenlik",
+      "status": "Orta",
+      "app_lock_desc": "Uygulama Kilidi biyometrik kilidi açmayı ve jest şifresini destekler. İzinlerinizi doğrulamak için etkinleştirdiğiniz kilidi açma yöntemini kullanacağız."
+    },
+    "payment": {
+      "header": "Ödeme Ayarları",
+      "priority": "Ödeme Önceliği",
+      "account_priority": "Hesap Önceliği",
+      "low_balance": "Düşük Bakiye Uyarısı"
+    },
+    "general": {
+      "header": "Genel",
+      "settings": "Ayarlar",
+      "language": "Dil",
+      "support": "Destek Merkezi",
+      "community": "Topluluk",
+      "share": "Paylaş",
+      "about": "Hakkımızda"
+    },
+    "action": {
+      "logout": "Çıkış Yap"
+    },
+    "change_email": "E-postayı Değiştir",
+    "new_email_address": "Yeni E-posta Adresi",
+    "enter_new_email": "Yeni e-posta girin",
+    "otp_code": "OTP Kodu",
+    "send_otp": "OTP Gönder",
+    "verify_update": "Doğrula ve Güncelle",
+    "uid": "UID",
+    "set_nickname": "Takma Ad Belirle",
+    "enter_nickname": "Takma ad girin",
+    "identity_verification": "Kimlik Doğrulama",
+    "account_verification": "Hesap Doğrulama",
+    "save": "Kaydet",
+    "delete_account": "Hesabı Sil",
+    "profile": "Profil",
+    "no_nickname": "Takma Ad Yok",
+    "uid_label": "UID :",
+    "uid_copied": "UID panoya kopyalandı"
+  },
+  "verification": {
+    "title": "Hesap Doğrulama",
+    "intro": {
+      "title": "Kimlik, Yüz Taraması,\nBelge Doğrulaması\niçin Hazırlanın",
+      "id_scan_title": "Kimlik Taraması",
+      "id_scan_desc": "Lütfen net ve eksiksiz bir görüntü yakalayın",
+      "face_scan_title": "Yüz Taraması",
+      "face_scan_desc": "Selfie'nizin kimlik fotoğrafınızla net bir şekilde eşleştiğinden emin olun",
+      "button": "Doğrulamayı Başlat"
+    },
+    "form": {
+      "title": "Kimlik Tara",
+      "subtitle": "Lütfen aşağıdaki bilgileri girin",
+      "first_name": "Ad",
+      "last_name": "Soyad",
+      "dob": "Doğum Tarihi",
+      "nationality": "Uyruk",
+      "id_type": "Kimlik Türü",
+      "id_number": "Kimlik Numarası",
+      "address": "Adres",
+      "city": "Şehir",
+      "country": "Ülke",
+      "post_code": "Posta Kodu",
+      "hint": {
+        "first_name": "Ad Girin",
+        "last_name": "Soyad Girin",
+        "date": "Tarih Seçin",
+        "nationality": "Uyruk Seçin",
+        "id_type": "Kimlik Türü Seçin",
+        "id_number": "Kimlik Numarası Girin",
+        "address": "Adres Girin",
+        "city": "Şehir Girin",
+        "country": "Ülke Girin",
+        "post_code": "Posta Kodu Girin"
+      },
+      "button": "Devam Et"
+    },
+    "scan": {
+      "title_id": "Kimlik Tara",
+      "desc_id": "Lütfen net ve eksiksiz bir görüntü yakalayın",
+      "title_face": "Yüz Taraması",
+      "desc_face": "Selfie'nizin kimlik fotoğrafınızla net bir şekilde eşleştiğinden emin olun",
+      "step_front": "Ön Yüz",
+      "step_back": "Arka Yüz",
+      "upload_hint": "Kimliğinizin net bir ön yüz fotoğrafını yükleyin",
+      "confirm": "Görüntü ile devam etmek istiyor musunuz?",
+      "capture_image": "Görüntü Yakala",
+      "capture_face": "Yüz Yakala",
+      "take_again": "Tekrar Çek",
+      "continue_action": "Devam Et",
+      "upload_id_back": "Lütfen kimliğin arka yüz görüntüsünü yükleyin",
+      "upload_id_front": "Lütfen kimliğin ön yüz görüntüsünü yükleyin"
+    },
+    "steps": {
+      "follow_steps": "Hesabınızı doğrulamak için adımları takip edin",
+      "personal_information": "Kişisel bilgiler",
+      "continue": "Devam et",
+      "start_over": "Baştan başla",
+      "liveness_check": "Canlılık Kontrolü",
+      "follow_instructions": "Lütfen ekrandaki talimatları takip edin.",
+      "camera": "Kamera",
+      "gallery": "Galeri",
+      "coming_soon": "Yakında",
+      "step_coming_soon": "Adım {currentStep} Yakında",
+      "verified": "Doğrulandı",
+      "in_progress": "İşlemde",
+      "verified_success": "Kimliğiniz başarıyla doğrulandı.",
+      "verification_under_process": "Doğrulama işlemde, yakında size bildireceğiz",
+      "facial_recognition": "Yüz Tanıma",
+      "continue_action": "Devam et",
+      "kyc_submitted_successfully": "KYC başarıyla gönderildi"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "Son Kullanma Tarihi",
+    "card_holder": "Kart Sahibi",
+    "cvv_code": "CVV Kodu",
+    "virtual_card": "Sanal Kart",
+    "physical_card": "Fiziksel Kart"
+  },
+  "card_settings": {
+    "title": "Ayarlar",
+    "virtual_card": "Sanal Kart",
+    "physical_card": "Fiziksel Kart",
+    "card_number_cvv": "Kart Numarası ve CVV",
+    "pin_atm": "PIN / ATM Çekim Şifresi",
+    "freeze_card": "Kartı Dondur",
+    "limit": "Limit",
+    "change_card_name": "Kart İsmini Değiştir",
+    "close_card": "Kartı Kapat"
+  },
+  "limits": {
+    "title": "Limitler",
+    "non_atm": "ATM Dışı İşlemler",
+    "per_transaction": "İşlem Başına Limit",
+    "daily": "Günlük Limit",
+    "monthly": "Aylık Limit",
+    "yearly_limit": "Yıllık Limit",
+    "failed_to_load": "Limitler yüklenemedi"
+  },
+  "close_card": {
+    "title": "Kartınızı Kapatın",
+    "attention": "Dikkat:",
+    "point_1": "1. Kart kapatma işlemi geri alınamaz",
+    "point_2": "2. Kartı kapatmak için 2 USD işlem ücreti alınacaktır",
+    "point_3": "3. Kartı kapatmadan önce, ücreti ödemek için kart bakiyesinin 2 USD olması gerektiğini lütfen unutmayın, aksi takdirde kart kapatma başarısız olur",
+    "confirm": "Onayla",
+    "closed_successfully": "Kart başarıyla kapatıldı"
+  },
+  "change_card_name": {
+    "title": "Kart İsmini Değiştir",
+    "description": "Bu kartın ismini düzenleyebilirsiniz, lütfen aşağıya girin",
+    "label": "Kart İsmi",
+    "confirm": "Onayla",
+    "cancel": "İptal"
+  },
+  "bind_card": {
+    "title": "Kartınızı Bağlayın",
+    "activation_code": "Aktivasyon Kodu",
+    "activation_code_hint": "Lütfen Girin",
+    "last_four_digits": "Kartın son dört hanesi",
+    "last_four_digits_hint": "Lütfen Girin",
+    "attention": "Dikkat",
+    "points": {
+      "p1": "1. Kartı bağladıktan sonra otomatik olarak aktif olacaktır. Yetersiz bakiye ve risk kontrolü tetiklemesi nedeniyle işlem başarısızlığını önlemek için kullanmadan önce lütfen yükleme yapın.",
+      "p2": "2. Lütfen bilgilerin doğru olduğunu onaylayın. Kartı başarıyla ekledikten sonra, doğrulama bilgileriniz bu karta bağlanacaktır.",
+      "p3": "3. Aktivasyon kodu paketin üzerindedir. Lütfen aktivasyondan önce paketi atmayın!"
+    },
+    "next": "İleri",
+    "confirm_title": "Kart Bağlamayı Onayla",
+    "card_details": "Kart Detayları",
+    "card_number": "Kart Numarası",
+    "contact_info": "İletişim Bilgileri",
+    "verify_info": "Lütfen tüm bilgilerin doğru olduğunu doğrulayın. Kartı başarıyla bağladıktan sonra, bilgileriniz bu karta bağlanacaktır.",
+    "bind_btn": "Kartı Bağla",
+    "bound_success": "Kart başarıyla bağlandı ve etkinleştirildi!",
+    "failed_card_id": "Kart ID'si alınamadı",
+    "dont_go_back": "Lütfen kart işleminiz tamamlanana kadar geri dönmeyin",
+    "exact_4_digits": "Tam olarak 4 haneli olmalıdır",
+    "billing_req": "Fatura adresi gereklidir"
+  },
+  "security": {
+    "title": "Güvenlik",
+    "security_level": {
+      "title": "Güvenlik Seviyesi",
+      "subtitle": "Hesap güvenliğinizi artırın"
+    },
+    "authentication_methods": {
+      "title": "Kimlik Doğrulama Yöntemleri",
+      "passkey": "Geçiş Anahtarı",
+      "google_authenticator": "Google Authenticator",
+      "email": "E-posta",
+      "phone": "Telefon"
+    },
+    "advanced_security": {
+      "title": "Gelişmiş Güvenlik",
+      "devices": "Cihazlar",
+      "change_password": "Şifreyi Değiştir",
+      "app_lock": "Uygulama Kilidi",
+      "card_privacy_control": "Kart Gizlilik Kontrolü",
+      "device": "Cihaz",
+      "no_devices_found": "Cihaz bulunamadı",
+      "device_warning": "Olağandışı bir aktivite tespit ederseniz, hesap güvenliğini sağlamak için hemen şifrenizi güncelleyin. Güncellemeden sonra tüm cihazlardan çıkış yapılacaksınız.",
+      "remove_device_confirm": "Bu cihazı kaldırmak istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+      "remove_device": "Cihazı Kaldır",
+      "removing": "Kaldırılıyor...",
+      "remove": "Kaldır",
+      "logout_from_all_devices": "Tüm cihazlardan çıkış yap",
+      "app_lock_desc": "Uygulama kilidi biyometrik kilidi açmayı ve jest şifresini destekler. İzinlerinizi doğrulamak için etkinleştirdiğiniz kilidi açma yöntemini kullanacağız.",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "Hesap Yönetimi",
+      "account_enabled": "Hesap Etkin",
+      "delete_account": "Hesabı Sil"
+    }
+  },
+  "create_passkey": {
+    "title": "Geçiş Anahtarı Oluştur",
+    "no_password_title": "Şifre veya doğrulama kodu gerekmez",
+    "no_password_subtitle": "Hesabınıza yalnızca yüz tanıma veya parmak izi ile erişin.",
+    "more_secure_title": "Şifreden daha güvenli",
+    "more_secure_subtitle": "Cihazınıza dayalı varlık güvenliğini sağlayın",
+    "cross_device_title": "Cihazlar arası kullanım",
+    "cross_device_subtitle": "Senkronize edilmiş cihazlarınızda aynı geçiş anahtarını kullanın.",
+    "add_new_passkey": "Yeni Geçiş Anahtarı Ekle"
+  },
+  "cards": {
+    "title": "Kartlar",
+    "virtual_card": "Sanal Kart",
+    "physical_card": "Fiziksel Kart",
+    "card_balance": "KART BAKİYESİ",
+    "no_transactions": "Henüz işlem yok",
+    "load_more": "Daha Fazla Yükle",
+    "transaction_history": "İşlem Geçmişi",
+    "yearly": "Yıllık",
+    "actions": {
+      "top_up": "Yükle",
+      "view": "Görüntüle",
+      "settings": "Ayarlar",
+      "new_card": "Yeni Kart"
+    },
+    "top_up": {
+      "title": "Yükle",
+      "amount_label": "Yükleme Tutarı",
+      "min_amount": "Min. 10 USD",
+      "fees": "Ücretler",
+      "received_amount": "Alınan Tutar",
+      "confirm": "Onayla",
+      "max": "Maks",
+      "success": "Para Yatırma Başarılı",
+      "error_generic": "Bir şeyler yanlış gitti"
+    },
+    "details": {
+      "title": "Kart Detayları",
+      "security_info_title": "Güvenlik Bilgileri",
+      "security_info_desc": "Bu detaylar güvenli bir şekilde alınır ve bu ekrandan ayrılana kadar görünür.",
+      "copy_number": "Kart Numarasını Kopyala",
+      "copy_expiry": "Son Kullanma Tarihini Kopyala",
+      "copy_cvv": "CVV'yi Kopyala",
+      "copied_success": "$label panoya kopyalandı"
+    },
+    "days": {
+      "monday": "Pazartesi",
+      "tuesday": "Salı",
+      "wednesday": "Çarşamba",
+      "thursday": "Perşembe",
+      "friday": "Cuma",
+      "saturday": "Cumartesi",
+      "sunday": "Pazar"
+    },
+    "months": {
+      "jan": "Oca",
+      "feb": "Şub",
+      "mar": "Mar",
+      "apr": "Nis",
+      "may": "May",
+      "jun": "Haz",
+      "jul": "Tem",
+      "aug": "Ağu",
+      "sep": "Eyl",
+      "oct": "Eki",
+      "nov": "Kas",
+      "dec": "Ara"
+    },
+    "transaction_status": {
+      "authorization": "Yetkilendirme",
+      "completed": "Tamamlandı",
+      "refunded": "İade Edildi",
+      "failed": "Başarısız"
+    },
+    "card_pin": {
+      "title": "Kart PIN",
+      "error_loading": "PIN yükleme hatası",
+      "attention": "Dikkat",
+      "pin_required": "ATM çekimleri veya çevrimdışı işlemler için PIN gereklidir.",
+      "do_not_share": "Kart güvenliğinizi korumak için PIN'inizi başkalarıyla paylaşmayın.",
+      "change_limit": "PIN Kodu 6 ayda bir kez değiştirilebilir.",
+      "change_pin": "PIN Değiştir"
+    },
+    "transaction_detail": {
+      "title": "İşlem Detayları",
+      "no_details": "İşlem detayı mevcut değil",
+      "retry": "Tekrar dene",
+      "session_expired": "Oturum süresi doldu",
+      "payment_account": "Ödeme Hesabı",
+      "payment_method": "Ödeme Yöntemi",
+      "credit_account": "Kredi Hesabı",
+      "transaction_events": "İşlem Olayları",
+      "date": "Tarih",
+      "card_number": "Kart Numarası",
+      "mcc": "MCC",
+      "eating_place": "Yemek Yeri",
+      "type": "Tür",
+      "channel": "Kanal",
+      "merchant_country": "Satıcı Ülkesi",
+      "transaction_id": "İşlem ID",
+      "principal": "Ana Para",
+      "reversal": "İptal",
+      "refund": "İade"
+    },
+    "card_actions": {
+      "apply_physical": "Fiziksel Kart Başvurusu",
+      "apply_physical_subtitle": "Fiziksel kartınızı çevrimiçi olarak kaydedin\nATM çekimleri ve POS\nişlemlerini destekler",
+      "apply_virtual": "Sanal Kart Başvurusu",
+      "apply_virtual_subtitle": "Sanal kart için çevrimiçi başvurun",
+      "bind_physical": "Fiziksel Kartı Bağla",
+      "bind_physical_subtitle": "Çevrimdışı bir acenteden alınan\nkartı etkinleştirin"
+    }
+  },
+  "bottom_nav": {
+    "home": "Ana Sayfa",
+    "card": "Kart",
+    "benefits": "Avantajlar",
+    "hub": "Merkez"
+  },
+  "hub": {
+    "categories": {
+      "popular": "Popüler",
+      "card": "Kart",
+      "transaction": "İşlem",
+      "support": "Destek"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "Referans",
+      "gift": "Hediye",
+      "vouchers": "Kuponlar",
+      "credit": "Kredi",
+      "withdraw": "Çek",
+      "apply": "Başvur",
+      "priority": "Öncelik",
+      "deposit": "Yatır",
+      "earn": "Kazan",
+      "send": "Gönder",
+      "receive": "Al",
+      "scan": "Tara",
+      "convert": "Dönüştür",
+      "alert": "Uyarı",
+      "help": "Yardım",
+      "community": "Topluluk",
+      "chat": "Sohbet"
+    },
+    "coming_soon": "Yakında",
+    "got_it": "Anladım",
+    "working_hard": "Bu özelliği size yakında sunmak için çok çalışıyoruz. Güncellemeler için bizi takip edin!"
+  },
+  "success_screen": {
+    "payment_to": "Ödeme",
+    "amount": "Tutar",
+    "transition_info": "Geçiş Bilgileri",
+    "view_details": "Geçiş detaylarınızı görüntüleyin",
+    "back_home": "Ana Sayfaya Dön"
+  },
+  "benefits": {
+    "title": "Avantajlar",
+    "send_amount": "Gönderilecek Tutar",
+    "share_qr": "QR Kodu Paylaş",
+    "hot_picks": "Popüler Seçimler",
+    "refer_earn": "Tavsiye Et\n& Kazan",
+    "commission": "%40'a Kadar\nKomisyon!",
+    "total_earned": "Toplam Kazanç (USDT)",
+    "friends_referred": "Tavsiye Edilen Arkadaşlar",
+    "exclusive_offers": "Özel Teklifler",
+    "limited_sale": "Sınırlı Satış \n%30 indirim",
+    "lets_invite": "Davet Edelim",
+    "referral_challenge": "Tavsiye\nMeydan Okuması",
+    "limited_offer": "Sınırlı Teklif",
+    "use_p2p": "P2P Kullan",
+    "get_free": "Ücretsiz Al",
+    "card": "Kart",
+    "p2p_desc": "Blonix Kartımızı ÜCRETSİZ\nalmak için sınırlı süreli teklif!",
+    "last_period": "Son Dönem: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "Kart Başvuru Siparişi",
+    "in_progress": "Devam Ediyor",
+    "in_progress_desc": "Başvurunuz işlem aşamasında, yakında bir güncelleme alacaksınız",
+    "back_home": "Ana Sayfaya Dön",
+    "success": "Başvuru Başarılı",
+    "success_desc": "Başvurunuz başarıyla tamamlandı,\nBLONIX Kartınızı kullanmaya başlayabilirsiniz",
+    "view_card": "Kartı Görüntüle",
+    "billing_address": "Fatura Adresi",
+    "postal_address": "Posta Adresi",
+    "country_region": "Ülke veya Bölge",
+    "search": "Ara",
+    "start_typing": "Aramak için yazmaya başlayın",
+    "title_label": "Ünvan",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "city": "Şehir (İngilizce)",
+    "province": "İl/Eyalet",
+    "email": "Email",
+    "required": "Gerekli",
+    "invalid_email": "Geçersiz email",
+    "address_label": "Adres (İngilizce)",
+    "postal_code": "Posta Kodu",
+    "phone_number": "Telefon Numarası",
+    "continue_btn": "Devam Et",
+    "pay": "Öde",
+    "type": "Tür",
+    "virtual_card": "Sanal Kart",
+    "physical_card": "Fiziksel Kart",
+    "subtotal": "Ara Toplam",
+    "promo_code": "Promosyon Kodu",
+    "enter_promo": "Promosyon kodunu girin",
+    "discount": "İndirim",
+    "total": "Toplam",
+    "add_billing_err": "Lütfen fatura adresini ekleyin",
+    "add_postal_err": "Lütfen posta adresini ekleyin",
+    "success_msg": "Kart başvurusu başarıyla gönderildi",
+    "add_billing_address": "Lütfen fatura adresini ekleyin",
+    "add_postal_address": "Lütfen posta adresini ekleyin",
+    "auth_token_missing": "Kimlik doğrulama token'ı eksik",
+    "user_email_missing": "Kullanıcı email'i eksik. Lütfen profili güncelleyin veya fatura adresine girin.",
+    "something_went_wrong": "Bir şeyler yanlış gitti"
+  },
+  "common": {
+    "retry": "Tekrar dene",
+    "unknown": "Bilinmeyen",
+    "copied_to_clipboard": "Panoya kopyalandı",
+    "error": "Hata",
+    "ok": "Tamam",
+    "gallery": "Galeri",
+    "camera": "Kamera",
+    "share": "Paylaş",
+    "save": "Kaydet",
+    "more": "Daha fazla",
+    "failed_to_pick_image": "Görüntü seçilemedi",
+    "email_not_found": "E-posta bulunamadı",
+    "email_session_lost": "E-posta oturumu kayboldu",
+    "please_enter_email": "Lütfen e-postanızı girin",
+    "error_prefix": "Hata",
+    "image_saved_to_gallery": "Görüntü galeriye kaydedildi",
+    "failed_to_save_image": "Görüntü kaydedilemedi",
+    "passwords_do_not_match": "Şifreler eşleşmiyor",
+    "session_expired": "Oturum süresi doldu",
+    "nickname_cannot_be_empty": "Takma ad boş olamaz",
+    "approved": "Onaylandı",
+    "new_password_length": "Yeni şifre en az 6 karakter olmalıdır"
+  },
+  "deposit": {
+    "deposit_usd": "USD Yatır",
+    "select_method": "Bir Yöntem Seçin",
+    "deposited_note": "Yatırılan USD çekim için mevcut değil",
+    "on_chain_deposit": "On-Chain Yatırma",
+    "binance_pay": "Binance Pay",
+    "network": "Ağ",
+    "share": "Paylaş",
+    "select_network": "Ağ Seç",
+    "fee": "Ücret",
+    "est_arrival": "Tahmini varış",
+    "address": "Adres",
+    "address_copied": "Adres panoya kopyalandı",
+    "minimum_deposit": "Minimum Yatırım",
+    "contract_address": "Sözleşme Adresi",
+    "send_only_network": "Bu adrese yalnızca {network} varlıklarını gönderin. Diğer varlıkları göndermek kalıcı kayba neden olabilir."
+  },
+  "send": {
+    "scan_qr_code": "QR Kodu Tara",
+    "scan_qr_to_transfer": "Transfer etmek için QR kodunu tara",
+    "receive": "Al",
+    "gallery": "Galeri",
+    "select_country": "Ülke Seç",
+    "bank_account": "Banka Hesabı",
+    "country_region": "Ülke/Bölge",
+    "next": "İleri",
+    "set_amount": "Tutar Belirle",
+    "continue_action": "Devam et",
+    "share_qr_code": "QR Kodu Paylaş",
+    "scan_to_pay": "Ödemek için Blonix uygulamasıyla tara",
+    "receive_crypto_wallet": "Blonix kullanıcılarından cüzdanınıza kripto alın",
+    "receive_crypto_pay": "Ödemek için Blonix uygulamasından kripto alın",
+    "edit_amount": "Tutarı Düzenle",
+    "add_recipient": "Alıcı Ekle",
+    "recipient_name": "Alıcı Adı",
+    "enter_name": "Ad Girin",
+    "bank_name": "Banka Adı",
+    "enter_bank_name": "Banka Adını Girin",
+    "swift_code": "SWIFT Kodu",
+    "enter_swift_code": "SWIFT Kodunu Girin",
+    "account_number": "Hesap Numarası",
+    "enter_account_number": "Hesap Numarasını Girin",
+    "share_labels": {
+      "save": "Kaydet",
+      "x": "X",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "more": "Daha fazla"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "Kaydet",
+    "payment_qr_code_subject": "BLONIX Ödeme QR Kodu",
+    "pay_me_via_blonix": "BLONIX üzerinden bana {amount} {tokenSymbol} öde"
+  },
+  "referral": {
+    "invite_friends": "Arkadaşları Davet Et",
+    "invite_now": "Şimdi Davet Et",
+    "how_to_refer": "Nasıl Tavsiye Edilir",
+    "refer_earn_up_to": "Tavsiye Et ve Kazan \n",
+    "commission_label": "Komisyon",
+    "share_referral_link": "Tavsiye bağlantınızı paylaşın ve USDT ödülleri kazanmaya başlayın",
+    "claim": "Talep Et",
+    "ready_to_claim": "Talep Etmeye Hazır",
+    "referral_code": "Tavsiye Kodu",
+    "referral_link": "Tavsiye Bağlantısı",
+    "referral_rules": "Tavsiye Kuralları"
+  }
+}

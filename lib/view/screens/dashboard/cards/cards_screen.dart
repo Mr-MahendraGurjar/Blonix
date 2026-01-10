@@ -1,4 +1,7 @@
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/providers/mpin_provider.dart';
+import 'package:blonix/view/screens/auth/enter_mpin_screen.dart';
+import 'package:blonix/view/screens/auth/mpin_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/top_up_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_detail_screen.dart';
 import 'package:blonix/view/screens/dashboard/cards/card_settings_screen.dart';
@@ -11,13 +14,19 @@ import 'package:blonix/providers/card_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class CardsScreen extends StatefulWidget {
   final List<dynamic> cardList;
   final String? highlightCardId;
   final VoidCallback? onCardSelected;
 
-  const CardsScreen({super.key, required this.cardList, this.highlightCardId, this.onCardSelected});
+  const CardsScreen({
+    super.key,
+    required this.cardList,
+    this.highlightCardId,
+    this.onCardSelected,
+  });
 
   @override
   State<CardsScreen> createState() => _CardsScreenState();
@@ -34,17 +43,17 @@ class _CardsScreenState extends State<CardsScreen> {
     return widget.cardList.where((card) {
       final cardCode = card['cardCode'];
       final cardStatus = card['cardStatus'];
-      
+
       // Show virtual cards with any status
       if (cardCode == "1100") {
         return true;
       }
-      
+
       // Only show physical cards if cardStatus is 4
       if (cardCode == "2100") {
         return cardStatus == 4;
       }
-      
+
       // Show other card types by default
       return true;
     }).toList();
@@ -56,7 +65,9 @@ class _CardsScreenState extends State<CardsScreen> {
     _scrollController.addListener(_onScroll);
 
     if (widget.highlightCardId != null) {
-      final index = _filteredCardList.indexWhere((card) => card['cardId'] == widget.highlightCardId);
+      final index = _filteredCardList.indexWhere(
+        (card) => card['cardId'] == widget.highlightCardId,
+      );
       if (index != -1) {
         _currentIndex = index;
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -70,7 +81,8 @@ class _CardsScreenState extends State<CardsScreen> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
       // Load more when 200px from bottom
       final currentCard = _filteredCardList[_currentIndex];
       final cardId = currentCard['cardId'];
@@ -112,7 +124,7 @@ class _CardsScreenState extends State<CardsScreen> {
                   children: [
                     SizedBox(),
                     MyText(
-                      text: "Cards",
+                      text: context.t.cards.title,
                       size: 20,
                       weight: FontWeight.w600,
                       color: Colors.white,
@@ -120,7 +132,10 @@ class _CardsScreenState extends State<CardsScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        showDialog(context: context, builder: (context) => const CardActionPopup());
+                        showDialog(
+                          context: context,
+                          builder: (context) => const CardActionPopup(),
+                        );
                       },
                       child: const Icon(Icons.add_circle, color: Colors.grey),
                     ),
@@ -129,7 +144,10 @@ class _CardsScreenState extends State<CardsScreen> {
                 const SizedBox(height: 20),
                 Center(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF2C2C2E),
                       borderRadius: BorderRadius.circular(20),
@@ -139,7 +157,7 @@ class _CardsScreenState extends State<CardsScreen> {
                       children: [
                         MyText(
                           text:
-                              "${currentCard['cardCode'] == "1100" ? "Virtual Card" : (currentCard['cardCode'] == "2100" ? "Physical Card" : "Card")} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
+                              "${currentCard['cardCode'] == "1100" ? context.t.cards.virtual_card : (currentCard['cardCode'] == "2100" ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -183,7 +201,9 @@ class _CardsScreenState extends State<CardsScreen> {
                                       ? Assets.virtualCardImg
                                       : Assets.physicalCardImg,
                                 ),
-                                fit: card['cardCode'] == "1100" ? BoxFit.contain : BoxFit.fill,
+                                fit: card['cardCode'] == "1100"
+                                    ? BoxFit.contain
+                                    : BoxFit.fill,
                               ),
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -234,11 +254,14 @@ class _CardsScreenState extends State<CardsScreen> {
                       children: [
                         _buildActionButton(
                           Assets.iconsTopUp,
-                          "Top-up",
+                          context.t.cards.actions.top_up,
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => TopUpScreen(cardData: currentCard)),
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    TopUpScreen(cardData: currentCard),
+                              ),
                             ).then((_) {
                               // ignore: unused_result
                               ref.invalidate(cardListProvider);
@@ -247,41 +270,23 @@ class _CardsScreenState extends State<CardsScreen> {
                         ),
                         _buildActionButton(
                           Assets.iconsViewCard,
-                          "View",
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => CardDetailScreen(
-                                  cardId: currentCard['cardId'] ?? '',
-                                  cardData: currentCard,
-                                ),
-                              ),
-                            );
-                          },
+                          context.t.cards.actions.view,
+                          onTap: () => _handleViewCard(context, ref, currentCard),
                         ),
                         _buildActionButton(
                           Assets.iconsSettingCard,
-                          "Settings",
+                          context.t.cards.actions.settings,
+                          onTap: () => _handleSettingsCard(context, ref, currentCard),
+                        ),
+                        _buildActionButton(
+                          Assets.iconsNewCard,
+                          context.t.cards.actions.new_card,
                           onTap: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => CardSettingsScreen(cardData: currentCard),
+                                builder: (context) => const ChooseCard(),
                               ),
-                            ).then((_) {
-                              // ignore: unused_result
-                              ref.invalidate(cardListProvider);
-                            });
-                          },
-                        ),
-                        _buildActionButton(
-                          Assets.iconsNewCard,
-                          "New Card",
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => const ChooseCard()),
                             );
                           },
                         ),
@@ -296,7 +301,9 @@ class _CardsScreenState extends State<CardsScreen> {
                 Consumer(
                   builder: (context, ref, _) {
                     final cardId = currentCard['cardId'];
-                    final transactionState = ref.watch(transactionHistoryProvider);
+                    final transactionState = ref.watch(
+                      transactionHistoryProvider,
+                    );
 
                     // Load transactions when card changes
                     ref.listen(transactionHistoryProvider, (previous, next) {
@@ -308,7 +315,9 @@ class _CardsScreenState extends State<CardsScreen> {
                       if (cardId != null &&
                           transactionState.transactions.isEmpty &&
                           !transactionState.isLoading) {
-                        ref.read(transactionHistoryProvider.notifier).loadTransactions(cardId);
+                        ref
+                            .read(transactionHistoryProvider.notifier)
+                            .loadTransactions(cardId);
                       }
                     });
 
@@ -320,7 +329,7 @@ class _CardsScreenState extends State<CardsScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             MyText(
-                              text: "Transaction History",
+                              text: context.t.cards.transaction_history,
                               size: 18,
                               weight: FontWeight.w600,
                               color: Colors.white,
@@ -329,12 +338,15 @@ class _CardsScreenState extends State<CardsScreen> {
                             Row(
                               children: [
                                 MyText(
-                                  text: "Yearly",
+                                  text: context.t.cards.yearly,
                                   size: 14,
                                   color: Colors.grey,
                                   fontFamily: "SFPRODISPLAY",
                                 ),
-                                const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
+                                const Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: Colors.grey,
+                                ),
                               ],
                             ),
                           ],
@@ -342,12 +354,13 @@ class _CardsScreenState extends State<CardsScreen> {
                         const SizedBox(height: 16),
 
                         // Transaction List
-                        if (transactionState.transactions.isEmpty && !transactionState.isLoading)
+                        if (transactionState.transactions.isEmpty &&
+                            !transactionState.isLoading)
                           Center(
                             child: Padding(
                               padding: const EdgeInsets.all(32.0),
                               child: MyText(
-                                text: "No transactions yet",
+                                text: context.t.cards.no_transactions,
                                 size: 14,
                                 color: Colors.grey,
                                 fontFamily: "SFPRODISPLAY",
@@ -364,23 +377,30 @@ class _CardsScreenState extends State<CardsScreen> {
                           const Center(
                             child: Padding(
                               padding: EdgeInsets.all(16.0),
-                              child: CircularProgressIndicator(color: Colors.white),
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
                             ),
                           ),
 
                         // Load more button
-                        if (transactionState.hasMore && !transactionState.isLoading)
+                        if (transactionState.hasMore &&
+                            !transactionState.isLoading)
                           Center(
                             child: Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: TextButton(
                                 onPressed: () {
                                   if (cardId != null) {
-                                    ref.read(transactionHistoryProvider.notifier).loadTransactions(cardId);
+                                    ref
+                                        .read(
+                                          transactionHistoryProvider.notifier,
+                                        )
+                                        .loadTransactions(cardId);
                                   }
                                 },
                                 child: MyText(
-                                  text: "Load More",
+                                  text: context.t.cards.load_more,
                                   size: 14,
                                   color: Colors.white,
                                   fontFamily: "SFPRODISPLAY",
@@ -402,7 +422,133 @@ class _CardsScreenState extends State<CardsScreen> {
     );
   }
 
-  Widget _buildActionButton(String iconPath, String label, {VoidCallback? onTap}) {
+  Future<void> _handleViewCard(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, dynamic> currentCard,
+  ) async {
+    // Check if mPIN is enabled
+    final mpinNotifier = ref.read(mpinProvider.notifier);
+    final pinEnabled = await mpinNotifier.checkPinStatus();
+
+    if (pinEnabled) {
+      // Show mPIN verification screen
+      final verified = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const EnterMpinScreen(),
+        ),
+      );
+
+      if (verified == true && context.mounted) {
+        // Small delay to ensure the previous screen is fully popped
+        await Future.delayed(const Duration(milliseconds: 100));
+        
+        if (context.mounted) {
+          // Navigate to card detail screen
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CardDetailScreen(
+                cardId: currentCard['cardId'] ?? '',
+                cardData: currentCard,
+              ),
+            ),
+          );
+        }
+      }
+    } else {
+      // mPIN not set, show setup screen first
+      if (context.mounted) {
+        final pinSet = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MpinScreen(canSkip: false),
+          ),
+        );
+
+        // If PIN was set successfully, proceed to view card
+        if (pinSet == true && context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CardDetailScreen(
+                cardId: currentCard['cardId'] ?? '',
+                cardData: currentCard,
+              ),
+            ),
+          );
+        }
+      }
+    }
+  }
+
+  Future<void> _handleSettingsCard(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, dynamic> currentCard,
+  ) async {
+    // Check if mPIN is enabled
+    final mpinNotifier = ref.read(mpinProvider.notifier);
+    final pinEnabled = await mpinNotifier.checkPinStatus();
+
+    if (pinEnabled) {
+      // Show mPIN verification screen
+      final verified = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const EnterMpinScreen(),
+        ),
+      );
+
+      if (verified == true && context.mounted) {
+        // Small delay to ensure the previous screen is fully popped
+        await Future.delayed(const Duration(milliseconds: 100));
+        
+        if (context.mounted) {
+          // Navigate to card settings screen
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CardSettingsScreen(cardData: currentCard),
+            ),
+          ).then((_) {
+            // ignore: unused_result
+            ref.invalidate(cardListProvider);
+          });
+        }
+      }
+    } else {
+      // mPIN not set, show setup screen first
+      if (context.mounted) {
+        final pinSet = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MpinScreen(canSkip: false),
+          ),
+        );
+
+        // If PIN was set successfully, proceed to settings
+        if (pinSet == true && context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CardSettingsScreen(cardData: currentCard),
+            ),
+          ).then((_) {
+            // ignore: unused_result
+            ref.invalidate(cardListProvider);
+          });
+        }
+      }
+    }
+  }
+
+  Widget _buildActionButton(
+    String iconPath,
+    String label, {
+    VoidCallback? onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -420,7 +566,12 @@ class _CardsScreenState extends State<CardsScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          MyText(text: label, size: 12, color: Colors.white, fontFamily: "SFPRODISPLAY"),
+          MyText(
+            text: label,
+            size: 12,
+            color: Colors.white,
+            fontFamily: "SFPRODISPLAY",
+          ),
         ],
       ),
     );
@@ -454,12 +605,15 @@ class _CardsScreenState extends State<CardsScreen> {
     // status: 1 = Authorization (pending), 2 = Completed (can be success or failed), 3+ = Failed
     // If status is 2, check if there's a refund to determine if it failed
     final isSuccess = status == 2 && (refund == null || refund == 0);
-    final isFailed = status >= 3 || (status == 2 && refund != null && refund > 0);
+    final isFailed =
+        status >= 3 || (status == 2 && refund != null && refund > 0);
     final statusText = _getStatusText(status, eventType, refund);
 
     // Format amount - show negative for completed successful transactions
     final amount = customerPrincipal.toStringAsFixed(2);
-    final formattedAmount = isSuccess ? "- $amount" : (isFailed ? "$amount" : "$amount");
+    final formattedAmount = isSuccess
+        ? "- $amount"
+        : (isFailed ? "$amount" : "$amount");
 
     return InkWell(
       onTap: () {
@@ -492,7 +646,12 @@ class _CardsScreenState extends State<CardsScreen> {
                     fontFamily: "SFPRODISPLAY",
                   ),
                   const SizedBox(height: 4),
-                  MyText(text: formattedDate, size: 12, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                  MyText(
+                    text: formattedDate,
+                    size: 12,
+                    color: Colors.grey,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
                   if (merchantCity.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     MyText(
@@ -522,7 +681,12 @@ class _CardsScreenState extends State<CardsScreen> {
                   fontFamily: "SFPRODISPLAY",
                 ),
                 const SizedBox(height: 4),
-                MyText(text: statusText, size: 12, color: Colors.grey, fontFamily: "SFPRODISPLAY"),
+                MyText(
+                  text: statusText,
+                  size: 12,
+                  color: Colors.grey,
+                  fontFamily: "SFPRODISPLAY",
+                ),
               ],
             ),
           ],
@@ -532,26 +696,47 @@ class _CardsScreenState extends State<CardsScreen> {
   }
 
   String _getDayOfWeek(int day) {
-    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    final days = [
+      context.t.cards.days.monday,
+      context.t.cards.days.tuesday,
+      context.t.cards.days.wednesday,
+      context.t.cards.days.thursday,
+      context.t.cards.days.friday,
+      context.t.cards.days.saturday,
+      context.t.cards.days.sunday,
+    ];
     return days[day - 1];
   }
 
   String _getMonth(int month) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final months = [
+      context.t.cards.months.jan,
+      context.t.cards.months.feb,
+      context.t.cards.months.mar,
+      context.t.cards.months.apr,
+      context.t.cards.months.may,
+      context.t.cards.months.jun,
+      context.t.cards.months.jul,
+      context.t.cards.months.aug,
+      context.t.cards.months.sep,
+      context.t.cards.months.oct,
+      context.t.cards.months.nov,
+      context.t.cards.months.dec,
+    ];
     return months[month - 1];
   }
 
   String _getStatusText(int status, String eventType, dynamic refund) {
     if (status == 1) {
-      return 'Authorization'; // Pending
+      return context.t.cards.transaction_status.authorization; // Pending
     } else if (status == 2) {
       // Status 2 can be success or failed
       if (refund != null && refund > 0) {
-        return 'Refunded';
+        return context.t.cards.transaction_status.refunded;
       }
-      return 'Completed'; // Success
+      return context.t.cards.transaction_status.completed; // Success
     } else if (status == 3) {
-      return 'Failed';
+      return context.t.cards.transaction_status.failed;
     }
     return eventType;
   }
@@ -560,10 +745,15 @@ class _CardsScreenState extends State<CardsScreen> {
 
   String _formatBalance(dynamic balance) {
     if (balance == null) return "0.00";
-    final numBalance = balance is num ? balance : double.tryParse(balance.toString()) ?? 0;
+    final numBalance = balance is num
+        ? balance
+        : double.tryParse(balance.toString()) ?? 0;
     return numBalance
         .toStringAsFixed(2)
-        .replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+        .replaceAllMapped(
+          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+          (Match m) => '${m[1]},',
+        );
   }
 
   Widget _buildBalanceText(dynamic balance) {
@@ -606,12 +796,15 @@ class _CardsScreenState extends State<CardsScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      decoration: BoxDecoration(color: const Color(0xFF1C1C1E), borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1C1C1E),
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           MyText(
-            text: "VIRTUAL CARD BALANCE",
+            text: context.t.cards.card_balance,
             size: 10,
             color: Color(0xff9493AC),
             fontFamily: "SFPRODISPLAY",
@@ -645,7 +838,9 @@ class _CardsScreenState extends State<CardsScreen> {
           GestureDetector(
             onTap: () => setState(() => _isBalanceVisible = !_isBalanceVisible),
             child: Icon(
-              _isBalanceVisible ? Icons.remove_red_eye_outlined : Icons.visibility_off_outlined,
+              _isBalanceVisible
+                  ? Icons.remove_red_eye_outlined
+                  : Icons.visibility_off_outlined,
               color: Color(0xff9493AC),
               size: 24,
             ),

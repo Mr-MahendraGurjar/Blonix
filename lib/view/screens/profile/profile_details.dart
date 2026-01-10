@@ -6,6 +6,7 @@ import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/screens/profile/security/change_email.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,7 +43,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: 'Failed to pick image: $e');
+        CustomSnackBar.showError(context, message: '${t.common.failed_to_pick_image}: $e');
       }
     }
   }
@@ -62,7 +63,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
             children: [
               ListTile(
                 leading: const Icon(Icons.photo_library, color: Colors.white),
-                title: const MyText(text: 'Gallery', color: Colors.white),
+                title: MyText(text: t.common.gallery, color: Colors.white),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -70,7 +71,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_camera, color: Colors.white),
-                title: const MyText(text: 'Camera', color: Colors.white),
+                title: MyText(text: t.common.camera, color: Colors.white),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -137,23 +138,23 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       _nicknameController.text = userProfile['nickname'] ?? '';
     }
 
-    String statusText = "Required";
+    String statusText = t.apply_card.required;
     Color statusColor = kAppPrimaryColor;
     Color statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
 
     if (verificationStatus.toUpperCase().contains('NOT_SUBMITTED')) {
-      statusText = "Required";
+      statusText = t.apply_card.required;
       statusColor = kAppPrimaryColor;
       statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
         verificationStatus.toUpperCase().contains('APPROVED')) {
-      statusText = "Approved"; // Changed to Approved as per design
+      statusText = t.common.approved;
       statusColor = Colors.green;
       statusBgColor = Colors.green.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('PENDING') ||
         verificationStatus.toUpperCase().contains('IN_PROGRESS') ||
         verificationStatus.toUpperCase().contains('UNDER_REVIEW')) {
-      statusText = "In Progress";
+      statusText = t.verification.steps.in_progress;
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
     } else if (verificationStatus == 'ERROR') {
@@ -174,7 +175,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
           icon: Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
         title: MyText(
-          text: "Profile",
+          text: context.t.profile.profile,
           size: 16,
           weight: FontWeight.w500,
           color: Colors.white,
@@ -255,7 +256,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           MyText(
-                            text: "UID",
+                            text: context.t.profile.uid,
                             size: 14,
                             weight: FontWeight.w600,
                             color: Colors.white,
@@ -278,7 +279,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                                     );
                                     CustomSnackBar.showSuccess(
                                       context,
-                                      message: 'UID copied to clipboard',
+                                      message: t.profile.uid_copied,
                                     );
                                   }
                                 },
@@ -317,7 +318,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               MyText(
-                                text: "Set Nickname",
+                                text: context.t.profile.set_nickname,
                                 size: 14,
                                 weight: FontWeight.w600,
                                 color: Colors.white,
@@ -337,7 +338,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                                                   .toString()
                                                   .isNotEmpty)
                                           ? userProfile['nickname']
-                                          : 'No Nickname',
+                                          : t.profile.no_nickname,
                                       size: 12,
                                       color: kAppGreyColor,
                                     ),
@@ -359,7 +360,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 MyText(
-                                  text: "Set Nickname",
+                                  text: context.t.profile.set_nickname,
                                   size: 12,
                                   color: kAppGreyColor,
                                 ),
@@ -395,7 +396,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                                     vertical: 12,
                                   ),
                                   border: InputBorder.none,
-                                  hintText: "Enter Nickname",
+                                  hintText: context.t.profile.enter_nickname,
                                   hintStyle: TextStyle(color: kAppGreyColor),
                                 ),
                                 onSubmitted: (_) =>
@@ -437,7 +438,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             MyText(
-                              text: "Identity Verification",
+                              text: context.t.profile.identity_verification,
                               size: 14,
                               weight: FontWeight.w600,
                               color: Colors.white,

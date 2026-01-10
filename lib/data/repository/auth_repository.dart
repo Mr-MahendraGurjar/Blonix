@@ -50,6 +50,21 @@ class AuthRepository {
     return await _apiService.loginVerify(email, otp);
   }
 
+  Future<dynamic> phoneLoginSendOtp(String phoneNumber) async {
+    return await _apiService.post(ApiConstant.phoneLoginSendOtp, {
+      'phoneNumber': phoneNumber,
+    });
+  }
+
+  Future<dynamic> phoneLoginVerify(String phoneNumber, String otp) async {
+    // For phone login verify, we might not have a token yet
+    // The API might return a token in the response
+    return await _apiService.post(ApiConstant.phoneLoginVerify, {
+      'phoneNumber': phoneNumber,
+      'otp': otp,
+    });
+  }
+
   Future<dynamic> logout(String token) async {
     return await _apiService.logout(token);
   }
@@ -150,6 +165,74 @@ class AuthRepository {
           'Authorization': 'Bearer $token',
           'Cookie': 'blonixcard-token=$token',
           'Content-Type': 'multipart/form-data',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> setSecurityPin(String token, String pin) async {
+    return await _apiService.post(
+      ApiConstant.setSecurityPin,
+      {'pin': pin},
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> getSecurityPinStatus(String token) async {
+    try {
+      final response = await _apiService.get(
+        ApiConstant.securityPinStatus,
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+          },
+        ),
+      );
+      // The get method returns Response object, so we need to access .data
+      return response.data;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<dynamic> verifySecurityPin(String token, String pin) async {
+    return await _apiService.post(
+      ApiConstant.verifySecurityPin,
+      {'pin': pin},
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> forgotSecurityPinSendOtp(String token) async {
+    return await _apiService.post(
+      ApiConstant.forgotSecurityPinSendOtp,
+      {},
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> forgotSecurityPinReset(String token, String otp, String newPin) async {
+    return await _apiService.post(
+      ApiConstant.forgotSecurityPinReset,
+      {
+        'otp': otp,
+        'newPin': newPin,
+      },
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
         },
       ),
     );

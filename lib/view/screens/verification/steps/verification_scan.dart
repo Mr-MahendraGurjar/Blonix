@@ -182,7 +182,7 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
               children: [
                 Expanded(
                   child: MyButton.icon(
-                    buttonText: "Camera",
+                    buttonText: context.t.verification.steps.camera,
                     iconData: Icons.camera_alt,
                     onTap: () => _pickImage(ImageSource.camera),
                     backgroundColor: kAppPrimaryColor,
@@ -191,7 +191,7 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
                 SizedBox(width: 16),
                 Expanded(
                   child: MyButton.icon(
-                    buttonText: "Gallery",
+                    buttonText: context.t.verification.steps.gallery,
                     iconData: Icons.photo_library,
                     onTap: () => _pickImage(ImageSource.gallery),
                     backgroundColor: kAppPrimaryColor,

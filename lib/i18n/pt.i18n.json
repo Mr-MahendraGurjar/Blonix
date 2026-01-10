@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "Bem-vindo ao Blonix"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "Solução de pagamento\ncrypto rápida e fácil.",
+      "description": "Métodos de gastos e gestão financeira\natravés de bancos digitais"
+    },
+    "page2": {
+      "title": "Transações seguras\nna ponta dos dedos",
+      "description": "Métodos de gastos e gestão financeira\natravés de bancos digitais"
+    },
+    "page3": {
+      "title": "Gerencie seu portfólio\ncrypto facilmente",
+      "description": "Métodos de gastos e gestão financeira\natravés de bancos digitais"
+    }
+  },
+  "buttons": {
+    "get_started": "Começar",
+    "login": "Entrar",
+    "continue_action": "Continuar",
+    "sign_up": "Inscrever-se",
+    "register": "Registrar",
+    "send": "Enviar",
+    "deposit": "Depositar",
+    "scan": "Escanear",
+    "earn": "Ganhar",
+    "more": "Mais",
+    "apply_now": "Aplicar Agora",
+    "go_referral": "Ir para Referências",
+    "cancel": "Cancelar",
+    "logout": "Sair",
+    "withdraw": "Sacar"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "Entre na sua conta",
+      "subtitle": "Digite seu e-mail e senha para entrar na sua conta",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "E-mail",
+      "password_hint": "***********",
+      "password_label": "Senha",
+      "forgot_password": "Esqueceu a senha?",
+      "no_account": "Não tem uma conta? ",
+      "or_login_with": "Ou entre com",
+      "google_title": "Google",
+      "phone_title": "Número de Telefone",
+      "validators": {
+        "email_required": "Por favor, digite seu e-mail",
+        "email_invalid": "Por favor, digite um e-mail válido",
+        "password_required": "Por favor, digite sua senha"
+      }
+    },
+    "sign_up": {
+      "title": "Inscrever-se",
+      "subtitle": "Crie uma conta para continuar!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "Repetir Senha",
+      "already_account": "Já tem uma conta? ",
+      "or_sign_up_with": "Ou inscreva-se com",
+      "validators": {
+        "password_length": "A senha deve ter pelo menos 6 caracteres",
+        "repeat_password_required": "Por favor, repita sua senha",
+        "password_mismatch": "As senhas não coincidem"
+      }
+    },
+    "logout_dialog": {
+      "title": "Sair",
+      "content": "Tem certeza de que deseja sair?"
+    },
+    "biometric": {
+      "title": "Desbloquear Blonix",
+      "subtitle": "Use $biometricType para acessar sua conta",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "Impressão Digital",
+        "biometric": "Biometria"
+      },
+      "error_auth": "Falha na autenticação. Por favor, tente novamente.",
+      "error_generic": "Ocorreu um erro. Por favor, tente novamente.",
+      "try_again": "Tentar Novamente"
+    },
+    "forgot_password": {
+      "title": "Esqueci a Senha",
+      "subtitle": "Digite seu e-mail para receber um OTP para redefinição de senha",
+      "send_otp": "Enviar OTP"
+    },
+    "otp": {
+      "title": "Verificação",
+      "subtitle": "Enviamos o código de verificação para o seu e-mail",
+      "validator": "Por favor, digite um código válido de 6 dígitos",
+      "error_missing_password": "Senha ausente para registro"
+    },
+    "reset_password": {
+      "title": "Redefinir Senha",
+      "subtitle": "Digite uma nova senha e entre",
+      "new_password_label": "Nova Senha",
+      "confirm_password_label": "*Confirmar Nova Senha",
+      "change_button": "Alterar Senha",
+      "validators": {
+        "required": "Por favor, digite sua nova senha",
+        "confirm_required": "Por favor, confirme sua senha",
+        "mismatch": "As senhas não coincidem"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Meu Painel",
+    "total_balance": "SALDO TOTAL",
+    "transaction_history": "Histórico de Transações",
+    "monthly": "Mensal",
+    "apply_card": {
+      "apply_for": "Solicitar",
+      "card_today": "Cartão Hoje!",
+      "subtitle": "Comece sua jornada de gastos crypto hoje",
+      "title": "Escolher Cartão",
+      "virtual_card": {
+        "title": "Cartão Virtual",
+        "subtitle": "Pague sem contato online ou na loja"
+      },
+      "physical_card": {
+        "title": "Cartão Físico",
+        "subtitle": "Toque e Pague • Saque em ATM"
+      },
+      "apply_button": "Solicitar Cartão • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "Você só pode ter até 5 cartões virtuais.",
+        "physical_limit": "Você só pode ter até 5 cartões físicos."
+      }
+    },
+    "physical_card": {
+      "title": "Obtenha seu cartão físico agora!",
+      "subtitle": "Temos mais de 20 cartões para você escolher. Selecione seu cartão agora!"
+    },
+    "team_up": {
+      "deal": "Oferta em Equipe",
+      "title": "Junte-se para\n30% de desconto",
+      "subtitle": "Junte-se aos seus amigos e aproveitem descontos juntos"
+    },
+    "deposit": {
+      "title": "Depósito",
+      "amount_label": "Valor do Depósito",
+      "enter_amount": "Digite o Valor",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "Enviar Dinheiro",
+      "get_code": "Obter Código",
+      "code_subtitle": "Escaneie o código QR para depositar",
+      "copy_address": "Copiar Endereço",
+      "save_image": "Salvar Imagem",
+      "deposit_code_title": "Código de Depósito",
+      "enter_code_label": "Digite o Código de Depósito",
+      "code_hint": "código",
+      "coming_soon": "Em Breve",
+      "select_currency": {
+        "title": "Selecionar Moeda",
+        "tabs": {
+          "all": "Tudo",
+          "crypto": "Cripto",
+          "local": "Moeda Local"
+        },
+        "local_desc": {
+          "sort_code": "Código de Ordenação e Número da Conta",
+          "iban": "IBAN e Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Enviar para Usuário Blonix",
+      "new_recipient": "Novo Destinatário",
+      "recent_recipient": "Destinatário Recente",
+      "no_data": "Sem Dados",
+      "next": "Próximo",
+      "receive": "Receber",
+      "transfer_amount": {
+        "title": "Valor da Transferência",
+        "available": "Saldo Disponível",
+        "add_note": "Adicionar Nota",
+        "confirm": "Confirmar"
+      },
+      "recipient": "Destinatário",
+      "success_title": "Enviado com sucesso",
+      "send_to_blonix_user": {
+        "title": "Enviar para Usuário Blonix",
+        "subtitle": "Transferência interna rápida, envie via UID/Email/Telefone"
+      },
+      "payout": {
+        "title": "Pagamento Fiat",
+        "subtitle": "Envie Cripto e receba fiat em sua conta bancária ou carteira eletrônica",
+        "amount_label": "Valor a Enviar",
+        "recipient_label": "Destinatário Recebe",
+        "receive_with": "Receber com",
+        "select_recipient": "Selecionar/adicionar destinatário",
+        "fee": "Taxa",
+        "estimated_arrival": "Chegada Estimada ",
+        "check_recipient": "Selecionar destinatário para verificar",
+        "error_amount": "Por favor, insira um valor válido",
+        "available": "Disponível 0 USDT"
+      },
+      "add_recipient": "Adicionar Destinatário",
+      "recipient_name": "Nome do Destinatário",
+      "enter_name": "Digite o Nome",
+      "bank_name": "Nome do Banco",
+      "enter_bank_name": "Digite o Nome do Banco",
+      "swift_code": "Código SWIFT",
+      "enter_swift_code": "Digite o Código SWIFT",
+      "account_number": "Número da Conta",
+      "enter_account_number": "Digite o Número da Conta"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "Sacar",
+      "enter_amount": "Digite o Valor",
+      "select_network": "Selecionar Rede",
+      "success_title": "Saque Bem-sucedido",
+      "success_subtitle": "Sua solicitação de saque foi processada com sucesso.",
+      "on_chain": {
+        "title": "Saque on-chain",
+        "subtitle": "Transferir crypto para um endereço de carteira externa"
+      },
+      "fiat": {
+        "title": "Pagamento Fiat",
+        "subtitle": "Sacar Crypto e receber fiat em sua conta bancária"
+      }
+    }
+  },
+  "profile": {
+    "title": "Perfil",
+    "loading": "Carregando...",
+    "referral": {
+      "title": "Referência",
+      "subtitle": "Indique e Ganhe até 40% de Comissão."
+    },
+    "security": {
+      "header": "Configurações de Segurança",
+      "title": "Segurança",
+      "status": "Médio",
+      "app_lock_desc": "App Lock suporta desbloqueio biométrico e senha de gestos. Usaremos o método de desbloqueio que você habilitar para verificar suas permissões."
+    },
+    "payment": {
+      "header": "Configurações de Pagamento",
+      "priority": "Prioridade de Pagamento",
+      "account_priority": "Prioridade da Conta",
+      "low_balance": "Alerta de Saldo Baixo"
+    },
+    "general": {
+      "header": "Geral",
+      "settings": "Configurações",
+      "language": "Idioma",
+      "support": "Centro de Suporte",
+      "community": "Comunidade",
+      "share": "Compartilhar",
+      "about": "Sobre Nós"
+    },
+    "action": {
+      "logout": "Sair"
+    },
+    "change_email": "Alterar Email",
+    "new_email_address": "Novo Endereço de Email",
+    "enter_new_email": "Digite novo email",
+    "otp_code": "Código OTP",
+    "send_otp": "Enviar OTP",
+    "verify_update": "Verificar e Atualizar",
+    "uid": "UID",
+    "set_nickname": "Definir Apelido",
+    "enter_nickname": "Digite apelido",
+    "identity_verification": "Verificação de Identidade",
+    "account_verification": "Verificação de Conta",
+    "save": "Salvar",
+    "delete_account": "Excluir Conta",
+    "profile": "Perfil",
+    "no_nickname": "Sem Apelido",
+    "uid_label": "UID :",
+    "uid_copied": "UID copiado para a área de transferência"
+  },
+  "verification": {
+    "title": "Verificação de Conta",
+    "intro": {
+      "title": "Prepare-se para ID,\nEscaneamento Facial, Verificação\nde Documentos",
+      "id_scan_title": "Escaneamento de ID",
+      "id_scan_desc": "Por favor, capture uma imagem clara e completa",
+      "face_scan_title": "Escaneamento Facial",
+      "face_scan_desc": "Certifique-se de que sua selfie corresponda claramente à sua foto de ID",
+      "button": "Iniciar Verificação"
+    },
+    "form": {
+      "title": "Escanear ID",
+      "subtitle": "Por favor, digite os seguintes detalhes",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "dob": "Data de Nascimento",
+      "nationality": "Nacionalidade",
+      "id_type": "Tipo de ID",
+      "id_number": "Número de ID",
+      "address": "Endereço",
+      "city": "Cidade",
+      "country": "País",
+      "post_code": "Código Postal",
+      "hint": {
+        "first_name": "Digite o Nome",
+        "last_name": "Digite o Sobrenome",
+        "date": "Selecionar Data",
+        "nationality": "Selecionar Nacionalidade",
+        "id_type": "Selecionar Tipo de ID",
+        "id_number": "Digite o Número de ID",
+        "address": "Digite o Endereço",
+        "city": "Digite a Cidade",
+        "country": "Digite o País",
+        "post_code": "Digite o Código Postal"
+      },
+      "button": "Continuar"
+    },
+    "scan": {
+      "title_id": "Escanear ID",
+      "desc_id": "Por favor, capture uma imagem clara e completa",
+      "title_face": "Escaneamento Facial",
+      "desc_face": "Certifique-se de que sua selfie corresponda claramente à sua foto de ID",
+      "step_front": "Lado da Frente",
+      "step_back": "Lado Traseiro",
+      "upload_hint": "Carregue uma foto clara da frente do seu ID",
+      "confirm": "Gostaria de continuar com a imagem?",
+      "capture_image": "Capturar Imagem",
+      "capture_face": "Capturar Rosto",
+      "take_again": "Tirar Novamente",
+      "continue_action": "Continuar",
+      "upload_id_back": "Por favor, faça upload da imagem do verso do documento de identidade",
+      "upload_id_front": "Por favor, faça upload da imagem da frente do documento de identidade"
+    },
+    "steps": {
+      "follow_steps": "Siga os passos para verificar sua conta",
+      "personal_information": "Informações pessoais",
+      "continue": "Continuar",
+      "start_over": "Começar de novo",
+      "liveness_check": "Verificação de Vida",
+      "follow_instructions": "Por favor, siga as instruções na tela.",
+      "camera": "Câmera",
+      "gallery": "Galeria",
+      "coming_soon": "Em Breve",
+      "step_coming_soon": "Passo {currentStep} Em Breve",
+      "verified": "Verificado",
+      "in_progress": "Em Andamento",
+      "verified_success": "Sua identidade foi verificada com sucesso.",
+      "verification_under_process": "A verificação está em processo, notificaremos você em breve",
+      "facial_recognition": "Reconhecimento Facial",
+      "continue_action": "Continuar",
+      "kyc_submitted_successfully": "KYC enviado com sucesso"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "Data de Validade",
+    "card_holder": "Titular do Cartão",
+    "cvv_code": "Código CVV",
+    "virtual_card": "Cartão Virtual",
+    "physical_card": "Cartão Físico"
+  },
+  "card_settings": {
+    "title": "Configurações",
+    "virtual_card": "Cartão Virtual",
+    "physical_card": "Cartão Físico",
+    "card_number_cvv": "Número do Cartão e CVV",
+    "pin_atm": "PIN / Senha de Saque em ATM",
+    "freeze_card": "Congelar Cartão",
+    "limit": "Limite",
+    "change_card_name": "Alterar Nome do Cartão",
+    "close_card": "Fechar Cartão"
+  },
+  "limits": {
+    "title": "Limites",
+    "non_atm": "Transações Não-ATM",
+    "per_transaction": "Limite por Transação",
+    "daily": "Limite Diário",
+    "monthly": "Limite Mensal",
+    "yearly_limit": "Limite Anual",
+    "failed_to_load": "Falha ao carregar limites"
+  },
+  "close_card": {
+    "title": "Fechar Seu Cartão",
+    "attention": "Atenção:",
+    "point_1": "1. A operação de fechar o cartão é irreversível",
+    "point_2": "2. Será cobrada uma taxa de manuseio de 2 USD para fechar o cartão",
+    "point_3": "3. Observe que antes de fechar o cartão, o saldo do cartão deve ser mantido em 2 USD para pagar a taxa, caso contrário, o fechamento do cartão falhará",
+    "confirm": "Confirmar",
+    "closed_successfully": "Cartão fechado com sucesso"
+  },
+  "change_card_name": {
+    "title": "Alterar Nome do Cartão",
+    "description": "Você pode editar o nome deste cartão, digite abaixo",
+    "label": "Nome do Cartão",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar"
+  },
+  "bind_card": {
+    "title": "Vincular Seu Cartão",
+    "activation_code": "Código de Ativação",
+    "activation_code_hint": "Por favor, Digite",
+    "last_four_digits": "Últimos quatro dígitos do cartão",
+    "last_four_digits_hint": "Por favor, Digite",
+    "attention": "Atenção",
+    "points": {
+      "p1": "1. Após vincular o cartão, ele será ativado automaticamente. Por favor, recarregue antes de usar para evitar falha na transação devido a saldo insuficiente e acionamento do controle de risco.",
+      "p2": "2. Por favor, confirme se as informações estão corretas. Após adicionar o cartão com sucesso, suas informações de verificação serão vinculadas a este cartão.",
+      "p3": "3. O código de ativação está na embalagem. Por favor, não descarte a embalagem antes da ativação!"
+    },
+    "next": "Próximo",
+    "confirm_title": "Confirmar Vinculação de Cartão",
+    "card_details": "Detalhes do Cartão",
+    "card_number": "Número do Cartão",
+    "contact_info": "Informações de Contato",
+    "verify_info": "Por favor, verifique se todas as informações estão corretas. Após vincular o cartão com sucesso, suas informações serão vinculadas a este cartão.",
+    "bind_btn": "Vincular Cartão",
+    "bound_success": "Cartão vinculado e ativado com sucesso!",
+    "failed_card_id": "Falha ao recuperar ID do cartão",
+    "dont_go_back": "Por favor, não volte até que o processo do cartão seja concluído",
+    "exact_4_digits": "Deve ter exatamente 4 dígitos",
+    "billing_req": "Endereço de cobrança é obrigatório"
+  },
+  "security": {
+    "title": "Segurança",
+    "security_level": {
+      "title": "Nível de Segurança",
+      "subtitle": "Melhore a segurança da sua conta"
+    },
+    "authentication_methods": {
+      "title": "Métodos de Autenticação",
+      "passkey": "Chave de Acesso",
+      "google_authenticator": "Google Authenticator",
+      "email": "E-mail",
+      "phone": "Telefone"
+    },
+    "advanced_security": {
+      "title": "Segurança Avançada",
+      "devices": "Dispositivos",
+      "change_password": "Alterar Senha",
+      "app_lock": "Bloqueio do App",
+      "card_privacy_control": "Controle de Privacidade do Cartão",
+      "device": "Dispositivo",
+      "no_devices_found": "Nenhum dispositivo encontrado",
+      "device_warning": "Se você detectar alguma atividade incomum, atualize sua senha imediatamente para garantir a segurança da conta. Após a atualização, você será desconectado de todos os dispositivos.",
+      "remove_device_confirm": "Tem certeza de que deseja remover este dispositivo? Esta ação não pode ser desfeita.",
+      "remove_device": "Remover Dispositivo",
+      "removing": "Removendo...",
+      "remove": "Remover",
+      "logout_from_all_devices": "Sair de todos os dispositivos",
+      "app_lock_desc": "O bloqueio do aplicativo suporta desbloqueio biométrico e senha de gesto. Usaremos o método de desbloqueio que você habilitar para verificar suas permissões.",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "Gestão da Conta",
+      "account_enabled": "Conta Habilitada",
+      "delete_account": "Excluir Conta"
+    }
+  },
+  "create_passkey": {
+    "title": "Criar Chave de Acesso",
+    "no_password_title": "Nenhuma senha ou código de verificação necessário",
+    "no_password_subtitle": "Acesse sua conta apenas com seu reconhecimento facial ou impressão digital.",
+    "more_secure_title": "Mais seguro que uma senha",
+    "more_secure_subtitle": "Garanta a segurança dos ativos com base no seu dispositivo",
+    "cross_device_title": "Uso entre dispositivos",
+    "cross_device_subtitle": "Use a mesma chave de acesso em seus dispositivos sincronizados.",
+    "add_new_passkey": "Adicionar Nova Chave de Acesso"
+  },
+  "cards": {
+    "title": "Cartões",
+    "virtual_card": "Cartão Virtual",
+    "physical_card": "Cartão Físico",
+    "card_balance": "SALDO DO CARTÃO",
+    "no_transactions": "Ainda não há transações",
+    "load_more": "Carregar Mais",
+    "transaction_history": "Histórico de Transações",
+    "yearly": "Anual",
+    "actions": {
+      "top_up": "Recarregar",
+      "view": "Ver",
+      "settings": "Configurações",
+      "new_card": "Novo Cartão"
+    },
+    "top_up": {
+      "title": "Recarregar",
+      "amount_label": "Valor do Recarga",
+      "min_amount": "Mín. 10 USD",
+      "fees": "Taxas",
+      "received_amount": "Valor Recebido",
+      "confirm": "Confirmar",
+      "max": "Máx",
+      "success": "Depósito Bem-Sucedido",
+      "error_generic": "Algo deu errado"
+    },
+    "details": {
+      "title": "Detalhes do Cartão",
+      "security_info_title": "Informações de Segurança",
+      "security_info_desc": "Esses detalhes são recuperados com segurança e são visíveis apenas até você sair desta tela.",
+      "copy_number": "Copiar Número do Cartão",
+      "copy_expiry": "Copiar Data de Validade",
+      "copy_cvv": "Copiar CVV",
+      "copied_success": "$label copiado para a área de transferência"
+    },
+    "days": {
+      "monday": "Segunda-feira",
+      "tuesday": "Terça-feira",
+      "wednesday": "Quarta-feira",
+      "thursday": "Quinta-feira",
+      "friday": "Sexta-feira",
+      "saturday": "Sábado",
+      "sunday": "Domingo"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Fev",
+      "mar": "Mar",
+      "apr": "Abr",
+      "may": "Mai",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Ago",
+      "sep": "Set",
+      "oct": "Out",
+      "nov": "Nov",
+      "dec": "Dez"
+    },
+    "transaction_status": {
+      "authorization": "Autorização",
+      "completed": "Concluído",
+      "refunded": "Reembolsado",
+      "failed": "Falhou"
+    },
+    "card_pin": {
+      "title": "PIN do Cartão",
+      "error_loading": "Erro ao carregar PIN",
+      "attention": "Atenção",
+      "pin_required": "PIN é necessário para saques em caixas eletrônicos ou transações offline.",
+      "do_not_share": "Para proteger a segurança do seu cartão, não compartilhe seu PIN com outros.",
+      "change_limit": "O código PIN pode ser alterado apenas uma vez a cada 6 meses.",
+      "change_pin": "Alterar PIN"
+    },
+    "transaction_detail": {
+      "title": "Detalhes da Transação",
+      "no_details": "Nenhum detalhe de transação disponível",
+      "retry": "Tentar novamente",
+      "session_expired": "Sessão expirada",
+      "payment_account": "Conta de Pagamento",
+      "payment_method": "Método de Pagamento",
+      "credit_account": "Conta de Crédito",
+      "transaction_events": "Eventos da Transação",
+      "date": "Data",
+      "card_number": "Número do Cartão",
+      "mcc": "MCC",
+      "eating_place": "Local de Refeição",
+      "type": "Tipo",
+      "channel": "Canal",
+      "merchant_country": "País do Comerciante",
+      "transaction_id": "ID da Transação",
+      "principal": "Principal",
+      "reversal": "Reversão",
+      "refund": "Reembolso"
+    },
+    "card_actions": {
+      "apply_physical": "Solicitar Cartão Físico",
+      "apply_physical_subtitle": "Registre seu cartão físico online\nSuporta saques em caixas eletrônicos e\ntransações POS",
+      "apply_virtual": "Solicitar Cartão Virtual",
+      "apply_virtual_subtitle": "Solicite um cartão virtual online",
+      "bind_physical": "Vincular Cartão Físico",
+      "bind_physical_subtitle": "Ative um cartão obtido de um\nagente offline"
+    }
+  },
+  "bottom_nav": {
+    "home": "Início",
+    "card": "Cartão",
+    "benefits": "Benefícios",
+    "hub": "Central"
+  },
+  "hub": {
+    "categories": {
+      "popular": "Popular",
+      "card": "Cartão",
+      "transaction": "Transação",
+      "support": "Suporte"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "Indicação",
+      "gift": "Presente",
+      "vouchers": "Vales",
+      "credit": "Crédito",
+      "withdraw": "Sacar",
+      "apply": "Aplicar",
+      "priority": "Prioridade",
+      "deposit": "Depósito",
+      "earn": "Ganhar",
+      "send": "Enviar",
+      "receive": "Receber",
+      "scan": "Escanear",
+      "convert": "Converter",
+      "alert": "Alerta",
+      "help": "Ajuda",
+      "community": "Comunidade",
+      "chat": "Chat"
+    },
+    "coming_soon": "Em breve",
+    "got_it": "Entendi",
+    "working_hard": "Estamos trabalhando duro para trazer este recurso em breve. Fique atento às atualizações!"
+  },
+  "success_screen": {
+    "payment_to": "Pagamento para",
+    "amount": "Valor",
+    "transition_info": "Informações de Transição",
+    "view_details": "Ver detalhes da sua transição",
+    "back_home": "Voltar ao Início"
+  },
+  "benefits": {
+    "title": "Benefícios",
+    "send_amount": "Valor a Enviar",
+    "share_qr": "Compartilhar Código QR",
+    "hot_picks": "Destaques",
+    "refer_earn": "Indicar\n& Ganhar",
+    "commission": "Até 40%\nComissão!",
+    "total_earned": "Total Ganho (USDT)",
+    "friends_referred": "Amigos Indicados",
+    "exclusive_offers": "Ofertas Exclusivas",
+    "limited_sale": "Venda Limitada \n30% de desconto",
+    "lets_invite": "Vamos Convidar",
+    "referral_challenge": "Desafio de\nIndicações",
+    "limited_offer": "Oferta Limitada",
+    "use_p2p": "Usar P2P",
+    "get_free": "Obter Grátis",
+    "card": "Cartão",
+    "p2p_desc": "Oferta por tempo limitado para obter\nnosso Cartão Blonix GRÁTIS!",
+    "last_period": "Último Período: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "Pedido de Aplicação de Cartão",
+    "in_progress": "Em Progresso",
+    "in_progress_desc": "Sua aplicação está em processo, você receberá uma atualização em breve",
+    "back_home": "Voltar ao Início",
+    "success": "Aplicação Bem-Sucedida",
+    "success_desc": "Sua aplicação foi concluída com sucesso,\nvocê pode começar a usar seu Cartão BLONIX",
+    "view_card": "Ver Cartão",
+    "billing_address": "Endereço de Cobrança",
+    "postal_address": "Endereço Postal",
+    "country_region": "País ou Região",
+    "search": "Pesquisar",
+    "start_typing": "Comece a digitar para pesquisar",
+    "title_label": "Título",
+    "first_name": "Primeiro Nome",
+    "last_name": "Sobrenome",
+    "city": "Cidade (Inglês)",
+    "province": "Província/Estado",
+    "email": "Email",
+    "required": "Obrigatório",
+    "invalid_email": "Email inválido",
+    "address_label": "Endereço (Inglês)",
+    "postal_code": "Código Postal",
+    "phone_number": "Número de Telefone",
+    "continue_btn": "Continuar",
+    "pay": "Pagar",
+    "type": "Tipo",
+    "virtual_card": "Cartão Virtual",
+    "physical_card": "Cartão Físico",
+    "subtotal": "Subtotal",
+    "promo_code": "Código Promocional",
+    "enter_promo": "Digite o código promocional",
+    "discount": "Desconto",
+    "total": "Total",
+    "add_billing_err": "Por favor, adicione o endereço de cobrança",
+    "add_postal_err": "Por favor, adicione o endereço postal",
+    "success_msg": "Aplicação de cartão enviada com sucesso",
+    "add_billing_address": "Por favor, adicione o endereço de cobrança",
+    "add_postal_address": "Por favor, adicione o endereço postal",
+    "auth_token_missing": "Token de autenticação ausente",
+    "user_email_missing": "Email do usuário ausente. Por favor, atualize o perfil ou digite no endereço de cobrança.",
+    "something_went_wrong": "Algo deu errado"
+  },
+  "common": {
+    "retry": "Tentar novamente",
+    "unknown": "Desconhecido",
+    "copied_to_clipboard": "Copiado para a área de transferência",
+    "error": "Erro",
+    "ok": "OK",
+    "gallery": "Galeria",
+    "camera": "Câmera",
+    "share": "Compartilhar",
+    "save": "Salvar",
+    "more": "Mais",
+    "failed_to_pick_image": "Falha ao selecionar imagem",
+    "email_not_found": "E-mail não encontrado",
+    "email_session_lost": "Sessão de e-mail perdida",
+    "please_enter_email": "Por favor, digite seu e-mail",
+    "error_prefix": "Erro",
+    "image_saved_to_gallery": "Imagem salva na galeria",
+    "failed_to_save_image": "Falha ao salvar imagem",
+    "passwords_do_not_match": "As senhas não coincidem",
+    "session_expired": "Sessão expirada",
+    "nickname_cannot_be_empty": "O apelido não pode estar vazio",
+    "approved": "Aprovado",
+    "new_password_length": "A nova senha deve ter pelo menos 6 caracteres"
+  },
+  "deposit": {
+    "deposit_usd": "Depositar USD",
+    "select_method": "Selecionar um Método",
+    "deposited_note": "USD depositado não está disponível para saque",
+    "on_chain_deposit": "Depósito On-Chain",
+    "binance_pay": "Binance Pay",
+    "network": "Rede",
+    "share": "Compartilhar",
+    "select_network": "Selecionar Rede",
+    "fee": "Taxa",
+    "est_arrival": "Chegada estimada",
+    "address": "Endereço",
+    "address_copied": "Endereço copiado para a área de transferência",
+    "minimum_deposit": "Depósito Mínimo",
+    "contract_address": "Endereço do Contrato",
+    "send_only_network": "Envie apenas ativos {network} para este endereço. Enviar outros ativos pode resultar em perda permanente."
+  },
+  "send": {
+    "scan_qr_code": "Escanear Código QR",
+    "scan_qr_to_transfer": "Escaneie o código QR para transferir",
+    "receive": "Receber",
+    "gallery": "Galeria",
+    "select_country": "Selecionar País",
+    "bank_account": "Conta Bancária",
+    "country_region": "País/Região",
+    "next": "Próximo",
+    "set_amount": "Definir Valor",
+    "continue_action": "Continuar",
+    "share_qr_code": "Compartilhar Código QR",
+    "scan_to_pay": "Escaneie com o app Blonix para pagar",
+    "receive_crypto_wallet": "Receba cripto de usuários Blonix na sua carteira",
+    "receive_crypto_pay": "Receba cripto do app Blonix para pagar",
+    "edit_amount": "Editar Valor",
+    "add_recipient": "Adicionar Destinatário",
+    "recipient_name": "Nome do Destinatário",
+    "enter_name": "Digite o Nome",
+    "bank_name": "Nome do Banco",
+    "enter_bank_name": "Digite o Nome do Banco",
+    "swift_code": "Código SWIFT",
+    "enter_swift_code": "Digite o Código SWIFT",
+    "account_number": "Número da Conta",
+    "enter_account_number": "Digite o Número da Conta",
+    "share_labels": {
+      "save": "Salvar",
+      "x": "X",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "more": "Mais"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "Salvar",
+    "payment_qr_code_subject": "Código QR de pagamento BLONIX",
+    "pay_me_via_blonix": "Pague-me {amount} {tokenSymbol} via BLONIX"
+  },
+  "referral": {
+    "invite_friends": "Convidar Amigos",
+    "invite_now": "Convidar Agora",
+    "how_to_refer": "Como Indicar",
+    "refer_earn_up_to": "Indique e Ganhe Até \n",
+    "commission_label": "Comissão",
+    "share_referral_link": "Compartilhe seu link de indicação e comece a ganhar recompensas USDT",
+    "claim": "Reivindicar",
+    "ready_to_claim": "Pronto para Reivindicar",
+    "referral_code": "Código de Indicação",
+    "referral_link": "Link de Indicação",
+    "referral_rules": "Regras de Indicação"
+  }
+}

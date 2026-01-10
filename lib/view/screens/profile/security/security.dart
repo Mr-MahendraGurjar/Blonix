@@ -31,7 +31,7 @@ class Security extends StatelessWidget {
           icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
         ),
         title: MyText(
-          text: t.profile.security.title,
+          text: context.t.profile.security.title,
           size: 15,
           weight: FontWeight.w500,
         ),
@@ -43,7 +43,7 @@ class Security extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
             // Security Level Card
-            const SecurityLevelCard(),
+            SecurityLevelCard(),
             // Authentication Methods
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16),
@@ -57,7 +57,7 @@ class Security extends StatelessWidget {
                 children: [
                   SizedBox(height: 12),
                   MyText(
-                    text: t.security.authentication_methods.title,
+                    text: context.t.security.authentication_methods.title,
                     size: 18,
                     weight: FontWeight.w600,
                     color: Colors.white,
@@ -65,7 +65,7 @@ class Security extends StatelessWidget {
 
                   CustomMenuListItem(
                     icon: Assets.passkeyIc,
-                    title: t.security.authentication_methods.passkey,
+                    title: context.t.security.authentication_methods.passkey,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -76,7 +76,7 @@ class Security extends StatelessWidget {
                   CustomMenuListItem(
                     icon: Assets.googleAuthenticatorIc,
                     title:
-                        t.security.authentication_methods.google_authenticator,
+                        context.t.security.authentication_methods.google_authenticator,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -86,7 +86,7 @@ class Security extends StatelessWidget {
                   ),
                   CustomMenuListItem(
                     icon: Assets.emailIc,
-                    title: t.security.authentication_methods.email,
+                    title: context.t.security.authentication_methods.email,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const ChangeEmail()),
@@ -94,7 +94,7 @@ class Security extends StatelessWidget {
                   ),
                   CustomMenuListItem(
                     icon: Assets.phoneIc,
-                    title: t.security.authentication_methods.phone,
+                    title: context.t.security.authentication_methods.phone,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -121,7 +121,7 @@ class Security extends StatelessWidget {
                 children: [
                   SizedBox(height: 12),
                   MyText(
-                    text: t.security.advanced_security.title,
+                    text: context.t.security.advanced_security.title,
                     size: 18,
                     weight: FontWeight.w600,
                     color: Colors.white,
@@ -129,7 +129,7 @@ class Security extends StatelessWidget {
 
                   CustomMenuListItem(
                     icon: Assets.devicesIc,
-                    title: t.security.advanced_security.devices,
+                    title: context.t.security.advanced_security.devices,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const DeviceScreen()),
@@ -137,7 +137,7 @@ class Security extends StatelessWidget {
                   ),
                   CustomMenuListItem(
                     icon: Assets.changePasswordIc,
-                    title: t.security.advanced_security.change_password,
+                    title: context.t.security.advanced_security.change_password,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const ChangePassword()),
@@ -145,7 +145,7 @@ class Security extends StatelessWidget {
                   ),
                   CustomMenuListItem(
                     icon: Assets.appLockIc,
-                    title: t.security.advanced_security.app_lock,
+                    title: context.t.security.advanced_security.app_lock,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const AppLockScreen()),
@@ -169,7 +169,7 @@ class Security extends StatelessWidget {
                 children: [
                   SizedBox(height: 12),
                   MyText(
-                    text: t.security.account_management.title,
+                    text: context.t.security.account_management.title,
                     size: 18,
                     weight: FontWeight.w600,
                     color: Colors.white,
@@ -177,7 +177,7 @@ class Security extends StatelessWidget {
 
                   CustomMenuListItem(
                     icon: Assets.deleteAccountIc,
-                    title: t.security.account_management.delete_account,
+                    title: context.t.security.account_management.delete_account,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const DeleteAccount()),

@@ -5,6 +5,7 @@ import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class TopUpScreen extends StatefulWidget {
   final Map<String, dynamic> cardData;
@@ -100,7 +101,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: 'Something went wrong');
+        CustomSnackBar.showError(
+          context,
+          message: context.t.cards.top_up.error_generic,
+        );
       }
     } finally {
       if (mounted) {
@@ -122,7 +126,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: MyText(
-          text: "Top-Up",
+          text: context.t.cards.top_up.title,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
@@ -173,7 +177,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       children: [
                         MyText(
                           text:
-                              "${widget.cardData['cardCode'] == "1100" ? "Virtual Card" : "Physical Card"} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
+                              "${widget.cardData['cardCode'] == "1100" ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -195,7 +199,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MyText(
-                          text: "CARD BALANCE",
+                          text: context.t.cards.card_balance,
                           size: 12,
                           color: Colors.grey,
                           fontFamily: "SFPRODISPLAY",
@@ -234,7 +238,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 6.0),
                               child: MyText(
-                                text: widget.cardData['cardCurrency'] ?? "USD",
+                                text: widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last,
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.grey,
@@ -260,13 +264,13 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MyText(
-                          text: "Top-Up Amount",
+                          text: context.t.cards.top_up.amount_label,
                           size: 14,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
                         ),
                         MyText(
-                          text: "Min. 10 USD",
+                          text: context.t.cards.top_up.min_amount,
                           size: 10,
                           color: Colors.grey,
                           fontFamily: "SFPRODISPLAY",
@@ -306,7 +310,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                 ),
                               ),
                               MyText(
-                                text: "USD",
+                                text: widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last,
                                 size: 14,
                                 color: Colors.grey,
                                 fontFamily: "SFPRODISPLAY",
@@ -349,7 +353,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: MyText(
-                                    text: "Max",
+                                    text: context.t.cards.top_up.max,
                                     size: 12,
                                     color: _isMaxSelected
                                         ? Colors.white
@@ -372,13 +376,13 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       MyText(
-                        text: "Fees",
+                        text: context.t.cards.top_up.fees,
                         size: 14,
                         color: Colors.grey,
                         fontFamily: "SFPRODISPLAY",
                       ),
                       MyText(
-                        text: "-0 USD",
+                        text: "-0 ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
                         size: 14,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",
@@ -390,7 +394,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       MyText(
-                        text: "Received Amount",
+                        text: context.t.cards.top_up.received_amount,
                         size: 16,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",
@@ -430,7 +434,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 MyText(
-                                  text: "Confirm",
+                                  text: context.t.cards.top_up.confirm,
                                   size: 16,
                                   weight: FontWeight.bold,
                                   color: Colors.white,

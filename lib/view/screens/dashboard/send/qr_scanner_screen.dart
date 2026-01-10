@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -87,7 +88,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               child: Column(
                 children: [
                   MyText(
-                    text: "Scan QR Code",
+                    text: context.t.send.scan_qr_code,
                     size: 24,
                     weight: FontWeight.w700,
                     color: kAppTextColor,
@@ -95,7 +96,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   ),
                   const SizedBox(height: 10),
                   MyText(
-                    text: "Scan the QR code to transfer",
+                    text: context.t.send.scan_qr_to_transfer,
                     size: 12,
                     color: kAppGreyColor,
                     textAlign: TextAlign.center,
@@ -115,7 +116,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 // Receive Amount Button with Glass Effect
                 Expanded(
                   child: CustomGlassButtonWidget(
-                    text: "Receive",
+                    text: context.t.send.receive,
                     isDark: true,
                     icon: Assets.qrCodeIcon,
                     onTap: () {
@@ -134,7 +135,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 // Gallery Button with Glass Effect
                 Expanded(
                   child: CustomGlassButtonWidget(
-                    text: "Gallery",
+                    text: context.t.send.gallery,
                     isDark: true,
                     icon: Assets.galleryIcon,
                     onTap: () {},

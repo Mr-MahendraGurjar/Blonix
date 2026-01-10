@@ -73,24 +73,12 @@ class _SelectCurrencyState extends State<SelectCurrency> {
   ];
 
   // Local currency list (you can move this to a separate model if needed)
-  final List<Map<String, String>> _localCurrencyList = [
-    {
-      'currencyCode': 'GBP',
-      'description': t.deposit.select_currency.local_desc.sort_code,
-      'icon': Assets.imagesLocal,
-    },
-    {
-      'currencyCode': 'EUR',
-      'description': t.deposit.select_currency.local_desc.iban,
-      'icon': Assets.imagesLocalOne,
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppbar(
-        title: t.deposit.select_currency.title,
+        title: context.t.dashboard.deposit.select_currency.title,
         context: context,
         actions: [
           IconButton(
@@ -110,9 +98,9 @@ class _SelectCurrencyState extends State<SelectCurrency> {
               padding: const EdgeInsets.symmetric(horizontal: 42.0),
               child: LiquidGlassSegmentedControl(
                 tabs: [
-                  t.deposit.select_currency.tabs.all,
-                  t.deposit.select_currency.tabs.crypto,
-                  t.deposit.select_currency.tabs.local,
+                  context.t.dashboard.deposit.select_currency.tabs.all,
+                  context.t.dashboard.deposit.select_currency.tabs.crypto,
+                  context.t.dashboard.deposit.select_currency.tabs.local,
                 ],
                 height: 45,
                 borderRadius: 28,
@@ -141,7 +129,25 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       case 1: // Crypto
         return _buildCryptoCurrencies();
       case 2: // Local Currency
-        return _buildLocalCurrencies();
+        return _buildLocalCurrencies([
+          {
+            'currencyCode': 'GBP',
+            'description': context
+                .t
+                .dashboard
+                .deposit
+                .select_currency
+                .local_desc
+                .sort_code,
+            'icon': Assets.imagesLocal,
+          },
+          {
+            'currencyCode': 'EUR',
+            'description':
+                context.t.dashboard.deposit.select_currency.local_desc.iban,
+            'icon': Assets.imagesLocalOne,
+          },
+        ]);
       default:
         return _buildAllCurrencies();
     }
@@ -176,13 +182,13 @@ class _SelectCurrencyState extends State<SelectCurrency> {
   }
 
   // Show only Local currencies for "Local Currency" tab
-  Widget _buildLocalCurrencies() {
+  Widget _buildLocalCurrencies(List<Map<String, String>> localCurrencyList) {
     return ListView.builder(
-      itemCount: _localCurrencyList.length,
+      itemCount: localCurrencyList.length,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemBuilder: (context, i) {
-        final currency = _localCurrencyList[i];
+        final currency = localCurrencyList[i];
         return Padding(
           padding: const EdgeInsets.only(bottom: 12.0),
           child: LocalCurrencyCard(

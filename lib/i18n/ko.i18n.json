@@ -1,0 +1,815 @@
+{
+  "welcome": {
+    "title": "Blonix에 오신 것을 환영합니다"
+  },
+  "onboarding": {
+    "page1": {
+      "title": "빠르고 쉬운 암호화폐\n결제 솔루션.",
+      "description": "디지털 뱅크를 통한\n지출 방법 및 재무 관리"
+    },
+    "page2": {
+      "title": "손끝에서 이루어지는\n안전한 거래",
+      "description": "디지털 뱅크를 통한\n지출 방법 및 재무 관리"
+    },
+    "page3": {
+      "title": "암호화폐 포트폴리오를\n쉽게 관리하세요",
+      "description": "디지털 뱅크를 통한\n지출 방법 및 재무 관리"
+    }
+  },
+  "buttons": {
+    "get_started": "시작하기",
+    "login": "로그인",
+    "continue_action": "계속",
+    "sign_up": "회원가입",
+    "register": "등록",
+    "send": "보내기",
+    "deposit": "입금",
+    "scan": "스캔",
+    "earn": "수익",
+    "more": "더보기",
+    "apply_now": "지금 신청",
+    "go_referral": "추천으로 이동",
+    "cancel": "취소",
+    "logout": "로그아웃",
+    "withdraw": "출금"
+  },
+  "auth": {
+    "sign_in": {
+      "title": "계정에 로그인",
+      "subtitle": "이메일과 비밀번호를 입력하여 로그인하세요",
+      "email_hint": "mailali@gmail.com",
+      "email_label": "이메일",
+      "password_hint": "***********",
+      "password_label": "비밀번호",
+      "forgot_password": "비밀번호를 잊으셨나요?",
+      "no_account": "계정이 없으신가요? ",
+      "or_login_with": "또는 다음으로 로그인",
+      "google_title": "Google",
+      "phone_title": "전화번호",
+      "validators": {
+        "email_required": "이메일을 입력해주세요",
+        "email_invalid": "유효한 이메일을 입력해주세요",
+        "password_required": "비밀번호를 입력해주세요"
+      }
+    },
+    "sign_up": {
+      "title": "회원가입",
+      "subtitle": "계정을 만들어 계속하세요!",
+      "repeat_password_hint": "***********",
+      "repeat_password_label": "비밀번호 확인",
+      "already_account": "이미 계정이 있으신가요? ",
+      "or_sign_up_with": "또는 다음으로 가입",
+      "validators": {
+        "password_length": "비밀번호는 최소 6자여야 합니다",
+        "repeat_password_required": "비밀번호를 다시 입력해주세요",
+        "password_mismatch": "비밀번호가 일치하지 않습니다"
+      }
+    },
+    "logout_dialog": {
+      "title": "로그아웃",
+      "content": "정말 로그아웃 하시겠습니까?"
+    },
+    "biometric": {
+      "title": "Blonix 잠금 해제",
+      "subtitle": "$biometricType을 사용하여 계정에 액세스",
+      "types": {
+        "face_id": "Face ID",
+        "fingerprint": "지문",
+        "biometric": "생체 인식"
+      },
+      "error_auth": "인증에 실패했습니다. 다시 시도해주세요.",
+      "error_generic": "오류가 발생했습니다. 다시 시도해주세요.",
+      "try_again": "다시 시도"
+    },
+    "forgot_password": {
+      "title": "비밀번호 찾기",
+      "subtitle": "비밀번호 재설정을 위한 OTP를 받으려면 이메일을 입력하세요",
+      "send_otp": "OTP 보내기"
+    },
+    "otp": {
+      "title": "인증",
+      "subtitle": "이메일로 인증 코드를 보냈습니다",
+      "validator": "유효한 6자리 코드를 입력해주세요",
+      "error_missing_password": "등록을 위한 비밀번호 누락"
+    },
+    "reset_password": {
+      "title": "비밀번호 재설정",
+      "subtitle": "새 비밀번호를 입력하고 로그인하세요",
+      "new_password_label": "새 비밀번호",
+      "confirm_password_label": "*새 비밀번호 확인",
+      "change_button": "비밀번호 변경",
+      "validators": {
+        "required": "새 비밀번호를 입력해주세요",
+        "confirm_required": "비밀번호를 확인해주세요",
+        "mismatch": "비밀번호가 일치하지 않습니다"
+      }
+    },
+    "mpin": {
+      "title": "Set mPIN",
+      "optional": "(Optional)",
+      "description": "Set you security pin for account authentication & security",
+      "enter_new_pin": "Enter the New Pin",
+      "re_enter_pin": "Re-Enter Pin",
+      "set_pin": "Set Pin",
+      "skip": "Skip",
+      "pin_required": "Please enter a 4-digit PIN",
+      "pin_mismatch": "PINs do not match"
+    },
+    "enter_mpin": {
+      "title": "Enter mPin",
+      "subtitle": "Enter mPin to get into the app",
+      "enter_mpin_label": "Enter mPin",
+      "forgot_mpin": "Forgot mPin?",
+      "pin_required": "Please enter your 4-digit PIN",
+      "invalid_pin": "Invalid PIN. Please try again."
+    },
+    "forgot_mpin": {
+      "title": "Forgot mPin",
+      "subtitle": "Reset your security PIN using OTP verification",
+      "send_otp": "Send OTP",
+      "send_otp_description": "We'll send an OTP to your registered email to reset your PIN",
+      "reset_pin": "Reset Pin"
+    },
+    "phone_login": {
+      "title": "Log In via Phone Number",
+      "subtitle": "Enter your phone number to log in to your account",
+      "phone_label": "Phone Number",
+      "phone_hint": "Enter phone number",
+      "send_otp": "Send OTP",
+      "no_account": "Don't have an account? ",
+      "otp_subtitle": "We've sent you the verification code on your phone",
+      "validators": {
+        "phone_required": "Please enter your phone number",
+        "phone_invalid": "Please enter a valid phone number"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "내 대시보드",
+    "total_balance": "총 잔액",
+    "transaction_history": "거래 내역",
+    "monthly": "월간",
+    "apply_card": {
+      "apply_for": "신청",
+      "card_today": "카드 오늘!",
+      "subtitle": "오늘 암호화폐 지출 여정을 시작하세요",
+      "title": "카드 선택",
+      "virtual_card": {
+        "title": "가상 카드",
+        "subtitle": "온라인 또는 매장에서 비접촉 결제"
+      },
+      "physical_card": {
+        "title": "실물 카드",
+        "subtitle": "탭 & 결제 • ATM 출금"
+      },
+      "apply_button": "카드 신청 • ",
+      "price": "10 USD",
+      "errors": {
+        "virtual_limit": "가상 카드는 최대 5개까지 보유할 수 있습니다.",
+        "physical_limit": "실물 카드는 최대 5개까지 보유할 수 있습니다."
+      }
+    },
+    "physical_card": {
+      "title": "지금 실물 카드를 받으세요!",
+      "subtitle": "20개 이상의 카드를 선택할 수 있습니다. 지금 카드를 선택하세요!"
+    },
+    "team_up": {
+      "deal": "팀 업 딜",
+      "title": "팀 업하고\n30% 할인",
+      "subtitle": "친구들과 함께하고 할인을 즐기세요"
+    },
+    "deposit": {
+      "title": "입금",
+      "amount_label": "입금 금액",
+      "enter_amount": "금액 입력",
+      "min_max_limit": "0.01 USD - 50000 USD",
+      "button": "송금",
+      "get_code": "코드 받기",
+      "code_subtitle": "QR 코드를 스캔하여 입금",
+      "copy_address": "주소 복사",
+      "save_image": "이미지 저장",
+      "deposit_code_title": "입금 코드",
+      "enter_code_label": "입금 코드 입력",
+      "code_hint": "코드",
+      "coming_soon": "곧 출시",
+      "select_currency": {
+        "title": "통화 선택",
+        "tabs": {
+          "all": "전체",
+          "crypto": "암호화폐",
+          "local": "현지 통화"
+        },
+        "local_desc": {
+          "sort_code": "정렬 코드 및 계좌 번호",
+          "iban": "IBAN 및 Swift/BIC"
+        }
+      }
+    },
+    "send": {
+      "title": "Blonix 사용자에게 전송",
+      "new_recipient": "새 수신자",
+      "recent_recipient": "최근 수신자",
+      "no_data": "데이터 없음",
+      "next": "다음",
+      "receive": "받기",
+      "transfer_amount": {
+        "title": "이체 금액",
+        "available": "사용 가능 잔액",
+        "add_note": "메모 추가",
+        "confirm": "확인"
+      },
+      "recipient": "수신자",
+      "success_title": "성공적으로 전송됨",
+      "send_to_blonix_user": {
+        "title": "Blonix 사용자에게 전송",
+        "subtitle": "빠른 내부 전송, UID/이메일/전화로 전송"
+      },
+      "payout": {
+        "title": "법정화폐 지급",
+        "subtitle": "암호화폐를 보내고 은행 계좌 또는 전자 지갑에서 법정화폐를 받으세요",
+        "amount_label": "전송할 금액",
+        "recipient_label": "수신자가 받는 금액",
+        "receive_with": "로 받기",
+        "select_recipient": "수신자 선택/추가",
+        "fee": "수수료",
+        "estimated_arrival": "예상 도착 ",
+        "check_recipient": "확인할 수신자 선택",
+        "error_amount": "유효한 금액을 입력하세요",
+        "available": "사용 가능 0 USDT"
+      },
+      "add_recipient": "수신인 추가",
+      "recipient_name": "수신인 이름",
+      "enter_name": "이름 입력",
+      "bank_name": "은행 이름",
+      "enter_bank_name": "은행 이름 입력",
+      "swift_code": "SWIFT 코드",
+      "enter_swift_code": "SWIFT 코드 입력",
+      "account_number": "계좌 번호",
+      "enter_account_number": "계좌 번호 입력"
+    }
+  },
+  "earn": {
+    "withdraw": {
+      "title": "출금",
+      "enter_amount": "금액 입력",
+      "select_network": "네트워크 선택",
+      "success_title": "출금 성공",
+      "success_subtitle": "출금 요청이 성공적으로 처리되었습니다.",
+      "on_chain": {
+        "title": "온체인 출금",
+        "subtitle": "외부 지갑 주소로 암호화폐 전송"
+      },
+      "fiat": {
+        "title": "법정화폐 지급",
+        "subtitle": "암호화폐를 출금하고 은행 계좌로 법정화폐 수령"
+      }
+    }
+  },
+  "profile": {
+    "title": "프로필",
+    "loading": "로딩 중...",
+    "referral": {
+      "title": "추천",
+      "subtitle": "추천하고 최대 40% 커미션 획득."
+    },
+    "security": {
+      "header": "보안 설정",
+      "title": "보안",
+      "status": "중간",
+      "app_lock_desc": "앱 잠금은 생체 인식 잠금 해제 및 제스처 비밀번호를 지원합니다. 활성화한 잠금 해제 방법을 사용하여 권한을 확인합니다."
+    },
+    "payment": {
+      "header": "결제 설정",
+      "priority": "결제 우선순위",
+      "account_priority": "계좌 우선순위",
+      "low_balance": "잔액 부족 알림"
+    },
+    "general": {
+      "header": "일반",
+      "settings": "설정",
+      "language": "언어",
+      "support": "지원 센터",
+      "community": "커뮤니티",
+      "share": "공유",
+      "about": "회사 소개"
+    },
+    "action": {
+      "logout": "로그아웃"
+    },
+    "change_email": "이메일 변경",
+    "new_email_address": "새 이메일 주소",
+    "enter_new_email": "새 이메일 입력",
+    "otp_code": "OTP 코드",
+    "send_otp": "OTP 보내기",
+    "verify_update": "확인 및 업데이트",
+    "uid": "UID",
+    "set_nickname": "닉네임 설정",
+    "enter_nickname": "닉네임 입력",
+    "identity_verification": "신원 확인",
+    "account_verification": "계정 확인",
+    "save": "저장",
+    "delete_account": "계정 삭제",
+    "profile": "프로필",
+    "no_nickname": "닉네임 없음",
+    "uid_label": "UID :",
+    "uid_copied": "UID가 클립보드에 복사되었습니다"
+  },
+  "verification": {
+    "title": "계정 인증",
+    "intro": {
+      "title": "신분증, 얼굴 스캔,\n서류 확인을\n준비하세요",
+      "id_scan_title": "ID 스캔",
+      "id_scan_desc": "선명하고 완전한 이미지를 캡처하십시오",
+      "face_scan_title": "얼굴 스캔",
+      "face_scan_desc": "셀카가 신분증 사진과 명확하게 일치하는지 확인하십시오",
+      "button": "인증 시작"
+    },
+    "form": {
+      "title": "ID 스캔",
+      "subtitle": "다음 세부 정보를 입력하십시오",
+      "first_name": "이름",
+      "last_name": "성",
+      "dob": "생년월일",
+      "nationality": "국적",
+      "id_type": "ID 유형",
+      "id_number": "ID 번호",
+      "address": "주소",
+      "city": "도시",
+      "country": "국가",
+      "post_code": "우편 번호",
+      "hint": {
+        "first_name": "이름 입력",
+        "last_name": "성 입력",
+        "date": "날짜 선택",
+        "nationality": "국적 선택",
+        "id_type": "ID 유형 선택",
+        "id_number": "ID 번호 입력",
+        "address": "주소 입력",
+        "city": "도시 입력",
+        "country": "국가 입력",
+        "post_code": "우편 번호 입력"
+      },
+      "button": "계속"
+    },
+    "scan": {
+      "title_id": "ID 스캔",
+      "desc_id": "선명하고 완전한 이미지를 캡처하십시오",
+      "title_face": "얼굴 스캔",
+      "desc_face": "셀카가 신분증 사진과 명확하게 일치하는지 확인하십시오",
+      "step_front": "앞면",
+      "step_back": "뒷면",
+      "upload_hint": "신분증 앞면의 선명한 사진을 업로드하십시오",
+      "confirm": "이미지로 계속하시겠습니까?",
+      "capture_image": "이미지 캡처",
+      "capture_face": "얼굴 캡처",
+      "take_again": "다시 찍기",
+      "continue_action": "계속",
+      "upload_id_back": "신분증 뒷면 이미지를 업로드하세요",
+      "upload_id_front": "신분증 앞면 이미지를 업로드하세요"
+    },
+    "steps": {
+      "follow_steps": "계정을 확인하는 단계를 따르세요",
+      "personal_information": "개인 정보",
+      "continue": "계속",
+      "start_over": "처음부터 다시 시작",
+      "liveness_check": "라이브니스 확인",
+      "follow_instructions": "화면의 지시사항을 따르세요.",
+      "camera": "카메라",
+      "gallery": "갤러리",
+      "coming_soon": "곧 출시",
+      "step_coming_soon": "단계 {currentStep} 곧 출시",
+      "verified": "확인됨",
+      "in_progress": "진행 중",
+      "verified_success": "신원이 성공적으로 확인되었습니다.",
+      "verification_under_process": "확인 처리 중입니다. 곧 알려드리겠습니다",
+      "facial_recognition": "얼굴 인식",
+      "continue_action": "계속",
+      "kyc_submitted_successfully": "KYC가 성공적으로 제출되었습니다"
+    }
+  },
+  "card_detail": {
+    "expiry_date": "유효 기간",
+    "card_holder": "카드 소유자",
+    "cvv_code": "CVV 코드",
+    "virtual_card": "가상 카드",
+    "physical_card": "실물 카드"
+  },
+  "card_settings": {
+    "title": "설정",
+    "virtual_card": "가상 카드",
+    "physical_card": "실물 카드",
+    "card_number_cvv": "카드 번호 & CVV",
+    "pin_atm": "PIN / ATM 출금 비밀번호",
+    "freeze_card": "카드 동결",
+    "limit": "한도",
+    "change_card_name": "카드 이름 변경",
+    "close_card": "카드 해지"
+  },
+  "limits": {
+    "title": "한도",
+    "non_atm": "비ATM 거래",
+    "per_transaction": "건당 한도",
+    "daily": "일일 한도",
+    "monthly": "월간 한도",
+    "yearly_limit": "연간 한도",
+    "failed_to_load": "한도 로드 실패"
+  },
+  "close_card": {
+    "title": "카드 해지",
+    "attention": "주의:",
+    "point_1": "1. 카드 해지 작업은 되돌릴 수 없습니다",
+    "point_2": "2. 카드 해지 시 2 USD의 처리 수수료가 부과됩니다",
+    "point_3": "3. 수수료를 지불하려면 카드 잔액을 2 USD 이상 유지해야 합니다. 그렇지 않으면 카드 해지에 실패합니다",
+    "confirm": "확인",
+    "closed_successfully": "카드가 성공적으로 닫혔습니다"
+  },
+  "change_card_name": {
+    "title": "카드 이름 변경",
+    "description": "이 카드의 이름을 수정할 수 있습니다. 아래에 입력하세요",
+    "label": "카드 이름",
+    "confirm": "확인",
+    "cancel": "취소"
+  },
+  "bind_card": {
+    "title": "카드 바인딩",
+    "activation_code": "활성화 코드",
+    "activation_code_hint": "입력해주세요",
+    "last_four_digits": "카드 마지막 4자리",
+    "last_four_digits_hint": "입력해주세요",
+    "attention": "주의",
+    "points": {
+      "p1": "1. 카드를 바인딩하면 자동으로 활성화됩니다. 잔액 부족 및 위험 관리 트리거로 인한 거래 실패를 방지하려면 사용하기 전에 충전하십시오.",
+      "p2": "2. 정보가 올바른지 확인하십시오. 카드를 성공적으로 추가하면 인증 정보가 이 카드에 바인딩됩니다.",
+      "p3": "3. 활성화 코드는 포장에 있습니다. 활성화하기 전에 포장을 버리지 마십시오!"
+    },
+    "next": "다음",
+    "confirm_title": "카드 바인딩 확인",
+    "card_details": "카드 세부정보",
+    "card_number": "카드 번호",
+    "contact_info": "연락처 정보",
+    "verify_info": "모든 정보가 올바른지 확인하십시오. 카드를 성공적으로 바인딩한 후, 귀하의 정보가 이 카드에 연결됩니다.",
+    "bind_btn": "카드 바인딩",
+    "bound_success": "카드가 성공적으로 바인딩되고 활성화되었습니다!",
+    "failed_card_id": "카드 ID를 검색하지 못했습니다",
+    "dont_go_back": "카드 프로세스가 완료될 때까지 돌아가지 마십시오",
+    "exact_4_digits": "정확히 4자리여야 합니다",
+    "billing_req": "청구 주소가 필요합니다"
+  },
+  "security": {
+    "title": "보안",
+    "security_level": {
+      "title": "보안 수준",
+      "subtitle": "계정 보안 강화"
+    },
+    "authentication_methods": {
+      "title": "인증 방법",
+      "passkey": "패스키",
+      "google_authenticator": "Google OTP",
+      "email": "이메일",
+      "phone": "전화"
+    },
+    "advanced_security": {
+      "title": "고급 보안",
+      "devices": "기기",
+      "change_password": "비밀번호 변경",
+      "app_lock": "앱 잠금",
+      "card_privacy_control": "카드 개인 정보 관리",
+      "device": "기기",
+      "no_devices_found": "기기를 찾을 수 없습니다",
+      "device_warning": "비정상적인 활동을 감지하면 계정 보안을 위해 즉시 비밀번호를 업데이트하세요. 업데이트 후 모든 기기에서 로그아웃됩니다.",
+      "remove_device_confirm": "이 기기를 제거하시겠습니까? 이 작업은 실행 취소할 수 없습니다.",
+      "remove_device": "기기 제거",
+      "removing": "제거 중...",
+      "remove": "제거",
+      "logout_from_all_devices": "모든 기기에서 로그아웃",
+      "app_lock_desc": "앱 잠금은 생체 인식 잠금 해제 및 제스처 비밀번호를 지원합니다. 활성화한 잠금 해제 방법을 사용하여 권한을 확인합니다.",
+      "change_password_security_warning": "For added security, withdrawal and internal transfer will be disabled and 1000 USD transaction limit will be set for 24 hours.",
+      "old_password": "Old Password",
+      "new_password": "New Password",
+      "new_password_confirmed": "New Password Confirmed",
+      "old_password_required": "Password is required",
+      "new_password_required": "Password is required",
+      "confirm_password_required": "Confirm password is required",
+      "password_min_length": "Password must be at least 6 characters",
+      "passwords_do_not_match": "Passwords do not match",
+      "please_fill_all_fields": "Please fill all fields",
+      "logout_all_devices_confirm": "This will log you out from all devices except the current one. You will need to log in again on those devices. Are you sure?"
+    },
+    "account_management": {
+      "title": "계정 관리",
+      "account_enabled": "계정 활성화됨",
+      "delete_account": "계정 삭제"
+    }
+  },
+  "create_passkey": {
+    "title": "패스키 생성",
+    "no_password_title": "비밀번호나 인증 코드가 필요하지 않음",
+    "no_password_subtitle": "얼굴 인식이나 지문만으로 계정에 액세스하세요.",
+    "more_secure_title": "비밀번호보다 안전함",
+    "more_secure_subtitle": "기기를 기반으로 자산 보안 보장",
+    "cross_device_title": "기기 간 사용",
+    "cross_device_subtitle": "동기화된 기기에서 동일한 패스키 사용.",
+    "add_new_passkey": "새 패스키 추가"
+  },
+  "cards": {
+    "title": "카드",
+    "virtual_card": "가상 카드",
+    "physical_card": "실물 카드",
+    "card_balance": "카드 잔액",
+    "no_transactions": "아직 거래가 없습니다",
+    "load_more": "더 보기",
+    "transaction_history": "거래 내역",
+    "yearly": "연간",
+    "actions": {
+      "top_up": "충전",
+      "view": "보기",
+      "settings": "설정",
+      "new_card": "새 카드"
+    },
+    "top_up": {
+      "title": "충전",
+      "amount_label": "충전 금액",
+      "min_amount": "최소 10 USD",
+      "fees": "수수료",
+      "received_amount": "수신 금액",
+      "confirm": "확인",
+      "max": "최대",
+      "success": "입금 성공",
+      "error_generic": "문제가 발생했습니다"
+    },
+    "details": {
+      "title": "카드 세부정보",
+      "security_info_title": "보안 정보",
+      "security_info_desc": "이 세부정보는 안전하게 검색되며 이 화면을 떠날 때까지만 표시됩니다.",
+      "copy_number": "카드 번호 복사",
+      "copy_expiry": "만료일 복사",
+      "copy_cvv": "CVV 복사",
+      "copied_success": "$label이 클립보드에 복사되었습니다"
+    },
+    "days": {
+      "monday": "월요일",
+      "tuesday": "화요일",
+      "wednesday": "수요일",
+      "thursday": "목요일",
+      "friday": "금요일",
+      "saturday": "토요일",
+      "sunday": "일요일"
+    },
+    "months": {
+      "jan": "1월",
+      "feb": "2월",
+      "mar": "3월",
+      "apr": "4월",
+      "may": "5월",
+      "jun": "6월",
+      "jul": "7월",
+      "aug": "8월",
+      "sep": "9월",
+      "oct": "10월",
+      "nov": "11월",
+      "dec": "12월"
+    },
+    "transaction_status": {
+      "authorization": "승인",
+      "completed": "완료",
+      "refunded": "환불됨",
+      "failed": "실패"
+    },
+    "card_pin": {
+      "title": "카드 PIN",
+      "error_loading": "PIN 로드 오류",
+      "attention": "주의",
+      "pin_required": "ATM 출금 또는 오프라인 거래에는 PIN이 필요합니다.",
+      "do_not_share": "카드 보안을 보호하기 위해 PIN을 다른 사람과 공유하지 마세요.",
+      "change_limit": "PIN 코드는 6개월에 한 번만 변경할 수 있습니다.",
+      "change_pin": "PIN 변경"
+    },
+    "transaction_detail": {
+      "title": "거래 세부정보",
+      "no_details": "거래 세부정보를 사용할 수 없습니다",
+      "retry": "다시 시도",
+      "session_expired": "세션 만료",
+      "payment_account": "결제 계정",
+      "payment_method": "결제 방법",
+      "credit_account": "신용 계정",
+      "transaction_events": "거래 이벤트",
+      "date": "날짜",
+      "card_number": "카드 번호",
+      "mcc": "MCC",
+      "eating_place": "식사 장소",
+      "type": "유형",
+      "channel": "채널",
+      "merchant_country": "가맹점 국가",
+      "transaction_id": "거래 ID",
+      "principal": "원금",
+      "reversal": "취소",
+      "refund": "환불"
+    },
+    "card_actions": {
+      "apply_physical": "실물 카드 신청",
+      "apply_physical_subtitle": "실물 카드를 온라인으로 등록\nATM 출금 및 POS 거래 지원",
+      "apply_virtual": "가상 카드 신청",
+      "apply_virtual_subtitle": "가상 카드를 온라인으로 신청",
+      "bind_physical": "실물 카드 연결",
+      "bind_physical_subtitle": "오프라인 에이전트로부터 받은\n카드를 활성화"
+    }
+  },
+  "bottom_nav": {
+    "home": "홈",
+    "card": "카드",
+    "benefits": "혜택",
+    "hub": "허브"
+  },
+  "hub": {
+    "categories": {
+      "popular": "인기",
+      "card": "카드",
+      "transaction": "거래",
+      "support": "지원"
+    },
+    "items": {
+      "p2p": "P2P",
+      "referral": "추천",
+      "gift": "선물",
+      "vouchers": "바우처",
+      "credit": "신용",
+      "withdraw": "출금",
+      "apply": "신청",
+      "priority": "우선순위",
+      "deposit": "입금",
+      "earn": "적립",
+      "send": "보내기",
+      "receive": "받기",
+      "scan": "스캔",
+      "convert": "변환",
+      "alert": "알림",
+      "help": "도움말",
+      "community": "커뮤니티",
+      "chat": "채팅"
+    },
+    "coming_soon": "곧 출시",
+    "got_it": "알겠습니다",
+    "working_hard": "이 기능을 곧 제공하기 위해 열심히 노력하고 있습니다. 업데이트를 기다려 주세요!"
+  },
+  "success_screen": {
+    "payment_to": "결제 대상",
+    "amount": "금액",
+    "transition_info": "전환 정보",
+    "view_details": "전환 세부정보 보기",
+    "back_home": "홈으로 돌아가기"
+  },
+  "benefits": {
+    "title": "혜택",
+    "send_amount": "전송 금액",
+    "share_qr": "QR 코드 공유",
+    "hot_picks": "인기 선택",
+    "refer_earn": "추천하고\n적립",
+    "commission": "최대 40%\n수수료!",
+    "total_earned": "총 적립액 (USDT)",
+    "friends_referred": "추천한 친구",
+    "exclusive_offers": "독점 오퍼",
+    "limited_sale": "한정 세일 \n30% 할인",
+    "lets_invite": "초대하기",
+    "referral_challenge": "추천\n챌린지",
+    "limited_offer": "한정 오퍼",
+    "use_p2p": "P2P 사용",
+    "get_free": "무료로 받기",
+    "card": "카드",
+    "p2p_desc": "Blonix 카드를 무료로\n받을 수 있는 한정 오퍼!",
+    "last_period": "최종 기간: 25 - 12 - 2025"
+  },
+  "apply_card": {
+    "title": "카드 신청 주문",
+    "in_progress": "진행 중",
+    "in_progress_desc": "신청이 처리 중입니다. 곧 업데이트를 받으실 수 있습니다",
+    "back_home": "홈으로 돌아가기",
+    "success": "신청 성공",
+    "success_desc": "신청이 성공적으로 완료되었습니다.\nBLONIX 카드 사용을 시작할 수 있습니다",
+    "view_card": "카드 보기",
+    "billing_address": "청구 주소",
+    "postal_address": "우편 주소",
+    "country_region": "국가 또는 지역",
+    "search": "검색",
+    "start_typing": "검색하려면 입력 시작",
+    "title_label": "호칭",
+    "first_name": "이름",
+    "last_name": "성",
+    "city": "도시 (영어)",
+    "province": "도/주",
+    "email": "이메일",
+    "required": "필수",
+    "invalid_email": "잘못된 이메일",
+    "address_label": "주소 (영어)",
+    "postal_code": "우편번호",
+    "phone_number": "전화번호",
+    "continue_btn": "계속",
+    "pay": "결제",
+    "type": "유형",
+    "virtual_card": "가상 카드",
+    "physical_card": "실물 카드",
+    "subtotal": "소계",
+    "promo_code": "프로모션 코드",
+    "enter_promo": "프로모션 코드 입력",
+    "discount": "할인",
+    "total": "합계",
+    "add_billing_err": "청구 주소를 추가해 주세요",
+    "add_postal_err": "우편 주소를 추가해 주세요",
+    "success_msg": "카드 신청이 성공적으로 제출되었습니다",
+    "add_billing_address": "청구 주소를 추가해 주세요",
+    "add_postal_address": "우편 주소를 추가해 주세요",
+    "auth_token_missing": "인증 토큰이 없습니다",
+    "user_email_missing": "사용자 이메일이 없습니다. 프로필을 업데이트하거나 청구 주소에 입력해 주세요.",
+    "something_went_wrong": "문제가 발생했습니다"
+  },
+  "common": {
+    "retry": "다시 시도",
+    "unknown": "알 수 없음",
+    "copied_to_clipboard": "클립보드에 복사되었습니다",
+    "error": "오류",
+    "ok": "확인",
+    "gallery": "갤러리",
+    "camera": "카메라",
+    "share": "공유",
+    "save": "저장",
+    "more": "더보기",
+    "failed_to_pick_image": "이미지 선택 실패",
+    "email_not_found": "이메일을 찾을 수 없습니다",
+    "email_session_lost": "이메일 세션이 손실되었습니다",
+    "please_enter_email": "이메일을 입력하세요",
+    "error_prefix": "오류",
+    "image_saved_to_gallery": "이미지가 갤러리에 저장되었습니다",
+    "failed_to_save_image": "이미지 저장 실패",
+    "passwords_do_not_match": "비밀번호가 일치하지 않습니다",
+    "session_expired": "세션이 만료되었습니다",
+    "nickname_cannot_be_empty": "닉네임은 비어 있을 수 없습니다",
+    "approved": "승인됨",
+    "new_password_length": "새 비밀번호는 최소 6자 이상이어야 합니다"
+  },
+  "deposit": {
+    "deposit_usd": "USD 입금",
+    "select_method": "방법 선택",
+    "deposited_note": "입금된 USD는 출금에 사용할 수 없습니다",
+    "on_chain_deposit": "온체인 입금",
+    "binance_pay": "Binance Pay",
+    "network": "네트워크",
+    "share": "공유",
+    "select_network": "네트워크 선택",
+    "fee": "수수료",
+    "est_arrival": "예상 도착",
+    "address": "주소",
+    "address_copied": "주소가 클립보드에 복사되었습니다",
+    "minimum_deposit": "최소 입금액",
+    "contract_address": "계약 주소",
+    "send_only_network": "이 주소로 {network} 자산만 보내세요. 다른 자산을 보내면 영구적인 손실이 발생할 수 있습니다."
+  },
+  "send": {
+    "scan_qr_code": "QR 코드 스캔",
+    "scan_qr_to_transfer": "QR 코드를 스캔하여 전송",
+    "receive": "수신",
+    "gallery": "갤러리",
+    "select_country": "국가 선택",
+    "bank_account": "은행 계좌",
+    "country_region": "국가/지역",
+    "next": "다음",
+    "set_amount": "금액 설정",
+    "continue_action": "계속",
+    "share_qr_code": "QR 코드 공유",
+    "scan_to_pay": "Blonix 앱으로 스캔하여 결제",
+    "receive_crypto_wallet": "Blonix 사용자로부터 지갑에 암호화폐 수신",
+    "receive_crypto_pay": "Blonix 앱에서 암호화폐를 받아 결제",
+    "edit_amount": "금액 편집",
+    "add_recipient": "수신인 추가",
+    "recipient_name": "수신인 이름",
+    "enter_name": "이름 입력",
+    "bank_name": "은행 이름",
+    "enter_bank_name": "은행 이름 입력",
+    "swift_code": "SWIFT 코드",
+    "enter_swift_code": "SWIFT 코드 입력",
+    "account_number": "계좌 번호",
+    "enter_account_number": "계좌 번호 입력",
+    "share_labels": {
+      "save": "저장",
+      "x": "X",
+      "telegram": "텔레그램",
+      "whatsapp": "왓츠앱",
+      "more": "더보기"
+    },
+    "qr_default_title": "BLONIX",
+    "qr_default_subtitle": "저장",
+    "payment_qr_code_subject": "BLONIX 결제 QR 코드",
+    "pay_me_via_blonix": "BLONIX를 통해 {amount} {tokenSymbol}를 지불해주세요"
+  },
+  "referral": {
+    "invite_friends": "친구 초대",
+    "invite_now": "지금 초대",
+    "how_to_refer": "추천 방법",
+    "refer_earn_up_to": "추천하고 최대까지 벌기 \n",
+    "commission_label": "수수료",
+    "share_referral_link": "추천 링크를 공유하고 USDT 보상을 받기 시작하세요",
+    "claim": "청구",
+    "ready_to_claim": "청구 준비 완료",
+    "referral_code": "추천 코드",
+    "referral_link": "추천 링크",
+    "referral_rules": "추천 규칙"
+  }
+}

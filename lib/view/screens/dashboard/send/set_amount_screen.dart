@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/currency_selector.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 
 class SetAmountScreen extends StatefulWidget {
@@ -51,7 +52,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
           },
         ),
         centerTitle: true,
-        title: MyText(text: "Set Amount", size: 15, weight: FontWeight.w500),
+        title: MyText(text: context.t.send.set_amount, size: 15, weight: FontWeight.w500),
       ),
       body: SafeArea(
         child: Padding(
@@ -117,7 +118,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
               const SizedBox(height: 8),
 
               MyText(
-                text: "0 USD",
+                text: "0 ${selectedCurrency}",
                 size: 12,
                 color: kAppGreyColor,
                 fontFamily: "SFPRODISPLAY",
@@ -127,7 +128,7 @@ class _SetAmountScreenState extends State<SetAmountScreen> {
 
               // Continue Button
               MyButton.filled(
-                buttonText: "Continue",
+                buttonText: context.t.send.continue_action,
                 backgroundColor: kAppFilledColor,
                 onTap: _handleContinue,
               ),

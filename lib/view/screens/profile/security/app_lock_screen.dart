@@ -3,6 +3,7 @@ import 'package:blonix/models/app_lock_model.dart';
 import 'package:blonix/providers/app_lock_provider.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/note_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
@@ -50,7 +51,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 16),
         ),
         title: MyText(
-          text: 'App Lock',
+          text: context.t.security.advanced_security.app_lock,
           size: 15,
           weight: FontWeight.w500,
           color: Colors.white,
@@ -60,22 +61,21 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
         children: [
           // Info Banner
           NoteWidget(
-            title:
-                'App Lock supports biometric unlocking and gesture password. We will use the unlocking method you enable to verify your permissions.',
+            title: context.t.security.advanced_security.app_lock_desc,
           ),
 
           // Biometrics Toggle
           Builder(
             builder: (context) {
-              String label = 'Biometrics';
+              String label = context.t.auth.biometric.types.biometric;
               if (appLockState.availableBiometrics.contains(
                 BiometricType.face,
               )) {
-                label = 'Face ID';
+                label = context.t.auth.biometric.types.face_id;
               } else if (appLockState.availableBiometrics.contains(
                 BiometricType.fingerprint,
               )) {
-                label = 'Fingerprint';
+                label = context.t.auth.biometric.types.fingerprint;
               }
 
               return _buildToggleItem(

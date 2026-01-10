@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../generated/assets.dart';
+import '../i18n/strings.g.dart';
 
 final onboardingIndexProvider = NotifierProvider<OnboardingIndexNotifier, int>(
   OnboardingIndexNotifier.new,
@@ -30,24 +31,21 @@ class OnboardingController {
 
   OnboardingController(this.ref);
 
-  final List<OnboardingData> onboardingPages = [
+  List<OnboardingData> get onboardingPages => [
     OnboardingData(
       imagePath: Assets.imagesOnb,
-      title: 'Fast and easy crypto\npayment solution.',
-      description:
-          'Spending methods and financial management\nthrough digital banks',
+      title: t.onboarding.page1.title,
+      description: t.onboarding.page1.description,
     ),
     OnboardingData(
       imagePath: "assets/images/onb_one.png",
-      title: 'Secure transactions\nat your fingertips',
-      description:
-          'Spending methods and financial management\nthrough digital banks',
+      title: t.onboarding.page2.title,
+      description: t.onboarding.page2.description,
     ),
     OnboardingData(
       imagePath: Assets.imagesOnb,
-      title: 'Manage your crypto\nportfolio easily',
-      description:
-          'Spending methods and financial management\nthrough digital banks',
+      title: t.onboarding.page3.title,
+      description: t.onboarding.page3.description,
     ),
   ];
 

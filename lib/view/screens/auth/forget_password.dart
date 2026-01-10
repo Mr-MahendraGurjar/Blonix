@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../generated/assets.dart';
+import '../../../i18n/strings.g.dart';
 
 class ForgetPassword extends ConsumerStatefulWidget {
   const ForgetPassword({super.key});
@@ -53,7 +54,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                   ),
                   SizedBox(height: 25),
                   MyText(
-                    text: "Forgot Password",
+                    text: t.auth.forgot_password.title,
                     size: 26,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -61,7 +62,7 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                   ),
                   SizedBox(height: 10),
                   MyText(
-                    text: "Enter your email to receive an OTP for password reset",
+                    text: t.auth.forgot_password.subtitle,
                     size: 12,
                     fontFamily: "SFPRODISPLAY",
                     letterSpacing: 1.2,
@@ -70,16 +71,18 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                   MyTextField(
                     autovalidateMode: AutovalidateMode.onUnfocus,
                     controller: _emailController,
-                    hint: "mailali@gmail.com",
-                    label: "Email",
+                    hint: t.auth.sign_in.email_hint,
+                    label: t.auth.sign_in.email_label,
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return t.auth.sign_in.validators.email_required;
                       }
-                      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                      final emailRegex = RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      );
                       if (!emailRegex.hasMatch(value)) {
-                        return 'Please enter a valid email';
+                        return t.auth.sign_in.validators.email_invalid;
                       }
                       return null;
                     },
@@ -88,8 +91,8 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                   Align(
                     alignment: Alignment.center,
                     child: EasyButton(
-                      idleStateWidget: const MyText(
-                        text: 'Send OTP',
+                      idleStateWidget: MyText(
+                        text: t.auth.forgot_password.send_otp,
                         size: 12,
                         weight: FontWeight.w600,
                         color: Colors.black,
@@ -107,15 +110,19 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                       buttonColor: kAppPrimaryColor,
                       onPressed: () async {
                         if (_formKey.currentState!.validate()) {
-                          final success = await authNotifier.sendForgotPasswordOtp(
-                            context,
-                            _emailController.text,
-                          );
+                          final success = await authNotifier
+                              .sendForgotPasswordOtp(
+                                context,
+                                _emailController.text,
+                              );
                           if (success) {
                             if (context.mounted) {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (context) => const Otp(isForgotPassword: true)),
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const Otp(isForgotPassword: true),
+                                ),
                               );
                             }
                           }

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 import '../../../../generated/assets.dart';
+import '../../../../i18n/strings.g.dart';
 import '../../../widgets/custom_appbar.dart';
 
 class WithdrawScreen extends StatefulWidget {
@@ -43,7 +44,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               MyText(
-                text: "Select Network",
+                text: t.earn.withdraw.select_network,
                 size: 18,
                 weight: FontWeight.w600,
                 color: Colors.white,
@@ -104,7 +105,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: customAppbar(
-        title: 'Withdraw',
+        title: t.earn.withdraw.title,
         context: context,
         actions: [
           IconButton(
@@ -121,7 +122,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             children: [
               // Amount Input
               MyText(
-                text: "Enter Amount",
+                text: t.earn.withdraw.enter_amount,
                 size: 18,
                 weight: FontWeight.w500,
                 color: Colors.white,
@@ -172,7 +173,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
 
               // Network Selector
               MyText(
-                text: "Select Network",
+                text: t.earn.withdraw.select_network,
                 size: 16,
                 weight: FontWeight.w500,
                 color: Colors.white,
@@ -236,16 +237,15 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
 
               // Withdraw Button
               MyButton.filled(
-                buttonText: "Withdraw",
+                buttonText: t.earn.withdraw.title,
                 backgroundColor: kWhiteColor,
                 onTap: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => SuccessScreen(
-                        title: "Withdrawal Successful",
-                        subtitle:
-                            "Your withdrawal request has been processed successfully.",
+                        title: t.earn.withdraw.success_title,
+                        subtitle: t.earn.withdraw.success_subtitle,
                       ),
                     ),
                   );

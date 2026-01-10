@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:blonix/view/screens/dashboard/cards/bind_card_billing_address_screen.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
@@ -33,9 +34,8 @@ class CardActionPopup extends ConsumerWidget {
               context,
               ref: ref,
               imagePath: Assets.imagesCardTwo,
-              title: "Apply for Physical Card",
-              subtitle:
-                  "Mark your physical card online\nSupport ATM Withdrawals and POS\ntransactions",
+              title: context.t.cards.card_actions.apply_physical,
+              subtitle: context.t.cards.card_actions.apply_physical_subtitle,
               onTap: () {
                 Navigator.pop(context); // Close the dialog
                 
@@ -48,7 +48,7 @@ class CardActionPopup extends ConsumerWidget {
                 if (physicalCardCount >= 5) {
                   CustomSnackBar.showError(
                     context,
-                    message: "You can only have up to 5 physical cards.",
+                    message: context.t.dashboard.apply_card.errors.physical_limit,
                   );
                   return;
                 }
@@ -66,8 +66,8 @@ class CardActionPopup extends ConsumerWidget {
               context,
               ref: ref,
               imagePath: Assets.imagesVirtualHorizontalCard,
-              title: "Apply for Virtual Card",
-              subtitle: "Apply for virtual card online",
+              title: context.t.cards.card_actions.apply_virtual,
+              subtitle: context.t.cards.card_actions.apply_virtual_subtitle,
               onTap: () {
                 Navigator.pop(context); // Close the dialog
 
@@ -80,7 +80,7 @@ class CardActionPopup extends ConsumerWidget {
                 if (virtualCardCount >= 5) {
                   CustomSnackBar.showError(
                     context,
-                    message: "You can only have up to 5 virtual cards.",
+                    message: context.t.dashboard.apply_card.errors.virtual_limit,
                   );
                   return;
                 }
@@ -98,8 +98,8 @@ class CardActionPopup extends ConsumerWidget {
               context,
               ref: ref,
               imagePath: Assets.imagesCardTwo,
-              title: "Bind Physical Card",
-              subtitle: "Activate a card obtained from an\noffline agent",
+              title: context.t.cards.card_actions.bind_physical,
+              subtitle: context.t.cards.card_actions.bind_physical_subtitle,
               isLast: true,
               onTap: () {
                 Navigator.pop(context); // Close the dialog

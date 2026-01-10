@@ -3,6 +3,7 @@ import 'package:blonix/view/screens/dashboard/send/set_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/qr_share_screen.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -71,15 +72,15 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyText(
-                text: "Receive",
+                text: context.t.send.receive,
                 size: 29,
                 weight: FontWeight.w500,
                 fontFamily: "SFPRODISPLAY",
               ),
               MyText(
                 text: hasAmount
-                    ? "Receive crypto from Blonix users in your wallet"
-                    : "Receive crypto from Blonix app to pay",
+                    ? context.t.send.receive_crypto_wallet
+                    : context.t.send.scan_to_pay,
                 size: 10,
                 weight: FontWeight.w400,
                 color: kAppGreyColor,
@@ -99,7 +100,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                   child: Column(
                     children: [
                       MyText(
-                        text: "Scan with the Blonix app to pay",
+                        text: context.t.send.scan_to_pay,
                         size: 12,
                         weight: FontWeight.w400,
                         color: Colors.white.withValues(alpha: 0.7),
@@ -145,7 +146,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                             ),
                             child: Center(
                               child: MyText(
-                                text: "T",
+                                text: selectedCurrency == 'USDT' ? "T" : selectedCurrency.substring(0, 1),
                                 size: 24,
                                 weight: FontWeight.bold,
                                 color: Colors.white,
@@ -221,7 +222,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                       // Set Amount / Edit Amount Button
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: hasAmount ? "Edit Amount" : "Set Amount",
+                          text: hasAmount ? context.t.send.edit_amount : context.t.send.set_amount,
                           isDark: true,
                           icon: hasAmount ? Assets.qrCodeIcon : null,
                           onTap: _navigateToSetAmount,
@@ -233,7 +234,7 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                       // Share QR Code Button
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: "Share QR Code",
+                          text: context.t.send.share_qr_code,
                           isDark: false,
                           icon: Assets.qrCodeIcon,
                           onTap: () {

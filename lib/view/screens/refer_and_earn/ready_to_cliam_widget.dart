@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -40,7 +41,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       MyText(
-                        text: 'Ready To Claim',
+                        text: context.t.referral.ready_to_claim,
                         size: 14,
                         weight: FontWeight.w400,
                         color: kAppGreyColor,
@@ -74,7 +75,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                   ),
                 ),
 
-                _buildClaimButton(),
+                _buildClaimButton(context),
               ],
             ),
           ),
@@ -84,7 +85,7 @@ class ReadyToCliamWidget extends StatelessWidget {
             children: [
               Flexible(
                 child: _buildStatCard(
-                  title: 'Invited Friends',
+                  title: context.t.referral.invite_friends,
                   value: '0',
                   statTextSize: 9,
                 ),
@@ -112,7 +113,7 @@ class ReadyToCliamWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildClaimButton() {
+  Widget _buildClaimButton(BuildContext context) {
     return Stack(
       children: [
         Container(
@@ -159,7 +160,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                     ),
                     SizedBox(width: 5),
                     MyText(
-                      text: "Claim",
+                      text: context.t.referral.claim,
                       size: 10,
                       weight: FontWeight.w500,
                       color: Colors.white,

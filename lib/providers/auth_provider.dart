@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
+import 'package:blonix/i18n/strings.g.dart';
 
 class AuthState {
   final bool isLoading;
@@ -16,6 +17,7 @@ class AuthState {
   final bool isEmailChecked;
   final bool isEmailExists;
   final String? tempEmail; // Store email for OTP verification
+  final String? tempPhoneNumber; // Store phone number for OTP verification
   final Map<String, dynamic>? userProfile;
 
   AuthState({
@@ -26,6 +28,7 @@ class AuthState {
     this.isEmailChecked = false,
     this.isEmailExists = false,
     this.tempEmail,
+    this.tempPhoneNumber,
     this.userProfile,
   });
 
@@ -37,6 +40,7 @@ class AuthState {
     bool? isEmailChecked,
     bool? isEmailExists,
     String? tempEmail,
+    String? tempPhoneNumber,
     Map<String, dynamic>? userProfile,
   }) {
     return AuthState(
@@ -47,6 +51,7 @@ class AuthState {
       isEmailChecked: isEmailChecked ?? this.isEmailChecked,
       isEmailExists: isEmailExists ?? this.isEmailExists,
       tempEmail: tempEmail ?? this.tempEmail,
+      tempPhoneNumber: tempPhoneNumber ?? this.tempPhoneNumber,
       userProfile: userProfile ?? this.userProfile,
     );
   }
@@ -88,7 +93,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -109,7 +114,7 @@ class AuthNotifier extends Notifier<AuthState> {
     String otp,
   ) async {
     if (state.tempEmail == null) {
-      CustomSnackBar.showError(context, message: 'Email not found');
+      CustomSnackBar.showError(context, message: t.common.email_not_found);
       return false;
     }
 
@@ -135,7 +140,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         }
@@ -150,7 +155,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<bool> checkEmail(BuildContext context, String email) async {
     if (email.isEmpty) {
-      CustomSnackBar.showError(context, message: 'Please enter your email');
+      CustomSnackBar.showError(context, message: t.common.please_enter_email);
       return false;
     }
 
@@ -201,7 +206,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -275,7 +280,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -290,15 +295,15 @@ class AuthNotifier extends Notifier<AuthState> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
-            title: const Text('Error', style: TextStyle(color: kAppTextColor)),
+            title: Text(t.common.error, style: TextStyle(color: kAppTextColor)),
             content: Text(
               errorMessage,
-              style: const TextStyle(color: kAppTextColor),
+              style: TextStyle(color: kAppTextColor),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('OK', style: TextStyle(color: kAppTextColor)),
+                child: Text(t.common.ok, style: TextStyle(color: kAppTextColor)),
               ),
             ],
           ),
@@ -313,7 +318,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<bool> verifyLoginOtp(BuildContext context, String otp) async {
     if (state.tempEmail == null) {
-      CustomSnackBar.showError(context, message: 'Email session lost');
+      CustomSnackBar.showError(context, message: t.common.email_session_lost);
       return false;
     }
 
@@ -335,7 +340,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -347,15 +352,102 @@ class AuthNotifier extends Notifier<AuthState> {
           context: context,
           builder: (context) => AlertDialog(
             backgroundColor: kLightBlockColor,
-            title: const Text('Error', style: TextStyle(color: kAppTextColor)),
+            title: Text(t.common.error, style: TextStyle(color: kAppTextColor)),
             content: Text(
               errorMessage,
-              style: const TextStyle(color: kAppTextColor),
+              style: TextStyle(color: kAppTextColor),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('OK', style: TextStyle(color: kAppTextColor)),
+                child: Text(t.common.ok, style: TextStyle(color: kAppTextColor)),
+              ),
+            ],
+          ),
+        );
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> loginWithPhoneSendOtp(BuildContext context, String phoneNumber) async {
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final response = await _authRepository.phoneLoginSendOtp(phoneNumber);
+      state = state.copyWith(tempPhoneNumber: phoneNumber);
+
+      if (context.mounted) {
+        CustomSnackBar.showSuccess(
+          context,
+          message: response['message'] ?? 'OTP Sent Successfully',
+        );
+        return true;
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = t.apply_card.something_went_wrong;
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+    return false;
+  }
+
+  Future<bool> verifyPhoneLoginOtp(BuildContext context, String otp) async {
+    if (state.tempPhoneNumber == null) {
+      CustomSnackBar.showError(context, message: 'Phone number session lost');
+      return false;
+    }
+
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final response = await _authRepository.phoneLoginVerify(state.tempPhoneNumber!, otp);
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('token', response['data']['token']);
+      await prefs.setString('user', jsonEncode(response['data']['user']));
+
+      if (context.mounted) {
+        CustomSnackBar.showSuccess(
+          context,
+          message: response['message'] ?? 'Login Successful',
+        );
+        return true;
+      }
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = t.apply_card.something_went_wrong;
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: kLightBlockColor,
+            title: Text(t.common.error, style: TextStyle(color: kAppTextColor)),
+            content: Text(
+              errorMessage,
+              style: TextStyle(color: kAppTextColor),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(t.common.ok, style: TextStyle(color: kAppTextColor)),
               ),
             ],
           ),
@@ -398,7 +490,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<bool> sendForgotPasswordOtp(BuildContext context, String email) async {
     if (email.isEmpty) {
-      CustomSnackBar.showError(context, message: 'Please enter your email');
+      CustomSnackBar.showError(context, message: t.common.please_enter_email);
       return false;
     }
 
@@ -417,7 +509,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         }
@@ -429,15 +521,15 @@ class AuthNotifier extends Notifier<AuthState> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
-            title: const Text('Error', style: TextStyle(color: kAppTextColor)),
+            title: Text(t.common.error, style: TextStyle(color: kAppTextColor)),
             content: Text(
               errorMessage,
-              style: const TextStyle(color: kAppTextColor),
+              style: TextStyle(color: kAppTextColor),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('OK', style: TextStyle(color: kAppTextColor)),
+                child: Text(t.common.ok, style: TextStyle(color: kAppTextColor)),
               ),
             ],
           ),
@@ -452,7 +544,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<bool> verifyForgotPasswordOtp(BuildContext context, String otp) async {
     if (state.tempEmail == null) {
-      CustomSnackBar.showError(context, message: 'Email session lost');
+      CustomSnackBar.showError(context, message: t.common.email_session_lost);
       return false;
     }
 
@@ -475,7 +567,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -520,7 +612,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else if (e is Exception) {
@@ -548,7 +640,7 @@ class AuthNotifier extends Notifier<AuthState> {
         }
       } catch (e) {
         if (context.mounted) {
-          String errorMessage = 'Something went wrong';
+          String errorMessage = t.apply_card.something_went_wrong;
           if (e is DioException && e.response?.data != null) {
             errorMessage = e.response?.data['message'] ?? errorMessage;
           } else if (e is Exception) {
@@ -575,7 +667,7 @@ class AuthNotifier extends Notifier<AuthState> {
       return false;
     }
     if (newPassword != confirmPassword) {
-      CustomSnackBar.showError(context, message: 'Passwords do not match');
+      CustomSnackBar.showError(context, message: t.common.passwords_do_not_match);
       return false;
     }
 
@@ -587,7 +679,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return false;
       }
@@ -609,7 +701,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
           // Handle specific field errors if struct is different
@@ -634,7 +726,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
   Future<bool> updateNickname(BuildContext context, String nickname) async {
     if (nickname.isEmpty) {
-      CustomSnackBar.showError(context, message: 'Nickname cannot be empty');
+      CustomSnackBar.showError(context, message: t.common.nickname_cannot_be_empty);
       return false;
     }
 
@@ -646,7 +738,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return false;
       }
@@ -668,7 +760,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else {
@@ -691,7 +783,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return false;
       }
@@ -712,7 +804,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else {
@@ -738,7 +830,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return false;
       }
@@ -776,7 +868,7 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else {
@@ -798,7 +890,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return false;
       }
@@ -819,7 +911,7 @@ class AuthNotifier extends Notifier<AuthState> {
       return true;
     } catch (e) {
       if (context.mounted) {
-        String errorMessage = 'Something went wrong';
+        String errorMessage = t.apply_card.something_went_wrong;
         if (e is DioException && e.response?.data != null) {
           errorMessage = e.response?.data['message'] ?? errorMessage;
         } else {
@@ -849,7 +941,7 @@ class AuthNotifier extends Notifier<AuthState> {
 
       if (token == null) {
         if (context.mounted) {
-          CustomSnackBar.showError(context, message: 'Session expired');
+          CustomSnackBar.showError(context, message: t.common.session_expired);
         }
         return;
       }

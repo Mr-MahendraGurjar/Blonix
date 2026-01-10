@@ -127,7 +127,7 @@ class LocalCurrencyCard extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          buttonText ?? t.deposit.coming_soon,
+                          buttonText ?? t.dashboard.deposit.coming_soon,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 11,

@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
@@ -19,7 +20,7 @@ import 'application_in_progress_screen.dart';
 
 class CardApplicationOrder extends ConsumerStatefulWidget {
   final bool isVirtual;
-  
+
   const CardApplicationOrder({super.key, this.isVirtual = true});
 
   @override
@@ -44,7 +45,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppbar(context: context, title: "Card Application Order"),
+      appBar: customAppbar(context: context, title: context.t.apply_card.title),
       body: Stack(
         children: [
           Container(
@@ -81,8 +82,10 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           children: [
                             // Type Row
                             _buildDetailRow(
-                              label: "Type",
-                              value: widget.isVirtual ? "Virtual Card" : "Physical Card",
+                              label: context.t.apply_card.type,
+                              value: widget.isVirtual
+                                  ? context.t.apply_card.virtual_card
+                                  : context.t.apply_card.physical_card,
                               hasAction: false,
                             ),
 
@@ -90,7 +93,9 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                             // Billing Address Row
                             _buildDetailRow(
-                              label: widget.isVirtual ? "Billing Address" : "Postal Address",
+                              label: widget.isVirtual
+                                  ? context.t.apply_card.billing_address
+                                  : context.t.apply_card.postal_address,
                               value: _billingAddress,
                               hasAction: true,
                             ),
@@ -99,8 +104,8 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                             // Subtotal Row
                             _buildDetailRow(
-                              label: "Subtotal",
-                              value: "10 USD",
+                              label: context.t.apply_card.subtotal,
+                              value: context.t.dashboard.apply_card.price,
                               hasAction: false,
                             ),
 
@@ -118,7 +123,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   MyText(
-                                    text: "Promo Code",
+                                    text: context.t.apply_card.promo_code,
                                     size: 14,
                                     weight: FontWeight.w400,
                                     color: Colors.white.withValues(alpha: 0.7),
@@ -168,7 +173,10 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                                           ),
                                           decoration: InputDecoration(
                                             border: InputBorder.none,
-                                            hintText: "Enter promo code",
+                                            hintText: context
+                                                .t
+                                                .apply_card
+                                                .enter_promo,
                                             hintStyle: TextStyle(
                                               color: Colors.white.withValues(
                                                 alpha: 0.3,
@@ -187,8 +195,8 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                             // Discount Row
                             _buildDetailRow(
-                              label: "Discount",
-                              value: "-0 USD",
+                              label: context.t.apply_card.discount,
+                              value: "-0 ${context.t.dashboard.apply_card.price.split(' ').last}",
                               hasAction: false,
                             ),
 
@@ -199,13 +207,13 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 MyText(
-                                  text: "Total",
+                                  text: context.t.apply_card.total,
                                   size: 14,
                                   weight: FontWeight.w700,
                                   fontFamily: "SFPRODISPLAY",
                                 ),
                                 MyText(
-                                  text: "10 USD",
+                                  text: context.t.dashboard.apply_card.price,
                                   size: 14,
                                   weight: FontWeight.w700,
                                   color: kAppRedColor,
@@ -230,15 +238,15 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
               Padding(
                 padding: const EdgeInsets.all(18.0),
                 child: MyButton.filled(
-                  buttonText: "Pay",
+                  buttonText: context.t.apply_card.pay,
                   isLoading: _isLoading,
                   onTap: () async {
                     if (_billingDaTa == null) {
                       CustomSnackBar.showError(
                         context,
-                        message: widget.isVirtual 
-                            ? "Please add billing address"
-                            : "Please add postal address",
+                        message: widget.isVirtual
+                            ? context.t.apply_card.add_billing_address
+                            : context.t.apply_card.add_postal_address,
                       );
                       return;
                     }
@@ -253,11 +261,13 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           _billingDaTa!['email'] ?? userProfile?['email'];
 
                       if (token == null) {
-                        throw Exception("Authentication token missing");
+                        throw Exception(
+                          context.t.apply_card.auth_token_missing,
+                        );
                       }
                       if (email == null || email.toString().isEmpty) {
                         throw Exception(
-                          "User email missing. Please update profile or enter in billing address.",
+                          context.t.apply_card.user_email_missing,
                         );
                       }
 
@@ -270,8 +280,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                             .trim(),
                         email: email.toString().trim(),
                         address:
-                            _billingDaTa!['address']
-                                as Map<String, dynamic>,
+                            _billingDaTa!['address'] as Map<String, dynamic>,
                         isVirtual: widget.isVirtual,
                       );
 
@@ -279,23 +288,23 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                         final status = response['status'];
                         final message =
                             response['message'] ??
-                            "Card application submitted successfully";
+                            context.t.apply_card.success_msg;
 
                         if (status == 'success') {
                           CustomSnackBar.showSuccess(context, message: message);
                           final cardId =
                               response['data']['tevau']['data']['cardId'];
-                          
+
                           // Navigate to different screens based on card type
                           if (widget.isVirtual) {
                             // Virtual card - show success screen
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  ApplicationSuccessScreen(cardId: cardId),
-                            ),
-                          );
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ApplicationSuccessScreen(cardId: cardId),
+                              ),
+                            );
                           } else {
                             // Physical card - show in progress screen
                             Navigator.pushReplacement(
@@ -312,7 +321,8 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                       }
                     } catch (e) {
                       if (context.mounted) {
-                        String message = "Something went wrong";
+                        String message =
+                            context.t.apply_card.something_went_wrong;
                         if (e is DioException) {
                           message = e.response?.data?['message'] ?? message;
                         } else {
@@ -375,7 +385,9 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,
                         builder: (context) => BillingAddressBottomSheet(
-                          initialData: (label == "Billing Address" || label == "Postal Address")
+                          initialData:
+                              (label == context.t.apply_card.billing_address ||
+                                  label == context.t.apply_card.postal_address)
                               ? _billingDaTa
                               : null,
                           isPhysicalCard: !widget.isVirtual,

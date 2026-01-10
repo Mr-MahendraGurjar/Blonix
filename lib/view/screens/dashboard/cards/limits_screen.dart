@@ -48,7 +48,7 @@ class _LimitsScreenState extends ConsumerState<LimitsScreen> {
           }
         } else {
           setState(() {
-            _error = response['message'] ?? "Failed to load limits";
+            _error = response['message'] ?? context.t.limits.failed_to_load;
             _isLoading = false;
           });
         }
@@ -146,7 +146,7 @@ class _LimitsScreenState extends ConsumerState<LimitsScreen> {
                           const SizedBox(height: 24),
                           _buildLimitRow(
                             context,
-                            label: "Yearly Limit",
+                            label: context.t.limits.yearly_limit,
                             value: "${_limits?['yearQuotaAmt'] ?? '0'} USD",
                           ),
                         ],

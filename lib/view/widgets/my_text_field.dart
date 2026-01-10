@@ -44,12 +44,14 @@ class MyTextField extends StatefulWidget {
     this.onTap,
     this.readOnly,
     this.textInputAction,
+    this.borderRadius
   });
 
   final String? hint, suffixtext, label;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final AutovalidateMode? autovalidateMode;
+  final BorderRadius? borderRadius;
   final bool? isObSecure,
       isoptional,
       isFilled,
@@ -189,22 +191,22 @@ class MyTextFieldState extends State<MyTextField> {
                         color: widget.fbordercolor ?? Color(0xffEDF1F3),
                         width: 0.6,
                       ),
-                      borderRadius: BorderRadius.circular(widget.radius ?? 10),
+                      borderRadius: widget.borderRadius ?? BorderRadius.circular(widget.radius ?? 10),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderSide: BorderSide(
                         color: widget.fbordercolor ?? kAppPrimaryColor,
                         width: 0.8,
                       ),
-                      borderRadius: BorderRadius.circular(widget.radius ?? 10),
+                      borderRadius: widget.borderRadius ?? BorderRadius.circular(widget.radius ?? 10),
                     ),
                     errorBorder: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.red, width: 0.6),
-                      borderRadius: BorderRadius.circular(widget.radius ?? 10),
+                      borderRadius: widget.borderRadius ?? BorderRadius.circular(widget.radius ?? 10),
                     ),
                     focusedErrorBorder: OutlineInputBorder(
                       borderSide: BorderSide(color: Colors.red, width: 0.8),
-                      borderRadius: BorderRadius.circular(widget.radius ?? 10),
+                      borderRadius: widget.borderRadius ?? BorderRadius.circular(widget.radius ?? 10),
                     ),
                   ),
                 );

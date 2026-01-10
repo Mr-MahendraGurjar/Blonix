@@ -1,4 +1,5 @@
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 
@@ -27,24 +28,20 @@ class SecurityLevelCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  "Security Level",
+                Text(
+                  context.t.security.security_level.title,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-
                 const SizedBox(height: 4),
-
-                const Text(
-                  "Enhance your account security",
+                Text(
+                  context.t.security.security_level.subtitle,
                   style: TextStyle(color: Colors.white60, fontSize: 12),
                 ),
-
                 const SizedBox(height: 8),
-
                 ClipRRect(
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(

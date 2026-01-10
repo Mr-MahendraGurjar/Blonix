@@ -4,6 +4,7 @@ import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile_details.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/screens/profile/security/security.dart';
+import 'package:blonix/view/screens/profile/setting_screen.dart';
 import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
@@ -42,23 +43,23 @@ class _ProfileState extends ConsumerState<Profile> {
     final verificationStatus = verificationState.verificationStatus ?? '';
     final isLoading = verificationState.isLoading;
 
-    String statusText = "Required";
+    String statusText = t.apply_card.required;
     Color statusColor = kAppPrimaryColor;
     Color statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
 
     if (verificationStatus.toUpperCase().contains('NOT_SUBMITTED')) {
-      statusText = "Required";
+      statusText = t.apply_card.required;
       statusColor = kAppPrimaryColor;
       statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
         verificationStatus.toUpperCase().contains('APPROVED')) {
-      statusText = "Verified";
+      statusText = t.verification.steps.verified;
       statusColor = Colors.green;
       statusBgColor = Colors.green.withValues(alpha: 0.2);
     } else if (verificationStatus.toUpperCase().contains('PENDING') ||
         verificationStatus.toUpperCase().contains('IN_PROGRESS') ||
         verificationStatus.toUpperCase().contains('UNDER_REVIEW')) {
-      statusText = "In Progress";
+      statusText = t.verification.steps.in_progress;
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
     } else if (verificationStatus == 'ERROR') {
@@ -151,7 +152,7 @@ class _ProfileState extends ConsumerState<Profile> {
                                     SizedBox(height: 4),
                                     MyText(
                                       text:
-                                          "UID : ${ref.watch(authProvider).userProfile?['uniqueId'] ?? '...'}",
+                                          "${t.profile.uid_label} ${ref.watch(authProvider).userProfile?['uniqueId'] ?? '...'}",
                                       size: 11,
                                       color: kAppGreyColor,
                                       fontFamily: "SFPRODISPLAY",
@@ -298,7 +299,7 @@ class _ProfileState extends ConsumerState<Profile> {
                                 SizedBox(width: 16),
                                 Expanded(
                                   child: MyText(
-                                    text: "Account Verification",
+                                    text: context.t.verification.title,
                                     size: 14,
                                     weight: FontWeight.w600,
                                     fontFamily: "SFPRODISPLAY",
@@ -370,6 +371,7 @@ class _ProfileState extends ConsumerState<Profile> {
                         );
                       },
                     ),
+                 
 
                     SizedBox(height: 24),
 
@@ -409,6 +411,14 @@ class _ProfileState extends ConsumerState<Profile> {
                     CustomMenuListItem(
                       icon: Assets.iconsSettingIc,
                       title: t.profile.general.settings,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SettingScreen(),
+                          ),
+                        );
+                      },
                     ),
                     CustomMenuListItem(
                       icon: Assets.iconsCenter,

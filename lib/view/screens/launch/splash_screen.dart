@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/splash_provider.dart';
 import 'package:blonix/view/screens/auth/biometric_auth_screen.dart';
+import 'package:blonix/view/screens/auth/mpin_screen.dart';
 import 'package:blonix/view/screens/auth/sign_in.dart';
 import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/screens/onboarding/onboarding.dart';
@@ -23,6 +24,10 @@ class SplashScreen extends ConsumerWidget {
         } else if (status == SplashStatus.introNotSeen) {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (_) => const Onboarding()),
+          );
+        } else if (status == SplashStatus.loggedInButNoMpin) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const MpinScreen(canSkip: true)),
           );
         } else if (status == SplashStatus.loggedIn) {
           Navigator.of(context).pushReplacement(

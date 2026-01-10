@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../constant/app_colors.dart';
+import '../../../i18n/strings.g.dart';
 import '../../widgets/my_text_widget.dart';
 
 class ReferalCodeLinkWidget extends StatelessWidget {
@@ -43,7 +44,7 @@ class ReferalCodeLinkWidget extends StatelessWidget {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: value));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copied to clipboard')),
+                SnackBar(content: Text(t.common.copied_to_clipboard)),
               );
             },
             icon: Icon(Icons.copy, color: Colors.white, size: 16),

@@ -39,7 +39,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: MyText(
-          text: t.bind_card.title,
+          text: context.t.bind_card.title,
           size: 18,
           weight: FontWeight.w600,
           color: Colors.white,
@@ -68,14 +68,17 @@ class _BindCardScreenState extends State<BindCardScreen> {
 
                           // Show billing address summary if available
                           if (widget.billingData != null) ...[
+                            _buildSectionTitle(
+                              context.t.bind_card.card_details,
+                            ),
                             _buildBillingAddressSummary(),
                             const SizedBox(height: 24),
                           ],
 
                           // Activation Code Field
                           _buildInputField(
-                            label: t.bind_card.activation_code,
-                            hint: t.bind_card.activation_code_hint,
+                            label: context.t.bind_card.activation_code,
+                            hint: context.t.bind_card.activation_code_hint,
                             controller: _activationCodeController,
                             validator: (val) =>
                                 val == null || val.isEmpty ? "Required" : null,
@@ -83,8 +86,8 @@ class _BindCardScreenState extends State<BindCardScreen> {
                           const SizedBox(height: 20),
                           // Last Four Digits Field
                           _buildInputField(
-                            label: t.bind_card.last_four_digits,
-                            hint: t.bind_card.last_four_digits_hint,
+                            label: context.t.bind_card.last_four_digits,
+                            hint: context.t.bind_card.last_four_digits_hint,
                             controller: _lastFourDigitsController,
                             keyboardType: TextInputType.number,
                             validator: (val) {
@@ -98,17 +101,17 @@ class _BindCardScreenState extends State<BindCardScreen> {
                           const SizedBox(height: 30),
                           // Attention Section
                           MyText(
-                            text: t.bind_card.attention,
+                            text: context.t.bind_card.attention,
                             size: 14,
                             color: Colors.grey,
                             fontFamily: "SFPRODISPLAY",
                           ),
                           const SizedBox(height: 16),
-                          _buildAttentionPoint(t.bind_card.points.p1),
+                          _buildAttentionPoint(context.t.bind_card.points.p1),
                           const SizedBox(height: 12),
-                          _buildAttentionPoint(t.bind_card.points.p2),
+                          _buildAttentionPoint(context.t.bind_card.points.p2),
                           const SizedBox(height: 12),
-                          _buildAttentionPoint(t.bind_card.points.p3),
+                          _buildAttentionPoint(context.t.bind_card.points.p3),
                           const Spacer(),
                           // Next Button
                           SizedBox(
@@ -126,7 +129,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
                                   if (widget.billingData == null) {
                                     CustomSnackBar.showError(
                                       context,
-                                      message: "Billing address is required",
+                                      message: context.t.bind_card.billing_req,
                                     );
                                     return;
                                   }
@@ -148,7 +151,7 @@ class _BindCardScreenState extends State<BindCardScreen> {
                                 }
                               },
                               child: MyText(
-                                text: t.bind_card.next,
+                                text: context.t.bind_card.next,
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.black,
@@ -235,8 +238,8 @@ class _BindCardScreenState extends State<BindCardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const MyText(
-                text: "Billing Address",
+              MyText(
+                text: context.t.apply_card.billing_address,
                 size: 14,
                 weight: FontWeight.w600,
                 color: kWhiteColor,
@@ -286,7 +289,16 @@ class _BindCardScreenState extends State<BindCardScreen> {
       size: 12, // Smaller font for attention text
       color: Colors.grey,
       fontFamily: "SFPRODISPLAY",
-      // height: 1.4, // Removed as MyText might not support it directly, use style if needed
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return MyText(
+      text: title,
+      size: 16,
+      weight: FontWeight.w600,
+      color: Colors.white,
+      fontFamily: "SFPRODISPLAY",
     );
   }
 }
