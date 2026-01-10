@@ -322,6 +322,7 @@ class _TranslationsSecurityTh implements TranslationsSecurityEn {
 	@override String get title => 'ความปลอดภัย';
 	@override late final _TranslationsSecuritySecurityLevelTh security_level = _TranslationsSecuritySecurityLevelTh._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsTh authentication_methods = _TranslationsSecurityAuthenticationMethodsTh._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationTh phone_authentication = _TranslationsSecurityPhoneAuthenticationTh._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityTh advanced_security = _TranslationsSecurityAdvancedSecurityTh._(_root);
 	@override late final _TranslationsSecurityAccountManagementTh account_management = _TranslationsSecurityAccountManagementTh._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsTh implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'อีเมล';
 	@override String get phone => 'โทรศัพท์';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationTh implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationTh._(this._root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'เพิ่มหมายเลขโทรศัพท์';
+	@override String get change_phone_number => 'เปลี่ยนหมายเลขโทรศัพท์';
+	@override String get no_phone_number => 'ไม่ได้เพิ่มหมายเลขโทรศัพท์';
+	@override String get phone_number_label => 'หมายเลขโทรศัพท์';
+	@override String get phone_number_hint => 'กรอกหมายเลขโทรศัพท์';
+	@override String get phone_required => 'กรุณากรอกหมายเลขโทรศัพท์ของคุณ';
+	@override String get phone_invalid => 'กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง';
+	@override String get verify_update => 'ยืนยันและอัปเดต';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsTh {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'อีเมล',
 			'security.authentication_methods.phone' => 'โทรศัพท์',
+			'security.phone_authentication.add_phone_number' => 'เพิ่มหมายเลขโทรศัพท์',
+			'security.phone_authentication.change_phone_number' => 'เปลี่ยนหมายเลขโทรศัพท์',
+			'security.phone_authentication.no_phone_number' => 'ไม่ได้เพิ่มหมายเลขโทรศัพท์',
+			'security.phone_authentication.phone_number_label' => 'หมายเลขโทรศัพท์',
+			'security.phone_authentication.phone_number_hint' => 'กรอกหมายเลขโทรศัพท์',
+			'security.phone_authentication.phone_required' => 'กรุณากรอกหมายเลขโทรศัพท์ของคุณ',
+			'security.phone_authentication.phone_invalid' => 'กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง',
+			'security.phone_authentication.verify_update' => 'ยืนยันและอัปเดต',
 			'security.advanced_security.title' => 'ความปลอดภัยขั้นสูง',
 			'security.advanced_security.devices' => 'อุปกรณ์',
 			'security.advanced_security.change_password' => 'เปลี่ยนรหัสผ่าน',
@@ -2076,6 +2102,8 @@ extension on TranslationsTh {
 			'benefits.total_earned' => 'รายได้รวม (USDT)',
 			'benefits.friends_referred' => 'เพื่อนที่แนะนำ',
 			'benefits.exclusive_offers' => 'ข้อเสนอพิเศษ',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'การขายจำกัด \nลด 30%',
 			'benefits.lets_invite' => 'เชิญกันเลย',
 			'benefits.referral_challenge' => 'การแนะนำ\nความท้าทาย',
@@ -2084,8 +2112,6 @@ extension on TranslationsTh {
 			'benefits.get_free' => 'รับฟรี',
 			'benefits.card' => 'บัตร',
 			'benefits.p2p_desc' => 'ข้อเสนอจำกัดเวลาสำหรับการรับ\nบัตร Blonix ของเราฟรี!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'ระยะเวลาสุดท้าย: 25 - 12 - 2025',
 			'apply_card.title' => 'คำสั่งสมัครบัตร',
 			'apply_card.in_progress' => 'กำลังดำเนินการ',

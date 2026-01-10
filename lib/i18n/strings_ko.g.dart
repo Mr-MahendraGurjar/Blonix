@@ -322,6 +322,7 @@ class _TranslationsSecurityKo implements TranslationsSecurityEn {
 	@override String get title => '보안';
 	@override late final _TranslationsSecuritySecurityLevelKo security_level = _TranslationsSecuritySecurityLevelKo._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsKo authentication_methods = _TranslationsSecurityAuthenticationMethodsKo._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationKo phone_authentication = _TranslationsSecurityPhoneAuthenticationKo._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityKo advanced_security = _TranslationsSecurityAdvancedSecurityKo._(_root);
 	@override late final _TranslationsSecurityAccountManagementKo account_management = _TranslationsSecurityAccountManagementKo._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsKo implements TranslationsSecuri
 	@override String get google_authenticator => 'Google OTP';
 	@override String get email => '이메일';
 	@override String get phone => '전화';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationKo implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationKo._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => '전화번호 추가';
+	@override String get change_phone_number => '전화번호 변경';
+	@override String get no_phone_number => '전화번호가 추가되지 않았습니다';
+	@override String get phone_number_label => '전화번호';
+	@override String get phone_number_hint => '전화번호 입력';
+	@override String get phone_required => '전화번호를 입력해주세요';
+	@override String get phone_invalid => '유효한 전화번호를 입력해주세요';
+	@override String get verify_update => '확인 및 업데이트';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsKo {
 			'security.authentication_methods.google_authenticator' => 'Google OTP',
 			'security.authentication_methods.email' => '이메일',
 			'security.authentication_methods.phone' => '전화',
+			'security.phone_authentication.add_phone_number' => '전화번호 추가',
+			'security.phone_authentication.change_phone_number' => '전화번호 변경',
+			'security.phone_authentication.no_phone_number' => '전화번호가 추가되지 않았습니다',
+			'security.phone_authentication.phone_number_label' => '전화번호',
+			'security.phone_authentication.phone_number_hint' => '전화번호 입력',
+			'security.phone_authentication.phone_required' => '전화번호를 입력해주세요',
+			'security.phone_authentication.phone_invalid' => '유효한 전화번호를 입력해주세요',
+			'security.phone_authentication.verify_update' => '확인 및 업데이트',
 			'security.advanced_security.title' => '고급 보안',
 			'security.advanced_security.devices' => '기기',
 			'security.advanced_security.change_password' => '비밀번호 변경',
@@ -2076,6 +2102,8 @@ extension on TranslationsKo {
 			'benefits.total_earned' => '총 적립액 (USDT)',
 			'benefits.friends_referred' => '추천한 친구',
 			'benefits.exclusive_offers' => '독점 오퍼',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => '한정 세일 \n30% 할인',
 			'benefits.lets_invite' => '초대하기',
 			'benefits.referral_challenge' => '추천\n챌린지',
@@ -2084,8 +2112,6 @@ extension on TranslationsKo {
 			'benefits.get_free' => '무료로 받기',
 			'benefits.card' => '카드',
 			'benefits.p2p_desc' => 'Blonix 카드를 무료로\n받을 수 있는 한정 오퍼!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => '최종 기간: 25 - 12 - 2025',
 			'apply_card.title' => '카드 신청 주문',
 			'apply_card.in_progress' => '진행 중',

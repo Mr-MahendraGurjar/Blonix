@@ -51,6 +51,11 @@ class ApiConstant {
   static const String verifySecurityPin = '/user/settings/security-pin/verify';
   static const String forgotSecurityPinSendOtp = '/user/settings/security-pin/forgot/send-otp';
   static const String forgotSecurityPinReset = '/user/settings/security-pin/forgot/reset';
+  
+  // Phone Authentication Endpoints
+  static const String phoneAuthStatus = '/user/settings/phone-auth';
+  static const String phoneAuthSendOtp = '/user/settings/phone-auth/send-otp';
+  static const String phoneAuthVerify = '/user/settings/phone-auth/verify';
 
   // Banner Endpoints
   static const String banners = '/upload/banners';

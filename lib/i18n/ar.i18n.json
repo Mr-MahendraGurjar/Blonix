@@ -468,6 +468,16 @@
       "email": "البريد الإلكتروني",
       "phone": "الهاتف"
     },
+    "phone_authentication": {
+      "add_phone_number": "إضافة رقم الهاتف",
+      "change_phone_number": "تغيير رقم الهاتف",
+      "no_phone_number": "لم يتم إضافة رقم هاتف",
+      "phone_number_label": "رقم الهاتف",
+      "phone_number_hint": "أدخل رقم الهاتف",
+      "phone_required": "يرجى إدخال رقم هاتفك",
+      "phone_invalid": "يرجى إدخال رقم هاتف صالح",
+      "verify_update": "التحقق والتحديث"
+    },
     "advanced_security": {
       "title": "أمان متقدم",
       "devices": "الأجهزة",

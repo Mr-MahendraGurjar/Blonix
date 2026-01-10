@@ -514,6 +514,7 @@ class TranslationsSecurityEn {
 
 	late final TranslationsSecuritySecurityLevelEn security_level = TranslationsSecuritySecurityLevelEn._(_root);
 	late final TranslationsSecurityAuthenticationMethodsEn authentication_methods = TranslationsSecurityAuthenticationMethodsEn._(_root);
+	late final TranslationsSecurityPhoneAuthenticationEn phone_authentication = TranslationsSecurityPhoneAuthenticationEn._(_root);
 	late final TranslationsSecurityAdvancedSecurityEn advanced_security = TranslationsSecurityAdvancedSecurityEn._(_root);
 	late final TranslationsSecurityAccountManagementEn account_management = TranslationsSecurityAccountManagementEn._(_root);
 }
@@ -1980,6 +1981,39 @@ class TranslationsSecurityAuthenticationMethodsEn {
 	String get phone => 'Phone';
 }
 
+// Path: security.phone_authentication
+class TranslationsSecurityPhoneAuthenticationEn {
+	TranslationsSecurityPhoneAuthenticationEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Add phone number'
+	String get add_phone_number => 'Add phone number';
+
+	/// en: 'Change phone number'
+	String get change_phone_number => 'Change phone number';
+
+	/// en: 'No phone number added'
+	String get no_phone_number => 'No phone number added';
+
+	/// en: 'Phone Number'
+	String get phone_number_label => 'Phone Number';
+
+	/// en: 'Enter phone number'
+	String get phone_number_hint => 'Enter phone number';
+
+	/// en: 'Please enter your phone number'
+	String get phone_required => 'Please enter your phone number';
+
+	/// en: 'Please enter a valid phone number'
+	String get phone_invalid => 'Please enter a valid phone number';
+
+	/// en: 'Verify & Update'
+	String get verify_update => 'Verify & Update';
+}
+
 // Path: security.advanced_security
 class TranslationsSecurityAdvancedSecurityEn {
 	TranslationsSecurityAdvancedSecurityEn._(this._root);
@@ -3162,6 +3196,14 @@ extension on Translations {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'Email',
 			'security.authentication_methods.phone' => 'Phone',
+			'security.phone_authentication.add_phone_number' => 'Add phone number',
+			'security.phone_authentication.change_phone_number' => 'Change phone number',
+			'security.phone_authentication.no_phone_number' => 'No phone number added',
+			'security.phone_authentication.phone_number_label' => 'Phone Number',
+			'security.phone_authentication.phone_number_hint' => 'Enter phone number',
+			'security.phone_authentication.phone_required' => 'Please enter your phone number',
+			'security.phone_authentication.phone_invalid' => 'Please enter a valid phone number',
+			'security.phone_authentication.verify_update' => 'Verify & Update',
 			'security.advanced_security.title' => 'Advanced Security',
 			'security.advanced_security.devices' => 'Devices',
 			'security.advanced_security.device' => 'Device',
@@ -3335,6 +3377,8 @@ extension on Translations {
 			'cards.months.dec' => 'Dec',
 			'cards.transaction_status.authorization' => 'Authorization',
 			'cards.transaction_status.completed' => 'Completed',
+			_ => null,
+		} ?? switch (path) {
 			'cards.transaction_status.refunded' => 'Refunded',
 			'cards.transaction_status.failed' => 'Failed',
 			'cards.card_pin.title' => 'Card Pin',
@@ -3343,8 +3387,6 @@ extension on Translations {
 			'cards.card_pin.pin_required' => 'PIN is required for ATM withdrawals or offline transactions.',
 			'cards.card_pin.do_not_share' => 'To protect your card security, do not share you PIN with others.',
 			'cards.card_pin.change_limit' => 'The PIN Code can on be changes once every 6 months.',
-			_ => null,
-		} ?? switch (path) {
 			'cards.card_pin.change_pin' => 'Change PIN',
 			'cards.transaction_detail.title' => 'Transaction Details',
 			'cards.transaction_detail.no_details' => 'No transaction details available',

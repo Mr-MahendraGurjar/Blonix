@@ -322,6 +322,7 @@ class _TranslationsSecurityHi implements TranslationsSecurityEn {
 	@override String get title => 'सुरक्षा';
 	@override late final _TranslationsSecuritySecurityLevelHi security_level = _TranslationsSecuritySecurityLevelHi._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsHi authentication_methods = _TranslationsSecurityAuthenticationMethodsHi._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationHi phone_authentication = _TranslationsSecurityPhoneAuthenticationHi._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityHi advanced_security = _TranslationsSecurityAdvancedSecurityHi._(_root);
 	@override late final _TranslationsSecurityAccountManagementHi account_management = _TranslationsSecurityAccountManagementHi._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsHi implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'ईमेल';
 	@override String get phone => 'फ़ोन';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationHi implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationHi._(this._root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'फ़ोन नंबर जोड़ें';
+	@override String get change_phone_number => 'फ़ोन नंबर बदलें';
+	@override String get no_phone_number => 'कोई फ़ोन नंबर नहीं जोड़ा गया';
+	@override String get phone_number_label => 'फ़ोन नंबर';
+	@override String get phone_number_hint => 'फ़ोन नंबर दर्ज करें';
+	@override String get phone_required => 'कृपया अपना फ़ोन नंबर दर्ज करें';
+	@override String get phone_invalid => 'कृपया एक वैध फ़ोन नंबर दर्ज करें';
+	@override String get verify_update => 'सत्यापित करें और अपडेट करें';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsHi {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'ईमेल',
 			'security.authentication_methods.phone' => 'फ़ोन',
+			'security.phone_authentication.add_phone_number' => 'फ़ोन नंबर जोड़ें',
+			'security.phone_authentication.change_phone_number' => 'फ़ोन नंबर बदलें',
+			'security.phone_authentication.no_phone_number' => 'कोई फ़ोन नंबर नहीं जोड़ा गया',
+			'security.phone_authentication.phone_number_label' => 'फ़ोन नंबर',
+			'security.phone_authentication.phone_number_hint' => 'फ़ोन नंबर दर्ज करें',
+			'security.phone_authentication.phone_required' => 'कृपया अपना फ़ोन नंबर दर्ज करें',
+			'security.phone_authentication.phone_invalid' => 'कृपया एक वैध फ़ोन नंबर दर्ज करें',
+			'security.phone_authentication.verify_update' => 'सत्यापित करें और अपडेट करें',
 			'security.advanced_security.title' => 'उन्नत सुरक्षा',
 			'security.advanced_security.devices' => 'उपकरण',
 			'security.advanced_security.change_password' => 'पासवर्ड बदलें',
@@ -2076,6 +2102,8 @@ extension on TranslationsHi {
 			'benefits.total_earned' => 'कुल कमाई (USDT)',
 			'benefits.friends_referred' => 'रेफर किए गए दोस्त',
 			'benefits.exclusive_offers' => 'विशेष ऑफर',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'सीमित बिक्री \n30% छूट',
 			'benefits.lets_invite' => 'चलो आमंत्रित करें',
 			'benefits.referral_challenge' => 'रेफरल\nचैलेंज',
@@ -2084,8 +2112,6 @@ extension on TranslationsHi {
 			'benefits.get_free' => 'मुफ्त प्राप्त करें',
 			'benefits.card' => 'कार्ड',
 			'benefits.p2p_desc' => 'हमारा Blonix कार्ड मुफ्त में पाने के लिए\nसीमित समय का ऑफर!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'अंतिम अवधि: 25 - 12 - 2025',
 			'apply_card.title' => 'कार्ड आवेदन आदेश',
 			'apply_card.in_progress' => 'प्रगति में',

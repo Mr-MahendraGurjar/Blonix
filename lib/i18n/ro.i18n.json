@@ -468,6 +468,16 @@
       "email": "Email",
       "phone": "Telefon"
     },
+    "phone_authentication": {
+      "add_phone_number": "Adăugați număr de telefon",
+      "change_phone_number": "Schimbați numărul de telefon",
+      "no_phone_number": "Nu a fost adăugat niciun număr de telefon",
+      "phone_number_label": "Număr de Telefon",
+      "phone_number_hint": "Introduceți numărul de telefon",
+      "phone_required": "Vă rugăm să introduceți numărul dvs. de telefon",
+      "phone_invalid": "Vă rugăm să introduceți un număr de telefon valid",
+      "verify_update": "Verificați și Actualizați"
+    },
     "advanced_security": {
       "title": "Securitate Avansată",
       "devices": "Dispozitive",

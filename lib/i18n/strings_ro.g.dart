@@ -322,6 +322,7 @@ class _TranslationsSecurityRo implements TranslationsSecurityEn {
 	@override String get title => 'Securitate';
 	@override late final _TranslationsSecuritySecurityLevelRo security_level = _TranslationsSecuritySecurityLevelRo._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsRo authentication_methods = _TranslationsSecurityAuthenticationMethodsRo._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationRo phone_authentication = _TranslationsSecurityPhoneAuthenticationRo._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityRo advanced_security = _TranslationsSecurityAdvancedSecurityRo._(_root);
 	@override late final _TranslationsSecurityAccountManagementRo account_management = _TranslationsSecurityAccountManagementRo._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsRo implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'Email';
 	@override String get phone => 'Telefon';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationRo implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationRo._(this._root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'Adăugați număr de telefon';
+	@override String get change_phone_number => 'Schimbați numărul de telefon';
+	@override String get no_phone_number => 'Nu a fost adăugat niciun număr de telefon';
+	@override String get phone_number_label => 'Număr de Telefon';
+	@override String get phone_number_hint => 'Introduceți numărul de telefon';
+	@override String get phone_required => 'Vă rugăm să introduceți numărul dvs. de telefon';
+	@override String get phone_invalid => 'Vă rugăm să introduceți un număr de telefon valid';
+	@override String get verify_update => 'Verificați și Actualizați';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsRo {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'Email',
 			'security.authentication_methods.phone' => 'Telefon',
+			'security.phone_authentication.add_phone_number' => 'Adăugați număr de telefon',
+			'security.phone_authentication.change_phone_number' => 'Schimbați numărul de telefon',
+			'security.phone_authentication.no_phone_number' => 'Nu a fost adăugat niciun număr de telefon',
+			'security.phone_authentication.phone_number_label' => 'Număr de Telefon',
+			'security.phone_authentication.phone_number_hint' => 'Introduceți numărul de telefon',
+			'security.phone_authentication.phone_required' => 'Vă rugăm să introduceți numărul dvs. de telefon',
+			'security.phone_authentication.phone_invalid' => 'Vă rugăm să introduceți un număr de telefon valid',
+			'security.phone_authentication.verify_update' => 'Verificați și Actualizați',
 			'security.advanced_security.title' => 'Securitate Avansată',
 			'security.advanced_security.devices' => 'Dispozitive',
 			'security.advanced_security.change_password' => 'Schimbă Parola',
@@ -2076,6 +2102,8 @@ extension on TranslationsRo {
 			'benefits.total_earned' => 'Total Câștigat (USDT)',
 			'benefits.friends_referred' => 'Prieteni Recomandați',
 			'benefits.exclusive_offers' => 'Oferte Exclusiviste',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'Vânzare Limitată \n30% reducere',
 			'benefits.lets_invite' => 'Să Invităm',
 			'benefits.referral_challenge' => 'Provocare\nRecomandări',
@@ -2084,8 +2112,6 @@ extension on TranslationsRo {
 			'benefits.get_free' => 'Obține Gratuit',
 			'benefits.card' => 'Card',
 			'benefits.p2p_desc' => 'Ofertă pentru timp limitat pentru a obține\nCardul nostru Blonix GRATUIT!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'Ultima Perioadă: 25 - 12 - 2025',
 			'apply_card.title' => 'Comandă Aplicare Card',
 			'apply_card.in_progress' => 'În Proces',

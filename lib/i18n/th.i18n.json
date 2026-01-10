@@ -468,6 +468,16 @@
       "email": "อีเมล",
       "phone": "โทรศัพท์"
     },
+    "phone_authentication": {
+      "add_phone_number": "เพิ่มหมายเลขโทรศัพท์",
+      "change_phone_number": "เปลี่ยนหมายเลขโทรศัพท์",
+      "no_phone_number": "ไม่ได้เพิ่มหมายเลขโทรศัพท์",
+      "phone_number_label": "หมายเลขโทรศัพท์",
+      "phone_number_hint": "กรอกหมายเลขโทรศัพท์",
+      "phone_required": "กรุณากรอกหมายเลขโทรศัพท์ของคุณ",
+      "phone_invalid": "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง",
+      "verify_update": "ยืนยันและอัปเดต"
+    },
     "advanced_security": {
       "title": "ความปลอดภัยขั้นสูง",
       "devices": "อุปกรณ์",

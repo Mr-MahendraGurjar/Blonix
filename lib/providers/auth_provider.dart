@@ -984,6 +984,116 @@ class AuthNotifier extends Notifier<AuthState> {
       state = state.copyWith(isLoading: false);
     }
   }
+
+  Future<Map<String, dynamic>?> getPhoneAuthStatus() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null || token.isEmpty) {
+        return null;
+      }
+
+      final response = await _authRepository.getPhoneAuthStatus(token);
+      if (response['status'] == 'success' && response['data'] != null) {
+        return response['data'] as Map<String, dynamic>;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<bool> phoneAuthSendOtp(BuildContext context, String newPhoneNumber) async {
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null || token.isEmpty) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Authentication token missing');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.phoneAuthSendOtp(token, newPhoneNumber);
+      
+      if (context.mounted) {
+        if (response['status'] == 'success') {
+          CustomSnackBar.showSuccess(
+            context,
+            message: response['message'] ?? 'OTP sent successfully',
+          );
+          return true;
+        } else {
+          CustomSnackBar.showError(
+            context,
+            message: response['message'] ?? 'Failed to send OTP',
+          );
+        }
+      }
+      return false;
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Failed to send OTP';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  Future<bool> phoneAuthVerify(BuildContext context, String newPhoneNumber, String otp) async {
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null || token.isEmpty) {
+        if (context.mounted) {
+          CustomSnackBar.showError(context, message: 'Authentication token missing');
+        }
+        return false;
+      }
+
+      final response = await _authRepository.phoneAuthVerify(token, newPhoneNumber, otp);
+      
+      if (context.mounted) {
+        if (response['status'] == 'success') {
+          CustomSnackBar.showSuccess(
+            context,
+            message: response['message'] ?? 'Phone number updated successfully',
+          );
+          return true;
+        } else {
+          CustomSnackBar.showError(
+            context,
+            message: response['message'] ?? 'Failed to verify OTP',
+          );
+        }
+      }
+      return false;
+    } catch (e) {
+      if (context.mounted) {
+        String errorMessage = 'Failed to verify OTP';
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        CustomSnackBar.showError(context, message: errorMessage);
+      }
+      return false;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
 }
 
 final authProvider = NotifierProvider<AuthNotifier, AuthState>(

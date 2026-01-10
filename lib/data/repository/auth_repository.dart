@@ -170,6 +170,50 @@ class AuthRepository {
     );
   }
 
+  Future<dynamic> getPhoneAuthStatus(String token) async {
+    try {
+      final response = await _apiService.get(
+        ApiConstant.phoneAuthStatus,
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+          },
+        ),
+      );
+      // The get method returns Response object, so we need to access .data
+      return response.data;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<dynamic> phoneAuthSendOtp(String token, String newPhoneNumber) async {
+    return await _apiService.post(
+      ApiConstant.phoneAuthSendOtp,
+      {'newPhoneNumber': newPhoneNumber},
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
+  Future<dynamic> phoneAuthVerify(String token, String newPhoneNumber, String otp) async {
+    return await _apiService.post(
+      ApiConstant.phoneAuthVerify,
+      {
+        'newPhoneNumber': newPhoneNumber,
+        'otp': otp,
+      },
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+        },
+      ),
+    );
+  }
+
   Future<dynamic> setSecurityPin(String token, String pin) async {
     return await _apiService.post(
       ApiConstant.setSecurityPin,

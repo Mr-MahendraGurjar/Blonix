@@ -322,6 +322,7 @@ class _TranslationsSecurityTr implements TranslationsSecurityEn {
 	@override String get title => 'Güvenlik';
 	@override late final _TranslationsSecuritySecurityLevelTr security_level = _TranslationsSecuritySecurityLevelTr._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsTr authentication_methods = _TranslationsSecurityAuthenticationMethodsTr._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationTr phone_authentication = _TranslationsSecurityPhoneAuthenticationTr._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityTr advanced_security = _TranslationsSecurityAdvancedSecurityTr._(_root);
 	@override late final _TranslationsSecurityAccountManagementTr account_management = _TranslationsSecurityAccountManagementTr._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsTr implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'E-posta';
 	@override String get phone => 'Telefon';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationTr implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationTr._(this._root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'Telefon numarası ekle';
+	@override String get change_phone_number => 'Telefon numarasını değiştir';
+	@override String get no_phone_number => 'Telefon numarası eklenmedi';
+	@override String get phone_number_label => 'Telefon Numarası';
+	@override String get phone_number_hint => 'Telefon numarasını girin';
+	@override String get phone_required => 'Lütfen telefon numaranızı girin';
+	@override String get phone_invalid => 'Lütfen geçerli bir telefon numarası girin';
+	@override String get verify_update => 'Doğrula ve Güncelle';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsTr {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'E-posta',
 			'security.authentication_methods.phone' => 'Telefon',
+			'security.phone_authentication.add_phone_number' => 'Telefon numarası ekle',
+			'security.phone_authentication.change_phone_number' => 'Telefon numarasını değiştir',
+			'security.phone_authentication.no_phone_number' => 'Telefon numarası eklenmedi',
+			'security.phone_authentication.phone_number_label' => 'Telefon Numarası',
+			'security.phone_authentication.phone_number_hint' => 'Telefon numarasını girin',
+			'security.phone_authentication.phone_required' => 'Lütfen telefon numaranızı girin',
+			'security.phone_authentication.phone_invalid' => 'Lütfen geçerli bir telefon numarası girin',
+			'security.phone_authentication.verify_update' => 'Doğrula ve Güncelle',
 			'security.advanced_security.title' => 'Gelişmiş Güvenlik',
 			'security.advanced_security.devices' => 'Cihazlar',
 			'security.advanced_security.change_password' => 'Şifreyi Değiştir',
@@ -2076,6 +2102,8 @@ extension on TranslationsTr {
 			'benefits.total_earned' => 'Toplam Kazanç (USDT)',
 			'benefits.friends_referred' => 'Tavsiye Edilen Arkadaşlar',
 			'benefits.exclusive_offers' => 'Özel Teklifler',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'Sınırlı Satış \n%30 indirim',
 			'benefits.lets_invite' => 'Davet Edelim',
 			'benefits.referral_challenge' => 'Tavsiye\nMeydan Okuması',
@@ -2084,8 +2112,6 @@ extension on TranslationsTr {
 			'benefits.get_free' => 'Ücretsiz Al',
 			'benefits.card' => 'Kart',
 			'benefits.p2p_desc' => 'Blonix Kartımızı ÜCRETSİZ\nalmak için sınırlı süreli teklif!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'Son Dönem: 25 - 12 - 2025',
 			'apply_card.title' => 'Kart Başvuru Siparişi',
 			'apply_card.in_progress' => 'Devam Ediyor',

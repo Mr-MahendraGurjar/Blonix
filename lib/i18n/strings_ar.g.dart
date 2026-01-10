@@ -322,6 +322,7 @@ class _TranslationsSecurityAr implements TranslationsSecurityEn {
 	@override String get title => 'الأمان';
 	@override late final _TranslationsSecuritySecurityLevelAr security_level = _TranslationsSecuritySecurityLevelAr._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsAr authentication_methods = _TranslationsSecurityAuthenticationMethodsAr._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationAr phone_authentication = _TranslationsSecurityPhoneAuthenticationAr._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityAr advanced_security = _TranslationsSecurityAdvancedSecurityAr._(_root);
 	@override late final _TranslationsSecurityAccountManagementAr account_management = _TranslationsSecurityAccountManagementAr._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsAr implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'البريد الإلكتروني';
 	@override String get phone => 'الهاتف';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationAr implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationAr._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'إضافة رقم الهاتف';
+	@override String get change_phone_number => 'تغيير رقم الهاتف';
+	@override String get no_phone_number => 'لم يتم إضافة رقم هاتف';
+	@override String get phone_number_label => 'رقم الهاتف';
+	@override String get phone_number_hint => 'أدخل رقم الهاتف';
+	@override String get phone_required => 'يرجى إدخال رقم هاتفك';
+	@override String get phone_invalid => 'يرجى إدخال رقم هاتف صالح';
+	@override String get verify_update => 'التحقق والتحديث';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsAr {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'البريد الإلكتروني',
 			'security.authentication_methods.phone' => 'الهاتف',
+			'security.phone_authentication.add_phone_number' => 'إضافة رقم الهاتف',
+			'security.phone_authentication.change_phone_number' => 'تغيير رقم الهاتف',
+			'security.phone_authentication.no_phone_number' => 'لم يتم إضافة رقم هاتف',
+			'security.phone_authentication.phone_number_label' => 'رقم الهاتف',
+			'security.phone_authentication.phone_number_hint' => 'أدخل رقم الهاتف',
+			'security.phone_authentication.phone_required' => 'يرجى إدخال رقم هاتفك',
+			'security.phone_authentication.phone_invalid' => 'يرجى إدخال رقم هاتف صالح',
+			'security.phone_authentication.verify_update' => 'التحقق والتحديث',
 			'security.advanced_security.title' => 'أمان متقدم',
 			'security.advanced_security.devices' => 'الأجهزة',
 			'security.advanced_security.change_password' => 'تغيير كلمة المرور',
@@ -2076,6 +2102,8 @@ extension on TranslationsAr {
 			'benefits.total_earned' => 'إجمالي الأرباح (USDT)',
 			'benefits.friends_referred' => 'الأصدقاء المحالون',
 			'benefits.exclusive_offers' => 'عروض حصرية',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'بيع محدود\nخصم 30%',
 			'benefits.lets_invite' => 'دعنا ندعو',
 			'benefits.referral_challenge' => 'تحدي\nالإحالة',
@@ -2084,8 +2112,6 @@ extension on TranslationsAr {
 			'benefits.get_free' => 'احصل مجاناً',
 			'benefits.card' => 'البطاقة',
 			'benefits.p2p_desc' => 'عرض محدود الوقت للحصول على\nبطاقة Blonix مجاناً!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'الفترة الأخيرة: 25 - 12 - 2025',
 			'apply_card.title' => 'طلب تطبيق البطاقة',
 			'apply_card.in_progress' => 'قيد المعالجة',

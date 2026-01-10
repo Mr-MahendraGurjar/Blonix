@@ -322,6 +322,7 @@ class _TranslationsSecurityPt implements TranslationsSecurityEn {
 	@override String get title => 'Segurança';
 	@override late final _TranslationsSecuritySecurityLevelPt security_level = _TranslationsSecuritySecurityLevelPt._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsPt authentication_methods = _TranslationsSecurityAuthenticationMethodsPt._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationPt phone_authentication = _TranslationsSecurityPhoneAuthenticationPt._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityPt advanced_security = _TranslationsSecurityAdvancedSecurityPt._(_root);
 	@override late final _TranslationsSecurityAccountManagementPt account_management = _TranslationsSecurityAccountManagementPt._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsPt implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'E-mail';
 	@override String get phone => 'Telefone';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationPt implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => 'Adicionar número de telefone';
+	@override String get change_phone_number => 'Alterar número de telefone';
+	@override String get no_phone_number => 'Nenhum número de telefone adicionado';
+	@override String get phone_number_label => 'Número de Telefone';
+	@override String get phone_number_hint => 'Digite o número de telefone';
+	@override String get phone_required => 'Por favor, insira seu número de telefone';
+	@override String get phone_invalid => 'Por favor, insira um número de telefone válido';
+	@override String get verify_update => 'Verificar e Atualizar';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsPt {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'E-mail',
 			'security.authentication_methods.phone' => 'Telefone',
+			'security.phone_authentication.add_phone_number' => 'Adicionar número de telefone',
+			'security.phone_authentication.change_phone_number' => 'Alterar número de telefone',
+			'security.phone_authentication.no_phone_number' => 'Nenhum número de telefone adicionado',
+			'security.phone_authentication.phone_number_label' => 'Número de Telefone',
+			'security.phone_authentication.phone_number_hint' => 'Digite o número de telefone',
+			'security.phone_authentication.phone_required' => 'Por favor, insira seu número de telefone',
+			'security.phone_authentication.phone_invalid' => 'Por favor, insira um número de telefone válido',
+			'security.phone_authentication.verify_update' => 'Verificar e Atualizar',
 			'security.advanced_security.title' => 'Segurança Avançada',
 			'security.advanced_security.devices' => 'Dispositivos',
 			'security.advanced_security.change_password' => 'Alterar Senha',
@@ -2076,6 +2102,8 @@ extension on TranslationsPt {
 			'benefits.total_earned' => 'Total Ganho (USDT)',
 			'benefits.friends_referred' => 'Amigos Indicados',
 			'benefits.exclusive_offers' => 'Ofertas Exclusivas',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => 'Venda Limitada \n30% de desconto',
 			'benefits.lets_invite' => 'Vamos Convidar',
 			'benefits.referral_challenge' => 'Desafio de\nIndicações',
@@ -2084,8 +2112,6 @@ extension on TranslationsPt {
 			'benefits.get_free' => 'Obter Grátis',
 			'benefits.card' => 'Cartão',
 			'benefits.p2p_desc' => 'Oferta por tempo limitado para obter\nnosso Cartão Blonix GRÁTIS!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => 'Último Período: 25 - 12 - 2025',
 			'apply_card.title' => 'Pedido de Aplicação de Cartão',
 			'apply_card.in_progress' => 'Em Progresso',

@@ -468,6 +468,16 @@
       "email": "ईमेल",
       "phone": "फ़ोन"
     },
+    "phone_authentication": {
+      "add_phone_number": "फ़ोन नंबर जोड़ें",
+      "change_phone_number": "फ़ोन नंबर बदलें",
+      "no_phone_number": "कोई फ़ोन नंबर नहीं जोड़ा गया",
+      "phone_number_label": "फ़ोन नंबर",
+      "phone_number_hint": "फ़ोन नंबर दर्ज करें",
+      "phone_required": "कृपया अपना फ़ोन नंबर दर्ज करें",
+      "phone_invalid": "कृपया एक वैध फ़ोन नंबर दर्ज करें",
+      "verify_update": "सत्यापित करें और अपडेट करें"
+    },
     "advanced_security": {
       "title": "उन्नत सुरक्षा",
       "devices": "उपकरण",

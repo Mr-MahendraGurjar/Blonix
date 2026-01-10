@@ -468,6 +468,16 @@
       "email": "이메일",
       "phone": "전화"
     },
+    "phone_authentication": {
+      "add_phone_number": "전화번호 추가",
+      "change_phone_number": "전화번호 변경",
+      "no_phone_number": "전화번호가 추가되지 않았습니다",
+      "phone_number_label": "전화번호",
+      "phone_number_hint": "전화번호 입력",
+      "phone_required": "전화번호를 입력해주세요",
+      "phone_invalid": "유효한 전화번호를 입력해주세요",
+      "verify_update": "확인 및 업데이트"
+    },
     "advanced_security": {
       "title": "고급 보안",
       "devices": "기기",

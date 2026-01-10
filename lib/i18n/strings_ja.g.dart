@@ -322,6 +322,7 @@ class _TranslationsSecurityJa implements TranslationsSecurityEn {
 	@override String get title => 'セキュリティ';
 	@override late final _TranslationsSecuritySecurityLevelJa security_level = _TranslationsSecuritySecurityLevelJa._(_root);
 	@override late final _TranslationsSecurityAuthenticationMethodsJa authentication_methods = _TranslationsSecurityAuthenticationMethodsJa._(_root);
+	@override late final _TranslationsSecurityPhoneAuthenticationJa phone_authentication = _TranslationsSecurityPhoneAuthenticationJa._(_root);
 	@override late final _TranslationsSecurityAdvancedSecurityJa advanced_security = _TranslationsSecurityAdvancedSecurityJa._(_root);
 	@override late final _TranslationsSecurityAccountManagementJa account_management = _TranslationsSecurityAccountManagementJa._(_root);
 }
@@ -1094,6 +1095,23 @@ class _TranslationsSecurityAuthenticationMethodsJa implements TranslationsSecuri
 	@override String get google_authenticator => 'Google Authenticator';
 	@override String get email => 'メール';
 	@override String get phone => '電話';
+}
+
+// Path: security.phone_authentication
+class _TranslationsSecurityPhoneAuthenticationJa implements TranslationsSecurityPhoneAuthenticationEn {
+	_TranslationsSecurityPhoneAuthenticationJa._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get add_phone_number => '電話番号を追加';
+	@override String get change_phone_number => '電話番号を変更';
+	@override String get no_phone_number => '電話番号が追加されていません';
+	@override String get phone_number_label => '電話番号';
+	@override String get phone_number_hint => '電話番号を入力';
+	@override String get phone_required => '電話番号を入力してください';
+	@override String get phone_invalid => '有効な電話番号を入力してください';
+	@override String get verify_update => '確認して更新';
 }
 
 // Path: security.advanced_security
@@ -1914,6 +1932,14 @@ extension on TranslationsJa {
 			'security.authentication_methods.google_authenticator' => 'Google Authenticator',
 			'security.authentication_methods.email' => 'メール',
 			'security.authentication_methods.phone' => '電話',
+			'security.phone_authentication.add_phone_number' => '電話番号を追加',
+			'security.phone_authentication.change_phone_number' => '電話番号を変更',
+			'security.phone_authentication.no_phone_number' => '電話番号が追加されていません',
+			'security.phone_authentication.phone_number_label' => '電話番号',
+			'security.phone_authentication.phone_number_hint' => '電話番号を入力',
+			'security.phone_authentication.phone_required' => '電話番号を入力してください',
+			'security.phone_authentication.phone_invalid' => '有効な電話番号を入力してください',
+			'security.phone_authentication.verify_update' => '確認して更新',
 			'security.advanced_security.title' => '高度なセキュリティ',
 			'security.advanced_security.devices' => 'デバイス',
 			'security.advanced_security.change_password' => 'パスワードを変更',
@@ -2076,6 +2102,8 @@ extension on TranslationsJa {
 			'benefits.total_earned' => '総収益 (USDT)',
 			'benefits.friends_referred' => '紹介した友達',
 			'benefits.exclusive_offers' => '限定オファー',
+			_ => null,
+		} ?? switch (path) {
 			'benefits.limited_sale' => '限定セール \n30%オフ',
 			'benefits.lets_invite' => '招待しよう',
 			'benefits.referral_challenge' => '紹介\nチャレンジ',
@@ -2084,8 +2112,6 @@ extension on TranslationsJa {
 			'benefits.get_free' => '無料で入手',
 			'benefits.card' => 'カード',
 			'benefits.p2p_desc' => 'Blonixカードを無料で\n手に入れる限定オファー!',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.last_period' => '最終期間: 25 - 12 - 2025',
 			'apply_card.title' => 'カード申請注文',
 			'apply_card.in_progress' => '処理中',

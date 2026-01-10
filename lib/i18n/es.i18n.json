@@ -468,6 +468,16 @@
       "email": "Correo",
       "phone": "Teléfono"
     },
+    "phone_authentication": {
+      "add_phone_number": "Agregar número de teléfono",
+      "change_phone_number": "Cambiar número de teléfono",
+      "no_phone_number": "No se ha agregado número de teléfono",
+      "phone_number_label": "Número de Teléfono",
+      "phone_number_hint": "Ingrese número de teléfono",
+      "phone_required": "Por favor ingrese su número de teléfono",
+      "phone_invalid": "Por favor ingrese un número de teléfono válido",
+      "verify_update": "Verificar y Actualizar"
+    },
     "advanced_security": {
       "title": "Seguridad Avanzada",
       "devices": "Dispositivos",

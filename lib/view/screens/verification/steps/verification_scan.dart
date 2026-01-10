@@ -36,7 +36,12 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
   Future<void> _pickImage(ImageSource source) async {
     final picker = ImagePicker();
     try {
-      final pickedFile = await picker.pickImage(source: source);
+      final pickedFile = await picker.pickImage(
+        source: source,
+        imageQuality: 80, // Compress to 80% quality for documents
+        maxWidth: 1920, // Limit width to 1920px
+        maxHeight: 1920, // Limit height to 1920px
+      );
 
       if (pickedFile != null) {
         final file = File(pickedFile.path);
