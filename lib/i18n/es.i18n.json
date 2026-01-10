@@ -551,9 +551,9 @@
       "title": "Detalles de la Tarjeta",
       "security_info_title": "Información de Seguridad",
       "security_info_desc": "Estos detalles se recuperan de forma segura y solo son visibles hasta que abandone esta pantalla.",
-      "copy_number": "Copiar Número de Tarjeta",
-      "copy_expiry": "Copiar Fecha de Vencimiento",
-      "copy_cvv": "Copiar CVV",
+      "copy_number": "Número de Tarjeta",
+      "copy_expiry": "Fecha de Vencimiento",
+      "copy_cvv": "Código CVV",
       "copied_success": "$label copiado al portapapeles"
     },
     "days": {

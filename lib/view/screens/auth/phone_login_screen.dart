@@ -47,15 +47,16 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
     if (_formKey.currentState!.validate()) {
       FocusScope.of(context).unfocus();
       final authNotifier = ref.read(authProvider.notifier);
-      final phoneNumber = "+${_selectedCountry.phoneCode}${_phoneController.text}";
-      
+      final phoneNumber =
+          "+${_selectedCountry.phoneCode}${_phoneController.text}";
+
       final success = await authNotifier.loginWithPhoneSendOtp(
         context,
         phoneNumber,
       );
-      
+
       if (!mounted) return;
-      
+
       if (success) {
         Navigator.push(
           context,
@@ -154,9 +155,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                                 hintText: 'Search',
                                 prefixIcon: const Icon(Icons.search),
                                 border: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: kAppGreyColor,
-                                  ),
+                                  borderSide: BorderSide(color: kAppGreyColor),
                                 ),
                               ),
                             ),
@@ -171,9 +170,9 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                           ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(8.0),
-                                bottomLeft: Radius.circular(8.0),
-                              ),
+                              topLeft: Radius.circular(8.0),
+                              bottomLeft: Radius.circular(8.0),
+                            ),
                             border: Border.all(color: kAppGreyColor),
                           ),
                           child: Row(
@@ -216,10 +215,18 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return t.auth.phone_login.validators.phone_required;
+                              return t
+                                  .auth
+                                  .phone_login
+                                  .validators
+                                  .phone_required;
                             }
                             if (value.length < _phoneMaxLength) {
-                              return t.auth.phone_login.validators.phone_invalid;
+                              return t
+                                  .auth
+                                  .phone_login
+                                  .validators
+                                  .phone_invalid;
                             }
                             return null;
                           },
@@ -252,7 +259,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                       onPressed: authState.isLoading ? null : _sendOtp,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 30),
                   // Sign Up Link
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -292,59 +299,59 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                   ),
                   const SizedBox(height: 25),
                   // Divider with "Or login with"
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Divider(
-                          color: kAppBorderColor,
-                          thickness: 0.8,
-                        ),
-                      ),
-                      const SizedBox(width: 18),
-                      MyText(
-                        text: t.auth.sign_in.or_login_with,
-                        size: 10,
-                        color: kAppGreyColor,
-                      ),
-                      const SizedBox(width: 18),
-                      Expanded(
-                        child: Divider(
-                          color: kAppBorderColor,
-                          thickness: 0.8,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 25),
-                  // Google Login Button
-                  GestureDetector(
-                    onTap: () {
-                      // TODO: Implement Google login
-                    },
-                    child: Container(
-                      height: kToolbarHeight - 5,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: kWhiteColor,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CommonImageView(
-                            svgPath: Assets.imagesGoogle,
-                          ),
-                          const SizedBox(width: 10),
-                          MyText(
-                            text: t.auth.sign_in.google_title,
-                            size: 12,
-                            weight: FontWeight.w600,
-                            color: kLightBlockColor,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 40),
+                  // Row(
+                  //   children: [
+                  //     Expanded(
+                  //       child: Divider(
+                  //         color: kAppBorderColor,
+                  //         thickness: 0.8,
+                  //       ),
+                  //     ),
+                  //     const SizedBox(width: 18),
+                  //     MyText(
+                  //       text: t.auth.sign_in.or_login_with,
+                  //       size: 10,
+                  //       color: kAppGreyColor,
+                  //     ),
+                  //     const SizedBox(width: 18),
+                  //     Expanded(
+                  //       child: Divider(
+                  //         color: kAppBorderColor,
+                  //         thickness: 0.8,
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 25),
+                  // // Google Login Button
+                  // GestureDetector(
+                  //   onTap: () {
+                  //     // TODO: Implement Google login
+                  //   },
+                  //   child: Container(
+                  //     height: kToolbarHeight - 5,
+                  //     decoration: BoxDecoration(
+                  //       borderRadius: BorderRadius.circular(8),
+                  //       color: kWhiteColor,
+                  //     ),
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.center,
+                  //       children: [
+                  //         CommonImageView(
+                  //           svgPath: Assets.imagesGoogle,
+                  //         ),
+                  //         const SizedBox(width: 10),
+                  //         MyText(
+                  //           text: t.auth.sign_in.google_title,
+                  //           size: 12,
+                  //           weight: FontWeight.w600,
+                  //           color: kLightBlockColor,
+                  //         ),
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
+                  // const SizedBox(height: 40),
                 ],
               ),
             ),

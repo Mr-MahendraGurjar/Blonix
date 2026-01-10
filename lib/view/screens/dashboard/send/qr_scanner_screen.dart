@@ -30,7 +30,6 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           },
         ),
         centerTitle: true,
-
         actions: [
           IconButton(
             icon: Icon(
@@ -39,15 +38,6 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             ),
             onPressed: () => cameraController.toggleTorch(),
           ),
-          // IconButton(
-          //   icon: Icon(
-          //     cameraController.facing == CameraFacing.front
-          //         ? Icons.camera_front
-          //         : Icons.camera_rear,
-          //     color: kAppTextColor,
-          //   ),
-          //   onPressed: () => cameraController.switchCamera(),
-          // ),
         ],
       ),
       body: Stack(
@@ -66,16 +56,15 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           ),
 
           // Overlay with frame
-          Container(
-            decoration: ShapeDecoration(
-              shape: QrScannerOverlayShape(
-                borderColor: Colors.white,
-                borderRadius: 10,
-                borderLength: 30,
-                borderWidth: 10,
-                cutOutSize: MediaQuery.of(context).size.width * 0.8,
-              ),
+          CustomPaint(
+            painter: QrScannerOverlayPainter(
+              borderColor: Colors.white,
+              borderRadius: 10,
+              borderLength: 30,
+              borderWidth: 10,
+              cutOutSize: MediaQuery.of(context).size.width * 0.8,
             ),
+            child: Container(),
           ),
 
           // Instructions
@@ -156,7 +145,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 }
 
-class QrScannerOverlayShape extends ShapeBorder {
+class QrScannerOverlayPainter extends CustomPainter {
   final Color borderColor;
   final double borderWidth;
   final Color overlayColor;
@@ -164,85 +153,59 @@ class QrScannerOverlayShape extends ShapeBorder {
   final double borderLength;
   final double cutOutSize;
 
-  const QrScannerOverlayShape({
+  const QrScannerOverlayPainter({
     this.borderColor = Colors.red,
     this.borderWidth = 3.0,
-    this.overlayColor = const Color.fromRGBO(0, 0, 0, 80),
+    this.overlayColor = const Color.fromRGBO(0, 0, 0, 0.5),
     this.borderRadius = 0,
     this.borderLength = 40,
     this.cutOutSize = 250,
   });
 
   @override
-  EdgeInsetsGeometry get dimensions => const EdgeInsets.all(10);
-
-  @override
-  Path getInnerPath(Rect rect, {TextDirection? textDirection}) {
-    return Path()
-      ..fillType = PathFillType.evenOdd
-      ..addPath(getOuterPath(rect), Offset.zero);
-  }
-
-  @override
-  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
-    Path getLeftTopPath(Rect rect) {
-      return Path()
-        ..moveTo(rect.left, rect.bottom)
-        ..lineTo(rect.left, rect.top)
-        ..lineTo(rect.right, rect.top);
-    }
-
-    return getLeftTopPath(rect)
-      ..lineTo(rect.right, rect.bottom)
-      ..lineTo(rect.left, rect.bottom)
-      ..lineTo(rect.left, rect.top);
-  }
-
-  @override
-  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    final width = rect.width;
-    final height = rect.height;
-    final borderOffset = borderWidth / 2;
+  void paint(Canvas canvas, Size size) {
+    final width = size.width;
+    final height = size.height;
     final halfWidth = width / 2;
     final halfHeight = height / 2;
 
     final cutOutWidth = cutOutSize;
     final cutOutHeight = cutOutSize;
 
+    // Semi-transparent overlay
     final backgroundPaint = Paint()
       ..color = overlayColor
       ..style = PaintingStyle.fill;
 
+    // Border paint
     final borderPaint = Paint()
       ..color = borderColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = borderWidth;
+      ..strokeWidth = borderWidth
+      ..strokeCap = StrokeCap.round;
 
-    final backgroundPath = Path()
-      ..fillType = PathFillType.evenOdd
-      ..addRect(Rect.fromLTWH(0, 0, width, height));
+    // Create the overlay path with cutout
+    final backgroundPath = Path()..addRect(Rect.fromLTWH(0, 0, width, height));
 
     final cutOutRect = Rect.fromLTWH(
-      rect.left + halfWidth - cutOutWidth / 2 + borderOffset,
-      rect.top + halfHeight - cutOutHeight / 2 + borderOffset,
-      cutOutWidth - borderOffset * 2,
-      cutOutHeight - borderOffset * 2,
+      halfWidth - cutOutWidth / 2,
+      halfHeight - cutOutHeight / 2,
+      cutOutWidth,
+      cutOutHeight,
     );
 
     final cutOutPath = Path()
       ..addRRect(
-        RRect.fromRectAndCorners(
-          cutOutRect,
-          topLeft: Radius.circular(borderRadius),
-          topRight: Radius.circular(borderRadius),
-          bottomLeft: Radius.circular(borderRadius),
-          bottomRight: Radius.circular(borderRadius),
-        ),
+        RRect.fromRectAndRadius(cutOutRect, Radius.circular(borderRadius)),
       );
 
-    canvas.drawPath(backgroundPath, backgroundPaint);
-    canvas.drawPath(cutOutPath, borderPaint);
+    // Draw overlay with cutout
+    canvas.drawPath(
+      Path.combine(PathOperation.difference, backgroundPath, cutOutPath),
+      backgroundPaint,
+    );
 
+    // Draw corner borders
     final cornerWidth = borderLength;
     final cornerHeight = borderLength;
 
@@ -250,7 +213,13 @@ class QrScannerOverlayShape extends ShapeBorder {
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.left, cutOutRect.top + cornerHeight)
-        ..lineTo(cutOutRect.left, cutOutRect.top)
+        ..lineTo(cutOutRect.left, cutOutRect.top + borderRadius)
+        ..quadraticBezierTo(
+          cutOutRect.left,
+          cutOutRect.top,
+          cutOutRect.left + borderRadius,
+          cutOutRect.top,
+        )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.top),
       borderPaint,
     );
@@ -259,7 +228,13 @@ class QrScannerOverlayShape extends ShapeBorder {
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.top)
-        ..lineTo(cutOutRect.right, cutOutRect.top)
+        ..lineTo(cutOutRect.right - borderRadius, cutOutRect.top)
+        ..quadraticBezierTo(
+          cutOutRect.right,
+          cutOutRect.top,
+          cutOutRect.right,
+          cutOutRect.top + borderRadius,
+        )
         ..lineTo(cutOutRect.right, cutOutRect.top + cornerHeight),
       borderPaint,
     );
@@ -268,7 +243,13 @@ class QrScannerOverlayShape extends ShapeBorder {
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.left, cutOutRect.bottom - cornerHeight)
-        ..lineTo(cutOutRect.left, cutOutRect.bottom)
+        ..lineTo(cutOutRect.left, cutOutRect.bottom - borderRadius)
+        ..quadraticBezierTo(
+          cutOutRect.left,
+          cutOutRect.bottom,
+          cutOutRect.left + borderRadius,
+          cutOutRect.bottom,
+        )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.bottom),
       borderPaint,
     );
@@ -277,46 +258,18 @@ class QrScannerOverlayShape extends ShapeBorder {
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.bottom)
-        ..lineTo(cutOutRect.right, cutOutRect.bottom)
+        ..lineTo(cutOutRect.right - borderRadius, cutOutRect.bottom)
+        ..quadraticBezierTo(
+          cutOutRect.right,
+          cutOutRect.bottom,
+          cutOutRect.right,
+          cutOutRect.bottom - borderRadius,
+        )
         ..lineTo(cutOutRect.right, cutOutRect.bottom - cornerHeight),
       borderPaint,
     );
   }
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is QrScannerOverlayShape &&
-          runtimeType == other.runtimeType &&
-          borderColor == other.borderColor &&
-          borderWidth == other.borderWidth &&
-          overlayColor == other.overlayColor &&
-          borderRadius == other.borderRadius &&
-          borderLength == other.borderLength &&
-          cutOutSize == other.cutOutSize;
-
-  @override
-  int get hashCode =>
-      borderColor.hashCode ^
-      borderWidth.hashCode ^
-      overlayColor.hashCode ^
-      borderRadius.hashCode ^
-      borderLength.hashCode ^
-      cutOutSize.hashCode;
-
-  @override
-  ShapeBorder scale(double t) {
-    return QrScannerOverlayShape(
-      borderColor: borderColor,
-      borderWidth: borderWidth,
-      overlayColor: overlayColor,
-      borderRadius: borderRadius,
-      borderLength: borderLength,
-      cutOutSize: cutOutSize,
-    );
-  }
-
-  @override
-  String toString() =>
-      'QrScannerOverlayShape(borderColor: $borderColor, borderWidth: $borderWidth, overlayColor: $overlayColor, borderRadius: $borderRadius, borderLength: $borderLength, cutOutSize: $cutOutSize)';
+  bool shouldRepaint(QrScannerOverlayPainter oldDelegate) => false;
 }

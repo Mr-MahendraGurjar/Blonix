@@ -23,7 +23,8 @@ class _SignUpState extends ConsumerState<SignUp> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _repeatPasswordController = TextEditingController();
+  final TextEditingController _repeatPasswordController =
+      TextEditingController();
 
   @override
   void dispose() {
@@ -52,7 +53,12 @@ class _SignUpState extends ConsumerState<SignUp> {
                   SizedBox(height: 28),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [CommonImageView(height: 14, imagePath: Assets.imagesAppName)],
+                    children: [
+                      CommonImageView(
+                        height: 14,
+                        imagePath: Assets.imagesAppName,
+                      ),
+                    ],
                   ),
                   IconButton(
                     onPressed: () {
@@ -87,7 +93,9 @@ class _SignUpState extends ConsumerState<SignUp> {
                       if (value == null || value.isEmpty) {
                         return t.auth.sign_in.validators.email_required;
                       }
-                      if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                      if (!RegExp(
+                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                      ).hasMatch(value)) {
                         return t.auth.sign_in.validators.email_invalid;
                       }
                       return null;
@@ -102,7 +110,9 @@ class _SignUpState extends ConsumerState<SignUp> {
                     suffixIcon: Padding(
                       padding: const EdgeInsets.all(12.0),
                       child: CommonImageView(
-                        svgPath: authState.isObscure ? Assets.iconsEyeOff : Assets.iconsEyeOff,
+                        svgPath: authState.isObscure
+                            ? Assets.iconsEyeOff
+                            : Assets.iconsEyeOff,
                         // Using same icon for now as "Eye On" not found, logic handles state
                         svgColor: kAppGreyColor,
                       ),
@@ -127,14 +137,20 @@ class _SignUpState extends ConsumerState<SignUp> {
                     suffixIcon: Padding(
                       padding: const EdgeInsets.all(12.0),
                       child: CommonImageView(
-                        svgPath: authState.isRepeatObscure ? Assets.iconsEyeOff : Assets.iconsEyeOff,
+                        svgPath: authState.isRepeatObscure
+                            ? Assets.iconsEyeOff
+                            : Assets.iconsEyeOff,
                         svgColor: kAppGreyColor,
                       ),
                     ),
                     suffixTap: authNotifier.toggleRepeatPasswordVisibility,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return t.auth.sign_up.validators.repeat_password_required;
+                        return t
+                            .auth
+                            .sign_up
+                            .validators
+                            .repeat_password_required;
                       }
                       if (value != _passwordController.text) {
                         return t.auth.sign_up.validators.password_mismatch;
@@ -167,19 +183,25 @@ class _SignUpState extends ConsumerState<SignUp> {
                       buttonColor: _isSuccess ? Colors.green : kAppPrimaryColor,
                       onPressed: () async {
                         if (_formKey.currentState!.validate()) {
-                          final success = await authNotifier.sendRegisterOtp(context, _emailController.text);
+                          final success = await authNotifier.sendRegisterOtp(
+                            context,
+                            _emailController.text,
+                          );
                           if (success) {
                             if (mounted) {
                               setState(() {
                                 _isSuccess = true;
                               });
                             }
-                            await Future.delayed(const Duration(seconds: 1)); // Wait for tick animation
+                            await Future.delayed(
+                              const Duration(seconds: 1),
+                            ); // Wait for tick animation
                             if (context.mounted) {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => Otp(password: _passwordController.text),
+                                  builder: (context) =>
+                                      Otp(password: _passwordController.text),
                                 ),
                               );
                             }
@@ -212,7 +234,11 @@ class _SignUpState extends ConsumerState<SignUp> {
                   SizedBox(height: 30),
                   Row(
                     children: [
-                      Expanded(child: Divider(color: kAppGreyColor.withValues(alpha: 0.2))),
+                      Expanded(
+                        child: Divider(
+                          color: kAppGreyColor.withValues(alpha: 0.2),
+                        ),
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: MyText(
@@ -222,35 +248,39 @@ class _SignUpState extends ConsumerState<SignUp> {
                           weight: FontWeight.w400,
                         ),
                       ),
-                      Expanded(child: Divider(color: kAppGreyColor.withValues(alpha: 0.2))),
+                      Expanded(
+                        child: Divider(
+                          color: kAppGreyColor.withValues(alpha: 0.2),
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 20),
                   Row(
                     children: [
-                      Expanded(
-                        child: Container(
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: kWhiteColor,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              CommonImageView(svgPath: Assets.imagesGoogle, height: 24, width: 24),
-                              SizedBox(width: 10),
-                              MyText(
-                                text: t.auth.sign_in.google_title,
-                                color: Colors.black,
-                                size: 14,
-                                weight: FontWeight.w600,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 16),
+                      // Expanded(
+                      //   child: Container(
+                      //     height: 50,
+                      //     decoration: BoxDecoration(
+                      //       color: kWhiteColor,
+                      //       borderRadius: BorderRadius.circular(12),
+                      //     ),
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.center,
+                      //       children: [
+                      //         CommonImageView(svgPath: Assets.imagesGoogle, height: 24, width: 24),
+                      //         SizedBox(width: 10),
+                      //         MyText(
+                      //           text: t.auth.sign_in.google_title,
+                      //           color: Colors.black,
+                      //           size: 14,
+                      //           weight: FontWeight.w600,
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
+                      // SizedBox(width: 16),
                       Expanded(
                         child: Container(
                           height: 50,

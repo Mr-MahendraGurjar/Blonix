@@ -280,14 +280,14 @@ class _SignInState extends ConsumerState<SignIn> {
                   SizedBox(height: 25),
                   Row(
                     children: [
-                      Expanded(
-                        child: _socialWidget(
-                          icon: Assets.imagesGoogle,
-                          title: t.auth.sign_in.google_title,
-                          onTap: () {},
-                        ),
-                      ),
-                      SizedBox(width: 18),
+                      // Expanded(
+                      //   child: _socialWidget(
+                      //     icon: Assets.imagesGoogle,
+                      //     title: t.auth.sign_in.google_title,
+                      //     onTap: () {},
+                      //   ),
+                      // ),
+                      // SizedBox(width: 18),
                       Expanded(
                         child: _socialWidget(
                           icon: Assets.imagesDeviceMobile,

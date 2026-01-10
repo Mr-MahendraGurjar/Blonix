@@ -551,9 +551,9 @@
       "title": "Kart Detayları",
       "security_info_title": "Güvenlik Bilgileri",
       "security_info_desc": "Bu detaylar güvenli bir şekilde alınır ve bu ekrandan ayrılana kadar görünür.",
-      "copy_number": "Kart Numarasını Kopyala",
-      "copy_expiry": "Son Kullanma Tarihini Kopyala",
-      "copy_cvv": "CVV'yi Kopyala",
+      "copy_number": "Kart Numarası",
+      "copy_expiry": "Son Kullanma Tarihi",
+      "copy_cvv": "CVV Kodu",
       "copied_success": "$label panoya kopyalandı"
     },
     "days": {

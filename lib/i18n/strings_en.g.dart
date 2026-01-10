@@ -2275,13 +2275,13 @@ class TranslationsCardsDetailsEn {
 	String get security_info_desc => 'These details are retrieved securely and are only visible until you leave this screen.';
 
 	/// en: 'Copy Card Number'
-	String get copy_number => 'Copy Card Number';
+	String get copy_number => 'Card Number';
 
 	/// en: 'Copy Expiry Date'
-	String get copy_expiry => 'Copy Expiry Date';
+	String get copy_expiry => 'Expiry Date';
 
 	/// en: 'Copy CVV'
-	String get copy_cvv => 'Copy CVV';
+	String get copy_cvv => 'CVV Code';
 
 	/// en: '$label copied to clipboard'
 	String copied_success({required Object label}) => '${label} copied to clipboard';
@@ -3352,9 +3352,9 @@ extension on Translations {
 			'cards.details.title' => 'Card Details',
 			'cards.details.security_info_title' => 'Security Information',
 			'cards.details.security_info_desc' => 'These details are retrieved securely and are only visible until you leave this screen.',
-			'cards.details.copy_number' => 'Copy Card Number',
-			'cards.details.copy_expiry' => 'Copy Expiry Date',
-			'cards.details.copy_cvv' => 'Copy CVV',
+			'cards.details.copy_number' => 'Card Number',
+			'cards.details.copy_expiry' => 'Expiry Date',
+			'cards.details.copy_cvv' => 'CVV Code',
 			'cards.details.copied_success' => ({required Object label}) => '${label} copied to clipboard',
 			'cards.days.monday' => 'Monday',
 			'cards.days.tuesday' => 'Tuesday',

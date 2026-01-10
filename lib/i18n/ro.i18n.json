@@ -551,9 +551,9 @@
       "title": "Detalii Card",
       "security_info_title": "Informații de Securitate",
       "security_info_desc": "Aceste detalii sunt preluate în siguranță și sunt vizibile doar până când părăsiți acest ecran.",
-      "copy_number": "Copiază Numărul Cardului",
-      "copy_expiry": "Copiază Data Expirării",
-      "copy_cvv": "Copiază CVV",
+      "copy_number": "Numărul Cardului",
+      "copy_expiry": "Data Expirării",
+      "copy_cvv": "Cod CVV",
       "copied_success": "$label copiat în clipboard"
     },
     "days": {

@@ -73,6 +73,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/icons/bottom/
+    - assets/icons/card_settings/
     - assets/icons/currency/
     - assets/icons/security_icons/
     - assets/icons/share/

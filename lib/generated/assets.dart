@@ -166,4 +166,11 @@ class Assets {
   static const String instagramIcon = 'assets/icons/share/instagram.svg';
   static const String webSiteIcon = 'assets/icons/share/web.svg';
   static const String communityPng = 'assets/images/community_image.png';
+  static const String copyIcon = 'assets/icons/copy_icon.svg';
+  static const String cardCvvIcon = 'assets/icons/card_settings/card_cvv.svg';
+  static const String cardLimit = 'assets/icons/card_settings/card_limit.svg';
+  static const String cardPin = 'assets/icons/card_settings/card_pin.svg';
+  static const String closeCard = 'assets/icons/card_settings/close_card.svg';
+  static const String freezeCard = 'assets/icons/card_settings/freeze_card.svg';
+  static const String edit = 'assets/icons/card_settings/edit.svg';
 }

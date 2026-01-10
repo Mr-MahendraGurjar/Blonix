@@ -551,9 +551,9 @@
       "title": "Szczegóły Karty",
       "security_info_title": "Informacje o Bezpieczeństwie",
       "security_info_desc": "Te szczegóły są bezpiecznie pobierane i widoczne tylko do momentu opuszczenia tego ekranu.",
-      "copy_number": "Kopiuj Numer Karty",
-      "copy_expiry": "Kopiuj Datę Ważności",
-      "copy_cvv": "Kopiuj CVV",
+      "copy_number": "Numer Karty",
+      "copy_expiry": "Data Ważności",
+      "copy_cvv": "Kod CVV",
       "copied_success": "$label skopiowano do schowka"
     },
     "days": {

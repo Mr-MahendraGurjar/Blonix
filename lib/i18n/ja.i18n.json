@@ -551,9 +551,9 @@
       "title": "カード詳細",
       "security_info_title": "セキュリティ情報",
       "security_info_desc": "これらの詳細は安全に取得され、この画面を離れるまでのみ表示されます。",
-      "copy_number": "カード番号をコピー",
-      "copy_expiry": "有効期限をコピー",
-      "copy_cvv": "CVVをコピー",
+      "copy_number": "カード番号",
+      "copy_expiry": "有効期限",
+      "copy_cvv": "CVVコード",
       "copied_success": "$labelがクリップボードにコピーされました"
     },
     "days": {
