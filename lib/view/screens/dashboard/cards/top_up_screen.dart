@@ -152,8 +152,8 @@ class _TopUpScreenState extends State<TopUpScreen> {
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
                           widget.cardData['cardCode'] == "1100"
-                              ? Assets.imagesVirtualHorizontalCard
-                              : Assets.imagesCardTwo,
+                              ? Assets.virtualCardImg
+                              : Assets.physicalCardImg,
                           fit: widget.cardData['cardCode'] == "1100"
                               ? BoxFit.contain
                               : BoxFit.fill,
@@ -228,7 +228,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                         .split('.')
                                         .last
                                   : "00",
-                              size: 24,
+                              size: 32,
                               weight: FontWeight.bold,
                               color: const Color(0xFFA0A0A0),
                               // Lighter grey part
@@ -238,7 +238,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 6.0),
                               child: MyText(
-                                text: widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last,
+                                text:
+                                    widget.cardData['cardCurrency'] ??
+                                    context.t.dashboard.apply_card.price
+                                        .split(' ')
+                                        .last,
                                 size: 16,
                                 weight: FontWeight.w600,
                                 color: Colors.grey,
@@ -310,7 +314,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                 ),
                               ),
                               MyText(
-                                text: widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last,
+                                text:
+                                    widget.cardData['cardCurrency'] ??
+                                    context.t.dashboard.apply_card.price
+                                        .split(' ')
+                                        .last,
                                 size: 14,
                                 color: Colors.grey,
                                 fontFamily: "SFPRODISPLAY",
@@ -382,7 +390,8 @@ class _TopUpScreenState extends State<TopUpScreen> {
                         fontFamily: "SFPRODISPLAY",
                       ),
                       MyText(
-                        text: "-0 ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
+                        text:
+                            "-0 ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
                         size: 14,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",

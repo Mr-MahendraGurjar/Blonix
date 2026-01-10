@@ -22,12 +22,17 @@ AppBar customAppbar({
             onPressed: onBackPressed ?? () => Navigator.pop(context),
             icon: Padding(
               padding: const EdgeInsets.all(8.0),
-              child: CommonImageView(svgPath: Assets.iconsBackIc),
+              child: CommonImageView(svgPath: Assets.iconsBackIc, height: 24),
             ),
           )
         : null,
     title: (isTitle && title != null && title.isNotEmpty)
-        ? MyText(text: title, size: 14, weight: FontWeight.w700, fontFamily: "SFPRODISPLAY")
+        ? MyText(
+            text: title,
+            size: 18,
+            weight: FontWeight.w800,
+            fontFamily: "SFPRODISPLAY",
+          )
         : const SizedBox(),
     actions: actions,
   );

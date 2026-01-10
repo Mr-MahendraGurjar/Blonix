@@ -1,3 +1,4 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
@@ -181,7 +182,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               child: Column(
                 children: [
                   _buildSettingItem(
-                    iconPath: Assets.iconsCredit,
+                    iconPath: Assets.cardCvvIcon,
                     title: t.card_settings.card_number_cvv,
                     onTap: () {
                       Navigator.push(
@@ -198,7 +199,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   _buildDivider(),
                   if (widget.cardData['cardCode'] == "2100") ...[
                     _buildSettingItem(
-                      iconPath: Assets.iconsSecurity,
+                      iconPath: Assets.cardPin,
                       title: t.card_settings.pin_atm,
                       onTap: () {
                         Navigator.push(
@@ -214,7 +215,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     _buildDivider(),
                   ],
                   _buildSettingItem(
-                    iconData: Icons.ac_unit_rounded,
+                    iconPath: Assets.freezeCard,
                     title: t.card_settings.freeze_card,
                     isSwitch: true,
                     switchValue: freezeCard,
@@ -238,7 +239,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 children: [
                   // ... (in _CardSettingsScreenState)
                   _buildSettingItem(
-                    iconData: Icons.speed,
+                    iconPath: Assets.cardLimit,
                     title: t.card_settings.limit,
                     onTap: () {
                       Navigator.push(
@@ -253,7 +254,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   ),
                   _buildDivider(),
                   _buildSettingItem(
-                    iconData: Icons.edit_outlined,
+                    iconPath: Assets.edit,
                     title: t.card_settings.change_card_name,
                     onTap: () {
                       showDialog(
@@ -270,7 +271,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   ),
                   _buildDivider(),
                   _buildSettingItem(
-                    iconData: Icons.highlight_off_rounded,
+                    iconPath: Assets.closeCard,
                     title: t.card_settings.close_card,
                     onTap: () {
                       Navigator.push(
@@ -326,7 +327,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
         text: title,
         size: 15,
         weight: FontWeight.w500,
-        color: Colors.white,
+        color: kAppTextColor,
         fontFamily: "SFPRODISPLAY",
       ),
       trailing: isLoading
@@ -335,7 +336,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               height: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: Colors.white,
+                color: kWhiteColor,
               ),
             )
           : (isSwitch

@@ -43,7 +43,10 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: '${t.common.failed_to_pick_image}: $e');
+        CustomSnackBar.showError(
+          context,
+          message: '${t.common.failed_to_pick_image}: $e',
+        );
       }
     }
   }
@@ -286,7 +289,7 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                                 child: Container(
                                   padding: EdgeInsets.all(4),
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: kWhiteColor,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Icon(

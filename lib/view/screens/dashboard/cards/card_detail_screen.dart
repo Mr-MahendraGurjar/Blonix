@@ -1,5 +1,7 @@
+import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
@@ -211,20 +213,9 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: MyText(
-          text: context.t.cards.details.title,
-          size: 18,
-          weight: FontWeight.w600,
-          color: Colors.white,
-          fontFamily: "SFPRODISPLAY",
-        ),
+      appBar: customAppbar(
+        context: context,
+        title: context.t.cards.details.title,
       ),
       body: _isLoading
           ? Center(
@@ -236,7 +227,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                 padding: const EdgeInsets.all(20.0),
                 child: MyText(
                   text: _error!,
-                  color: Colors.red,
+                  color: kAppRedColor,
                   textAlign: TextAlign.center,
                   fontFamily: "SFPRODISPLAY",
                 ),
@@ -254,7 +245,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                         color: const Color(0xFF1C1C1E),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.1),
+                          color: kWhiteColor.withOpacity(0.1),
                           width: 1,
                         ),
                         boxShadow: [
@@ -286,7 +277,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                                           width: 100,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color: kAppTextColor,
                                             borderRadius: BorderRadius.circular(
                                               4,
                                             ),
@@ -297,7 +288,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                                           width: 200,
                                           height: 20,
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color: kAppTextColor,
                                             borderRadius: BorderRadius.circular(
                                               4,
                                             ),
@@ -308,7 +299,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                                           width: 80,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color: kAppTextColor,
                                             borderRadius: BorderRadius.circular(
                                               4,
                                             ),
@@ -319,7 +310,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                                           width: 100,
                                           height: 20,
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color: kAppTextColor,
                                             borderRadius: BorderRadius.circular(
                                               4,
                                             ),
@@ -356,7 +347,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                       text: context.t.cards.details.security_info_title,
                       size: 16,
                       weight: FontWeight.w600,
-                      color: Colors.white,
+                      color: kAppTextColor,
                       fontFamily: "SFPRODISPLAY",
                     ),
                     const SizedBox(height: 12),
@@ -380,7 +371,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF1C1C1E),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: kAppTextColor.withOpacity(0.05)),
       ),
       child: Material(
         color: Colors.transparent,
@@ -402,12 +393,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                   text: label,
                   size: 14,
                   weight: FontWeight.w500,
-                  color: Colors.white,
+                  color: kAppTextColor,
                   fontFamily: "SFPRODISPLAY",
                 ),
                 Icon(
                   Icons.copy_rounded,
-                  color: Colors.white.withOpacity(0.6),
+                  color: kAppTextColor.withOpacity(0.6),
                   size: 18,
                 ),
               ],
