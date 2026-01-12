@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "รหัสผ่านอีกครั้ง",
       "already_account": "มีบัญชีอยู่แล้วใช่ไหม? ",
+      "any_referral": "มีการแนะนำหรือไม่? ",
+      "apply_code": "ใช้รหัส",
+      "referal": {
+        "do_you_have_a_referral_code": "คุณมีรหัสแนะนำหรือไม่?",
+        "enter_your_referral_code": "ใส่รหัสแนะนำของคุณเพื่อรับรางวัล",
+        "enter_referral_code": "ใส่รหัสแนะนำ ",
+        "continue": "ดำเนินการต่อ",
+        "congratulations": "ยินดีด้วย!",
+        "you_have_earned": "คุณได้รับ"
+      },
       "or_sign_up_with": "หรือสมัครด้วย",
       "validators": {
         "password_length": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",

@@ -666,7 +666,10 @@ class _TranslationsAuthSignUpJa implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'パスワード（確認）';
 	@override String get already_account => 'すでにアカウントをお持ちですか？ ';
+	@override String get any_referral => '紹介はありますか？ ';
+	@override String get apply_code => 'コードを適用';
 	@override String get or_sign_up_with => 'または次で登録';
+	@override late final _TranslationsAuthSignUpReferalJa referal = _TranslationsAuthSignUpReferalJa._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsJa validators = _TranslationsAuthSignUpValidatorsJa._(_root);
 }
 
@@ -1376,6 +1379,21 @@ class _TranslationsAuthSignUpValidatorsJa implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'パスワードが一致しません';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalJa implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalJa._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => '紹介コードをお持ちですか？';
+	@override String get enter_your_referral_code => '紹介コードを入力して報酬を獲得';
+	@override String get enter_referral_code => '紹介コードを入力 ';
+	@override String get continue_action => '続ける';
+	@override String get congratulations => 'おめでとうございます！';
+	@override String get you_have_earned => '獲得しました';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesJa implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesJa._(this._root);
@@ -1613,6 +1631,14 @@ extension on TranslationsJa {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'パスワード（確認）',
 			'auth.sign_up.already_account' => 'すでにアカウントをお持ちですか？ ',
+			'auth.sign_up.any_referral' => '紹介はありますか？ ',
+			'auth.sign_up.apply_code' => 'コードを適用',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => '紹介コードをお持ちですか？',
+			'auth.sign_up.referal.enter_your_referral_code' => '紹介コードを入力して報酬を獲得',
+			'auth.sign_up.referal.enter_referral_code' => '紹介コードを入力 ',
+			'auth.sign_up.referal.continue' => '続ける',
+			'auth.sign_up.referal.congratulations' => 'おめでとうございます！',
+			'auth.sign_up.referal.you_have_earned' => '獲得しました',
 			'auth.sign_up.or_sign_up_with' => 'または次で登録',
 			'auth.sign_up.validators.password_length' => 'パスワードは6文字以上である必要があります',
 			'auth.sign_up.validators.repeat_password_required' => 'パスワードを再入力してください',

@@ -666,7 +666,10 @@ class _TranslationsAuthSignUpAr implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'تكرار كلمة المرور';
 	@override String get already_account => 'لديك حساب بالفعل؟ ';
+	@override String get any_referral => 'أي إحالة؟ ';
+	@override String get apply_code => 'تطبيق الكود';
 	@override String get or_sign_up_with => 'أو اشترك بـ';
+	@override late final _TranslationsAuthSignUpReferalAr referal = _TranslationsAuthSignUpReferalAr._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsAr validators = _TranslationsAuthSignUpValidatorsAr._(_root);
 }
 
@@ -1376,6 +1379,21 @@ class _TranslationsAuthSignUpValidatorsAr implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'كلمات المرور غير متطابقة';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalAr implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalAr._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'هل لديك رمز إحالة؟';
+	@override String get enter_your_referral_code => 'أدخل رمز الإحالة الخاص بك لكسب المكافآت';
+	@override String get enter_referral_code => 'أدخل رمز الإحالة ';
+	@override String get continue_action => 'متابعة';
+	@override String get congratulations => 'تهانينا!';
+	@override String get you_have_earned => 'لقد ربحت';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesAr implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesAr._(this._root);
@@ -1613,6 +1631,14 @@ extension on TranslationsAr {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'تكرار كلمة المرور',
 			'auth.sign_up.already_account' => 'لديك حساب بالفعل؟ ',
+			'auth.sign_up.any_referral' => 'أي إحالة؟ ',
+			'auth.sign_up.apply_code' => 'تطبيق الكود',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'هل لديك رمز إحالة؟',
+			'auth.sign_up.referal.enter_your_referral_code' => 'أدخل رمز الإحالة الخاص بك لكسب المكافآت',
+			'auth.sign_up.referal.enter_referral_code' => 'أدخل رمز الإحالة ',
+			'auth.sign_up.referal.continue' => 'متابعة',
+			'auth.sign_up.referal.congratulations' => 'تهانينا!',
+			'auth.sign_up.referal.you_have_earned' => 'لقد ربحت',
 			'auth.sign_up.or_sign_up_with' => 'أو اشترك بـ',
 			'auth.sign_up.validators.password_length' => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل',
 			'auth.sign_up.validators.repeat_password_required' => 'يرجى تكرار كلمة المرور',

@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Repetă Parola",
       "already_account": "Ai deja un cont? ",
+      "any_referral": "Vreo Recomandare? ",
+      "apply_code": "Aplică Codul",
+      "referal": {
+        "do_you_have_a_referral_code": "Ai un cod de recomandare?",
+        "enter_your_referral_code": "Introdu codul tău de recomandare pentru a câștiga recompense",
+        "enter_referral_code": "Introdu Codul de Recomandare ",
+        "continue": "Continuă",
+        "congratulations": "Felicitări!",
+        "you_have_earned": "Ai câștigat"
+      },
       "or_sign_up_with": "Sau înscrie-te cu",
       "validators": {
         "password_length": "Parola trebuie să aibă cel puțin 6 caractere",

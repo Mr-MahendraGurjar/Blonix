@@ -1232,9 +1232,16 @@ class TranslationsAuthSignUpEn {
 	/// en: 'Already have an account? '
 	String get already_account => 'Already have an account? ';
 
+  /// en: 'Any Referral? '
+	String get any_referral => 'Any Referral? ';
+
+  /// en: 'Apply Code '
+	String get apply_code => 'Apply Code';
+
 	/// en: 'Or sign up with'
 	String get or_sign_up_with => 'Or sign up with';
 
+	late final TranslationsAuthSignUpReferalEn referal = TranslationsAuthSignUpReferalEn._(_root);
 	late final TranslationsAuthSignUpValidatorsEn validators = TranslationsAuthSignUpValidatorsEn._(_root);
 }
 
@@ -2514,6 +2521,33 @@ class TranslationsAuthSignInValidatorsEn {
 	String get password_required => 'Please enter your password';
 }
 
+// Path: auth.sign_up.referal
+class TranslationsAuthSignUpReferalEn {
+	TranslationsAuthSignUpReferalEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Do you have a referral code ?'
+	String get do_you_have_a_referral_code => 'Do you have a referral code ?';
+
+	/// en: 'Enter your referral code to earn rewards'
+	String get enter_your_referral_code => 'Enter your referral code to earn rewards';
+
+	/// en: 'Enter Referral Code '
+	String get enter_referral_code => 'Enter Referral Code ';
+
+	/// en: 'Continue'
+	String get continue_action => 'Continue';
+
+	/// en: 'Congratulations!'
+	String get congratulations => 'Congratulations!';
+
+	/// en: 'You have earned'
+	String get you_have_earned => 'You have earned';
+}
+
 // Path: auth.sign_up.validators
 class TranslationsAuthSignUpValidatorsEn {
 	TranslationsAuthSignUpValidatorsEn._(this._root);
@@ -2872,6 +2906,14 @@ extension on Translations {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Repeat Password',
 			'auth.sign_up.already_account' => 'Already have an account? ',
+      'auth.sign_up.any_referral' => 'Any Referral? ',
+      'auth.sign_up.apply_code' => 'Apply Code ',
+      'auth.sign_up.referal.do_you_have_a_referral_code' => 'Do you have a referral code ?',
+      'auth.sign_up.referal.enter_your_referral_code' => 'Enter your referral code to earn rewards',
+      'auth.sign_up.referal.enter_referral_code' => 'Enter Referral Code ',
+      'auth.sign_up.referal.continue' => 'Continue',
+      'auth.sign_up.referal.congratulations' => 'Congratulations!',
+      'auth.sign_up.referal.you_have_earned' => 'You have earned',
 			'auth.sign_up.or_sign_up_with' => 'Or sign up with',
 			'auth.sign_up.validators.password_length' => 'Password must be at least 6 characters',
 			'auth.sign_up.validators.repeat_password_required' => 'Please repeat your password',

@@ -666,7 +666,10 @@ class _TranslationsAuthSignUpRo implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'Repetă Parola';
 	@override String get already_account => 'Ai deja un cont? ';
+	@override String get any_referral => 'Vreo Recomandare? ';
+	@override String get apply_code => 'Aplică Codul';
 	@override String get or_sign_up_with => 'Sau înscrie-te cu';
+	@override late final _TranslationsAuthSignUpReferalRo referal = _TranslationsAuthSignUpReferalRo._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsRo validators = _TranslationsAuthSignUpValidatorsRo._(_root);
 }
 
@@ -1376,6 +1379,21 @@ class _TranslationsAuthSignUpValidatorsRo implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'Parolele nu se potrivesc';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalRo implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalRo._(this._root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'Ai un cod de recomandare?';
+	@override String get enter_your_referral_code => 'Introdu codul tău de recomandare pentru a câștiga recompense';
+	@override String get enter_referral_code => 'Introdu Codul de Recomandare ';
+	@override String get continue_action => 'Continuă';
+	@override String get congratulations => 'Felicitări!';
+	@override String get you_have_earned => 'Ai câștigat';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesRo implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesRo._(this._root);
@@ -1613,6 +1631,14 @@ extension on TranslationsRo {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Repetă Parola',
 			'auth.sign_up.already_account' => 'Ai deja un cont? ',
+			'auth.sign_up.any_referral' => 'Vreo Recomandare? ',
+			'auth.sign_up.apply_code' => 'Aplică Codul',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Ai un cod de recomandare?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Introdu codul tău de recomandare pentru a câștiga recompense',
+			'auth.sign_up.referal.enter_referral_code' => 'Introdu Codul de Recomandare ',
+			'auth.sign_up.referal.continue' => 'Continuă',
+			'auth.sign_up.referal.congratulations' => 'Felicitări!',
+			'auth.sign_up.referal.you_have_earned' => 'Ai câștigat',
 			'auth.sign_up.or_sign_up_with' => 'Sau înscrie-te cu',
 			'auth.sign_up.validators.password_length' => 'Parola trebuie să aibă cel puțin 6 caractere',
 			'auth.sign_up.validators.repeat_password_required' => 'Te rugăm să repeți parola',

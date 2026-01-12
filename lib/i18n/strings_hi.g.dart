@@ -666,7 +666,10 @@ class _TranslationsAuthSignUpHi implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'पासवर्ड दोहराएं';
 	@override String get already_account => 'क्या आपके पास पहले से एक खाता है? ';
+	@override String get any_referral => 'कोई रेफरल? ';
+	@override String get apply_code => 'कोड लागू करें';
 	@override String get or_sign_up_with => 'या इसके साथ साइन अप करें';
+	@override late final _TranslationsAuthSignUpReferalHi referal = _TranslationsAuthSignUpReferalHi._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsHi validators = _TranslationsAuthSignUpValidatorsHi._(_root);
 }
 
@@ -1376,6 +1379,21 @@ class _TranslationsAuthSignUpValidatorsHi implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'पासवर्ड मेल नहीं खाते';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalHi implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalHi._(this._root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'क्या आपके पास रेफरल कोड है?';
+	@override String get enter_your_referral_code => 'पुरस्कार कमाने के लिए अपना रेफरल कोड दर्ज करें';
+	@override String get enter_referral_code => 'रेफरल कोड दर्ज करें ';
+	@override String get continue_action => 'जारी रखें';
+	@override String get congratulations => 'बधाई हो!';
+	@override String get you_have_earned => 'आपने कमाया है';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesHi implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesHi._(this._root);
@@ -1613,6 +1631,14 @@ extension on TranslationsHi {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'पासवर्ड दोहराएं',
 			'auth.sign_up.already_account' => 'क्या आपके पास पहले से एक खाता है? ',
+			'auth.sign_up.any_referral' => 'कोई रेफरल? ',
+			'auth.sign_up.apply_code' => 'कोड लागू करें',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'क्या आपके पास रेफरल कोड है?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'पुरस्कार कमाने के लिए अपना रेफरल कोड दर्ज करें',
+			'auth.sign_up.referal.enter_referral_code' => 'रेफरल कोड दर्ज करें ',
+			'auth.sign_up.referal.continue' => 'जारी रखें',
+			'auth.sign_up.referal.congratulations' => 'बधाई हो!',
+			'auth.sign_up.referal.you_have_earned' => 'आपने कमाया है',
 			'auth.sign_up.or_sign_up_with' => 'या इसके साथ साइन अप करें',
 			'auth.sign_up.validators.password_length' => 'पासवर्ड कम से कम 6 वर्णों का होना चाहिए',
 			'auth.sign_up.validators.repeat_password_required' => 'कृपया अपना पासवर्ड दोहराएं',

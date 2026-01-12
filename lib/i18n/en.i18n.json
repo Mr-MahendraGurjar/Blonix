@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Repeat Password",
       "already_account": "Already have an account? ",
+      "any_referral": "Any Referral? ",
+      "apply_code": "Apply Code ",
+      "referal": {
+        "do_you_have_a_referral_code": "Do you have a referral code ?",
+        "enter_your_referral_code": "Enter your referral code to earn rewards",
+        "enter_referral_code": "Enter Referral Code ",
+        "continue": "Continue",
+        "congratulations": "Congratulations!",
+        "you_have_earned": "You have earned"
+      },
       "or_sign_up_with": "Or sign up with",
       "validators": {
         "password_length": "Password must be at least 6 characters",

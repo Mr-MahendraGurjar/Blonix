@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Répéter le mot de passe",
       "already_account": "Vous avez déjà un compte ? ",
+      "any_referral": "Un Parrainage ? ",
+      "apply_code": "Appliquer le Code",
+      "referal": {
+        "do_you_have_a_referral_code": "Avez-vous un code de parrainage ?",
+        "enter_your_referral_code": "Entrez votre code de parrainage pour gagner des récompenses",
+        "enter_referral_code": "Entrer le Code de Parrainage ",
+        "continue": "Continuer",
+        "congratulations": "Félicitations !",
+        "you_have_earned": "Vous avez gagné"
+      },
       "or_sign_up_with": "Ou inscrivez-vous avec",
       "validators": {
         "password_length": "Le mot de passe doit contenir au moins 6 caractères",

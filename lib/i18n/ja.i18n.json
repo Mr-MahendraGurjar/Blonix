@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "パスワード（確認）",
       "already_account": "すでにアカウントをお持ちですか？ ",
+      "any_referral": "紹介はありますか？ ",
+      "apply_code": "コードを適用",
+      "referal": {
+        "do_you_have_a_referral_code": "紹介コードをお持ちですか？",
+        "enter_your_referral_code": "紹介コードを入力して報酬を獲得",
+        "enter_referral_code": "紹介コードを入力 ",
+        "continue": "続ける",
+        "congratulations": "おめでとうございます！",
+        "you_have_earned": "獲得しました"
+      },
       "or_sign_up_with": "または次で登録",
       "validators": {
         "password_length": "パスワードは6文字以上である必要があります",

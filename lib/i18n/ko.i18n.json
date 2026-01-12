@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "비밀번호 확인",
       "already_account": "이미 계정이 있으신가요? ",
+      "any_referral": "추천인이 있으신가요? ",
+      "apply_code": "코드 적용",
+      "referal": {
+        "do_you_have_a_referral_code": "추천 코드가 있으신가요?",
+        "enter_your_referral_code": "추천 코드를 입력하여 보상을 받으세요",
+        "enter_referral_code": "추천 코드 입력 ",
+        "continue": "계속",
+        "congratulations": "축하합니다!",
+        "you_have_earned": "획득하셨습니다"
+      },
       "or_sign_up_with": "또는 다음으로 가입",
       "validators": {
         "password_length": "비밀번호는 최소 6자여야 합니다",
