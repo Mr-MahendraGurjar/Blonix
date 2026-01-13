@@ -59,4 +59,10 @@ class ApiConstant {
 
   // Banner Endpoints
   static const String banners = '/upload/banners';
+
+  // 3DS Verification Endpoints
+  static const String threeDSVerification = '/card/3ds-verification';
+
+  // Notification/FCM Endpoints
+  static const String registerFcmToken = '/user/notifications/fcm-token';
 }

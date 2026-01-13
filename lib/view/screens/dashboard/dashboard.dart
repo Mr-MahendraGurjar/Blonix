@@ -1,11 +1,14 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/models/three_ds_model.dart';
 import 'package:blonix/providers/banner_provider.dart';
+import 'package:blonix/view/screens/three_ds_verification/three_ds_screen.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:blonix/view/widgets/banner_carousel.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/rich_texts.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,7 +44,107 @@ class _DashboardState extends ConsumerState<Dashboard> {
     // Fetch banners when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(bannerProvider.notifier).fetchBanners('card-promo');
+      
+      // Check if app was opened from a notification
+      _checkInitialNotification();
     });
+  }
+
+  /// Check if app was opened from a notification (killed/terminated state)
+  Future<void> _checkInitialNotification() async {
+    try {
+      debugPrint('📬 [Dashboard] Checking if app was opened from notification');
+      
+      final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
+      
+      if (initialMessage != null) {
+        debugPrint('✅ [Dashboard] App was opened from notification');
+        debugPrint('   Type: ${initialMessage.data['type']}');
+        
+        // Handle the notification based on type
+        _handleNotificationTap(initialMessage);
+      } else {
+        debugPrint('📭 [Dashboard] No initial notification found');
+      }
+    } catch (e) {
+      debugPrint('❌ [Dashboard] Error checking initial notification: $e');
+    }
+  }
+
+  /// Handle notification tap based on notification type
+  void _handleNotificationTap(RemoteMessage message) {
+    try {
+      final type = message.data['type'];
+      
+      switch (type) {
+        case '3ds_verification_required':
+          _handle3DSNotification(message);
+          break;
+        
+        case 'transaction':
+          debugPrint('📬 [Dashboard] Transaction notification - TODO: Navigate to transaction');
+          // TODO: Navigate to transaction detail screen
+          break;
+        
+        case 'card_status':
+          debugPrint('📬 [Dashboard] Card status notification - TODO: Navigate to card');
+          // TODO: Navigate to card screen
+          break;
+        
+        default:
+          debugPrint('📬 [Dashboard] Unknown notification type: $type');
+          break;
+      }
+    } catch (e) {
+      debugPrint('❌ [Dashboard] Error handling notification tap: $e');
+    }
+  }
+
+  /// Handle 3DS verification notification
+  void _handle3DSNotification(RemoteMessage message) {
+    try {
+      final data = message.data;
+      
+      // Parse expiresInSeconds
+      int expiresInSeconds = 0;
+      if (data['expiresInSeconds'] != null) {
+        expiresInSeconds = int.tryParse(data['expiresInSeconds'].toString()) ?? 0;
+      }
+      
+      // Create ThreeDSModel from notification data
+      final verification = ThreeDSModel(
+        type: data['type'] ?? '3ds_verification_required',
+        title: message.notification?.title ?? '3DS Verification Required',
+        message: message.notification?.body ?? 'Please verify your transaction',
+        authId: data['authId'] ?? '',
+        cardId: data['cardId'] ?? '',
+        transactionAmount: data['transactionAmount']?.toString() ?? '0',
+        transactionCurrency: data['transactionCurrency'] ?? '',
+        cardPan: data['cardPan'] ?? '**** ****',
+        merchantName: data['merchantName'] ?? 'Merchant',
+        expiresAt: data['expiresAt'] ?? '',
+        expiresInSeconds: expiresInSeconds,
+        createdAt: data['createdAt'] ?? DateTime.now().toIso8601String(),
+        actionRequired: data['actionRequired'] ?? 'verify',
+      );
+      
+      debugPrint('🔐 [Dashboard] Opening 3DS verification screen');
+      debugPrint('   Auth ID: ${verification.authId}');
+      debugPrint('   Amount: ${verification.transactionAmount} ${verification.transactionCurrency}');
+      
+      // Navigate to 3DS verification screen
+      if (mounted) {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => ThreeDSScreen(verification: verification),
+            fullscreenDialog: true,
+          ),
+        );
+        debugPrint('✅ [Dashboard] 3DS verification screen opened');
+      }
+    } catch (e) {
+      debugPrint('❌ [Dashboard] Error handling 3DS notification: $e');
+    }
   }
 
   @override

@@ -489,4 +489,37 @@ class ApiService {
       throw Exception('Failed to get transaction detail: ${e.message}');
     }
   }
+
+  /// Register FCM token with the backend
+  Future<dynamic> registerFcmToken(
+    String authToken,
+    String fcmToken, {
+    String? deviceId,
+    String? deviceName,
+    String? platform,
+  }) async {
+    print('🔔 [API Service] Register FCM Token - Cookie Token: blonixcard-token=$authToken');
+    try {
+      final data = {
+        'token': fcmToken,
+        if (deviceId != null) 'deviceId': deviceId,
+        if (deviceName != null) 'deviceName': deviceName,
+        if (platform != null) 'platform': platform,
+      };
+
+      final response = await _dio.post(
+        ApiConstant.registerFcmToken,
+        data: data,
+        options: Options(headers: {'Cookie': 'blonixcard-token=$authToken'}),
+      );
+      return response.data;
+    } on DioException catch (e) {
+      if (e.response != null) {
+        throw Exception(
+          e.response?.data['message'] ?? 'Failed to register FCM token',
+        );
+      }
+      throw Exception('Failed to register FCM token: ${e.message}');
+    }
+  }
 }

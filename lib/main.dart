@@ -1,4 +1,8 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/models/three_ds_model.dart';
+import 'package:blonix/providers/three_ds_provider.dart';
+import 'package:blonix/services/socket_service.dart';
+import 'package:blonix/view/screens/three_ds_verification/three_ds_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,6 +31,9 @@ void main() async {
   
   // Load saved locale before running the app
   await _loadSavedLocale();
+  
+  // Initialize Socket.IO service for 3DS verification
+  _initializeSocketService();
   
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -103,8 +110,109 @@ Future<void> _loadSavedLocale() async {
   }
 }
 
-class MyApp extends StatelessWidget {
+/// Initialize Socket.IO service
+void _initializeSocketService() async {
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    
+    if (token != null && token.isNotEmpty) {
+      debugPrint('🔌 [Main] Initializing Socket.IO service');
+      
+      // Connect to socket
+      await SocketService().connect(token: token);
+      
+      // Note: 3DS event listener is setup in MyApp._setupSocketListener()
+      // to have access to the provider ref and proper context
+      
+      debugPrint('✅ [Main] Socket.IO service initialized successfully');
+    } else {
+      debugPrint('⚠️ [Main] No authentication token found, skipping socket initialization');
+    }
+  } catch (e) {
+    debugPrint('❌ [Main] Failed to initialize Socket.IO service: $e');
+  }
+}
+
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
+
+  @override
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _setupSocketListener();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Handle app lifecycle changes for socket connection
+    if (state == AppLifecycleState.resumed) {
+      // Reconnect socket when app comes to foreground
+      _reconnectSocketIfNeeded();
+    }
+  }
+
+  void _setupSocketListener() {
+    // Setup 3DS event listener with context reference
+    SocketService().on('3ds_verification_required', (data) {
+      if (mounted) {
+        _handle3DSVerificationWithContext(data);
+      }
+    });
+  }
+
+  void _handle3DSVerificationWithContext(dynamic data) {
+    try {
+      final verification = ThreeDSModel.fromJson(data);
+      
+      // Update provider state
+      ref.read(threeDSProvider.notifier).setVerification(verification);
+      
+      // Show the 3DS verification screen using navigatorKey
+      if (mounted && navigatorKey.currentState != null) {
+        navigatorKey.currentState!.push(
+          MaterialPageRoute(
+            builder: (context) => ThreeDSScreen(verification: verification),
+            fullscreenDialog: true,
+          ),
+        );
+        
+        debugPrint('✅ [MyApp] 3DS verification screen displayed');
+      } else {
+        debugPrint('⚠️ [MyApp] Cannot show 3DS screen - Navigator not available');
+      }
+    } catch (e) {
+      debugPrint('❌ [MyApp] Error handling 3DS verification: $e');
+    }
+  }
+
+  Future<void> _reconnectSocketIfNeeded() async {
+    try {
+      if (!SocketService().isConnected) {
+        final prefs = await SharedPreferences.getInstance();
+        final token = prefs.getString('token');
+        
+        if (token != null && token.isNotEmpty) {
+          debugPrint('🔄 [MyApp] Reconnecting socket...');
+          await SocketService().connect(token: token);
+        }
+      }
+    } catch (e) {
+      debugPrint('❌ [MyApp] Error reconnecting socket: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +228,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'SFPRODISPLAY',
         useMaterial3: true,
       ),
-      home: SplashScreen(),
+      home: const SplashScreen(),
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/services/socket_service.dart';
+import 'package:blonix/services/fcm_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:blonix/data/repository/auth_repository.dart';
 import 'package:blonix/view/screens/auth/sign_in.dart';
@@ -128,8 +130,15 @@ class AuthNotifier extends Notifier<AuthState> {
       );
 
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', response['data']['token']);
+      final token = response['data']['token'];
+      await prefs.setString('token', token);
       await prefs.setString('user', jsonEncode(response['data']['user']));
+
+      // Initialize socket connection after successful registration
+      _initializeSocket(token);
+
+      // Register FCM token with backend
+      _registerFcmToken();
 
       if (context.mounted) {
         CustomSnackBar.showSuccess(
@@ -328,8 +337,15 @@ class AuthNotifier extends Notifier<AuthState> {
       final response = await _authRepository.loginVerify(state.tempEmail!, otp);
 
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', response['data']['token']);
+      final token = response['data']['token'];
+      await prefs.setString('token', token);
       await prefs.setString('user', jsonEncode(response['data']['user']));
+
+      // Initialize socket connection after successful login
+      _initializeSocket(token);
+
+      // Register FCM token with backend
+      _registerFcmToken();
 
       if (context.mounted) {
         CustomSnackBar.showSuccess(
@@ -416,8 +432,15 @@ class AuthNotifier extends Notifier<AuthState> {
       final response = await _authRepository.phoneLoginVerify(state.tempPhoneNumber!, otp);
 
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', response['data']['token']);
+      final token = response['data']['token'];
+      await prefs.setString('token', token);
       await prefs.setString('user', jsonEncode(response['data']['user']));
+
+      // Initialize socket connection after successful phone login
+      _initializeSocket(token);
+
+      // Register FCM token with backend
+      _registerFcmToken();
 
       if (context.mounted) {
         CustomSnackBar.showSuccess(
@@ -473,6 +496,17 @@ class AuthNotifier extends Notifier<AuthState> {
       }
     }
 
+    // Disconnect socket on logout
+    SocketService().disconnect();
+
+    // Delete FCM token on logout
+    try {
+      debugPrint('🔔 [Auth Provider] Deleting FCM token on logout');
+      await FcmHelper().unregisterOnLogout();
+    } catch (e) {
+      debugPrint('⚠️ [Auth Provider] Failed to delete FCM token: $e');
+    }
+
     await prefs.clear();
     state = AuthState(); // Reset state
     state = state.copyWith(isLoading: false);
@@ -483,6 +517,34 @@ class AuthNotifier extends Notifier<AuthState> {
         MaterialPageRoute(builder: (context) => const SignIn()),
         (route) => false,
       );
+    }
+  }
+
+  /// Initialize socket connection with authentication token
+  void _initializeSocket(String token) {
+    try {
+      debugPrint('🔌 [Auth Provider] Initializing socket connection');
+      SocketService().connect(token: token);
+    } catch (e) {
+      debugPrint('❌ [Auth Provider] Failed to initialize socket: $e');
+    }
+  }
+
+  /// Register FCM token with backend for push notifications
+  void _registerFcmToken() {
+    try {
+      debugPrint('🔔 [Auth Provider] Registering FCM token');
+      FcmHelper().registerAfterLogin().then((success) {
+        if (success) {
+          debugPrint('✅ [Auth Provider] FCM token registered successfully');
+        } else {
+          debugPrint('⚠️ [Auth Provider] FCM token registration failed');
+        }
+      }).catchError((error) {
+        debugPrint('❌ [Auth Provider] FCM token registration error: $error');
+      });
+    } catch (e) {
+      debugPrint('❌ [Auth Provider] Failed to register FCM token: $e');
     }
   }
 
@@ -600,8 +662,15 @@ class AuthNotifier extends Notifier<AuthState> {
       );
 
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('token', response['data']['token']);
+      final token = response['data']['token'];
+      await prefs.setString('token', token);
       await prefs.setString('user', jsonEncode(response['data']['user']));
+
+      // Initialize socket connection after password reset
+      _initializeSocket(token);
+
+      // Register FCM token with backend
+      _registerFcmToken();
 
       if (context.mounted) {
         CustomSnackBar.showSuccess(
