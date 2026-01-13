@@ -153,7 +153,7 @@ class _BottomNavBarState extends State<BottomNavBar>
                   ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(35),
-                    color: kAppBottomNavColor,
+                    color: kAppBottomNavColor.withAlpha(150),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(35),
