@@ -173,4 +173,6 @@ class Assets {
   static const String closeCard = 'assets/icons/card_settings/close_card.svg';
   static const String freezeCard = 'assets/icons/card_settings/freeze_card.svg';
   static const String edit = 'assets/icons/card_settings/edit.svg';
+  static const String congratulationsImage =
+      'assets/images/congratulations.png';
 }
