@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Powtórz hasło",
       "already_account": "Masz już konto? ",
+      "any_referral": "Jakieś Polecenie? ",
+      "apply_code": "Zastosuj Kod",
+      "referal": {
+        "do_you_have_a_referral_code": "Czy masz kod polecający?",
+        "enter_your_referral_code": "Wprowadź swój kod polecający, aby zdobyć nagrody",
+        "enter_referral_code": "Wprowadź Kod Polecający ",
+        "continue": "Kontynuuj",
+        "congratulations": "Gratulacje!",
+        "you_have_earned": "Zarobiłeś"
+      },
       "or_sign_up_with": "Lub zarejestruj się przez",
       "validators": {
         "password_length": "Hasło musi mieć co najmniej 6 znaków",

@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpTh implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'รหัสผ่านอีกครั้ง';
 	@override String get already_account => 'มีบัญชีอยู่แล้วใช่ไหม? ';
+	@override String get any_referral => 'มีการแนะนำหรือไม่? ';
+	@override String get apply_code => 'ใช้รหัส';
 	@override String get or_sign_up_with => 'หรือสมัครด้วย';
+	@override late final _TranslationsAuthSignUpReferalTh referal = _TranslationsAuthSignUpReferalTh._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsTh validators = _TranslationsAuthSignUpValidatorsTh._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsTh implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'รหัสผ่านไม่ตรงกัน';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalTh implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalTh._(this._root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'คุณมีรหัสแนะนำหรือไม่?';
+	@override String get enter_your_referral_code => 'ใส่รหัสแนะนำของคุณเพื่อรับรางวัล';
+	@override String get enter_referral_code => 'ใส่รหัสแนะนำ ';
+	@override String get continue_action => 'ดำเนินการต่อ';
+	@override String get congratulations => 'ยินดีด้วย!';
+	@override String get you_have_earned => 'คุณได้รับ';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesTh implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesTh._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsTh {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'รหัสผ่านอีกครั้ง',
 			'auth.sign_up.already_account' => 'มีบัญชีอยู่แล้วใช่ไหม? ',
+			'auth.sign_up.any_referral' => 'มีการแนะนำหรือไม่? ',
+			'auth.sign_up.apply_code' => 'ใช้รหัส',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'คุณมีรหัสแนะนำหรือไม่?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'ใส่รหัสแนะนำของคุณเพื่อรับรางวัล',
+			'auth.sign_up.referal.enter_referral_code' => 'ใส่รหัสแนะนำ ',
+			'auth.sign_up.referal.continue' => 'ดำเนินการต่อ',
+			'auth.sign_up.referal.congratulations' => 'ยินดีด้วย!',
+			'auth.sign_up.referal.you_have_earned' => 'คุณได้รับ',
 			'auth.sign_up.or_sign_up_with' => 'หรือสมัครด้วย',
 			'auth.sign_up.validators.password_length' => 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',
 			'auth.sign_up.validators.repeat_password_required' => 'กรุณาป้อนรหัสผ่านอีกครั้ง',

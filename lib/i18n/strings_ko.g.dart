@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpKo implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => '비밀번호 확인';
 	@override String get already_account => '이미 계정이 있으신가요? ';
+	@override String get any_referral => '추천인이 있으신가요? ';
+	@override String get apply_code => '코드 적용';
 	@override String get or_sign_up_with => '또는 다음으로 가입';
+	@override late final _TranslationsAuthSignUpReferalKo referal = _TranslationsAuthSignUpReferalKo._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsKo validators = _TranslationsAuthSignUpValidatorsKo._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsKo implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => '비밀번호가 일치하지 않습니다';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalKo implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalKo._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => '추천 코드가 있으신가요?';
+	@override String get enter_your_referral_code => '추천 코드를 입력하여 보상을 받으세요';
+	@override String get enter_referral_code => '추천 코드 입력 ';
+	@override String get continue_action => '계속';
+	@override String get congratulations => '축하합니다!';
+	@override String get you_have_earned => '획득하셨습니다';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesKo implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesKo._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsKo {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => '비밀번호 확인',
 			'auth.sign_up.already_account' => '이미 계정이 있으신가요? ',
+			'auth.sign_up.any_referral' => '추천인이 있으신가요? ',
+			'auth.sign_up.apply_code' => '코드 적용',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => '추천 코드가 있으신가요?',
+			'auth.sign_up.referal.enter_your_referral_code' => '추천 코드를 입력하여 보상을 받으세요',
+			'auth.sign_up.referal.enter_referral_code' => '추천 코드 입력 ',
+			'auth.sign_up.referal.continue' => '계속',
+			'auth.sign_up.referal.congratulations' => '축하합니다!',
+			'auth.sign_up.referal.you_have_earned' => '획득하셨습니다',
 			'auth.sign_up.or_sign_up_with' => '또는 다음으로 가입',
 			'auth.sign_up.validators.password_length' => '비밀번호는 최소 6자여야 합니다',
 			'auth.sign_up.validators.repeat_password_required' => '비밀번호를 다시 입력해주세요',

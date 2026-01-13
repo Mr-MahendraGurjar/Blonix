@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpPl implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'Powtórz hasło';
 	@override String get already_account => 'Masz już konto? ';
+	@override String get any_referral => 'Jakieś Polecenie? ';
+	@override String get apply_code => 'Zastosuj Kod';
 	@override String get or_sign_up_with => 'Lub zarejestruj się przez';
+	@override late final _TranslationsAuthSignUpReferalPl referal = _TranslationsAuthSignUpReferalPl._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsPl validators = _TranslationsAuthSignUpValidatorsPl._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsPl implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'Hasła nie pasują do siebie';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalPl implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalPl._(this._root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'Czy masz kod polecający?';
+	@override String get enter_your_referral_code => 'Wprowadź swój kod polecający, aby zdobyć nagrody';
+	@override String get enter_referral_code => 'Wprowadź Kod Polecający ';
+	@override String get continue_action => 'Kontynuuj';
+	@override String get congratulations => 'Gratulacje!';
+	@override String get you_have_earned => 'Zarobiłeś';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesPl implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesPl._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsPl {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Powtórz hasło',
 			'auth.sign_up.already_account' => 'Masz już konto? ',
+			'auth.sign_up.any_referral' => 'Jakieś Polecenie? ',
+			'auth.sign_up.apply_code' => 'Zastosuj Kod',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Czy masz kod polecający?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Wprowadź swój kod polecający, aby zdobyć nagrody',
+			'auth.sign_up.referal.enter_referral_code' => 'Wprowadź Kod Polecający ',
+			'auth.sign_up.referal.continue' => 'Kontynuuj',
+			'auth.sign_up.referal.congratulations' => 'Gratulacje!',
+			'auth.sign_up.referal.you_have_earned' => 'Zarobiłeś',
 			'auth.sign_up.or_sign_up_with' => 'Lub zarejestruj się przez',
 			'auth.sign_up.validators.password_length' => 'Hasło musi mieć co najmniej 6 znaków',
 			'auth.sign_up.validators.repeat_password_required' => 'Proszę powtórzyć hasło',

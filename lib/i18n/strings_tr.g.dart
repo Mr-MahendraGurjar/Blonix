@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpTr implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'Şifreyi Tekrarla';
 	@override String get already_account => 'Zaten hesabınız var mı? ';
+	@override String get any_referral => 'Herhangi bir Tavsiye? ';
+	@override String get apply_code => 'Kodu Uygula';
 	@override String get or_sign_up_with => 'Veya şununla kayıt olun';
+	@override late final _TranslationsAuthSignUpReferalTr referal = _TranslationsAuthSignUpReferalTr._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsTr validators = _TranslationsAuthSignUpValidatorsTr._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsTr implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'Şifreler eşleşmiyor';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalTr implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalTr._(this._root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'Tavsiye kodunuz var mı?';
+	@override String get enter_your_referral_code => 'Ödül kazanmak için tavsiye kodunuzu girin';
+	@override String get enter_referral_code => 'Tavsiye Kodunu Girin ';
+	@override String get continue_action => 'Devam Et';
+	@override String get congratulations => 'Tebrikler!';
+	@override String get you_have_earned => 'Kazandınız';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesTr implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesTr._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsTr {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Şifreyi Tekrarla',
 			'auth.sign_up.already_account' => 'Zaten hesabınız var mı? ',
+			'auth.sign_up.any_referral' => 'Herhangi bir Tavsiye? ',
+			'auth.sign_up.apply_code' => 'Kodu Uygula',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Tavsiye kodunuz var mı?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Ödül kazanmak için tavsiye kodunuzu girin',
+			'auth.sign_up.referal.enter_referral_code' => 'Tavsiye Kodunu Girin ',
+			'auth.sign_up.referal.continue' => 'Devam Et',
+			'auth.sign_up.referal.congratulations' => 'Tebrikler!',
+			'auth.sign_up.referal.you_have_earned' => 'Kazandınız',
 			'auth.sign_up.or_sign_up_with' => 'Veya şununla kayıt olun',
 			'auth.sign_up.validators.password_length' => 'Şifre en az 6 karakter olmalıdır',
 			'auth.sign_up.validators.repeat_password_required' => 'Lütfen şifrenizi tekrarlayın',

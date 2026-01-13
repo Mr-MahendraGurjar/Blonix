@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "تكرار كلمة المرور",
       "already_account": "لديك حساب بالفعل؟ ",
+      "any_referral": "أي إحالة؟ ",
+      "apply_code": "تطبيق الكود",
+      "referal": {
+        "do_you_have_a_referral_code": "هل لديك رمز إحالة؟",
+        "enter_your_referral_code": "أدخل رمز الإحالة الخاص بك لكسب المكافآت",
+        "enter_referral_code": "أدخل رمز الإحالة ",
+        "continue": "متابعة",
+        "congratulations": "تهانينا!",
+        "you_have_earned": "لقد ربحت"
+      },
       "or_sign_up_with": "أو اشترك بـ",
       "validators": {
         "password_length": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",

@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/screens/auth/referral_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -225,6 +226,32 @@ class _SignUpState extends ConsumerState<SignUp> {
                           Navigator.pop(context);
                         },
                         text: t.buttons.login,
+                        color: kAppPrimaryColor,
+                        size: 12,
+                        weight: FontWeight.w700,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MyText(
+                        text: t.auth.sign_up.any_referral,
+                        color: kAppGreyColor,
+                        size: 12,
+                        weight: FontWeight.w500,
+                      ),
+                      MyText(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ReferralScreen(),
+                            ),
+                          );
+                        },
+                        text: t.auth.sign_up.apply_code,
                         color: kAppPrimaryColor,
                         size: 12,
                         weight: FontWeight.w700,

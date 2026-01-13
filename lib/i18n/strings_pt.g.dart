@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpPt implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'Repetir Senha';
 	@override String get already_account => 'Já tem uma conta? ';
+	@override String get any_referral => 'Alguma Indicação? ';
+	@override String get apply_code => 'Aplicar Código';
 	@override String get or_sign_up_with => 'Ou inscreva-se com';
+	@override late final _TranslationsAuthSignUpReferalPt referal = _TranslationsAuthSignUpReferalPt._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsPt validators = _TranslationsAuthSignUpValidatorsPt._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsPt implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'As senhas não coincidem';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalPt implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'Você tem um código de indicação?';
+	@override String get enter_your_referral_code => 'Digite seu código de indicação para ganhar recompensas';
+	@override String get enter_referral_code => 'Digitar Código de Indicação ';
+	@override String get continue_action => 'Continuar';
+	@override String get congratulations => 'Parabéns!';
+	@override String get you_have_earned => 'Você ganhou';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesPt implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesPt._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsPt {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Repetir Senha',
 			'auth.sign_up.already_account' => 'Já tem uma conta? ',
+			'auth.sign_up.any_referral' => 'Alguma Indicação? ',
+			'auth.sign_up.apply_code' => 'Aplicar Código',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Você tem um código de indicação?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Digite seu código de indicação para ganhar recompensas',
+			'auth.sign_up.referal.enter_referral_code' => 'Digitar Código de Indicação ',
+			'auth.sign_up.referal.continue' => 'Continuar',
+			'auth.sign_up.referal.congratulations' => 'Parabéns!',
+			'auth.sign_up.referal.you_have_earned' => 'Você ganhou',
 			'auth.sign_up.or_sign_up_with' => 'Ou inscreva-se com',
 			'auth.sign_up.validators.password_length' => 'A senha deve ter pelo menos 6 caracteres',
 			'auth.sign_up.validators.repeat_password_required' => 'Por favor, repita sua senha',

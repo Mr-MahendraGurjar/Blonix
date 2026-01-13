@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Repetir Senha",
       "already_account": "Já tem uma conta? ",
+      "any_referral": "Alguma Indicação? ",
+      "apply_code": "Aplicar Código",
+      "referal": {
+        "do_you_have_a_referral_code": "Você tem um código de indicação?",
+        "enter_your_referral_code": "Digite seu código de indicação para ganhar recompensas",
+        "enter_referral_code": "Digitar Código de Indicação ",
+        "continue": "Continuar",
+        "congratulations": "Parabéns!",
+        "you_have_earned": "Você ganhou"
+      },
       "or_sign_up_with": "Ou inscreva-se com",
       "validators": {
         "password_length": "A senha deve ter pelo menos 6 caracteres",

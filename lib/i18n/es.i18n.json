@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Repetir Contraseña",
       "already_account": "¿Ya tienes una cuenta? ",
+      "any_referral": "¿Alguna Referencia? ",
+      "apply_code": "Aplicar Código",
+      "referal": {
+        "do_you_have_a_referral_code": "¿Tienes un código de referencia?",
+        "enter_your_referral_code": "Ingresa tu código de referencia para ganar recompensas",
+        "enter_referral_code": "Ingresar Código de Referencia ",
+        "continue": "Continuar",
+        "congratulations": "¡Felicidades!",
+        "you_have_earned": "Has ganado"
+      },
       "or_sign_up_with": "O regístrate con",
       "validators": {
         "password_length": "La contraseña debe tener al menos 6 caracteres",

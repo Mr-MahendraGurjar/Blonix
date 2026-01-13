@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "Şifreyi Tekrarla",
       "already_account": "Zaten hesabınız var mı? ",
+      "any_referral": "Herhangi bir Tavsiye? ",
+      "apply_code": "Kodu Uygula",
+      "referal": {
+        "do_you_have_a_referral_code": "Tavsiye kodunuz var mı?",
+        "enter_your_referral_code": "Ödül kazanmak için tavsiye kodunuzu girin",
+        "enter_referral_code": "Tavsiye Kodunu Girin ",
+        "continue": "Devam Et",
+        "congratulations": "Tebrikler!",
+        "you_have_earned": "Kazandınız"
+      },
       "or_sign_up_with": "Veya şununla kayıt olun",
       "validators": {
         "password_length": "Şifre en az 6 karakter olmalıdır",

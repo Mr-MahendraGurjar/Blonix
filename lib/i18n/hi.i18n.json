@@ -58,6 +58,16 @@
       "repeat_password_hint": "***********",
       "repeat_password_label": "पासवर्ड दोहराएं",
       "already_account": "क्या आपके पास पहले से एक खाता है? ",
+      "any_referral": "कोई रेफरल? ",
+      "apply_code": "कोड लागू करें",
+      "referal": {
+        "do_you_have_a_referral_code": "क्या आपके पास रेफरल कोड है?",
+        "enter_your_referral_code": "पुरस्कार कमाने के लिए अपना रेफरल कोड दर्ज करें",
+        "enter_referral_code": "रेफरल कोड दर्ज करें ",
+        "continue": "जारी रखें",
+        "congratulations": "बधाई हो!",
+        "you_have_earned": "आपने कमाया है"
+      },
       "or_sign_up_with": "या इसके साथ साइन अप करें",
       "validators": {
         "password_length": "पासवर्ड कम से कम 6 वर्णों का होना चाहिए",

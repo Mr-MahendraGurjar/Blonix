@@ -667,7 +667,10 @@ class _TranslationsAuthSignUpFr implements TranslationsAuthSignUpEn {
 	@override String get repeat_password_hint => '***********';
 	@override String get repeat_password_label => 'Répéter le mot de passe';
 	@override String get already_account => 'Vous avez déjà un compte ? ';
+	@override String get any_referral => 'Un Parrainage ? ';
+	@override String get apply_code => 'Appliquer le Code';
 	@override String get or_sign_up_with => 'Ou inscrivez-vous avec';
+	@override late final _TranslationsAuthSignUpReferalFr referal = _TranslationsAuthSignUpReferalFr._(_root);
 	@override late final _TranslationsAuthSignUpValidatorsFr validators = _TranslationsAuthSignUpValidatorsFr._(_root);
 }
 
@@ -1394,6 +1397,21 @@ class _TranslationsAuthSignUpValidatorsFr implements TranslationsAuthSignUpValid
 	@override String get password_mismatch => 'Les mots de passe ne correspondent pas';
 }
 
+// Path: auth.sign_up.referal
+class _TranslationsAuthSignUpReferalFr implements TranslationsAuthSignUpReferalEn {
+	_TranslationsAuthSignUpReferalFr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get do_you_have_a_referral_code => 'Avez-vous un code de parrainage ?';
+	@override String get enter_your_referral_code => 'Entrez votre code de parrainage pour gagner des récompenses';
+	@override String get enter_referral_code => 'Entrer le Code de Parrainage ';
+	@override String get continue_action => 'Continuer';
+	@override String get congratulations => 'Félicitations !';
+	@override String get you_have_earned => 'Vous avez gagné';
+}
+
 // Path: auth.biometric.types
 class _TranslationsAuthBiometricTypesFr implements TranslationsAuthBiometricTypesEn {
 	_TranslationsAuthBiometricTypesFr._(this._root);
@@ -1631,6 +1649,14 @@ extension on TranslationsFr {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Répéter le mot de passe',
 			'auth.sign_up.already_account' => 'Vous avez déjà un compte ? ',
+			'auth.sign_up.any_referral' => 'Un Parrainage ? ',
+			'auth.sign_up.apply_code' => 'Appliquer le Code',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Avez-vous un code de parrainage ?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Entrez votre code de parrainage pour gagner des récompenses',
+			'auth.sign_up.referal.enter_referral_code' => 'Entrer le Code de Parrainage ',
+			'auth.sign_up.referal.continue' => 'Continuer',
+			'auth.sign_up.referal.congratulations' => 'Félicitations !',
+			'auth.sign_up.referal.you_have_earned' => 'Vous avez gagné',
 			'auth.sign_up.or_sign_up_with' => 'Ou inscrivez-vous avec',
 			'auth.sign_up.validators.password_length' => 'Le mot de passe doit contenir au moins 6 caractères',
 			'auth.sign_up.validators.repeat_password_required' => 'Veuillez répéter votre mot de passe',
