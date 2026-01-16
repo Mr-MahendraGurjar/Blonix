@@ -1,6 +1,9 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/models/three_ds_model.dart';
 import 'package:blonix/providers/banner_provider.dart';
+import 'package:blonix/providers/transaction_provider.dart';
+import 'package:blonix/providers/wallet_provider.dart';
+import 'package:blonix/providers/exchange_rate_provider.dart';
 import 'package:blonix/view/screens/three_ds_verification/three_ds_screen.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
@@ -11,6 +14,7 @@ import 'package:blonix/view/widgets/rich_texts.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 
@@ -41,9 +45,12 @@ class _DashboardState extends ConsumerState<Dashboard> {
   void initState() {
     super.initState();
     _pageController = PageController();
-    // Fetch banners when screen loads
+    // Fetch banners, transactions, wallet, and exchange rates when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(bannerProvider.notifier).fetchBanners('card-promo');
+      ref.read(transactionProvider.notifier).fetchTransactions();
+      ref.read(walletProvider.notifier).fetchWallet();
+      ref.read(exchangeRateProvider.notifier).fetchRates();
       
       // Check if app was opened from a notification
       _checkInitialNotification();
@@ -348,26 +355,41 @@ class _DashboardState extends ConsumerState<Dashboard> {
               SizedBox(height: 32),
 
               // Currency Cards
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildCurrencyCard(
-                      currency: "USD",
-                      amount: "\$5.00",
-                      subtitle: "≈ 5.00 USD",
-                      icon: Assets.iconsCryptocurrency,
-                    ),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: _buildCurrencyCard(
-                      currency: "USDT",
-                      amount: "0.00",
-                      subtitle: "≈ 0.00 USD",
-                      icon: Assets.iconsUsdt,
-                    ),
-                  ),
-                ],
+              Consumer(
+                builder: (context, ref, _) {
+                  final walletState = ref.watch(walletProvider);
+                  final exchangeRateState = ref.watch(exchangeRateProvider);
+                  
+                  final usdtBalance = walletState.usdtBalance;
+                  final usdtAmount = double.tryParse(usdtBalance) ?? 0.0;
+                  
+                  // Calculate USD equivalent using real-time exchange rate
+                  final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
+
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: _buildCurrencyCard(
+                          currency: "USDT",
+                          amount: usdtBalance,
+                          subtitle: "≈ \$${usdEquivalent.toStringAsFixed(2)} USD",
+                          icon: Assets.currencyCryptocurrencyColorUsdt,
+                          isLoading: walletState.isLoading || exchangeRateState.isLoading,
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      Expanded(
+                        child: _buildCurrencyCard(
+                          currency: "USDC",
+                          amount: "\$0.00",
+                          subtitle: "≈ 0.00 USD",
+                          icon: Assets.currencyCryptocurrencyColorUsdc,
+                          comingSoon: true,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
 
               SizedBox(height: 24),
@@ -536,30 +558,95 @@ class _DashboardState extends ConsumerState<Dashboard> {
               SizedBox(height: 20),
 
               // Transaction List
-              _buildTransactionItem(
-                name: "Steven Ricardo",
-                date: "Sunday, 12 Jan 22",
-                amount: "+ \$29.00",
-                isPositive: true,
-              ),
-              _buildTransactionItem(
-                name: "Idlix",
-                date: "Sunday, 8 Jan 22",
-                amount: "+ \$29.00",
-                subtitle: "Subscribe",
-                isPositive: true,
-              ),
-              _buildTransactionItem(
-                name: "Melia Purwanti",
-                date: "Friday, 26 Dec 21",
-                amount: "- \$14.37",
-                isPositive: false,
-              ),
-              _buildTransactionItem(
-                name: "Robin Swan",
-                date: "Friday, 16 Dec 21",
-                amount: "- \$71.57",
-                isPositive: false,
+              Consumer(
+                builder: (context, ref, _) {
+                  final transactionState = ref.watch(transactionProvider);
+
+                  if (transactionState.isLoading) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(20.0),
+                        child: CircularProgressIndicator(
+                          color: kAppPrimaryColor,
+                        ),
+                      ),
+                    );
+                  }
+
+                  if (transactionState.error != null) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: Column(
+                          children: [
+                            MyText(
+                              text: transactionState.error!,
+                              color: kAppRedColor,
+                              size: 14,
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 10),
+                            MyButton.filled(
+                              buttonText: 'Retry',
+                              onTap: () {
+                                ref.read(transactionProvider.notifier).refresh();
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+
+                  if (transactionState.transactions.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: MyText(
+                          text: 'No transactions yet',
+                          color: kAppGreyColor,
+                          size: 14,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    children: [
+                      ...transactionState.transactions.take(4).map((transaction) {
+                        return _buildTransactionItem(
+                          name: transaction.asset,
+                          date: _formatDate(transaction.createdAt),
+                          amount: transaction.displayAmount,
+                          subtitle: transaction.status,
+                          isPositive: transaction.isDeposit,
+                          txHash: transaction.txHash,
+                        );
+                      }).toList(),
+                      if (transactionState.transactions.length > 4)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: TextButton(
+                            onPressed: () {
+                              // TODO: Navigate to full transaction history
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (context) => TransactionHistoryScreen(),
+                              //   ),
+                              // );
+                            },
+                            child: MyText(
+                              text: 'View All',
+                              color: kAppPrimaryColor,
+                              size: 14,
+                              weight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
 
               SizedBox(height: 24),
@@ -855,6 +942,8 @@ class _DashboardState extends ConsumerState<Dashboard> {
     required String amount,
     required String subtitle,
     required String icon,
+    bool comingSoon = false,
+    bool isLoading = false,
   }) {
     return Container(
       padding: EdgeInsets.all(16),
@@ -876,15 +965,45 @@ class _DashboardState extends ConsumerState<Dashboard> {
                 weight: FontWeight.w500,
                 color: kAppGreyColor,
               ),
+              if (comingSoon) ...[
+                SizedBox(width: 6),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: kAppPrimaryColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: kAppPrimaryColor.withValues(alpha: 0.4),
+                      width: 0.5,
+                    ),
+                  ),
+                  child: MyText(
+                    text: "Coming Soon",
+                    size: 8,
+                    weight: FontWeight.w600,
+                    color: kAppPrimaryColor,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                ),
+              ],
             ],
           ),
           SizedBox(height: 12),
-          MyText(
-            text: amount,
-            size: 16,
-            weight: FontWeight.w500,
-            fontFamily: "SFPRODISPLAY",
-          ),
+          isLoading
+              ? SizedBox(
+                  height: 16,
+                  width: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: kAppPrimaryColor,
+                  ),
+                )
+              : MyText(
+                  text: amount,
+                  size: 16,
+                  weight: FontWeight.w500,
+                  fontFamily: "SFPRODISPLAY",
+                ),
           SizedBox(height: 4),
           MyText(
             text: subtitle,
@@ -904,6 +1023,7 @@ class _DashboardState extends ConsumerState<Dashboard> {
     required String amount,
     String? subtitle,
     required bool isPositive,
+    String? txHash,
   }) {
     return InkWell(
       onTap: () {
@@ -966,5 +1086,14 @@ class _DashboardState extends ConsumerState<Dashboard> {
         ),
       ),
     );
+  }
+
+  String _formatDate(String dateString) {
+    try {
+      final date = DateTime.parse(dateString);
+      return DateFormat('EEEE, dd MMM yy').format(date);
+    } catch (e) {
+      return dateString;
+    }
   }
 }

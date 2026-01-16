@@ -17,6 +17,7 @@ class QRScannerScreen extends StatefulWidget {
 
 class _QRScannerScreenState extends State<QRScannerScreen> {
   MobileScannerController cameraController = MobileScannerController();
+  bool _isProcessing = false;
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +46,13 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           MobileScanner(
             controller: cameraController,
             onDetect: (capture) {
+              if (_isProcessing) return;
+              
               final List<Barcode> barcodes = capture.barcodes;
               for (final barcode in barcodes) {
-                if (barcode.rawValue != null) {
+                if (barcode.rawValue != null && !_isProcessing) {
+                  _isProcessing = true;
+                  cameraController.stop();
                   Navigator.pop(context, barcode.rawValue);
                   break;
                 }

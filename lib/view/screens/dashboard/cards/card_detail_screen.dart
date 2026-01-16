@@ -73,9 +73,14 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
               onMessageReceived: (JavaScriptMessage message) {
                 try {
                   final data = Uri.decodeComponent(message.message);
+                  debugPrint("Received card data: $data");
                   // The message is a comma separated string: number,expiry,cvv
                   final parts = data.split(',');
+                  debugPrint("Parts count: ${parts.length}");
                   if (parts.length >= 3) {
+                    debugPrint("Part 0 (cardNumber): ${parts[0]}");
+                    debugPrint("Part 1 (expiry): ${parts[1]}");
+                    debugPrint("Part 2 (cvv): ${parts[2]}");
                     setState(() {
                       _cardNumber = parts[0].trim();
                       _expiry = parts[1].trim();
@@ -171,9 +176,39 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
 
                       // Extract data and send to Flutter
                       setTimeout(() => {
-                        const values = Array.from(document.querySelectorAll('span, p')).map(el => el.innerText.trim());
-                        if (values.length >= 3) {
-                          window.FlutterCardDetails.postMessage(values[0] + ',' + values[1] + ',' + values[2]);
+                        // Get all span and p elements
+                        const allTextElements = Array.from(document.querySelectorAll('span, p'));
+                        const allValues = [];
+                        
+                        allTextElements.forEach(el => {
+                          const text = el.innerText.trim();
+                          if (text && text.length > 0) {
+                            allValues.push(text);
+                          }
+                        });
+                        
+                        console.log('All extracted values:', allValues);
+                        
+                        // Filter out values that contain labels (they have colons and newlines)
+                        // Keep only pure values (card number, expiry, cvv without labels)
+                        const pureValues = allValues.filter(val => {
+                          // Skip if it contains label text
+                          if (val.includes('Card number:') || 
+                              val.includes('Expiry date:') || 
+                              val.includes('CVV:')) {
+                            return false;
+                          }
+                          return true;
+                        });
+                        
+                        console.log('Pure values:', pureValues);
+                        
+                        if (pureValues.length >= 3) {
+                          const message = pureValues[0] + ',' + pureValues[1] + ',' + pureValues[2];
+                          console.log('Sending to Flutter:', message);
+                          window.FlutterCardDetails.postMessage(message);
+                        } else {
+                          console.log('Not enough values found:', pureValues.length);
                         }
                       }, 500);
                     })();

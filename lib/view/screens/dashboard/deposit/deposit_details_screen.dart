@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/providers/wallet_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
@@ -8,18 +9,37 @@ import 'package:blonix/view/widgets/note_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../widgets/qr_share_screen.dart';
 
-class DepositDetailsScreen extends StatelessWidget {
+class DepositDetailsScreen extends ConsumerStatefulWidget {
   final String network;
 
   const DepositDetailsScreen({super.key, required this.network});
 
   @override
+  ConsumerState<DepositDetailsScreen> createState() => _DepositDetailsScreenState();
+}
+
+class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Only fetch if wallet data is not already loaded (e.g., direct navigation)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final walletState = ref.read(walletProvider);
+      if (walletState.wallet == null && !walletState.isLoading) {
+        ref.read(walletProvider.notifier).fetchWallet();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final String depositAddress = _getDepositAddress(network);
+    final walletState = ref.watch(walletProvider);
+    final depositAddress = walletState.walletAddress;
 
     return Scaffold(
       appBar: customAppbar(
@@ -27,33 +47,75 @@ class DepositDetailsScreen extends StatelessWidget {
         context: context,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              // Refresh wallet data
+              ref.read(walletProvider.notifier).refresh();
+            },
             icon: CommonImageView(svgPath: Assets.iconsRefresh),
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 20),
             NoteWidget(
-              title: context.t.deposit.send_only_network.replaceAll('{network}', network),
+              title: context.t.deposit.send_only_network.replaceAll('{network}', widget.network),
             ),
             const SizedBox(height: 20),
+            // QR Code Container
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: kLightBlockColor,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: QrImageView(
-                data: depositAddress,
-                version: QrVersions.auto,
-                size: 200.0,
-                backgroundColor: Colors.white,
-              ),
+              child: walletState.isLoading
+                  ? const SizedBox(
+                      height: 200,
+                      width: 200,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: kAppPrimaryColor,
+                        ),
+                      ),
+                    )
+                  : depositAddress.isEmpty
+                      ? Container(
+                          height: 200,
+                          width: 200,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.error_outline,
+                                  color: kAppRedColor,
+                                  size: 48,
+                                ),
+                                const SizedBox(height: 8),
+                                MyText(
+                                  text: walletState.error ?? 'Failed to load address',
+                                  size: 12,
+                                  color: kAppRedColor,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : QrImageView(
+                          data: depositAddress,
+                          version: QrVersions.auto,
+                          size: 200.0,
+                          backgroundColor: Colors.white,
+                        ),
             ),
             const SizedBox(height: 20),
 
@@ -86,7 +148,7 @@ class DepositDetailsScreen extends StatelessWidget {
                     ],
                   ),
                   MyText(
-                    text: network,
+                    text: widget.network,
                     size: 12,
                     color: kAppTextColor.withValues(alpha: 0.7),
                   ),
@@ -111,26 +173,41 @@ class DepositDetailsScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: MyText(
-                          text: depositAddress,
-                          size: 14,
-                          weight: FontWeight.w500,
-                          color: kAppTextColor,
+                        child: walletState.isLoading
+                            ? const SizedBox(
+                                height: 16,
+                                width: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: kAppPrimaryColor,
+                                ),
+                              )
+                            : MyText(
+                                text: depositAddress.isEmpty
+                                    ? (walletState.error ?? 'Address not available')
+                                    : depositAddress,
+                                size: 14,
+                                weight: FontWeight.w500,
+                                color: depositAddress.isEmpty
+                                    ? kAppRedColor
+                                    : kAppTextColor,
+                              ),
+                      ),
+                      if (depositAddress.isNotEmpty)
+                        IconButton(
+                          onPressed: () {
+                            Clipboard.setData(
+                              ClipboardData(text: depositAddress),
+                            );
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(context.t.deposit.address_copied),
+                                backgroundColor: kAppPrimaryColor,
+                              ),
+                            );
+                          },
+                          icon: Icon(Icons.copy, color: Colors.white),
                         ),
-                      ),
-                      IconButton(
-                        onPressed: () {
-                          Clipboard.setData(
-                            ClipboardData(text: depositAddress),
-                          );
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(context.t.deposit.address_copied),
-                            ),
-                          );
-                        },
-                        icon: Icon(Icons.copy, color: Colors.white),
-                      ),
                     ],
                   ),
                 ],
@@ -149,7 +226,7 @@ class DepositDetailsScreen extends StatelessWidget {
                 ),
                 Spacer(),
                 MyText(
-                  text: '1.00 USD',
+                  text: '10.00 USD',
                   size: 14,
                   weight: FontWeight.w500,
                   color: kAppTextColor,
@@ -178,23 +255,33 @@ class DepositDetailsScreen extends StatelessWidget {
               ],
             ),
 
-            const Spacer(),
-            MyButton.filled(
-              outlineColor: kWhiteColor,
-              backgroundColor: kWhiteColor,
-              buttonText: context.t.deposit.share,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => QrShareScreen(
-                      title: '',
-                      subtitle: 'Scan with the BLONIX App to pay',
-                      amount: '1,250',
-                      tokenSymbol: network,
-                      qrImagePath: Assets.imagesQrCode,
-                    ),
-                  ),
+            const SizedBox(height: 40),
+            Builder(
+              builder: (context) {
+                VoidCallback shareCallback = depositAddress.isEmpty
+                    ? () {} // Disabled when address is not available
+                    : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => QrShareScreen(
+                              title: '',
+                              subtitle: 'Scan with the BLONIX App to pay',
+                              amount: '1,250',
+                              tokenSymbol: widget.network,
+                              qrImagePath: Assets.imagesQrCode,
+                            ),
+                          ),
+                        );
+                      };
+                
+                return MyButton.filled(
+                  outlineColor: kWhiteColor,
+                  backgroundColor: depositAddress.isEmpty
+                      ? kWhiteColor.withValues(alpha: 0.5)
+                      : kWhiteColor,
+                  buttonText: context.t.deposit.share,
+                  onTap: shareCallback,
                 );
               },
             ),
@@ -203,23 +290,5 @@ class DepositDetailsScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _getDepositAddress(String network) {
-    // Mock addresses for different networks
-    switch (network) {
-      case 'Ethereum':
-        return '0x1234567890abcdef1234567890abcdef12345678';
-      case 'Binance Smart Chain':
-        return '0xabcdef1234567890abcdef1234567890abcdef12';
-      case 'Polygon':
-        return '0x7890abcdef1234567890abcdef1234567890abcd';
-      case 'Arbitrum':
-        return '0x4567890abcdef1234567890abcdef1234567890ab';
-      case 'Optimism':
-        return '0xcdef1234567890abcdef1234567890abcdef1234';
-      default:
-        return '0xdefaultaddress1234567890abcdef';
-    }
   }
 }

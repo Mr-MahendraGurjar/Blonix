@@ -4,6 +4,7 @@ class CurrencyModel {
   final String balance;
   final String usdValue;
   final String icon;
+  final bool comingSoon;
 
   CurrencyModel({
     required this.currencyCode,
@@ -11,5 +12,6 @@ class CurrencyModel {
     required this.balance,
     required this.usdValue,
     required this.icon,
+    this.comingSoon = false,
   });
 }

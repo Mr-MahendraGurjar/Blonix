@@ -1,6 +1,8 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/screens/dashboard/deposit/deposit_bottom_sheet.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_network_screen.dart';
+import 'package:blonix/view/screens/dashboard/withdraw/withdraw_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 
@@ -14,6 +16,7 @@ class CurrencyGlassCard extends StatelessWidget {
   final String icon;
   final VoidCallback? onTap;
   final bool isDepositSelected;
+  final bool comingSoon;
 
   const CurrencyGlassCard({
     super.key,
@@ -24,6 +27,7 @@ class CurrencyGlassCard extends StatelessWidget {
     required this.icon,
     this.onTap,
     this.isDepositSelected = true,
+    this.comingSoon = false,
   });
 
   @override
@@ -62,28 +66,35 @@ class CurrencyGlassCard extends StatelessWidget {
             child: LiquidGlass(
               shape: LiquidRoundedSuperellipse(borderRadius: 8),
               child: GestureDetector(
-                onTap: () async {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => DepositBottomSheet(),
-                  //   ),
-                  // );
-                  isDepositSelected
-                      ? await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (context) => DepositBottomSheet(),
-                        )
-                      : Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                SelectNetworkScreen(isDepositSelected: false),
-                          ),
-                        );
-                },
+                onTap: comingSoon
+                    ? null // Disabled when coming soon
+                    : () async {
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => DepositBottomSheet(),
+                        //   ),
+                        // );
+                        if (isDepositSelected) {
+                          await showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) => DepositBottomSheet(),
+                          );
+                        } else {
+                          // Navigate to withdraw screen
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => WithdrawScreen(
+                                currencyCode: currencyCode,
+                                currencySymbol: currencySymbol,
+                              ),
+                            ),
+                          );
+                        }
+                      },
                 child: Container(
                   // height: 60,
                   width: double.infinity,
@@ -136,33 +147,56 @@ class CurrencyGlassCard extends StatelessWidget {
                         ),
                       ),
 
-                      // Balance Info
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            balance,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 21,
-                              fontWeight: FontWeight.w500,
-                              fontFamily: "SFPRODISPLAY",
-
-                              height: 1.45,
+                      // Balance Info or Coming Soon Button
+                      comingSoon
+                          ? Container(
+                              height: 27,
+                              padding: EdgeInsets.symmetric(horizontal: 18),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: kWhiteColor.withValues(alpha: 0.1),
+                                  width: 1.5,
+                                ),
+                                color: kWhiteColor.withValues(alpha: 0.33),
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  context.t.dashboard.deposit.coming_soon,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                ),
+                              ),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  balance,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 21,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: "SFPRODISPLAY",
+                                    height: 1.45,
+                                  ),
+                                ),
+                                // SizedBox(height: 6),
+                                Text(
+                                  usdValue,
+                                  style: TextStyle(
+                                    color: kAppGreyColor,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          // SizedBox(height: 6),
-                          Text(
-                            usdValue,
-                            style: TextStyle(
-                              color: kAppGreyColor,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
                     ],
                   ),
                 ),

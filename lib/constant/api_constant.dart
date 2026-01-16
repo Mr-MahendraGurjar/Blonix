@@ -65,4 +65,11 @@ class ApiConstant {
 
   // Notification/FCM Endpoints
   static const String registerFcmToken = '/user/notifications/fcm-token';
+
+  // Transaction Endpoints (Crypto Base URL)
+  static const String transactions = '/crypto/transactions';
+  
+  // Wallet Endpoints
+  static const String wallet = '/crypto/wallet';
+  static const String withdraw = '/crypto/withdraw';
 }

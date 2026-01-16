@@ -1,39 +1,37 @@
 import 'package:blonix/models/currency_model.dart';
+import 'package:blonix/providers/wallet_provider.dart';
+import 'package:blonix/providers/exchange_rate_provider.dart';
 import 'package:blonix/view/screens/dashboard/deposit/widgets/custom_tab.dart';
 import 'package:blonix/view/screens/dashboard/deposit/widgets/local_currency.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'widgets/currency_widget.dart';
 import '../../../../i18n/strings.g.dart';
 
-class SelectCurrency extends StatefulWidget {
+class SelectCurrency extends ConsumerStatefulWidget {
   final bool isDepositSelected;
   const SelectCurrency({super.key, required this.isDepositSelected});
 
   @override
-  State<SelectCurrency> createState() => _SelectCurrencyState();
+  ConsumerState<SelectCurrency> createState() => _SelectCurrencyState();
 }
 
-class _SelectCurrencyState extends State<SelectCurrency> {
+class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
   int _selectedTabIndex = 0; // 0: All, 1: Crypto, 2: Local Currency
 
-  final List<CurrencyModel> _currencyList = [
+  // Crypto currencies list (USD removed, USDT will use real wallet data)
+  List<CurrencyModel> get _currencyList => [
     CurrencyModel(
       currencyCode: 'USDT',
       currencySymbol: 'USDT',
-      balance: '0.00',
-      usdValue: '≈ 0.00 USD',
+      balance: '0.00', // Will be overridden with real wallet data
+      usdValue: '≈ 0.00 USD', // Will be overridden with real wallet data
       icon: Assets.currencyCryptocurrencyColorUsdt,
-    ),
-    CurrencyModel(
-      currencyCode: 'USD',
-      currencySymbol: 'USD®',
-      balance: '1.33',
-      usdValue: '≈ 5.00 USD',
-      icon: Assets.currencyCryptocurrencyColorUsd,
+      comingSoon: false, // USDT is available
     ),
     CurrencyModel(
       currencyCode: 'USDC',
@@ -41,6 +39,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyCryptocurrencyColorUsdc,
+      comingSoon: true, // Coming soon
     ),
     CurrencyModel(
       currencyCode: 'BTC',
@@ -48,6 +47,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyCryptocurrencyColorBtc,
+      comingSoon: true, // Coming soon
     ),
     CurrencyModel(
       currencyCode: 'ETH',
@@ -55,6 +55,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyCryptocurrencyColorEth,
+      comingSoon: true, // Coming soon
     ),
     CurrencyModel(
       currencyCode: 'SOL',
@@ -62,6 +63,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyTokenBrandedSolana,
+      comingSoon: true, // Coming soon
     ),
     CurrencyModel(
       currencyCode: 'TON',
@@ -69,6 +71,7 @@ class _SelectCurrencyState extends State<SelectCurrency> {
       balance: '0.00',
       usdValue: '≈ 0.00 USD',
       icon: Assets.currencyTokenBrandedTon,
+      comingSoon: true, // Coming soon
     ),
   ];
 
@@ -155,6 +158,30 @@ class _SelectCurrencyState extends State<SelectCurrency> {
 
   // Show both Crypto and Local currencies for "All" tab
   Widget _buildAllCurrencies() {
+    final walletState = ref.watch(walletProvider);
+    final exchangeRateState = ref.watch(exchangeRateProvider);
+    
+    // Local currencies list
+    final localCurrencyList = [
+      {
+        'currencyCode': 'GBP',
+        'description': context
+            .t
+            .dashboard
+            .deposit
+            .select_currency
+            .local_desc
+            .sort_code,
+        'icon': Assets.imagesLocal,
+      },
+      {
+        'currencyCode': 'EUR',
+        'description':
+            context.t.dashboard.deposit.select_currency.local_desc.iban,
+        'icon': Assets.imagesLocalOne,
+      },
+    ];
+    
     return Column(
       children: [
         // Crypto currencies
@@ -164,15 +191,45 @@ class _SelectCurrencyState extends State<SelectCurrency> {
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) {
             final currency = _currencyList[i];
+            
+            // Use real wallet data for USDT
+            String balance = currency.balance;
+            String usdValue = currency.usdValue;
+            
+            if (currency.currencyCode == 'USDT') {
+              balance = walletState.usdtBalance;
+              final usdtAmount = double.tryParse(balance) ?? 0.0;
+              final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
+              usdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';
+            }
+            
             return Padding(
               padding: const EdgeInsets.only(bottom: 12.0),
               child: CurrencyGlassCard(
                 currencyCode: currency.currencyCode,
                 currencySymbol: currency.currencySymbol,
-                balance: currency.balance,
-                usdValue: currency.usdValue,
+                balance: balance,
+                usdValue: usdValue,
                 icon: currency.icon,
                 isDepositSelected: widget.isDepositSelected,
+                comingSoon: currency.comingSoon,
+              ),
+            );
+          },
+        ),
+        // Local currencies
+        ListView.builder(
+          itemCount: localCurrencyList.length,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          itemBuilder: (context, i) {
+            final currency = localCurrencyList[i];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12.0),
+              child: LocalCurrencyCard(
+                currencyCode: currency['currencyCode']!,
+                icon: currency['icon']!,
+                description: currency['description']!,
               ),
             );
           },
@@ -203,20 +260,37 @@ class _SelectCurrencyState extends State<SelectCurrency> {
 
   // Show only Crypto currencies for "Crypto" tab
   Widget _buildCryptoCurrencies() {
+    final walletState = ref.watch(walletProvider);
+    final exchangeRateState = ref.watch(exchangeRateProvider);
+    
     return ListView.builder(
       itemCount: _currencyList.length,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemBuilder: (context, i) {
         final currency = _currencyList[i];
+        
+        // Use real wallet data for USDT
+        String balance = currency.balance;
+        String usdValue = currency.usdValue;
+        
+        if (currency.currencyCode == 'USDT') {
+          balance = walletState.usdtBalance;
+          final usdtAmount = double.tryParse(balance) ?? 0.0;
+          final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
+          usdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';
+        }
+        
         return Padding(
           padding: const EdgeInsets.only(bottom: 12.0),
           child: CurrencyGlassCard(
             currencyCode: currency.currencyCode,
             currencySymbol: currency.currencySymbol,
-            balance: currency.balance,
-            usdValue: currency.usdValue,
+            balance: balance,
+            usdValue: usdValue,
             icon: currency.icon,
+            isDepositSelected: widget.isDepositSelected,
+            comingSoon: currency.comingSoon,
           ),
         );
       },
