@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_button.dart';
+import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
@@ -70,9 +71,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   Future<void> _selectNetwork() async {
     final result = await Navigator.push<Map<String, String>>(
       context,
-      MaterialPageRoute(
-        builder: (context) => const SelectNetworkScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const SelectNetworkScreen()),
     );
 
     if (result != null) {
@@ -92,16 +91,16 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   bool get _canProceed {
     final address = addressController.text.trim();
     final amountText = amountController.text.trim();
-    
+
     if (address.isEmpty || amountText.isEmpty) {
       return false;
     }
-    
+
     final amount = double.tryParse(amountText);
     if (amount == null || amount <= 0) {
       return false;
     }
-    
+
     // Allow proceeding even if amount exceeds balance (will be validated at API level)
     // But show a warning if amount is greater than balance
     return true;
@@ -124,7 +123,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       // Show warning but allow to proceed
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Amount exceeds available balance (${usdtBalance.toStringAsFixed(2)} USDT)'),
+          content: Text(
+            'Amount exceeds available balance (${usdtBalance.toStringAsFixed(2)} USDT)',
+          ),
           backgroundColor: Colors.orange,
           duration: const Duration(seconds: 3),
         ),
@@ -159,8 +160,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -180,7 +181,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
               _buildAmountSection(),
 
               const SizedBox(height: 40),
-
+              Spacer(),
               // Next Button
               MyButton.filled(
                 buttonText: 'Next',
@@ -215,55 +216,49 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                 weight: FontWeight.w600,
                 color: Colors.white,
               ),
-              Row(
-                children: [
-                  _buildActionButton(
-                    icon: Assets.iconsShare,
-                    label: 'Paste',
-                    onTap: _pasteAddress,
-                  ),
-                  const SizedBox(width: 8),
-                  _buildActionButton(
-                    icon: Assets.iconsQr,
-                    label: 'Scan',
-                    onTap: _scanQRCode,
-                  ),
-                ],
+              Container(
+                padding: EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: kAppGreyColor,
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                child: Row(
+                  children: [
+                    _buildActionButton(
+                      icon: Assets.copyIcon,
+                      label: 'Paste',
+                      onTap: _pasteAddress,
+                    ),
+                    const SizedBox(width: 8),
+                    _buildActionButton(
+                      icon: Assets.iconsQr,
+                      label: 'Scan',
+                      onTap: _scanQRCode,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 5),
           MyText(
             text: 'Address and Domain Name',
             size: 12,
             color: kAppGreyColor,
           ),
           const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: kAppBGColor,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.1),
-                width: 1,
-              ),
-            ),
-            child: TextField(
+
+          SizedBox(
+            height: 50,
+            child: MyTextField(
               controller: addressController,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontFamily: 'SFPRODISPLAY',
-              ),
-              decoration: const InputDecoration(
-                hintText: 'Enter Address & Domain Name',
-                hintStyle: TextStyle(
-                  color: kAppGreyColor,
-                  fontSize: 14,
-                ),
-                border: InputBorder.none,
-              ),
+              hint: "Enter Address & Domain Name",
+              marginBottom: 0,
+              isFilled: false,
+              fbordercolor: kAppGreyColor,
+              textInputAction: TextInputAction.next,
+              validator: (val) =>
+                  val == null || val.isEmpty ? "Required" : null,
               onChanged: (value) => setState(() {}),
             ),
           ),
@@ -282,8 +277,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8),
+          color: kAppBGColor.withAlpha(200),
+          borderRadius: BorderRadius.circular(25),
           border: Border.all(
             color: Colors.white.withValues(alpha: 0.2),
             width: 1,
@@ -294,11 +289,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           children: [
             CommonImageView(svgPath: icon, height: 14),
             const SizedBox(width: 4),
-            MyText(
-              text: label,
-              size: 12,
-              color: Colors.white,
-            ),
+            MyText(text: label, size: 12, color: Colors.white),
           ],
         ),
       ),
@@ -327,7 +318,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
               glassColor: Colors.transparent,
             ),
             child: LiquidGlass(
-              shape: LiquidRoundedSuperellipse(borderRadius: 12),
+              shape: LiquidRoundedSuperellipse(borderRadius: 20),
               child: Container(
                 height: 60,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -344,10 +335,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                         color: Colors.amber.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(
-                        Icons.diamond,
-                        color: Colors.amber,
-                        size: 20,
+                      child: CommonImageView(
+                        svgPath: Assets.binanceIcon,
+                        height: 32,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -372,10 +362,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                         ],
                       ),
                     ),
-                    const Icon(
-                      Icons.keyboard_arrow_down,
-                      color: Colors.white,
-                    ),
+                    const Icon(Icons.keyboard_arrow_down, color: Colors.white),
                   ],
                 ),
               ),
@@ -386,6 +373,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
     );
   }
 
+  final bool _isValidAmount = true;
   Widget _buildAmountSection() {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -410,21 +398,23 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           ),
           const SizedBox(height: 12),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             decoration: BoxDecoration(
-              color: kAppBGColor,
-              borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.1),
-                width: 1,
+                color: _isValidAmount
+                    ? Colors.grey.withValues(alpha: 0.3)
+                    : Colors.red,
               ),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: amountController,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -432,10 +422,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                     ),
                     decoration: const InputDecoration(
                       hintText: '0.00',
-                      hintStyle: TextStyle(
-                        color: kAppGreyColor,
-                        fontSize: 16,
-                      ),
+                      hintStyle: TextStyle(color: kAppGreyColor, fontSize: 16),
                       border: InputBorder.none,
                     ),
                     onChanged: (value) => setState(() {}),
@@ -451,16 +438,19 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                 GestureDetector(
                   onTap: _setMaxAmount,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
-                      color: Colors.pink.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFFFF4D9E),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     child: MyText(
                       text: 'Max',
                       size: 12,
                       weight: FontWeight.w500,
-                      color: Colors.pink,
+                      color: kAppTextColor,
                     ),
                   ),
                 ),

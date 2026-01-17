@@ -1,7 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/screens/dashboard/deposit/deposit_bottom_sheet.dart';
-import 'package:blonix/view/screens/dashboard/deposit/select_network_screen.dart';
 import 'package:blonix/view/screens/dashboard/withdraw/withdraw_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
@@ -96,9 +95,9 @@ class CurrencyGlassCard extends StatelessWidget {
                         }
                       },
                 child: Container(
-                  // height: 60,
+                  height: 60,
                   width: double.infinity,
-                  margin: const EdgeInsets.symmetric(vertical: 10),
+                  // margin: const EdgeInsets.symmetric(vertical: 10),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 0,

@@ -1,11 +1,11 @@
 import 'dart:ui';
 
+import 'package:blonix/view/screens/dashboard/withdraw/withdraw_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../constant/app_colors.dart';
 import '../../../../i18n/strings.g.dart';
 import '../../../widgets/custom_select_type_widget.dart';
-import '../deposit/select_currency.dart';
 
 class WithdrawBottomSheet extends StatelessWidget {
   const WithdrawBottomSheet({super.key});
@@ -58,8 +58,10 @@ class WithdrawBottomSheet extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    SelectCurrency(isDepositSelected: false),
+                                builder: (context) => WithdrawScreen(
+                                  currencyCode: 'USDT',
+                                  currencySymbol: 'USDT',
+                                ),
                               ),
                             );
                           },

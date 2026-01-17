@@ -1,4 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +64,7 @@ class _ConfirmWithdrawalScreenState
 
       if (response['success'] == true) {
         final txHash = response['data']?['txHash'] ?? '';
-        
+
         if (mounted) {
           Navigator.pushReplacement(
             context,
@@ -118,8 +120,8 @@ class _ConfirmWithdrawalScreenState
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -141,10 +143,9 @@ class _ConfirmWithdrawalScreenState
                         color: kAppGreenColor.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(24),
                       ),
-                      child: const Icon(
-                        Icons.circle,
-                        color: kAppGreenColor,
-                        size: 32,
+                      child: CommonImageView(
+                        svgPath: Assets.currencyCryptocurrencyColorUsdt,
+                        height: 32,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -187,12 +188,12 @@ class _ConfirmWithdrawalScreenState
                       value: 'Invincible Investment',
                       subValue: _truncateAddress(fromAddress),
                     ),
-                    const Divider(color: kAppGreyColor, height: 24),
+                    SizedBox(height: 20),
                     _buildDetailRow(
                       label: 'To',
                       value: _truncateAddress(widget.toAddress),
                     ),
-                    const Divider(color: kAppGreyColor, height: 24),
+                    SizedBox(height: 20),
                     _buildDetailRow(
                       label: 'Network',
                       value: widget.network,
@@ -203,21 +204,14 @@ class _ConfirmWithdrawalScreenState
               ),
 
               const SizedBox(height: 16),
-
+              Spacer(),
               // Cost Summary
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: kLightBlockColor,
-                  borderRadius: BorderRadius.circular(12),
-                ),
                 child: Column(
                   children: [
-                    _buildDetailRow(
-                      label: 'Network Fee',
-                      value: '-0 USD',
-                    ),
-                    const Divider(color: kAppGreyColor, height: 24),
+                    _buildDetailRow(label: 'Network Fee', value: '-0 USD'),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -239,12 +233,13 @@ class _ConfirmWithdrawalScreenState
                 ),
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
 
               // Confirm Button
               MyButton.filled(
                 buttonText: 'Confirm',
-                backgroundColor: Colors.pink,
+                textColor: kAppTextColor,
+                backgroundColor: kAppPinkButtonColor,
                 onTap: isLoading ? () {} : _handleConfirm,
                 isLoading: isLoading,
               ),
@@ -266,11 +261,7 @@ class _ConfirmWithdrawalScreenState
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyText(
-          text: label,
-          size: 14,
-          color: kAppGreyColor,
-        ),
+        MyText(text: label, size: 14, color: kAppGreyColor),
         const Spacer(),
         Expanded(
           flex: 2,
@@ -280,10 +271,7 @@ class _ConfirmWithdrawalScreenState
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (icon != null) ...[
-                    icon,
-                    const SizedBox(width: 8),
-                  ],
+                  if (icon != null) ...[icon, const SizedBox(width: 8)],
                   Flexible(
                     child: MyText(
                       text: value,
@@ -314,17 +302,13 @@ class _ConfirmWithdrawalScreenState
   Widget? _getNetworkIcon() {
     if (widget.networkShortName == 'BNB Smart Chain') {
       return Container(
-        width: 24,
-        height: 24,
+        width: 20,
+        height: 20,
         decoration: BoxDecoration(
           color: Colors.amber.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(
-          Icons.diamond,
-          color: Colors.amber,
-          size: 16,
-        ),
+        child: CommonImageView(svgPath: Assets.binanceIcon, height: 16),
       );
     }
     return null;
