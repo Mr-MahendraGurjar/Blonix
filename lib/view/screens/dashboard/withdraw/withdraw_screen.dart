@@ -40,7 +40,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       "fullName": "BNB Smart Chain (BEP20)",
       "fee": "1.00 USDT",
       "arrival": "1m",
-      "icon": Icons.diamond,
+      "iconPath": Assets.binanceIcon,
       "iconColor": Colors.amber,
     },
     {
@@ -48,7 +48,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       "fullName": "Tron (TRC20)",
       "fee": "5.00 USDT",
       "arrival": "1m",
-      "icon": Icons.currency_bitcoin,
+      "iconPath": Assets.currencyCryptocurrencyColorUsdt,
       "iconColor": Colors.red,
     },
     {
@@ -56,7 +56,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       "fullName": "Ethereum (ERC20)",
       "fee": "1.00 USDT",
       "arrival": "1m",
-      "icon": Icons.currency_bitcoin,
+      "iconPath": Assets.currencyCryptocurrencyColorEth,
       "iconColor": Colors.blue,
     },
   ];
@@ -64,6 +64,14 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   double get usdtBalance {
     final walletState = ref.watch(walletProvider);
     return double.tryParse(walletState.usdtBalance) ?? 0.0;
+  }
+
+  String get selectedNetworkIcon {
+    final network = networks.firstWhere(
+      (element) => element['shortName'] == selectedNetwork,
+      orElse: () => networks.first,
+    );
+    return network['iconPath']?.toString() ?? Assets.binanceIcon;
   }
 
   @override
@@ -112,151 +120,132 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           topRight: Radius.circular(20),
         ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Handle bar
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 12),
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(2),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Handle bar
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 12),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
 
-          // Title
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                MyText(
-                  text: 'Select Network',
-                  size: 20,
-                  weight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-                IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close, color: Colors.white),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // Network list
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: networks.length,
-            itemBuilder: (context, index) {
-              final network = networks[index];
-              final isSelected = selectedNetwork == network['shortName'];
-
-              return GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedNetwork = network['shortName'] as String;
-                    selectedNetworkFullName = network['fullName'] as String;
-                  });
-                  Navigator.pop(context);
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: kLightBlockColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isSelected
-                          ? kAppGreenColor
-                          : kAppTextColor.withValues(alpha: 0.1),
-                      width: isSelected ? 2 : 1,
-                    ),
+            // Title
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  MyText(
+                    text: 'Select Network',
+                    size: 20,
+                    weight: FontWeight.w600,
+                    color: Colors.white,
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: (network['iconColor'] as Color).withValues(
-                            alpha: 0.2,
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Network list
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: networks.map((network) {
+                  final isSelected = selectedNetwork == network['shortName'];
+
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedNetwork =
+                            network['shortName']?.toString() ?? '';
+                        selectedNetworkFullName =
+                            network['fullName']?.toString() ?? '';
+                      });
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: kLightBlockColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isSelected
+                              ? kAppGreenColor
+                              : kAppTextColor.withValues(alpha: 0.1),
+                          width: isSelected ? 2 : 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyText(
+                                  text: network['fullName']?.toString() ?? '',
+                                  size: 16,
+                                  weight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    MyText(
+                                      text: 'Fee',
+                                      size: 12,
+                                      color: kAppTextColor.withValues(
+                                        alpha: 0.5,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    MyText(
+                                      text: network['fee']?.toString() ?? '',
+                                      size: 12,
+                                      color: kAppTextColor,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    MyText(
+                                      text: 'Est. arrival',
+                                      size: 12,
+                                      color: kAppTextColor.withValues(
+                                        alpha: 0.5,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    MyText(
+                                      text:
+                                          network['arrival']?.toString() ?? '',
+                                      size: 12,
+                                      color: kAppTextColor,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Icon(
-                          network['icon'] as IconData,
-                          color: network['iconColor'] as Color,
-                          size: 24,
-                        ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            MyText(
-                              text: network['fullName'] as String,
-                              size: 16,
-                              weight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                MyText(
-                                  text: 'Fee',
-                                  size: 12,
-                                  color: kAppTextColor.withValues(alpha: 0.5),
-                                ),
-                                const Spacer(),
-                                MyText(
-                                  text: network['fee'] as String,
-                                  size: 12,
-                                  color: kAppTextColor,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                MyText(
-                                  text: 'Est. arrival',
-                                  size: 12,
-                                  color: kAppTextColor.withValues(alpha: 0.5),
-                                ),
-                                const Spacer(),
-                                MyText(
-                                  text: network['arrival'] as String,
-                                  size: 12,
-                                  color: kAppTextColor,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (isSelected)
-                        const Icon(
-                          Icons.check_circle,
-                          color: kAppGreenColor,
-                          size: 24,
-                        ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
 
-          const SizedBox(height: 20),
-        ],
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }
@@ -316,6 +305,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           amount: amountController.text.trim(),
           network: selectedNetworkFullName,
           networkShortName: selectedNetwork,
+          networkIcon: selectedNetworkIcon,
         ),
       ),
     );
@@ -335,27 +325,40 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 24),
-              _buildAddressSection(),
-              const SizedBox(height: 16),
-              _buildNetworkSection(),
-              const SizedBox(height: 16),
-              _buildAmountSection(),
-              const SizedBox(height: 40),
-              Spacer(),
-              MyButton.filled(
-                buttonText: 'Next',
-                backgroundColor: _canProceed ? kWhiteColor : kAppGreyColor,
-                onTap: _canProceed ? _handleNext : () {},
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 24),
+                        _buildAddressSection(),
+                        const SizedBox(height: 16),
+                        _buildNetworkSection(),
+                        const SizedBox(height: 16),
+                        _buildAmountSection(),
+                        const Spacer(),
+                        const SizedBox(height: 20),
+                        MyButton.filled(
+                          buttonText: 'Next',
+                          backgroundColor: _canProceed
+                              ? kWhiteColor
+                              : kAppGreyColor,
+                          onTap: _canProceed ? _handleNext : () {},
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 20),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -472,61 +475,68 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-          LiquidGlassLayer(
-            settings: const LiquidGlassSettings(
-              thickness: 20,
-              blur: 10,
-              visibility: 2,
-              saturation: 1,
-              glassColor: Colors.transparent,
-            ),
-            child: LiquidGlass(
-              shape: LiquidRoundedSuperellipse(borderRadius: 20),
-              child: Container(
-                height: 60,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: Colors.amber.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: CommonImageView(
-                        svgPath: Assets.binanceIcon,
+          Padding(
+            padding: const EdgeInsets.only(right: 120),
+            child: LiquidGlassLayer(
+              settings: const LiquidGlassSettings(
+                thickness: 20,
+                blur: 10,
+                visibility: 2,
+                saturation: 1,
+                glassColor: Colors.transparent,
+              ),
+              child: LiquidGlass(
+                shape: LiquidRoundedSuperellipse(borderRadius: 20),
+                child: Container(
+                  height: 60,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 32,
                         height: 32,
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: CommonImageView(
+                          svgPath: selectedNetworkIcon,
+                          height: 32,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          MyText(
-                            text: 'Select Network',
-                            size: 12,
-                            color: kAppGreyColor,
-                          ),
-                          const SizedBox(height: 2),
-                          MyText(
-                            text: selectedNetwork,
-                            size: 16,
-                            weight: FontWeight.w500,
-                            color: Colors.white,
-                            fontFamily: 'SFPRODISPLAY',
-                          ),
-                        ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MyText(
+                              text: 'Select Network',
+                              size: 12,
+                              color: kAppGreyColor,
+                            ),
+                            const SizedBox(height: 2),
+                            MyText(
+                              text: selectedNetwork,
+                              size: 16,
+                              weight: FontWeight.w500,
+                              color: Colors.white,
+                              fontFamily: 'SFPRODISPLAY',
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(Icons.keyboard_arrow_down, color: Colors.white),
-                  ],
+                      const Icon(
+                        Icons.arrow_drop_down,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

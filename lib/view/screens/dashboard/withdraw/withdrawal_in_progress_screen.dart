@@ -1,4 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -42,61 +44,24 @@ class _WithdrawalInProgressScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppbar(
-        title: '',
-        context: context,
-      ),
+      appBar: customAppbar(title: '', context: context),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(
             children: [
-              const SizedBox(height: 40),
+              const SizedBox(height: 50),
 
-              // Icon
-              Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  color: Colors.purple.withValues(alpha: 0.2),
-                  shape: BoxShape.circle,
-                ),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(
-                      Icons.access_time,
-                      size: 64,
-                      color: Colors.pink.withValues(alpha: 0.8),
-                    ),
-                    Positioned(
-                      top: 20,
-                      child: Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.pink,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.access_time,
-                          size: 12,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 24),
+              CommonImageView(svgPath: Assets.inProgressIcon, height: 50),
+              const SizedBox(height: 10),
 
               // Title
               MyText(
                 text: 'In Progress',
                 size: 28,
-                weight: FontWeight.bold,
-                color: Colors.white,
+                weight: FontWeight.w700,
+                fontFamily: 'SFPRODISPLAY',
+                color: kAppTextColor,
               ),
 
               const SizedBox(height: 8),
@@ -119,17 +84,14 @@ class _WithdrawalInProgressScreenState
                 ),
                 child: Column(
                   children: [
-                    _buildDetailRow(
-                      label: 'Date',
-                      value: _formatDate(),
-                    ),
-                    const Divider(color: kAppGreyColor, height: 24),
+                    _buildDetailRow(label: 'Date', value: _formatDate()),
+                    SizedBox(height: 10),
                     _buildDetailRow(
                       label: 'Status',
                       value: 'In-Process',
                       isStatus: true,
                     ),
-                    const Divider(color: kAppGreyColor, height: 24),
+                    SizedBox(height: 10),
                     _buildDetailRow(
                       label: 'Recipient',
                       value: _truncateAddress(widget.toAddress),
@@ -153,16 +115,11 @@ class _WithdrawalInProgressScreenState
                       label: 'Network Fee',
                       value: '0.00002321 BNB (\$0.00)',
                     ),
-                    const Divider(color: kAppGreyColor, height: 24),
-                    _buildDetailRow(
-                      label: 'Confirmation',
-                      value: '--',
-                    ),
-                    const Divider(color: kAppGreyColor, height: 24),
-                    _buildDetailRow(
-                      label: 'Nonce',
-                      value: '233',
-                    ),
+                    SizedBox(height: 10),
+                    _buildDetailRow(label: 'Confirmation', value: '--'),
+                    SizedBox(height: 10),
+
+                    _buildDetailRow(label: 'Nonce', value: '233'),
                   ],
                 ),
               ),
@@ -181,18 +138,18 @@ class _WithdrawalInProgressScreenState
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
-                        width: 40,
-                        height: 40,
+                        width: 25,
+                        height: 25,
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Icon(
-                          Icons.info_outline,
-                          color: Colors.white,
-                          size: 20,
+                        child: CommonImageView(
+                          svgPath: Assets.transactionInfoIcon,
+                          height: 20,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -241,11 +198,7 @@ class _WithdrawalInProgressScreenState
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        MyText(
-          text: label,
-          size: 14,
-          color: kAppGreyColor,
-        ),
+        MyText(text: label, size: 14, color: kAppGreyColor),
         if (isStatus)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
