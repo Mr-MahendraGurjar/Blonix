@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/custom_appbar.dart';
-import 'select_network_screen.dart';
 import 'confirm_withdrawal_screen.dart';
 import '../send/qr_scanner_screen.dart';
 import '../../../../providers/wallet_provider.dart';
@@ -34,6 +33,33 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   final TextEditingController amountController = TextEditingController();
   String selectedNetwork = 'BNB Smart Chain';
   String selectedNetworkFullName = 'BNB Smart Chain (BEP20)';
+
+  final List<Map<String, dynamic>> networks = [
+    {
+      "shortName": "BNB Smart Chain",
+      "fullName": "BNB Smart Chain (BEP20)",
+      "fee": "1.00 USDT",
+      "arrival": "1m",
+      "icon": Icons.diamond,
+      "iconColor": Colors.amber,
+    },
+    {
+      "shortName": "Tron",
+      "fullName": "Tron (TRC20)",
+      "fee": "5.00 USDT",
+      "arrival": "1m",
+      "icon": Icons.currency_bitcoin,
+      "iconColor": Colors.red,
+    },
+    {
+      "shortName": "Ethereum",
+      "fullName": "Ethereum (ERC20)",
+      "fee": "1.00 USDT",
+      "arrival": "1m",
+      "icon": Icons.currency_bitcoin,
+      "iconColor": Colors.blue,
+    },
+  ];
 
   double get usdtBalance {
     final walletState = ref.watch(walletProvider);
@@ -69,17 +95,170 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   }
 
   Future<void> _selectNetwork() async {
-    final result = await Navigator.push<Map<String, String>>(
-      context,
-      MaterialPageRoute(builder: (context) => const SelectNetworkScreen()),
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => _buildNetworkBottomSheet(),
     );
+  }
 
-    if (result != null) {
-      setState(() {
-        selectedNetwork = result['shortName'] ?? selectedNetwork;
-        selectedNetworkFullName = result['fullName'] ?? selectedNetworkFullName;
-      });
-    }
+  Widget _buildNetworkBottomSheet() {
+    return Container(
+      decoration: BoxDecoration(
+        color: kAppBGColor,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Handle bar
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 12),
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Colors.grey.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+
+          // Title
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MyText(
+                  text: 'Select Network',
+                  size: 20,
+                  weight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close, color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Network list
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: networks.length,
+            itemBuilder: (context, index) {
+              final network = networks[index];
+              final isSelected = selectedNetwork == network['shortName'];
+
+              return GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedNetwork = network['shortName'] as String;
+                    selectedNetworkFullName = network['fullName'] as String;
+                  });
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: kLightBlockColor,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: isSelected
+                          ? kAppGreenColor
+                          : kAppTextColor.withValues(alpha: 0.1),
+                      width: isSelected ? 2 : 1,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: (network['iconColor'] as Color).withValues(
+                            alpha: 0.2,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Icon(
+                          network['icon'] as IconData,
+                          color: network['iconColor'] as Color,
+                          size: 24,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MyText(
+                              text: network['fullName'] as String,
+                              size: 16,
+                              weight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                MyText(
+                                  text: 'Fee',
+                                  size: 12,
+                                  color: kAppTextColor.withValues(alpha: 0.5),
+                                ),
+                                const Spacer(),
+                                MyText(
+                                  text: network['fee'] as String,
+                                  size: 12,
+                                  color: kAppTextColor,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                MyText(
+                                  text: 'Est. arrival',
+                                  size: 12,
+                                  color: kAppTextColor.withValues(alpha: 0.5),
+                                ),
+                                const Spacer(),
+                                MyText(
+                                  text: network['arrival'] as String,
+                                  size: 12,
+                                  color: kAppTextColor,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (isSelected)
+                        const Icon(
+                          Icons.check_circle,
+                          color: kAppGreenColor,
+                          size: 24,
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
   }
 
   void _setMaxAmount() {
@@ -101,14 +280,11 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
       return false;
     }
 
-    // Allow proceeding even if amount exceeds balance (will be validated at API level)
-    // But show a warning if amount is greater than balance
     return true;
   }
 
   void _handleNext() {
     if (!_canProceed) {
-      // Show error message
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please fill in all required fields with valid values'),
@@ -120,7 +296,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
 
     final amount = double.tryParse(amountController.text.trim());
     if (amount != null && amount > usdtBalance) {
-      // Show warning but allow to proceed
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -166,29 +341,18 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 24),
-
-              // Enter Address Section
               _buildAddressSection(),
-
               const SizedBox(height: 16),
-
-              // Select Network Section
               _buildNetworkSection(),
-
               const SizedBox(height: 16),
-
-              // Amount Section
               _buildAmountSection(),
-
               const SizedBox(height: 40),
               Spacer(),
-              // Next Button
               MyButton.filled(
                 buttonText: 'Next',
                 backgroundColor: _canProceed ? kWhiteColor : kAppGreyColor,
                 onTap: _canProceed ? _handleNext : () {},
               ),
-
               const SizedBox(height: 20),
             ],
           ),
@@ -247,7 +411,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
             color: kAppGreyColor,
           ),
           const SizedBox(height: 12),
-
           SizedBox(
             height: 50,
             child: MyTextField(
