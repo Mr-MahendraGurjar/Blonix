@@ -412,6 +412,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
                 Expanded(
                   child: TextField(
                     controller: amountController,
+                    onTapOutside: (event) {
+                      FocusScope.of(context).unfocus();
+                    },
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),

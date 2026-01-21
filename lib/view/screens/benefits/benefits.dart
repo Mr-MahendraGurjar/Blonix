@@ -1,18 +1,38 @@
+import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../constant/app_colors.dart';
 import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 
-class Benefits extends StatelessWidget {
+class Benefits extends ConsumerStatefulWidget {
   const Benefits({super.key, this.controller});
   final ScrollController? controller;
 
   @override
+  ConsumerState<Benefits> createState() => _BenefitsState();
+}
+
+class _BenefitsState extends ConsumerState<Benefits> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch profile data when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(authProvider.notifier).fetchProfile(context);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+    final userProfile = authState.userProfile;
+    final referredUsersCount = userProfile?['referredUsersCount'] ?? 0;
+    
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kAppBGColor,
@@ -40,14 +60,14 @@ class Benefits extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        controller: controller,
+        controller: widget.controller,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Refer & Earn Card
-              _buildReferAndEarnCard(context),
+              _buildReferAndEarnCard(context, referredUsersCount),
 
               SizedBox(height: 24),
               Container(
@@ -118,7 +138,7 @@ class Benefits extends StatelessWidget {
     );
   }
 
-  Widget _buildReferAndEarnCard(BuildContext context) {
+  Widget _buildReferAndEarnCard(BuildContext context, int referredUsersCount) {
     return Container(
       width: double.infinity,
 
@@ -225,7 +245,7 @@ class Benefits extends StatelessWidget {
                         ],
                       ),
                       SizedBox(width: 4),
-                      MyText(text: "0.00", size: 8, fontFamily: "SFPRODISPLAY"),
+                      MyText(text: referredUsersCount.toString(), size: 8, fontFamily: "SFPRODISPLAY"),
                     ],
                   ),
                 ),

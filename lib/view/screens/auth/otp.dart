@@ -23,6 +23,7 @@ class Otp extends ConsumerStatefulWidget {
   final bool isLogin;
   final bool isPhoneLogin;
   final String? password; // Add password parameter
+  final String? referralCode; // Add referral code parameter
 
   const Otp({
     super.key,
@@ -30,6 +31,7 @@ class Otp extends ConsumerStatefulWidget {
     this.isLogin = false,
     this.isPhoneLogin = false,
     this.password,
+    this.referralCode,
   });
 
   @override
@@ -204,6 +206,7 @@ class _OtpState extends ConsumerState<Otp> {
                               context,
                               widget.password!,
                               _otpController.text,
+                              referralCode: widget.referralCode,
                             );
                             if (success) {
                               if (context.mounted) {

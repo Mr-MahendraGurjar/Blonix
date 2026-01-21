@@ -11,12 +11,18 @@ class AuthRepository {
     });
   }
 
-  Future<dynamic> register(String email, String password, String otp) async {
-    return await _apiService.post(ApiConstant.register, {
+  Future<dynamic> register(String email, String password, String otp, {String? referralCode}) async {
+    final Map<String, dynamic> body = {
       'email': email,
       'password': password,
       'otp': otp,
-    });
+    };
+    
+    if (referralCode != null && referralCode.isNotEmpty) {
+      body['referralCode'] = referralCode;
+    }
+    
+    return await _apiService.post(ApiConstant.register, body);
   }
 
   Future<dynamic> login(String email, String password) async {

@@ -1,28 +1,39 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/refer_and_earn/referal_code_link_widget.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../widgets/my_button.dart';
 import '../../widgets/rich_texts.dart';
 import 'level_reward_card.dart';
 import 'ready_to_cliam_widget.dart';
 import 'refer_steps_componet_widget.dart';
 
-class InviteFriendsScreen extends StatefulWidget {
+class InviteFriendsScreen extends ConsumerStatefulWidget {
   const InviteFriendsScreen({super.key, this.controller, this.onTabChange});
   final ScrollController? controller;
   final Function(int)? onTabChange;
 
   @override
-  State<InviteFriendsScreen> createState() => _InviteFriendsScreenState();
+  ConsumerState<InviteFriendsScreen> createState() => _InviteFriendsScreenState();
 }
 
-class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
+class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
   final PageController _pageController = PageController();
+
+  @override
+  void initState() {
+    super.initState();
+    // Fetch profile data when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(authProvider.notifier).fetchProfile(context);
+    });
+  }
 
   @override
   void dispose() {
@@ -32,6 +43,12 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+    final userProfile = authState.userProfile;
+    final referralCode = userProfile?['referralCode'] ?? '';
+    final referralLink = referralCode.isNotEmpty 
+        ? 'https://blonix.app/link/$referralCode' 
+        : '';
     return Scaffold(
       // appBar: customAppbar(title: 'Invite Friends', context: context,isBackButton: false),
       body: SafeArea(
@@ -81,12 +98,12 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                           children: [
                             ReferalCodeLinkWidget(
                               title: context.t.referral.referral_code,
-                              value: 'i1230ts',
+                              value: referralCode.isNotEmpty ? referralCode : 'N/A',
                             ),
                             const SizedBox(height: 10),
                             ReferalCodeLinkWidget(
                               title: context.t.referral.referral_link,
-                              value: 'hyyps://url.fk/i/en/i12dew3',
+                              value: referralLink.isNotEmpty ? referralLink : 'N/A',
                             ),
                           ],
                         ),
@@ -102,7 +119,10 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (context) {
-                                return CommonShareScreen();
+                                return CommonShareScreen(
+                                  referralCode: referralCode.isNotEmpty ? referralCode : null,
+                                  referralLink: referralLink.isNotEmpty ? referralLink : null,
+                                );
                               },
                             ),
                           );

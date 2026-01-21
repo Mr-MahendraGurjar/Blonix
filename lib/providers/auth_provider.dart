@@ -113,8 +113,9 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<bool> register(
     BuildContext context,
     String password,
-    String otp,
-  ) async {
+    String otp, {
+    String? referralCode,
+  }) async {
     if (state.tempEmail == null) {
       CustomSnackBar.showError(context, message: t.common.email_not_found);
       return false;
@@ -127,6 +128,7 @@ class AuthNotifier extends Notifier<AuthState> {
         state.tempEmail!,
         password,
         otp,
+        referralCode: referralCode,
       );
 
       final prefs = await SharedPreferences.getInstance();

@@ -117,8 +117,8 @@ class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
 
             SizedBox(height: 25),
 
-            // Content based on selected tab
-            Expanded(child: SingleChildScrollView(child: _buildContent())),
+            // Content based on selected tab - Using ListView directly for better performance
+            Expanded(child: _buildContent()),
           ],
         ),
       ),
@@ -126,42 +126,7 @@ class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
   }
 
   Widget _buildContent() {
-    switch (_selectedTabIndex) {
-      case 0: // All
-        return _buildAllCurrencies();
-      case 1: // Crypto
-        return _buildCryptoCurrencies();
-      case 2: // Local Currency
-        return _buildLocalCurrencies([
-          {
-            'currencyCode': 'GBP',
-            'description': context
-                .t
-                .dashboard
-                .deposit
-                .select_currency
-                .local_desc
-                .sort_code,
-            'icon': Assets.imagesLocal,
-          },
-          {
-            'currencyCode': 'EUR',
-            'description':
-                context.t.dashboard.deposit.select_currency.local_desc.iban,
-            'icon': Assets.imagesLocalOne,
-          },
-        ]);
-      default:
-        return _buildAllCurrencies();
-    }
-  }
-
-  // Show both Crypto and Local currencies for "All" tab
-  Widget _buildAllCurrencies() {
-    final walletState = ref.watch(walletProvider);
-    final exchangeRateState = ref.watch(exchangeRateProvider);
-    
-    // Local currencies list
+    // Pre-calculate local currency list to avoid rebuilding it
     final localCurrencyList = [
       {
         'currencyCode': 'GBP',
@@ -181,119 +146,143 @@ class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
         'icon': Assets.imagesLocalOne,
       },
     ];
-    
-    return Column(
-      children: [
-        // Crypto currencies
-        ListView.builder(
-          itemCount: _currencyList.length,
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, i) {
-            final currency = _currencyList[i];
-            
-            // Use real wallet data for USDT
-            String balance = currency.balance;
-            String usdValue = currency.usdValue;
-            
-            if (currency.currencyCode == 'USDT') {
-              balance = walletState.usdtBalance;
-              final usdtAmount = double.tryParse(balance) ?? 0.0;
-              final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
-              usdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';
-            }
-            
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12.0),
-              child: CurrencyGlassCard(
-                currencyCode: currency.currencyCode,
-                currencySymbol: currency.currencySymbol,
-                balance: balance,
-                usdValue: usdValue,
-                icon: currency.icon,
-                isDepositSelected: widget.isDepositSelected,
-                comingSoon: currency.comingSoon,
-              ),
-            );
-          },
-        ),
-        // Local currencies
-        ListView.builder(
-          itemCount: localCurrencyList.length,
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, i) {
-            final currency = localCurrencyList[i];
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12.0),
-              child: LocalCurrencyCard(
-                currencyCode: currency['currencyCode']!,
-                icon: currency['icon']!,
-                description: currency['description']!,
-              ),
-            );
-          },
-        ),
-      ],
-    );
-  }
 
-  // Show only Local currencies for "Local Currency" tab
-  Widget _buildLocalCurrencies(List<Map<String, String>> localCurrencyList) {
-    return ListView.builder(
-      itemCount: localCurrencyList.length,
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      itemBuilder: (context, i) {
-        final currency = localCurrencyList[i];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12.0),
-          child: LocalCurrencyCard(
-            currencyCode: currency['currencyCode']!,
-            icon: currency['icon']!,
-            description: currency['description']!,
-          ),
+    // Calculate total items count
+    int totalItems = 0;
+    if (_selectedTabIndex == 0) {
+      // All: Crypto + Local
+      totalItems = _currencyList.length + localCurrencyList.length;
+    } else if (_selectedTabIndex == 1) {
+      // Crypto only
+      totalItems = _currencyList.length;
+    } else {
+      // Local only
+      totalItems = localCurrencyList.length;
+    }
+
+    return Consumer(
+      builder: (context, ref, _) {
+        // Only watch what's needed for USDT
+        final walletState = ref.watch(walletProvider);
+        final exchangeRateState = ref.watch(exchangeRateProvider);
+
+        // Calculate USDT data once at the top level
+        String usdtBalance = '0.00';
+        String usdtUsdValue = '≈ 0.00 USD';
+        
+        for (var currency in _currencyList) {
+          if (currency.currencyCode == 'USDT') {
+            usdtBalance = walletState.usdtBalance;
+            final usdtAmount = double.tryParse(usdtBalance) ?? 0.0;
+            final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
+            usdtUsdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';
+            break;
+          }
+        }
+
+        // Determine if items have fixed height based on tab
+        double? itemHeight;
+        if (_selectedTabIndex == 1) {
+          // Crypto only: fixed 60px + 12px padding = 72px
+          itemHeight = 72.0;
+        } else if (_selectedTabIndex == 2) {
+          // Local only: fixed 80px + 12px padding = 92px
+          itemHeight = 92.0;
+        }
+        // Tab 0 (All) has mixed heights, so keep null
+
+        return ListView.builder(
+          padding: const EdgeInsets.only(bottom: 20),
+          itemCount: totalItems,
+          itemExtent: itemHeight, // Use fixed height when possible for better performance
+          // Performance optimizations for smooth scrolling
+          cacheExtent: 200, // Limit cache to reduce off-screen rendering
+          addAutomaticKeepAlives: false, // Don't keep off-screen items alive
+          addRepaintBoundaries: true, // Add repaint boundaries automatically
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12.0),
+              child: _buildItemAtIndex(
+                index,
+                _selectedTabIndex,
+                localCurrencyList,
+                usdtBalance,
+                usdtUsdValue,
+              ),
+            );
+          },
         );
       },
     );
   }
 
-  // Show only Crypto currencies for "Crypto" tab
-  Widget _buildCryptoCurrencies() {
-    final walletState = ref.watch(walletProvider);
-    final exchangeRateState = ref.watch(exchangeRateProvider);
-    
-    return ListView.builder(
-      itemCount: _currencyList.length,
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      itemBuilder: (context, i) {
-        final currency = _currencyList[i];
-        
-        // Use real wallet data for USDT
+  Widget _buildItemAtIndex(
+    int index,
+    int tabIndex,
+    List<Map<String, String>> localCurrencyList,
+    String usdtBalance,
+    String usdtUsdValue,
+  ) {
+    if (tabIndex == 0) {
+      // All tab: Show crypto first, then local
+      if (index < _currencyList.length) {
+        // Crypto currency
+        final currency = _currencyList[index];
         String balance = currency.balance;
         String usdValue = currency.usdValue;
         
         if (currency.currencyCode == 'USDT') {
-          balance = walletState.usdtBalance;
-          final usdtAmount = double.tryParse(balance) ?? 0.0;
-          final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
-          usdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';
+          balance = usdtBalance;
+          usdValue = usdtUsdValue;
         }
         
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12.0),
-          child: CurrencyGlassCard(
-            currencyCode: currency.currencyCode,
-            currencySymbol: currency.currencySymbol,
-            balance: balance,
-            usdValue: usdValue,
-            icon: currency.icon,
-            isDepositSelected: widget.isDepositSelected,
-            comingSoon: currency.comingSoon,
-          ),
+        return CurrencyGlassCard(
+          currencyCode: currency.currencyCode,
+          currencySymbol: currency.currencySymbol,
+          balance: balance,
+          usdValue: usdValue,
+          icon: currency.icon,
+          isDepositSelected: widget.isDepositSelected,
+          comingSoon: currency.comingSoon,
         );
-      },
-    );
+      } else {
+        // Local currency
+        final localIndex = index - _currencyList.length;
+        final currency = localCurrencyList[localIndex];
+        return LocalCurrencyCard(
+          currencyCode: currency['currencyCode']!,
+          icon: currency['icon']!,
+          description: currency['description']!,
+        );
+      }
+    } else if (tabIndex == 1) {
+      // Crypto tab only
+      final currency = _currencyList[index];
+      String balance = currency.balance;
+      String usdValue = currency.usdValue;
+      
+      if (currency.currencyCode == 'USDT') {
+        balance = usdtBalance;
+        usdValue = usdtUsdValue;
+      }
+      
+      return CurrencyGlassCard(
+        currencyCode: currency.currencyCode,
+        currencySymbol: currency.currencySymbol,
+        balance: balance,
+        usdValue: usdValue,
+        icon: currency.icon,
+        isDepositSelected: widget.isDepositSelected,
+        comingSoon: currency.comingSoon,
+      );
+    } else {
+      // Local currency tab only
+      final currency = localCurrencyList[index];
+      return LocalCurrencyCard(
+        currencyCode: currency['currencyCode']!,
+        icon: currency['icon']!,
+        description: currency['description']!,
+      );
+    }
   }
 }
