@@ -18,6 +18,7 @@ class ConfirmWithdrawalScreen extends ConsumerStatefulWidget {
   final String amount;
   final String network;
   final String networkShortName;
+  final String networkIcon;
 
   const ConfirmWithdrawalScreen({
     super.key,
@@ -26,6 +27,7 @@ class ConfirmWithdrawalScreen extends ConsumerStatefulWidget {
     required this.amount,
     required this.network,
     required this.networkShortName,
+    required this.networkIcon,
   });
 
   @override
@@ -197,7 +199,7 @@ class _ConfirmWithdrawalScreenState
                     _buildDetailRow(
                       label: 'Network',
                       value: widget.network,
-                      icon: _getNetworkIcon(),
+                      iconPath: _getNetworkIcon(),
                     ),
                   ],
                 ),
@@ -256,7 +258,7 @@ class _ConfirmWithdrawalScreenState
     required String label,
     required String value,
     String? subValue,
-    Widget? icon,
+    Widget? iconPath,
   }) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +273,7 @@ class _ConfirmWithdrawalScreenState
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (icon != null) ...[icon, const SizedBox(width: 8)],
+                  if (iconPath != null) ...[iconPath, const SizedBox(width: 2)],
                   Flexible(
                     child: MyText(
                       text: value,
@@ -300,17 +302,11 @@ class _ConfirmWithdrawalScreenState
   }
 
   Widget? _getNetworkIcon() {
-    if (widget.networkShortName == 'BNB Smart Chain') {
-      return Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          color: Colors.amber.withValues(alpha: 0.2),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: CommonImageView(svgPath: Assets.binanceIcon, height: 16),
-      );
-    }
-    return null;
+    return Container(
+      width: 20,
+      height: 20,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+      child: CommonImageView(svgPath: widget.networkIcon, height: 16),
+    );
   }
 }

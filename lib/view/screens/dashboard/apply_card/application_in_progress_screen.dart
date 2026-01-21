@@ -1,6 +1,8 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/card_provider.dart';
+import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -36,10 +38,9 @@ class ApplicationInProgressScreen extends ConsumerWidget {
                   end: Alignment.bottomRight,
                 ),
               ),
-              child: const Icon(
-                Icons.schedule_rounded,
-                size: 40,
-                color: Color(0xFFB968D4),
+              child: CommonImageView(
+                svgPath: Assets.inProgressIcon,
+                height: 40,
               ),
             ),
             const SizedBox(height: 24),

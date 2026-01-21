@@ -175,4 +175,7 @@ class Assets {
   static const String edit = 'assets/icons/card_settings/edit.svg';
   static const String congratulationsImage =
       'assets/images/congratulations.png';
+  static const String transactionInfoIcon =
+      'assets/icons/transition_information.svg';
+  static const String inProgressIcon = 'assets/icons/inprogress.svg';
 }
