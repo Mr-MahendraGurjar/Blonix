@@ -1,5 +1,8 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit_history_screen.dart';
 import 'package:blonix/view/screens/dashboard/deposit/widgets/select_network_widget.dart';
+import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -16,9 +19,9 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
   int selectedIndex = 0; // Default first item selected
 
   final List<Map<String, dynamic>> networks = [
-    {"name": "BNB Smart Chain (BEP20)", "fee": "1.00 USDT", "arrival": "1m"},
-    {"name": "Tron (TRC20)", "fee": "1.00 USDT", "arrival": "2m"},
-    {"name": "Ethereum (ERC20)", "fee": "2.50 USDT", "arrival": "5m"},
+    {"name": "BNB Smart Chain (BEP20)", "fee": "1.00 USDT", "arrival": "3m"},
+    // {"name": "Tron (TRC20)", "fee": "1.00 USDT", "arrival": "2m"},
+    // {"name": "Ethereum (ERC20)", "fee": "2.50 USDT", "arrival": "5m"},
   ];
 
   @override
@@ -38,6 +41,19 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
           size: 15,
           weight: FontWeight.w500,
         ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const DepositHistoryScreen(),
+                ),
+              );
+            },
+            icon: CommonImageView(svgPath: Assets.iconsRefresh),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
