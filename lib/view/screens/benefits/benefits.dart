@@ -32,6 +32,7 @@ class _BenefitsState extends ConsumerState<Benefits> {
     final authState = ref.watch(authProvider);
     final userProfile = authState.userProfile;
     final referredUsersCount = userProfile?['referredUsersCount'] ?? 0;
+    final totalCommissionEarned = (userProfile?['totalCommissionEarned'] ?? 0).toDouble();
     
     return Scaffold(
       appBar: AppBar(
@@ -67,7 +68,7 @@ class _BenefitsState extends ConsumerState<Benefits> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Refer & Earn Card
-              _buildReferAndEarnCard(context, referredUsersCount),
+              _buildReferAndEarnCard(context, referredUsersCount, totalCommissionEarned),
 
               SizedBox(height: 24),
               Container(
@@ -138,7 +139,7 @@ class _BenefitsState extends ConsumerState<Benefits> {
     );
   }
 
-  Widget _buildReferAndEarnCard(BuildContext context, int referredUsersCount) {
+  Widget _buildReferAndEarnCard(BuildContext context, int referredUsersCount, double totalCommissionEarned) {
     return Container(
       width: double.infinity,
 
@@ -208,7 +209,7 @@ class _BenefitsState extends ConsumerState<Benefits> {
                         ],
                       ),
                       SizedBox(width: 4),
-                      MyText(text: "0.00", size: 8, fontFamily: "SFPRODISPLAY"),
+                      MyText(text: totalCommissionEarned.toStringAsFixed(2), size: 8, fontFamily: "SFPRODISPLAY"),
                     ],
                   ),
                 ),

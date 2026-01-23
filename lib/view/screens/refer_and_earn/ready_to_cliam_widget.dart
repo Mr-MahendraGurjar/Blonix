@@ -1,17 +1,46 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/providers/commission_provider.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 import '../../widgets/common_image.dart';
 
-class ReadyToCliamWidget extends StatelessWidget {
-  const ReadyToCliamWidget({super.key});
+class ReadyToCliamWidget extends ConsumerStatefulWidget {
+  final int referredUsersCount;
+  
+  const ReadyToCliamWidget({
+    super.key,
+    this.referredUsersCount = 0,
+  });
+
+  @override
+  ConsumerState<ReadyToCliamWidget> createState() => _ReadyToCliamWidgetState();
+}
+
+class _ReadyToCliamWidgetState extends ConsumerState<ReadyToCliamWidget> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch commission balance when widget loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(commissionProvider.notifier).fetchCommissionBalance();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final commissionState = ref.watch(commissionProvider);
+    final commissionBalance = commissionState.commissionBalance ?? 0.0;
+    final canClaim = commissionState.canClaim ?? false;
+    final hasPendingClaim = commissionState.hasPendingClaim ?? false;
+    final isLoading = commissionState.isLoading;
+    final minimumWithdrawal = commissionState.minimumWithdrawal ?? 0.0;
+    
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
@@ -52,7 +81,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           MyText(
-                            text: '0.00',
+                            text: commissionBalance.toStringAsFixed(2),
                             size: 24,
                             weight: FontWeight.bold,
                             color: Colors.white,
@@ -75,7 +104,7 @@ class ReadyToCliamWidget extends StatelessWidget {
                   ),
                 ),
 
-                _buildClaimButton(context),
+                _buildClaimButton(context, commissionBalance, canClaim, hasPendingClaim, isLoading, minimumWithdrawal),
               ],
             ),
           ),
@@ -86,7 +115,7 @@ class ReadyToCliamWidget extends StatelessWidget {
               Flexible(
                 child: _buildStatCard(
                   title: context.t.referral.invite_friends,
-                  value: '0',
+                  value: widget.referredUsersCount.toString(),
                   statTextSize: 9,
                 ),
               ),
@@ -113,66 +142,147 @@ class ReadyToCliamWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildClaimButton(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          // height: 50,
-          decoration: BoxDecoration(
-            color: const Color(0xff2C2C2E).withValues(alpha: 0.3),
-            borderRadius: BorderRadius.circular(25),
+  Widget _buildClaimButton(BuildContext context, double commissionBalance, bool canClaim, bool hasPendingClaim, bool isLoading, double minimumWithdrawal) {
+    // Determine the message to show when claim is not available
+    String getClaimMessage() {
+      // Check for pending claim first
+      if (hasPendingClaim) {
+        return 'You have a pending withdrawal request. Please wait for it to be processed before making a new claim.';
+      }
+      
+      if (commissionBalance < minimumWithdrawal && minimumWithdrawal > 0) {
+        final remaining = minimumWithdrawal - commissionBalance;
+        return 'You need ${remaining.toStringAsFixed(2)} more USDT to claim. Minimum withdrawal is ${minimumWithdrawal.toStringAsFixed(0)} USDT.';
+      }
+      if (minimumWithdrawal > 0) {
+        return 'Minimum withdrawal amount is ${minimumWithdrawal.toStringAsFixed(0)} USDT. Keep earning to reach the threshold!';
+      }
+      return 'Commission will be available for claim soon.';
+    }
+
+    return Tooltip(
+      message: hasPendingClaim
+          ? 'You have a pending withdrawal request'
+          : !canClaim && commissionBalance > 0 
+              ? getClaimMessage()
+              : canClaim && commissionBalance > 0
+                  ? 'Tap to claim ${commissionBalance.toStringAsFixed(2)} USDT'
+                  : 'No commission available to claim',
+      child: Stack(
+        children: [
+          Container(
+            // height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xff2C2C2E).withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(25),
+            ),
           ),
-        ),
-        LiquidGlassLayer(
-          settings: const LiquidGlassSettings(
-            thickness: 20,
-            blur: 10,
-            visibility: 2,
-            saturation: 1,
-            glassColor: Colors.transparent,
-          ),
-          child: LiquidGlass(
-            shape: LiquidRoundedSuperellipse(borderRadius: 25),
-            child: Container(
-              height: 25,
-              decoration: BoxDecoration(
-                color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(25),
-              ),
-              child: ElevatedButton(
-                onPressed: () {
-                  // Handle invite action
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25),
-                  ),
+          LiquidGlassLayer(
+            settings: const LiquidGlassSettings(
+              thickness: 20,
+              blur: 10,
+              visibility: 2,
+              saturation: 1,
+              glassColor: Colors.transparent,
+            ),
+            child: LiquidGlass(
+              shape: LiquidRoundedSuperellipse(borderRadius: 25),
+              child: Container(
+                height: 25,
+                decoration: BoxDecoration(
+                  color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(25),
                 ),
-                child: Row(
-                  children: [
-                    CommonImageView(
-                      svgPath: Assets.claimIcon,
-                      svgColor: kWhiteColor,
-                      height: 12,
-                      width: 15,
+                child: ElevatedButton(
+                  onPressed: isLoading || hasPendingClaim || !canClaim || commissionBalance <= 0
+                      ? () {
+                          // Show helpful message when button is disabled
+                          if (hasPendingClaim) {
+                            CustomSnackBar.showInfo(
+                              context,
+                              message: getClaimMessage(),
+                            );
+                          } else if (!canClaim && commissionBalance > 0) {
+                            CustomSnackBar.showInfo(
+                              context,
+                              message: getClaimMessage(),
+                            );
+                          } else if (commissionBalance <= 0) {
+                            CustomSnackBar.showInfo(
+                              context,
+                              message: 'You don\'t have any commission available to claim yet. Start referring friends to earn!',
+                            );
+                          }
+                        }
+                      : () async {
+                          // Call claim API with commissionBalance amount
+                          final success = await ref
+                              .read(commissionProvider.notifier)
+                              .claimCommission(commissionBalance);
+                          
+                          if (success && context.mounted) {
+                            // Get the success message from the state
+                            final commissionState = ref.read(commissionProvider);
+                            final message = commissionState.successMessage ?? 
+                                'Congratulations! ${commissionBalance.toStringAsFixed(2)} USDT has been claimed successfully.';
+                            
+                            CustomSnackBar.showSuccess(
+                              context,
+                              message: message,
+                            );
+                          } else if (context.mounted) {
+                            final error = ref.read(commissionProvider).error;
+                            CustomSnackBar.showError(
+                              context,
+                              message: error ?? 'Unable to claim commission at this time. Please try again later.',
+                            );
+                          }
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25),
                     ),
-                    SizedBox(width: 5),
-                    MyText(
-                      text: context.t.referral.claim,
-                      size: 10,
-                      weight: FontWeight.w500,
-                      color: Colors.white,
-                      fontFamily: "SFPRODISPLAY",
-                    ),
-                  ],
+                  ),
+                  child: isLoading
+                      ? SizedBox(
+                          width: 12,
+                          height: 12,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            CommonImageView(
+                              svgPath: Assets.claimIcon,
+                              svgColor: !hasPendingClaim && canClaim && commissionBalance > 0
+                                  ? kWhiteColor
+                                  : kAppGreyColor,
+                              height: 12,
+                              width: 15,
+                            ),
+                            SizedBox(width: 5),
+                            MyText(
+                              text: context.t.referral.claim,
+                              size: 10,
+                              weight: FontWeight.w500,
+                              color: !hasPendingClaim && canClaim && commissionBalance > 0
+                                  ? Colors.white
+                                  : kAppGreyColor,
+                              fontFamily: "SFPRODISPLAY",
+                            ),
+                          ],
+                        ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

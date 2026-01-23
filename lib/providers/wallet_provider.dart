@@ -31,6 +31,10 @@ class WalletState {
   String get usdtBalance => wallet?.balances.formattedUsdt ?? '0.00';
   String get bnbBalance => wallet?.balances.formattedBnb ?? '0.0000';
   String get walletAddress => wallet?.address ?? '';
+  String get mainBalance {
+    final balance = wallet?.mainBalance ?? 0.0;
+    return balance.toStringAsFixed(2);
+  }
 }
 
 class WalletNotifier extends Notifier<WalletState> {

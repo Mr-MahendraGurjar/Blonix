@@ -9,7 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/custom_appbar.dart';
+import '../../../widgets/custom_snackbar.dart';
 import 'confirm_withdrawal_screen.dart';
+import 'withdrawal_history_screen.dart';
 import '../send/qr_scanner_screen.dart';
 import '../../../../providers/wallet_provider.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
@@ -28,11 +30,53 @@ class WithdrawScreen extends ConsumerStatefulWidget {
   ConsumerState<WithdrawScreen> createState() => _WithdrawScreenState();
 }
 
-class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
+class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTickerProviderStateMixin {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController amountController = TextEditingController();
+  final GlobalKey _addressFieldKey = GlobalKey();
+  final GlobalKey _amountFieldKey = GlobalKey();
+  late AnimationController _shakeController;
+  late Animation<double> _shakeAnimation;
+  bool _showAddressError = false;
+  bool _showAmountError = false;
   String selectedNetwork = 'BNB Smart Chain';
   String selectedNetworkFullName = 'BNB Smart Chain (BEP20)';
+
+  @override
+  void initState() {
+    super.initState();
+    _shakeController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(
+        parent: _shakeController,
+        curve: Curves.elasticOut,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    addressController.dispose();
+    amountController.dispose();
+    _shakeController.dispose();
+    super.dispose();
+  }
+
+  void _triggerShake() {
+    // Trigger haptic feedback
+    HapticFeedback.mediumImpact();
+    // Reset and restart animation to ensure it plays
+    if (_shakeController.isAnimating) {
+      _shakeController.stop();
+    }
+    _shakeController.reset();
+    _shakeController.forward().then((_) {
+      _shakeController.reset();
+    });
+  }
 
   final List<Map<String, dynamic>> networks = [
     {
@@ -61,9 +105,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
     },
   ];
 
-  double get usdtBalance {
+  double get mainBalance {
     final walletState = ref.watch(walletProvider);
-    return double.tryParse(walletState.usdtBalance) ?? 0.0;
+    return double.tryParse(walletState.mainBalance) ?? 0.0;
   }
 
   String get selectedNetworkIcon {
@@ -74,12 +118,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
     return network['iconPath']?.toString() ?? Assets.binanceIcon;
   }
 
-  @override
-  void dispose() {
-    addressController.dispose();
-    amountController.dispose();
-    super.dispose();
-  }
 
   void _pasteAddress() async {
     final clipboardData = await Clipboard.getData('text/plain');
@@ -252,7 +290,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
 
   void _setMaxAmount() {
     setState(() {
-      amountController.text = usdtBalance.toStringAsFixed(2);
+      amountController.text = mainBalance.toStringAsFixed(2);
     });
   }
 
@@ -273,27 +311,69 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
   }
 
   void _handleNext() {
-    if (!_canProceed) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please fill in all required fields with valid values'),
-          backgroundColor: Colors.red,
-        ),
+    final address = addressController.text.trim();
+    final amountText = amountController.text.trim();
+    bool hasError = false;
+
+    // Reset error states
+    setState(() {
+      _showAddressError = false;
+      _showAmountError = false;
+    });
+
+    // Check if address is empty
+    if (address.isEmpty) {
+      setState(() {
+        _showAddressError = true;
+      });
+      _triggerShake();
+      hasError = true;
+    }
+
+    // Check if amount is empty or zero
+    final amount = double.tryParse(amountText);
+    if (amountText.isEmpty || amount == null || amount <= 0) {
+      setState(() {
+        _showAmountError = true;
+      });
+      _triggerShake();
+      hasError = true;
+    }
+
+    if (hasError) {
+      CustomSnackBar.showError(
+        context,
+        message: 'Please fill in all required fields',
       );
+      // Clear error states after 2 seconds
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) {
+          setState(() {
+            _showAddressError = false;
+            _showAmountError = false;
+          });
+        }
+      });
       return;
     }
 
-    final amount = double.tryParse(amountController.text.trim());
-    if (amount != null && amount > usdtBalance) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Amount exceeds available balance (${usdtBalance.toStringAsFixed(2)} USDT)',
-          ),
-          backgroundColor: Colors.orange,
-          duration: const Duration(seconds: 3),
-        ),
+    if (amount != null && amount > mainBalance) {
+      setState(() {
+        _showAmountError = true;
+      });
+      _triggerShake();
+      CustomSnackBar.showError(
+        context,
+        message: 'Amount exceeds available balance (${mainBalance.toStringAsFixed(2)} ${widget.currencyCode})',
       );
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) {
+          setState(() {
+            _showAmountError = false;
+          });
+        }
+      });
+      return;
     }
 
     Navigator.push(
@@ -319,7 +399,14 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
         context: context,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const WithdrawalHistoryScreen(),
+                ),
+              );
+            },
             icon: CommonImageView(svgPath: Assets.iconsRefresh),
           ),
         ],
@@ -414,19 +501,39 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
             color: kAppGreyColor,
           ),
           const SizedBox(height: 12),
-          SizedBox(
-            height: 50,
-            child: MyTextField(
-              controller: addressController,
-              hint: "Enter Address & Domain Name",
-              marginBottom: 0,
-              isFilled: false,
-              fbordercolor: kAppGreyColor,
-              textInputAction: TextInputAction.next,
-              validator: (val) =>
-                  val == null || val.isEmpty ? "Required" : null,
-              onChanged: (value) => setState(() {}),
-            ),
+          AnimatedBuilder(
+            animation: _shakeAnimation,
+            builder: (context, child) {
+              final progress = _shakeAnimation.value;
+              // More aggressive shake: oscillate multiple times
+              final shakeOffset = (progress < 0.5)
+                  ? -12 * (progress * 4)  // Move left
+                  : 12 * ((1 - progress) * 4);  // Move right
+              return Transform.translate(
+                offset: Offset(shakeOffset, 0),
+                child: SizedBox(
+                  height: 50,
+                  key: _addressFieldKey,
+                  child: MyTextField(
+                    controller: addressController,
+                    hint: "Enter Address & Domain Name",
+                    marginBottom: 0,
+                    isFilled: false,
+                    fbordercolor: _showAddressError ? Colors.red : kAppGreyColor,
+                    textInputAction: TextInputAction.next,
+                    validator: (val) =>
+                        val == null || val.isEmpty ? "Required" : null,
+                    onChanged: (value) {
+                      setState(() {
+                        if (value.isNotEmpty) {
+                          _showAddressError = false;
+                        }
+                      });
+                    },
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -565,7 +672,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           ),
           const SizedBox(height: 4),
           MyText(
-            text: '-\$${usdtBalance.toStringAsFixed(2)}',
+            text: '-\$${mainBalance.toStringAsFixed(2)}',
             size: 12,
             color: kAppGreyColor,
           ),
@@ -574,63 +681,85 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             decoration: BoxDecoration(
               border: Border.all(
-                color: _isValidAmount
-                    ? Colors.grey.withValues(alpha: 0.3)
-                    : Colors.red,
+                color: _showAmountError
+                    ? Colors.red
+                    : (_isValidAmount
+                        ? Colors.grey.withValues(alpha: 0.3)
+                        : Colors.red),
               ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: amountController,
-                    onTapOutside: (event) {
-                      FocusScope.of(context).unfocus();
-                    },
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontFamily: 'SFPRODISPLAY',
-                    ),
-                    decoration: const InputDecoration(
-                      hintText: '0.00',
-                      hintStyle: TextStyle(color: kAppGreyColor, fontSize: 16),
-                      border: InputBorder.none,
-                    ),
-                    onChanged: (value) => setState(() {}),
+            child: AnimatedBuilder(
+              animation: _shakeAnimation,
+              builder: (context, child) {
+                final progress = _shakeAnimation.value;
+                // More aggressive shake: oscillate multiple times
+                final shakeOffset = (progress < 0.5)
+                    ? -12 * (progress * 4)  // Move left
+                    : 12 * ((1 - progress) * 4);  // Move right
+                return Transform.translate(
+                  offset: Offset(shakeOffset, 0),
+                  child: Row(
+                    key: _amountFieldKey,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: amountController,
+                          onTapOutside: (event) {
+                            FocusScope.of(context).unfocus();
+                          },
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontFamily: 'SFPRODISPLAY',
+                          ),
+                          decoration: const InputDecoration(
+                            hintText: '0.00',
+                            hintStyle: TextStyle(color: kAppGreyColor, fontSize: 16),
+                            border: InputBorder.none,
+                          ),
+                          onChanged: (value) {
+                            setState(() {
+                              if (value.isNotEmpty && double.tryParse(value) != null && double.tryParse(value)! > 0) {
+                                _showAmountError = false;
+                              }
+                            });
+                          },
+                        ),
+                      ),
+                      MyText(
+                        text: widget.currencyCode,
+                        size: 16,
+                        weight: FontWeight.w500,
+                        color: Colors.white,
+                      ),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: _setMaxAmount,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF4D9E),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: MyText(
+                            text: 'Max',
+                            size: 12,
+                            weight: FontWeight.w500,
+                            color: kAppTextColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                MyText(
-                  text: widget.currencyCode,
-                  size: 16,
-                  weight: FontWeight.w500,
-                  color: Colors.white,
-                ),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: _setMaxAmount,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFF4D9E),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: MyText(
-                      text: 'Max',
-                      size: 12,
-                      weight: FontWeight.w500,
-                      color: kAppTextColor,
-                    ),
-                  ),
-                ),
-              ],
+                );
+              },
             ),
           ),
         ],

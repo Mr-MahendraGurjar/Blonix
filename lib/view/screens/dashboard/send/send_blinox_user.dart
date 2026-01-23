@@ -13,6 +13,7 @@ import '../../../../i18n/strings.g.dart';
 import '../../../widgets/common_image.dart';
 import 'recieve_payment.dart';
 import 'qr_scanner_screen.dart';
+import 'transfer_history_screen.dart';
 
 class SentToBlonixUser extends StatefulWidget {
   const SentToBlonixUser({super.key});
@@ -81,7 +82,14 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
 
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const TransferHistoryScreen(),
+                ),
+              );
+            },
             icon: CommonImageView(svgPath: Assets.iconsRefresh),
           ),
           Padding(
@@ -93,12 +101,17 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      body: GestureDetector(
+        onTap: () {
+          // Dismiss keyboard when tapping outside
+          FocusScope.of(context).unfocus();
+        },
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               SizedBox(height: 20),
               // Title
               MyText(
@@ -140,7 +153,10 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const TransferAmountScreen(),
+                        builder: (context) => TransferAmountScreen(
+                          toUniqueId: uidController.text.trim(),
+                          recipientType: tabs[selectedTabIndex],
+                        ),
                       ),
                     );
                   }
@@ -150,52 +166,10 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               ),
               SizedBox(height: 40),
 
-              // Recent Recipients Section
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: kWhiteColor.withValues(alpha: 0.07),
-                    borderRadius: BorderRadius.circular(13),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyText(
-                        text: t.dashboard.send.recent_recipient,
-                        size: 10,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-
-                      Expanded(
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset(
-                                Assets.imagesNoData,
-                                color: kAppGreyColor.withValues(alpha: 0.13),
-                                height: 71,
-                              ),
-                              SizedBox(height: 10),
-
-                              MyText(
-                                text: t.dashboard.send.no_data,
-                                size: 10,
-                                weight: FontWeight.w500,
-                                color: kAppGreyColor,
-                                fontFamily: "SFPRODISPLAY",
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+           
             ],
           ),
+        ),
         ),
       ),
     );
@@ -362,10 +336,48 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
                     builder: (context) => const QRScannerScreen(),
                   ),
                 );
-                if (scannedCode != null) {
-                  setState(() {
-                    uidController.text = scannedCode;
-                  });
+                if (scannedCode != null && scannedCode.isNotEmpty) {
+                  // Validate the scanned code based on current tab
+                  bool isValid = false;
+                  switch (selectedTabIndex) {
+                    case 0: // UID
+                      isValid = scannedCode.isNotEmpty;
+                      break;
+                    case 1: // Email
+                      isValid = _isValidEmail(scannedCode);
+                      break;
+                    case 2: // Phone
+                      isValid = _isValidPhone(scannedCode);
+                      break;
+                  }
+                  
+                  if (isValid) {
+                    // Navigate directly to transfer amount screen
+                    if (mounted) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => TransferAmountScreen(
+                            toUniqueId: scannedCode,
+                            recipientType: tabs[selectedTabIndex],
+                          ),
+                        ),
+                      );
+                    }
+                  } else {
+                    // If invalid, show error and set in text field for user to correct
+                    if (mounted) {
+                      setState(() {
+                        uidController.text = scannedCode;
+                      });
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Invalid ${tabs[selectedTabIndex]} format'),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                  }
                 }
               },
               borderRadius: BorderRadius.circular(28),

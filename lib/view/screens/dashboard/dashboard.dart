@@ -33,10 +33,11 @@ class Dashboard extends ConsumerStatefulWidget {
   ConsumerState<Dashboard> createState() => _DashboardState();
 }
 
-class _DashboardState extends ConsumerState<Dashboard> {
+class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Fetch banners, transactions, wallet, and exchange rates when screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(bannerProvider.notifier).fetchBanners('card-promo');
@@ -47,6 +48,21 @@ class _DashboardState extends ConsumerState<Dashboard> {
       // Check if app was opened from a notification
       _checkInitialNotification();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // Refresh wallet when app comes to foreground
+      ref.read(walletProvider.notifier).fetchWallet();
+      ref.read(transactionProvider.notifier).fetchTransactions();
+    }
   }
 
   /// Check if app was opened from a notification (killed/terminated state)
@@ -146,6 +162,20 @@ class _DashboardState extends ConsumerState<Dashboard> {
     }
   }
 
+  /// Refresh all dashboard data
+  Future<void> _refreshDashboard() async {
+    try {
+      await Future.wait([
+        ref.read(bannerProvider.notifier).fetchBanners('card-promo'),
+        ref.read(transactionProvider.notifier).fetchTransactions(),
+        ref.read(walletProvider.notifier).fetchWallet(),
+        ref.read(exchangeRateProvider.notifier).fetchRates(),
+      ]);
+    } catch (e) {
+      debugPrint('❌ [Dashboard] Error refreshing data: $e');
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -175,13 +205,17 @@ class _DashboardState extends ConsumerState<Dashboard> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        controller: widget.controller,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      body: RefreshIndicator(
+        onRefresh: _refreshDashboard,
+        color: kAppPrimaryColor,
+        child: SingleChildScrollView(
+          controller: widget.controller,
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               // Total Balance Section
               BalanceSectionWidget(),
               SizedBox(height: 24),
@@ -330,7 +364,8 @@ class _DashboardState extends ConsumerState<Dashboard> {
               PhysicalCardWidget(),
 
               SizedBox(height: 150),
-            ],
+              ],
+            ),
           ),
         ),
       ),

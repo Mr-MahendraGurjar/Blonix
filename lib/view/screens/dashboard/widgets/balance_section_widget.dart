@@ -27,10 +27,10 @@ class _BalanceSectionWidgetState extends ConsumerState<BalanceSectionWidget> {
   @override
   Widget build(BuildContext context) {
     final walletState = ref.watch(walletProvider);
-    final usdtBalance = walletState.usdtBalance;
+    final mainBalance = walletState.mainBalance;
 
     // Format the balance
-    final formattedBalance = _formatBalance(usdtBalance);
+    final formattedBalance = _formatBalance(mainBalance);
     final parts = formattedBalance.split('.');
     final integerPart = parts.isNotEmpty ? parts[0] : '0';
     final decimalPart = parts.length > 1 ? parts[1] : '00';

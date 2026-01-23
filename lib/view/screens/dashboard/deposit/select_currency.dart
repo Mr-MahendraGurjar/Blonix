@@ -11,6 +11,7 @@ import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 import 'widgets/currency_widget.dart';
 import '../../../../i18n/strings.g.dart';
+import 'deposit_history_screen.dart';
 
 class SelectCurrency extends ConsumerStatefulWidget {
   final bool isDepositSelected;
@@ -85,7 +86,14 @@ class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
         context: context,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const DepositHistoryScreen(),
+                ),
+              );
+            },
             icon: CommonImageView(svgPath: Assets.iconsRefresh),
           ),
         ],
@@ -172,7 +180,8 @@ class _SelectCurrencyState extends ConsumerState<SelectCurrency> {
         
         for (var currency in _currencyList) {
           if (currency.currencyCode == 'USDT') {
-            usdtBalance = walletState.usdtBalance;
+            // Use mainBalance instead of usdt balance
+            usdtBalance = walletState.mainBalance;
             final usdtAmount = double.tryParse(usdtBalance) ?? 0.0;
             final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
             usdtUsdValue = '≈ \$${usdEquivalent.toStringAsFixed(2)} USD';

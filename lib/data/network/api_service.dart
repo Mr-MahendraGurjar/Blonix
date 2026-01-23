@@ -66,12 +66,21 @@ class ApiService {
       return response.data;
     } on DioException catch (e) {
       if (e.response != null) {
-        String errorMessage =
-            e.response?.data['message'] ?? 'Something went wrong';
+        final responseData = e.response?.data;
+        String errorMessage = 'Something went wrong';
+        
+        // Check for error field first (some APIs use 'error' instead of 'message')
+        if (responseData is Map<String, dynamic>) {
+          errorMessage = responseData['error'] ?? 
+                        responseData['message'] ?? 
+                        errorMessage;
+        }
+        
         // Extract nested error message if available
-        if (e.response?.data['errors'] != null &&
-            e.response?.data['errors'] is List) {
-          final errors = e.response?.data['errors'] as List;
+        if (responseData is Map<String, dynamic> && 
+            responseData['errors'] != null &&
+            responseData['errors'] is List) {
+          final errors = responseData['errors'] as List;
           if (errors.isNotEmpty &&
               errors.first is Map &&
               errors.first['message'] != null) {

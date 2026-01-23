@@ -6,6 +6,7 @@ import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:dio/dio.dart';
 
 class TopUpScreen extends StatefulWidget {
   final Map<String, dynamic> cardData;
@@ -101,9 +102,19 @@ class _TopUpScreenState extends State<TopUpScreen> {
       }
     } catch (e) {
       if (mounted) {
+        String errorMessage = context.t.cards.top_up.error_generic;
+        
+        // Extract the actual error message from the exception
+        if (e is DioException && e.response?.data != null) {
+          errorMessage = e.response?.data['message'] ?? errorMessage;
+        } else if (e is Exception) {
+          // ApiService throws Exception with the actual error message
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        
         CustomSnackBar.showError(
           context,
-          message: context.t.cards.top_up.error_generic,
+          message: errorMessage,
         );
       }
     } finally {

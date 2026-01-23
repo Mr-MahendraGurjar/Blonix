@@ -72,4 +72,12 @@ class ApiConstant {
   // Wallet Endpoints
   static const String wallet = '/crypto/wallet';
   static const String withdraw = '/crypto/withdraw';
+  static const String withdrawals = '/crypto/withdrawals';
+  static const String deposits = '/crypto/deposits';
+  static const String transfer = '/crypto/transfer';
+  static const String transfers = '/crypto/transfers';
+  
+  // Commission Endpoints
+  static const String commissionBalance = '/user/commissions/balance';
+  static const String commissionClaim = '/user/commissions/claim';
 }

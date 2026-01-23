@@ -49,6 +49,7 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
     final referralLink = referralCode.isNotEmpty 
         ? 'https://blonix.app/link/$referralCode' 
         : '';
+    final referredUsersCount = userProfile?['referredUsersCount'] ?? 0;
     return Scaffold(
       // appBar: customAppbar(title: 'Invite Friends', context: context,isBackButton: false),
       body: SafeArea(
@@ -83,7 +84,9 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                       SizedBox(height: 185, child: LevelRewardsListView()),
 
                       // const SizedBox(height: 10),
-                      ReadyToCliamWidget(),
+                      ReadyToCliamWidget(
+                        referredUsersCount: referredUsersCount,
+                      ),
                       Container(
                         decoration: BoxDecoration(
                           color: const Color(0xff2C2C2E).withValues(alpha: 0.3),

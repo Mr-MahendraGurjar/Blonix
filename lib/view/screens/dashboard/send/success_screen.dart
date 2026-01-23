@@ -1,19 +1,24 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/providers/wallet_provider.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/i18n/strings.g.dart';
 
 import '../../../widgets/common_image.dart';
 import '../../../../generated/assets.dart';
 
-class SuccessScreen extends StatelessWidget {
+class SuccessScreen extends ConsumerWidget {
   final String title;
   final String? subtitle;
   final String? paymentTo;
   final String? amount;
   final String? currency;
+  final String? transactionId;
+  final Map<String, dynamic>? transferData;
+  
   const SuccessScreen({
     super.key, 
     required this.title, 
@@ -21,10 +26,12 @@ class SuccessScreen extends StatelessWidget {
     this.paymentTo,
     this.amount,
     this.currency,
+    this.transactionId,
+    this.transferData,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: kAppBGColor,
       appBar: customAppbar(context: context, title: ""),
@@ -74,7 +81,9 @@ class SuccessScreen extends StatelessWidget {
                         ),
                         Spacer(),
                         MyText(
-                          text: paymentTo ?? "miheerojha02@gmail.com",
+                          text: paymentTo ?? 
+                                transferData?['toUser']?['address']?.toString() ?? 
+                                "N/A",
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
@@ -94,7 +103,9 @@ class SuccessScreen extends StatelessWidget {
                         MyText(
                           text: amount != null && currency != null 
                               ? "$amount $currency" 
-                              : "2,23,423.00 USD",
+                              : transferData?['amount'] != null
+                                  ? "${_formatAmount(transferData!['amount'])} USD"
+                                  : "N/A",
                           size: 12,
                           fontFamily: "SFPRODISPLAY",
                           color: kAppTextColor,
@@ -106,19 +117,28 @@ class SuccessScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 20),
-              _buildStepRow(
-                icon: Icons.person_add_alt,
-                text: context.t.success_screen.transition_info,
-                subText: context.t.success_screen.view_details,
+              GestureDetector(
+                onTap: () {
+                  _showTransactionDetails(context);
+                },
+                child: _buildStepRow(
+                  icon: Icons.person_add_alt,
+                  text: context.t.success_screen.transition_info,
+                  subText: context.t.success_screen.view_details,
+                ),
               ),
               Spacer(),
               // Back Home Button
               MyButton.filled(
                 buttonText: context.t.success_screen.back_home,
                 backgroundColor: kWhiteColor,
-                onTap: () {
+                onTap: () async {
+                  // Refresh wallet before navigating back
+                  await ref.read(walletProvider.notifier).fetchWallet();
                   // Navigate back to dashboard or home
-                  Navigator.of(context).popUntil((route) => route.isFirst);
+                  if (context.mounted) {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  }
                 },
               ),
             ],
@@ -172,6 +192,114 @@ class SuccessScreen extends StatelessWidget {
           Icon(Icons.arrow_forward_ios, color: kAppGreyColor, size: 20),
         ],
       ),
+    );
+  }
+
+  String _formatAmount(dynamic amount) {
+    if (amount == null) return '0.00';
+    final numAmount = amount is num ? amount : double.tryParse(amount.toString()) ?? 0;
+    return numAmount.toStringAsFixed(2).replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (Match m) => '${m[1]},',
+    );
+  }
+
+  void _showTransactionDetails(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: kLightBlockColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MyText(
+                  text: 'Transaction Details',
+                  size: 18,
+                  weight: FontWeight.w600,
+                  fontFamily: "SFPRODISPLAY",
+                ),
+                IconButton(
+                  icon: Icon(Icons.close, color: kAppTextColor),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            if (transactionId != null || transferData?['transactionId'] != null) ...[
+              _buildDetailRow(
+                'Transaction ID',
+                transactionId ?? transferData?['transactionId']?.toString() ?? 'N/A',
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (transferData?['amount'] != null) ...[
+              _buildDetailRow(
+                'Amount',
+                '${_formatAmount(transferData!['amount'])} USD',
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (transferData?['fromUser'] != null) ...[
+              _buildDetailRow(
+                'From Address',
+                transferData!['fromUser']?['address']?.toString() ?? 'N/A',
+              ),
+              const SizedBox(height: 12),
+              _buildDetailRow(
+                'From Balance',
+                '${_formatAmount(transferData!['fromUser']?['newBalance'])} USD',
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (transferData?['toUser'] != null) ...[
+              _buildDetailRow(
+                'To Address',
+                transferData!['toUser']?['address']?.toString() ?? 'N/A',
+              ),
+              const SizedBox(height: 12),
+              _buildDetailRow(
+                'To Balance',
+                '${_formatAmount(transferData!['toUser']?['newBalance'])} USD',
+              ),
+            ],
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: MyText(
+            text: label,
+            size: 12,
+            color: kAppTextColor.withValues(alpha: 0.5),
+            fontFamily: "SFPRODISPLAY",
+          ),
+        ),
+        Expanded(
+          flex: 2,
+          child: MyText(
+            text: value,
+            size: 12,
+            color: kAppTextColor,
+            fontFamily: "SFPRODISPLAY",
+            textAlign: TextAlign.end,
+          ),
+        ),
+      ],
     );
   }
 }

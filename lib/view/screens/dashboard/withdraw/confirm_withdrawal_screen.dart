@@ -8,8 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../widgets/custom_appbar.dart';
 import 'withdrawal_in_progress_screen.dart';
+import 'withdrawal_history_screen.dart';
 import '../../../../providers/wallet_provider.dart';
+import '../../../../providers/mpin_provider.dart';
 import '../../../../data/repository/wallet_repository.dart';
+import '../../../screens/auth/enter_mpin_screen.dart';
+import '../../../screens/auth/mpin_screen.dart';
+import '../../../widgets/custom_snackbar.dart';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ConfirmWithdrawalScreen extends ConsumerStatefulWidget {
@@ -48,6 +54,44 @@ class _ConfirmWithdrawalScreenState
   Future<void> _handleConfirm() async {
     if (isLoading) return;
 
+    // Check if mPIN is enabled
+    final mpinNotifier = ref.read(mpinProvider.notifier);
+    final pinEnabled = await mpinNotifier.checkPinStatus();
+
+    if (pinEnabled) {
+      // Show mPIN verification screen
+      final verified = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (context) => const EnterMpinScreen()),
+      );
+
+      if (verified != true) {
+        // User cancelled or PIN verification failed
+        return;
+      }
+
+      // Small delay to ensure the previous screen is fully popped
+      await Future.delayed(const Duration(milliseconds: 100));
+    } else {
+      // mPIN not set, show setup screen first
+      if (mounted) {
+        final pinSet = await Navigator.push<bool>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MpinScreen(canSkip: false),
+          ),
+        );
+
+        // If PIN was not set, don't proceed
+        if (pinSet != true) {
+          return;
+        }
+      }
+    }
+
+    // Proceed with withdrawal after PIN verification
+    if (!mounted) return;
+
     setState(() => isLoading = true);
 
     try {
@@ -65,32 +109,63 @@ class _ConfirmWithdrawalScreenState
       );
 
       if (response['success'] == true) {
-        final txHash = response['data']?['txHash'] ?? '';
+        // Extract the success message and data from the API response
+        final successMessage = response['message'] ?? 'Withdrawal request submitted successfully';
+        final data = response['data'] as Map<String, dynamic>?;
+        final transactionId = data?['transactionId'] ?? '';
+        final amount = data?['amount']?.toString() ?? widget.amount;
+        final toAddress = data?['toAddress']?.toString() ?? widget.toAddress;
+        final status = data?['status']?.toString() ?? 'pending';
 
         if (mounted) {
-          Navigator.pushReplacement(
+          // Show success message first
+          CustomSnackBar.showSuccess(
             context,
-            MaterialPageRoute(
-              builder: (context) => WithdrawalInProgressScreen(
-                currencyCode: widget.currencyCode,
-                amount: widget.amount,
-                toAddress: widget.toAddress,
-                network: widget.network,
-                txHash: txHash,
-              ),
-            ),
+            message: successMessage,
           );
+
+          // Small delay to show the message, then navigate
+          await Future.delayed(const Duration(milliseconds: 1500));
+
+          if (mounted) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => WithdrawalInProgressScreen(
+                  currencyCode: widget.currencyCode,
+                  amount: amount,
+                  toAddress: toAddress,
+                  status: status,
+                  transactionId: transactionId,
+                ),
+              ),
+            );
+          }
         }
       } else {
         throw Exception(response['message'] ?? 'Withdrawal failed');
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(e.toString().replaceAll('Exception: ', '')),
-            backgroundColor: Colors.red,
-          ),
+        String errorMessage = 'Withdrawal failed. Please try again.';
+        
+        // Extract the actual error message from the exception
+        if (e is DioException && e.response?.data != null) {
+          // Try to get error message from different possible fields
+          final responseData = e.response?.data;
+          if (responseData is Map<String, dynamic>) {
+            errorMessage = responseData['error'] ?? 
+                          responseData['message'] ?? 
+                          errorMessage;
+          }
+        } else if (e is Exception) {
+          // ApiService throws Exception with the actual error message
+          errorMessage = e.toString().replaceAll('Exception: ', '');
+        }
+        
+        CustomSnackBar.showError(
+          context,
+          message: errorMessage,
         );
       }
     } finally {
@@ -116,7 +191,14 @@ class _ConfirmWithdrawalScreenState
         context: context,
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const WithdrawalHistoryScreen(),
+                ),
+              );
+            },
             icon: const Icon(Icons.history, color: Colors.white),
           ),
         ],

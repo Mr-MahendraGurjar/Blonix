@@ -20,18 +20,19 @@ class CurrencyCardsWidget extends ConsumerWidget {
       return _buildCurrencyCardsShimmer();
     }
 
-    final usdtBalance = walletState.usdtBalance;
-    final usdtAmount = double.tryParse(usdtBalance) ?? 0.0;
+    // Use mainBalance instead of usdt balance
+    final mainBalance = walletState.mainBalance;
+    final mainBalanceAmount = double.tryParse(mainBalance) ?? 0.0;
 
     // Calculate USD equivalent using real-time exchange rate
-    final usdEquivalent = usdtAmount * exchangeRateState.usdtToUsd;
+    final usdEquivalent = mainBalanceAmount * exchangeRateState.usdtToUsd;
 
     return Row(
       children: [
         Expanded(
           child: _buildCurrencyCard(
             currency: "USDT",
-            amount: usdtBalance,
+            amount: mainBalance,
             subtitle: "≈ \$${usdEquivalent.toStringAsFixed(2)} USD",
             icon: Assets.currencyCryptocurrencyColorUsdt,
           ),

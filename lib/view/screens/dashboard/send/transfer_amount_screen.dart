@@ -1,29 +1,189 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/data/repository/wallet_repository.dart';
+import 'package:blonix/providers/mpin_provider.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/currency_selector.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
+import 'package:blonix/view/screens/auth/enter_mpin_screen.dart';
+import 'package:blonix/view/screens/auth/mpin_screen.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../widgets/my_button.dart';
 import '../../../../i18n/strings.g.dart';
 import 'success_screen.dart';
 
-class TransferAmountScreen extends StatefulWidget {
-  const TransferAmountScreen({super.key});
+class TransferAmountScreen extends ConsumerStatefulWidget {
+  final String toUniqueId;
+  final String recipientType;
+
+  const TransferAmountScreen({
+    super.key,
+    required this.toUniqueId,
+    required this.recipientType,
+  });
 
   @override
-  State<TransferAmountScreen> createState() => _TransferAmountScreenState();
+  ConsumerState<TransferAmountScreen> createState() => _TransferAmountScreenState();
 }
 
-class _TransferAmountScreenState extends State<TransferAmountScreen> {
+class _TransferAmountScreenState extends ConsumerState<TransferAmountScreen> {
   String selectedCurrency = 'USDT';
   final TextEditingController amountController = TextEditingController(
     text: '0',
   );
+  final WalletRepository _walletRepository = WalletRepository();
+  bool _isLoading = false;
 
   @override
   void dispose() {
     amountController.dispose();
     super.dispose();
+  }
+
+  Future<void> _handleTransfer() async {
+    if (_isLoading) return;
+
+    final amountText = amountController.text.trim();
+    final amount = double.tryParse(amountText);
+
+    // Validate amount
+    if (amountText.isEmpty || amount == null || amount <= 0) {
+      if (mounted) {
+        CustomSnackBar.showError(
+          context,
+          message: 'Please enter a valid amount',
+        );
+      }
+      return;
+    }
+
+    // Check if mPIN is enabled
+    final mpinNotifier = ref.read(mpinProvider.notifier);
+    final pinEnabled = await mpinNotifier.checkPinStatus();
+
+    if (pinEnabled) {
+      // Show mPIN verification screen
+      if (!mounted) return;
+      final verified = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (context) => const EnterMpinScreen()),
+      );
+
+      if (verified != true) {
+        // User cancelled or PIN verification failed
+        return;
+      }
+
+      // Small delay to ensure the previous screen is fully popped
+      await Future.delayed(const Duration(milliseconds: 100));
+    } else {
+      // mPIN not set, show setup screen first
+      if (!mounted) return;
+      final pinSet = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const MpinScreen(canSkip: false),
+        ),
+      );
+
+      // If PIN was not set, don't proceed
+      if (pinSet != true) {
+        return;
+      }
+    }
+
+    // Proceed with transfer after PIN verification
+    if (!mounted) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null || token.isEmpty) {
+        if (mounted) {
+          CustomSnackBar.showError(
+            context,
+            message: 'User not authenticated',
+          );
+        }
+        setState(() {
+          _isLoading = false;
+        });
+        return;
+      }
+
+      final response = await _walletRepository.transfer(
+        token: token,
+        toUniqueId: widget.toUniqueId,
+        amount: amount.toStringAsFixed(2),
+      );
+
+      if (response['success'] == true) {
+        final successMessage = response['message'] ?? 'Transfer successful';
+        final transferData = response['data'];
+        
+        if (mounted) {
+          CustomSnackBar.showSuccess(
+            context,
+            message: successMessage,
+          );
+        }
+
+        // Navigate to success screen after a short delay
+        await Future.delayed(const Duration(milliseconds: 1500));
+        
+        if (mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SuccessScreen(
+                title: t.dashboard.send.success_title,
+                paymentTo: widget.toUniqueId,
+                amount: amount.toStringAsFixed(2),
+                currency: selectedCurrency,
+                transactionId: transferData?['transactionId']?.toString(),
+                transferData: transferData,
+              ),
+            ),
+          );
+        }
+      } else {
+        throw Exception(response['message'] ?? 'Transfer failed');
+      }
+    } catch (e) {
+      String errorMessage = 'Transfer failed. Please try again.';
+      
+      if (e is DioException && e.response?.data != null) {
+        final responseData = e.response?.data;
+        if (responseData is Map<String, dynamic>) {
+          errorMessage = responseData['error'] ?? 
+                        responseData['message'] ?? 
+                        errorMessage;
+        }
+      } else if (e is Exception) {
+        errorMessage = e.toString().replaceAll('Exception: ', '');
+      }
+
+      if (mounted) {
+        CustomSnackBar.showError(
+          context,
+          message: errorMessage,
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -144,7 +304,7 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                           fontFamily: "SFPRODISPLAY",
                         ),
                         MyText(
-                          text: "transfersha02@gmail.com",
+                          text: widget.toUniqueId,
                           size: 12,
                           weight: FontWeight.w500,
                           color: Colors.white,
@@ -163,15 +323,11 @@ class _TransferAmountScreenState extends State<TransferAmountScreen> {
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
                 iconData: Icons.send,
-                backgroundColor: kAppPinkButtonColor,
+                backgroundColor: _isLoading ? kAppGreyColor : kAppPinkButtonColor,
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          SuccessScreen(title: t.dashboard.send.success_title),
-                    ),
-                  );
+                  if (!_isLoading) {
+                    _handleTransfer();
+                  }
                 },
               ),
             ],
