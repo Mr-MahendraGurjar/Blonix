@@ -7,8 +7,6 @@ import 'package:blonix/view/screens/profile/security/change_email.dart';
 import 'package:blonix/view/screens/profile/security/change_password.dart';
 import 'package:blonix/view/screens/profile/security/delete_account.dart';
 import 'package:blonix/view/screens/profile/security/device_screen.dart';
-import 'package:blonix/view/screens/profile/security/google_autheticator.dart';
-import 'package:blonix/view/screens/profile/security/passkey_authentication.dart';
 import 'package:blonix/view/screens/profile/security/phone_authentication.dart';
 import 'package:blonix/view/screens/profile/security/security_level.dart';
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
@@ -63,27 +61,27 @@ class Security extends StatelessWidget {
                     color: Colors.white,
                   ),
 
-                  CustomMenuListItem(
-                    icon: Assets.passkeyIc,
-                    title: context.t.security.authentication_methods.passkey,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const PasskeyAuthentication(),
-                      ),
-                    ),
-                  ),
-                  CustomMenuListItem(
-                    icon: Assets.googleAuthenticatorIc,
-                    title:
-                        context.t.security.authentication_methods.google_authenticator,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const GoogleAutheticator(),
-                      ),
-                    ),
-                  ),
+                  // CustomMenuListItem(
+                  //   icon: Assets.passkeyIc,
+                  //   title: context.t.security.authentication_methods.passkey,
+                  //   onTap: () => Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (_) => const PasskeyAuthentication(),
+                  //     ),
+                  //   ),
+                  // ),
+                  // CustomMenuListItem(
+                  //   icon: Assets.googleAuthenticatorIc,
+                  //   title:
+                  //       context.t.security.authentication_methods.google_authenticator,
+                  //   onTap: () => Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (_) => const GoogleAutheticator(),
+                  //     ),
+                  //   ),
+                  // ),
                   CustomMenuListItem(
                     icon: Assets.emailIc,
                     title: context.t.security.authentication_methods.email,
@@ -93,7 +91,7 @@ class Security extends StatelessWidget {
                     ),
                   ),
                   CustomMenuListItem(
-                    icon: Assets.phoneIc,
+                    icon: Assets.phone,
                     title: context.t.security.authentication_methods.phone,
                     onTap: () => Navigator.push(
                       context,

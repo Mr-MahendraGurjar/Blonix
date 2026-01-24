@@ -30,7 +30,8 @@ class WithdrawScreen extends ConsumerStatefulWidget {
   ConsumerState<WithdrawScreen> createState() => _WithdrawScreenState();
 }
 
-class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTickerProviderStateMixin {
+class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
+    with SingleTickerProviderStateMixin {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController amountController = TextEditingController();
   final GlobalKey _addressFieldKey = GlobalKey();
@@ -50,10 +51,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
       vsync: this,
     );
     _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(
-        parent: _shakeController,
-        curve: Curves.elasticOut,
-      ),
+      CurvedAnimation(parent: _shakeController, curve: Curves.elasticOut),
     );
   }
 
@@ -117,7 +115,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
     );
     return network['iconPath']?.toString() ?? Assets.binanceIcon;
   }
-
 
   void _pasteAddress() async {
     final clipboardData = await Clipboard.getData('text/plain');
@@ -364,7 +361,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
       _triggerShake();
       CustomSnackBar.showError(
         context,
-        message: 'Amount exceeds available balance (${mainBalance.toStringAsFixed(2)} ${widget.currencyCode})',
+        message:
+            'Amount exceeds available balance (${mainBalance.toStringAsFixed(2)} ${widget.currencyCode})',
       );
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) {
@@ -495,11 +493,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
             ],
           ),
           const SizedBox(height: 5),
-          MyText(
-            text: 'Address and Domain Name',
-            size: 12,
-            color: kAppGreyColor,
-          ),
+          MyText(text: 'Address', size: 12, color: kAppGreyColor),
           const SizedBox(height: 12),
           AnimatedBuilder(
             animation: _shakeAnimation,
@@ -507,8 +501,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
               final progress = _shakeAnimation.value;
               // More aggressive shake: oscillate multiple times
               final shakeOffset = (progress < 0.5)
-                  ? -12 * (progress * 4)  // Move left
-                  : 12 * ((1 - progress) * 4);  // Move right
+                  ? -12 *
+                        (progress * 4) // Move left
+                  : 12 * ((1 - progress) * 4); // Move right
               return Transform.translate(
                 offset: Offset(shakeOffset, 0),
                 child: SizedBox(
@@ -516,10 +511,12 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                   key: _addressFieldKey,
                   child: MyTextField(
                     controller: addressController,
-                    hint: "Enter Address & Domain Name",
+                    hint: "Enter Address",
                     marginBottom: 0,
                     isFilled: false,
-                    fbordercolor: _showAddressError ? Colors.red : kAppGreyColor,
+                    fbordercolor: _showAddressError
+                        ? Colors.red
+                        : kAppGreyColor,
                     textInputAction: TextInputAction.next,
                     validator: (val) =>
                         val == null || val.isEmpty ? "Required" : null,
@@ -684,8 +681,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                 color: _showAmountError
                     ? Colors.red
                     : (_isValidAmount
-                        ? Colors.grey.withValues(alpha: 0.3)
-                        : Colors.red),
+                          ? Colors.grey.withValues(alpha: 0.3)
+                          : Colors.red),
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -695,8 +692,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                 final progress = _shakeAnimation.value;
                 // More aggressive shake: oscillate multiple times
                 final shakeOffset = (progress < 0.5)
-                    ? -12 * (progress * 4)  // Move left
-                    : 12 * ((1 - progress) * 4);  // Move right
+                    ? -12 *
+                          (progress * 4) // Move left
+                    : 12 * ((1 - progress) * 4); // Move right
                 return Transform.translate(
                   offset: Offset(shakeOffset, 0),
                   child: Row(
@@ -718,12 +716,17 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                           ),
                           decoration: const InputDecoration(
                             hintText: '0.00',
-                            hintStyle: TextStyle(color: kAppGreyColor, fontSize: 16),
+                            hintStyle: TextStyle(
+                              color: kAppGreyColor,
+                              fontSize: 16,
+                            ),
                             border: InputBorder.none,
                           ),
                           onChanged: (value) {
                             setState(() {
-                              if (value.isNotEmpty && double.tryParse(value) != null && double.tryParse(value)! > 0) {
+                              if (value.isNotEmpty &&
+                                  double.tryParse(value) != null &&
+                                  double.tryParse(value)! > 0) {
                                 _showAmountError = false;
                               }
                             });

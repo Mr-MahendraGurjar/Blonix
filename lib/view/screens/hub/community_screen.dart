@@ -61,7 +61,7 @@ class CommunityScreen extends StatelessWidget {
                         child: _SocialButton(
                           svgPath: Assets.twitterIcon,
                           label: 'Twitter',
-                          onTap: () => _launchUrl('https://x.com/'),
+                          onTap: () => _launchUrl('https://x.com/blonixpay'),
                         ),
                       ),
                       const SizedBox(width: 12),

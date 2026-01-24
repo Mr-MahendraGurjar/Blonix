@@ -141,6 +141,8 @@ class Assets {
       'assets/icons/security_icons/google_authenticator_ic.svg';
   static const String passkeyIc = 'assets/icons/security_icons/passkey_ic.svg';
   static const String phoneIc = 'assets/icons/security_icons/phone_ic.svg';
+  static const String mobileIc = 'assets/icons/security_icons/mobile.svg';
+  static const String phone = 'assets/icons/security_icons/phone.svg';
   static const String securityLevelIc =
       'assets/icons/security_icons/security_level_ic.svg';
   static const String qrCodeIcon = 'assets/icons/qrcode_ic.svg';
