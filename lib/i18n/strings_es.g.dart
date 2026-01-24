@@ -599,6 +599,24 @@ class _TranslationsReferralEs implements TranslationsReferralEn {
 	@override String get referral_code => 'Código de Referencia';
 	@override String get referral_link => 'Enlace de Referencia';
 	@override String get referral_rules => 'Reglas de Referencia';
+	@override late final _TranslationsReferralRulesEs rules = _TranslationsReferralRulesEs._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesEs implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Cómo referir exitosamente';
+	@override String get how_to_refer_content => 'Tus amigos deben usar tu enlace de referencia único o ingresar tu ID de referencia durante el registro para establecer una referencia exitosa. Una vez realizada la referencia, no se puede cambiar. No se puede establecer una relación de referencia después de que los usuarios ya estén registrados.';
+	@override String get how_to_earn_title => 'Cómo ganar comisión';
+	@override String get how_to_earn_content => 'Refiere a un amigo y recibirás comisión inmediatamente cuando active su tarjeta. También ganarás comisiones continuas en sus transacciones, liquidadas después de 30 días.\n\nAdemás, ofrecemos un programa de referencia de Nivel 2. Obtendrás más de la comisión que tu amigo gana cuando refiera a otros sin afectar sus ganancias.';
+	@override String get how_to_earn_more_title => 'Cómo ganar más comisiones';
+	@override String get how_to_earn_more_content => 'Aumenta tu nivel de recompensas para ganar más comisión.\n\nInvita amigos a activar sus tarjetas y verifica tu nivel en cualquier momento en la página de Referidos.';
+	@override String get related_statement_title => 'Declaración relacionada';
+	@override String get related_statement_content => 'Podemos cambiar los términos y condiciones del programa de referidos en cualquier momento, asegúrate de revisarlo regularmente. Si continúas refiriendo amigos después de que hayamos realizado cambios en los términos y condiciones, significará que has aceptado los nuevos términos.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsEs {
 			'referral.referral_code' => 'Código de Referencia',
 			'referral.referral_link' => 'Enlace de Referencia',
 			'referral.referral_rules' => 'Reglas de Referencia',
+			'referral.rules.how_to_refer_title' => 'Cómo referir exitosamente',
+			'referral.rules.how_to_refer_content' => 'Tus amigos deben usar tu enlace de referencia único o ingresar tu ID de referencia durante el registro para establecer una referencia exitosa. Una vez realizada la referencia, no se puede cambiar. No se puede establecer una relación de referencia después de que los usuarios ya estén registrados.',
+			'referral.rules.how_to_earn_title' => 'Cómo ganar comisión',
+			'referral.rules.how_to_earn_content' => 'Refiere a un amigo y recibirás comisión inmediatamente cuando active su tarjeta. También ganarás comisiones continuas en sus transacciones, liquidadas después de 30 días.\n\nAdemás, ofrecemos un programa de referencia de Nivel 2. Obtendrás más de la comisión que tu amigo gana cuando refiera a otros sin afectar sus ganancias.',
+			'referral.rules.how_to_earn_more_title' => 'Cómo ganar más comisiones',
+			'referral.rules.how_to_earn_more_content' => 'Aumenta tu nivel de recompensas para ganar más comisión.\n\nInvita amigos a activar sus tarjetas y verifica tu nivel en cualquier momento en la página de Referidos.',
+			'referral.rules.related_statement_title' => 'Declaración relacionada',
+			'referral.rules.related_statement_content' => 'Podemos cambiar los términos y condiciones del programa de referidos en cualquier momento, asegúrate de revisarlo regularmente. Si continúas refiriendo amigos después de que hayamos realizado cambios en los términos y condiciones, significará que has aceptado los nuevos términos.',
 			_ => null,
 		};
 	}

@@ -830,6 +830,16 @@
     "ready_to_claim": "Listo para Reclamar",
     "referral_code": "Código de Referencia",
     "referral_link": "Enlace de Referencia",
-    "referral_rules": "Reglas de Referencia"
+    "referral_rules": "Reglas de Referencia",
+    "rules": {
+      "how_to_refer_title": "Cómo referir exitosamente",
+      "how_to_refer_content": "Tus amigos deben usar tu enlace de referencia único o ingresar tu ID de referencia durante el registro para establecer una referencia exitosa. Una vez realizada la referencia, no se puede cambiar. No se puede establecer una relación de referencia después de que los usuarios ya estén registrados.",
+      "how_to_earn_title": "Cómo ganar comisión",
+      "how_to_earn_content": "Refiere a un amigo y recibirás comisión inmediatamente cuando active su tarjeta. También ganarás comisiones continuas en sus transacciones, liquidadas después de 30 días.\n\nAdemás, ofrecemos un programa de referencia de Nivel 2. Obtendrás más de la comisión que tu amigo gana cuando refiera a otros sin afectar sus ganancias.",
+      "how_to_earn_more_title": "Cómo ganar más comisiones",
+      "how_to_earn_more_content": "Aumenta tu nivel de recompensas para ganar más comisión.\n\nInvita amigos a activar sus tarjetas y verifica tu nivel en cualquier momento en la página de Referidos.",
+      "related_statement_title": "Declaración relacionada",
+      "related_statement_content": "Podemos cambiar los términos y condiciones del programa de referidos en cualquier momento, asegúrate de revisarlo regularmente. Si continúas refiriendo amigos después de que hayamos realizado cambios en los términos y condiciones, significará que has aceptado los nuevos términos."
+    }
   }
 }

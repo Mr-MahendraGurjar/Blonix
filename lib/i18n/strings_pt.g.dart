@@ -599,6 +599,24 @@ class _TranslationsReferralPt implements TranslationsReferralEn {
 	@override String get referral_code => 'Código de Indicação';
 	@override String get referral_link => 'Link de Indicação';
 	@override String get referral_rules => 'Regras de Indicação';
+	@override late final _TranslationsReferralRulesPt rules = _TranslationsReferralRulesPt._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesPt implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesPt._(this._root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Como indicar com sucesso';
+	@override String get how_to_refer_content => 'Seus amigos precisam usar seu link de indicação exclusivo ou inserir seu ID de indicação durante o registro para estabelecer uma indicação bem-sucedida. Uma vez feita a indicação, ela não pode ser alterada. Uma relação de indicação não pode ser estabelecida após os usuários já estarem registrados.';
+	@override String get how_to_earn_title => 'Como ganhar comissão';
+	@override String get how_to_earn_content => 'Indique um amigo e você receberá comissão imediatamente quando ele ativar o cartão. Você também ganhará comissões contínuas em suas transações, liquidadas após 30 dias.\n\nAlém disso, oferecemos um programa de indicação de Nível 2. Você receberá mais da comissão que seu amigo ganha quando ele indicar outros, sem afetar seus ganhos.';
+	@override String get how_to_earn_more_title => 'Como ganhar mais comissões';
+	@override String get how_to_earn_more_content => 'Aumente seu nível de recompensas para ganhar mais comissão.\n\nConvide amigos para ativar seus cartões e verifique seu nível a qualquer momento na página de Indicação.';
+	@override String get related_statement_title => 'Declaração relacionada';
+	@override String get related_statement_content => 'Podemos alterar os termos e condições do programa de indicação a qualquer momento, certifique-se de verificá-lo regularmente. Se você continuar indicando amigos após termos feito alterações nos termos e condições, significará que você aceitou os novos termos.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsPt {
 			'referral.referral_code' => 'Código de Indicação',
 			'referral.referral_link' => 'Link de Indicação',
 			'referral.referral_rules' => 'Regras de Indicação',
+			'referral.rules.how_to_refer_title' => 'Como indicar com sucesso',
+			'referral.rules.how_to_refer_content' => 'Seus amigos precisam usar seu link de indicação exclusivo ou inserir seu ID de indicação durante o registro para estabelecer uma indicação bem-sucedida. Uma vez feita a indicação, ela não pode ser alterada. Uma relação de indicação não pode ser estabelecida após os usuários já estarem registrados.',
+			'referral.rules.how_to_earn_title' => 'Como ganhar comissão',
+			'referral.rules.how_to_earn_content' => 'Indique um amigo e você receberá comissão imediatamente quando ele ativar o cartão. Você também ganhará comissões contínuas em suas transações, liquidadas após 30 dias.\n\nAlém disso, oferecemos um programa de indicação de Nível 2. Você receberá mais da comissão que seu amigo ganha quando ele indicar outros, sem afetar seus ganhos.',
+			'referral.rules.how_to_earn_more_title' => 'Como ganhar mais comissões',
+			'referral.rules.how_to_earn_more_content' => 'Aumente seu nível de recompensas para ganhar mais comissão.\n\nConvide amigos para ativar seus cartões e verifique seu nível a qualquer momento na página de Indicação.',
+			'referral.rules.related_statement_title' => 'Declaração relacionada',
+			'referral.rules.related_statement_content' => 'Podemos alterar os termos e condições do programa de indicação a qualquer momento, certifique-se de verificá-lo regularmente. Se você continuar indicando amigos após termos feito alterações nos termos e condições, significará que você aceitou os novos termos.',
 			_ => null,
 		};
 	}

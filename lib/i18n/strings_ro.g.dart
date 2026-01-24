@@ -599,6 +599,24 @@ class _TranslationsReferralRo implements TranslationsReferralEn {
 	@override String get referral_code => 'Cod de Recomandare';
 	@override String get referral_link => 'Link de Recomandare';
 	@override String get referral_rules => 'Reguli de Recomandare';
+	@override late final _TranslationsReferralRulesRo rules = _TranslationsReferralRulesRo._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesRo implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesRo._(this._root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Cum să recomanzi cu succes';
+	@override String get how_to_refer_content => 'Prietenii tăi trebuie să folosească linkul tău unic de recomandare sau să introducă ID-ul tău de recomandare în timpul înregistrării pentru a stabili o recomandare de succes. Odată făcută recomandarea, nu poate fi schimbată. O relație de recomandare nu poate fi stabilită după ce utilizatorii sunt deja înregistrați.';
+	@override String get how_to_earn_title => 'Cum să câștigi comision';
+	@override String get how_to_earn_content => 'Recomandă un prieten și vei primi imediat comision când își activează cardul. Vei câștiga și comisioane continue din tranzacțiile lor, decontate după 30 de zile.\n\nÎn plus, oferim un program de recomandare de Nivel 2. Vei primi mai mult din comisionul pe care îl câștigă prietenul tău când recomandă pe alții, fără a le afecta câștigurile.';
+	@override String get how_to_earn_more_title => 'Cum să câștigi mai multe comisioane';
+	@override String get how_to_earn_more_content => 'Crește-ți nivelul de recompense pentru a câștiga mai mult comision.\n\nInvită prieteni să-și activeze cardurile și verifică-ți nivelul oricând pe pagina de Recomandare.';
+	@override String get related_statement_title => 'Declarație aferentă';
+	@override String get related_statement_content => 'Putem modifica termenii și condițiile programului de recomandare în orice moment, te rugăm să le verifici regulat. Dacă continui să recomanzi prieteni după ce am făcut modificări la termeni și condiții, aceasta va însemna că ai acceptat noii termeni.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsRo {
 			'referral.referral_code' => 'Cod de Recomandare',
 			'referral.referral_link' => 'Link de Recomandare',
 			'referral.referral_rules' => 'Reguli de Recomandare',
+			'referral.rules.how_to_refer_title' => 'Cum să recomanzi cu succes',
+			'referral.rules.how_to_refer_content' => 'Prietenii tăi trebuie să folosească linkul tău unic de recomandare sau să introducă ID-ul tău de recomandare în timpul înregistrării pentru a stabili o recomandare de succes. Odată făcută recomandarea, nu poate fi schimbată. O relație de recomandare nu poate fi stabilită după ce utilizatorii sunt deja înregistrați.',
+			'referral.rules.how_to_earn_title' => 'Cum să câștigi comision',
+			'referral.rules.how_to_earn_content' => 'Recomandă un prieten și vei primi imediat comision când își activează cardul. Vei câștiga și comisioane continue din tranzacțiile lor, decontate după 30 de zile.\n\nÎn plus, oferim un program de recomandare de Nivel 2. Vei primi mai mult din comisionul pe care îl câștigă prietenul tău când recomandă pe alții, fără a le afecta câștigurile.',
+			'referral.rules.how_to_earn_more_title' => 'Cum să câștigi mai multe comisioane',
+			'referral.rules.how_to_earn_more_content' => 'Crește-ți nivelul de recompense pentru a câștiga mai mult comision.\n\nInvită prieteni să-și activeze cardurile și verifică-ți nivelul oricând pe pagina de Recomandare.',
+			'referral.rules.related_statement_title' => 'Declarație aferentă',
+			'referral.rules.related_statement_content' => 'Putem modifica termenii și condițiile programului de recomandare în orice moment, te rugăm să le verifici regulat. Dacă continui să recomanzi prieteni după ce am făcut modificări la termeni și condiții, aceasta va însemna că ai acceptat noii termeni.',
 			_ => null,
 		};
 	}

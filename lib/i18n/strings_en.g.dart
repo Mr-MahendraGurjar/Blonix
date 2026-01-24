@@ -1095,6 +1095,41 @@ class TranslationsReferralEn {
 
 	/// en: 'Referral Rules'
 	String get referral_rules => 'Referral Rules';
+
+	late final TranslationsReferralRulesEn rules = TranslationsReferralRulesEn._(_root);
+}
+
+// Path: referral.rules
+class TranslationsReferralRulesEn {
+	TranslationsReferralRulesEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How to refer successfully'
+	String get how_to_refer_title => 'How to refer successfully';
+
+	/// en: 'Your friends need to use your unique referral link...'
+	String get how_to_refer_content => 'Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can\'t be changed. A referral relationship can\'t be established after users are already registered.';
+
+	/// en: 'How to earn commission'
+	String get how_to_earn_title => 'How to earn commission';
+
+	/// en: 'Refer a friend, and you\'ll immediately receive commission...'
+	String get how_to_earn_content => 'Refer a friend, and you\'ll immediately receive commission when they activate their card. You\'ll also earn ongoing commissions on their transactions, settled after 30 days.\n\nAdditionally, we offer a Tier 2 referral program. You\'ll get more of the commission your friend earns when they refer others without affecting their earnings.';
+
+	/// en: 'How to earn more commissions'
+	String get how_to_earn_more_title => 'How to earn more commissions';
+
+	/// en: 'Increase your rewards level to earn more commission...'
+	String get how_to_earn_more_content => 'Increase your rewards level to earn more commission.\n\nInvite friends to activate their cards and check your level anytime on the Referral page.';
+
+	/// en: 'Related statement'
+	String get related_statement_title => 'Related statement';
+
+	/// en: 'We may change the terms and conditions...'
+	String get related_statement_content => 'We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms.';
 }
 
 // Path: success_screen
@@ -3536,6 +3571,14 @@ extension on Translations {
 			'referral.referral_code' => 'Referral Code',
 			'referral.referral_link' => 'Referral Link',
 			'referral.referral_rules' => 'Referral Rules',
+			'referral.rules.how_to_refer_title' => 'How to refer successfully',
+			'referral.rules.how_to_refer_content' => 'Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can\'t be changed. A referral relationship can\'t be established after users are already registered.',
+			'referral.rules.how_to_earn_title' => 'How to earn commission',
+			'referral.rules.how_to_earn_content' => 'Refer a friend, and you\'ll immediately receive commission when they activate their card. You\'ll also earn ongoing commissions on their transactions, settled after 30 days.\n\nAdditionally, we offer a Tier 2 referral program. You\'ll get more of the commission your friend earns when they refer others without affecting their earnings.',
+			'referral.rules.how_to_earn_more_title' => 'How to earn more commissions',
+			'referral.rules.how_to_earn_more_content' => 'Increase your rewards level to earn more commission.\n\nInvite friends to activate their cards and check your level anytime on the Referral page.',
+			'referral.rules.related_statement_title' => 'Related statement',
+			'referral.rules.related_statement_content' => 'We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms.',
 			'success_screen.payment_to' => 'Payment to',
 			'success_screen.amount' => 'Amount',
 			'success_screen.transition_info' => 'Transition Information',

@@ -599,6 +599,24 @@ class _TranslationsReferralJa implements TranslationsReferralEn {
 	@override String get referral_code => '紹介コード';
 	@override String get referral_link => '紹介リンク';
 	@override String get referral_rules => '紹介ルール';
+	@override late final _TranslationsReferralRulesJa rules = _TranslationsReferralRulesJa._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesJa implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesJa._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => '紹介を成功させる方法';
+	@override String get how_to_refer_content => '友達は登録時にあなたの紹介リンクを使用するか、紹介IDを入力して紹介を成立させる必要があります。紹介が完了すると変更できません。ユーザーが既に登録済みの場合、紹介関係を確立することはできません。';
+	@override String get how_to_earn_title => 'コミッションを獲得する方法';
+	@override String get how_to_earn_content => '友達を紹介すると、カードを有効化した時点ですぐにコミッションを受け取れます。また、30日後に決済される取引に対して継続的なコミッションも獲得できます。\n\nさらに、ティア2紹介プログラムを提供しています。友達が他の人を紹介した際に、友達の収益に影響を与えることなく、より多くのコミッションを獲得できます。';
+	@override String get how_to_earn_more_title => 'より多くのコミッションを獲得する方法';
+	@override String get how_to_earn_more_content => 'リワードレベルを上げてより多くのコミッションを獲得しましょう。\n\n友達をカード有効化に招待し、紹介ページでいつでもレベルを確認できます。';
+	@override String get related_statement_title => '関連する声明';
+	@override String get related_statement_content => '紹介プログラムの利用規約はいつでも変更される場合がありますので、定期的にご確認ください。利用規約の変更後も友達を紹介し続ける場合、新しい規約に同意したことになります。';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsJa {
 			'referral.referral_code' => '紹介コード',
 			'referral.referral_link' => '紹介リンク',
 			'referral.referral_rules' => '紹介ルール',
+			'referral.rules.how_to_refer_title' => '紹介を成功させる方法',
+			'referral.rules.how_to_refer_content' => '友達は登録時にあなたの紹介リンクを使用するか、紹介IDを入力して紹介を成立させる必要があります。紹介が完了すると変更できません。ユーザーが既に登録済みの場合、紹介関係を確立することはできません。',
+			'referral.rules.how_to_earn_title' => 'コミッションを獲得する方法',
+			'referral.rules.how_to_earn_content' => '友達を紹介すると、カードを有効化した時点ですぐにコミッションを受け取れます。また、30日後に決済される取引に対して継続的なコミッションも獲得できます。\n\nさらに、ティア2紹介プログラムを提供しています。友達が他の人を紹介した際に、友達の収益に影響を与えることなく、より多くのコミッションを獲得できます。',
+			'referral.rules.how_to_earn_more_title' => 'より多くのコミッションを獲得する方法',
+			'referral.rules.how_to_earn_more_content' => 'リワードレベルを上げてより多くのコミッションを獲得しましょう。\n\n友達をカード有効化に招待し、紹介ページでいつでもレベルを確認できます。',
+			'referral.rules.related_statement_title' => '関連する声明',
+			'referral.rules.related_statement_content' => '紹介プログラムの利用規約はいつでも変更される場合がありますので、定期的にご確認ください。利用規約の変更後も友達を紹介し続ける場合、新しい規約に同意したことになります。',
 			_ => null,
 		};
 	}
