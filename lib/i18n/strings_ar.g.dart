@@ -599,6 +599,24 @@ class _TranslationsReferralAr implements TranslationsReferralEn {
 	@override String get referral_code => 'رمز الإحالة';
 	@override String get referral_link => 'رابط الإحالة';
 	@override String get referral_rules => 'قواعد الإحالة';
+	@override late final _TranslationsReferralRulesAr rules = _TranslationsReferralRulesAr._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesAr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesAr._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'كيفية الإحالة بنجاح';
+	@override String get how_to_refer_content => 'يجب على أصدقائك استخدام رابط الإحالة الفريد الخاص بك أو إدخال معرف الإحالة الخاص بك أثناء التسجيل لإنشاء إحالة ناجحة. بمجرد إتمام الإحالة، لا يمكن تغييرها. لا يمكن إنشاء علاقة إحالة بعد تسجيل المستخدمين بالفعل.';
+	@override String get how_to_earn_title => 'كيفية كسب العمولة';
+	@override String get how_to_earn_content => 'قم بإحالة صديق وستحصل فورًا على عمولة عندما يقوم بتفعيل بطاقته. ستكسب أيضًا عمولات مستمرة على معاملاته، تُسوى بعد 30 يومًا.\n\nبالإضافة إلى ذلك، نقدم برنامج إحالة من المستوى الثاني. ستحصل على المزيد من العمولة التي يكسبها صديقك عندما يحيل آخرين دون التأثير على أرباحه.';
+	@override String get how_to_earn_more_title => 'كيفية كسب المزيد من العمولات';
+	@override String get how_to_earn_more_content => 'قم بزيادة مستوى مكافآتك لكسب المزيد من العمولة.\n\nادعُ الأصدقاء لتفعيل بطاقاتهم وتحقق من مستواك في أي وقت على صفحة الإحالة.';
+	@override String get related_statement_title => 'بيان ذو صلة';
+	@override String get related_statement_content => 'قد نغير شروط وأحكام برنامج الإحالة في أي وقت، يرجى التأكد من مراجعتها بانتظام. إذا استمررت في إحالة الأصدقاء بعد إجراء تغييرات على الشروط والأحكام، فهذا يعني أنك قبلت الشروط الجديدة.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsAr {
 			'referral.referral_code' => 'رمز الإحالة',
 			'referral.referral_link' => 'رابط الإحالة',
 			'referral.referral_rules' => 'قواعد الإحالة',
+			'referral.rules.how_to_refer_title' => 'كيفية الإحالة بنجاح',
+			'referral.rules.how_to_refer_content' => 'يجب على أصدقائك استخدام رابط الإحالة الفريد الخاص بك أو إدخال معرف الإحالة الخاص بك أثناء التسجيل لإنشاء إحالة ناجحة. بمجرد إتمام الإحالة، لا يمكن تغييرها. لا يمكن إنشاء علاقة إحالة بعد تسجيل المستخدمين بالفعل.',
+			'referral.rules.how_to_earn_title' => 'كيفية كسب العمولة',
+			'referral.rules.how_to_earn_content' => 'قم بإحالة صديق وستحصل فورًا على عمولة عندما يقوم بتفعيل بطاقته. ستكسب أيضًا عمولات مستمرة على معاملاته، تُسوى بعد 30 يومًا.\n\nبالإضافة إلى ذلك، نقدم برنامج إحالة من المستوى الثاني. ستحصل على المزيد من العمولة التي يكسبها صديقك عندما يحيل آخرين دون التأثير على أرباحه.',
+			'referral.rules.how_to_earn_more_title' => 'كيفية كسب المزيد من العمولات',
+			'referral.rules.how_to_earn_more_content' => 'قم بزيادة مستوى مكافآتك لكسب المزيد من العمولة.\n\nادعُ الأصدقاء لتفعيل بطاقاتهم وتحقق من مستواك في أي وقت على صفحة الإحالة.',
+			'referral.rules.related_statement_title' => 'بيان ذو صلة',
+			'referral.rules.related_statement_content' => 'قد نغير شروط وأحكام برنامج الإحالة في أي وقت، يرجى التأكد من مراجعتها بانتظام. إذا استمررت في إحالة الأصدقاء بعد إجراء تغييرات على الشروط والأحكام، فهذا يعني أنك قبلت الشروط الجديدة.',
 			_ => null,
 		};
 	}

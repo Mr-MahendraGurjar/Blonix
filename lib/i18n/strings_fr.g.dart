@@ -599,6 +599,24 @@ class _TranslationsReferralFr implements TranslationsReferralEn {
 	@override String get referral_code => 'Code de Parrainage';
 	@override String get referral_link => 'Lien de Parrainage';
 	@override String get referral_rules => 'Règles de Parrainage';
+	@override late final _TranslationsReferralRulesFr rules = _TranslationsReferralRulesFr._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesFr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesFr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Comment parrainer avec succès';
+	@override String get how_to_refer_content => 'Vos amis doivent utiliser votre lien de parrainage unique ou entrer votre ID de parrainage lors de l\'inscription pour établir un parrainage réussi. Une fois le parrainage effectué, il ne peut pas être modifié. Une relation de parrainage ne peut pas être établie après que les utilisateurs sont déjà inscrits.';
+	@override String get how_to_earn_title => 'Comment gagner une commission';
+	@override String get how_to_earn_content => 'Parrainez un ami et vous recevrez immédiatement une commission lorsqu\'il activera sa carte. Vous gagnerez également des commissions continues sur ses transactions, réglées après 30 jours.\n\nDe plus, nous proposons un programme de parrainage de niveau 2. Vous obtiendrez plus de la commission que votre ami gagne lorsqu\'il parraine d\'autres personnes sans affecter ses gains.';
+	@override String get how_to_earn_more_title => 'Comment gagner plus de commissions';
+	@override String get how_to_earn_more_content => 'Augmentez votre niveau de récompenses pour gagner plus de commission.\n\nInvitez des amis à activer leurs cartes et vérifiez votre niveau à tout moment sur la page Parrainage.';
+	@override String get related_statement_title => 'Déclaration associée';
+	@override String get related_statement_content => 'Nous pouvons modifier les termes et conditions du programme de parrainage à tout moment, veuillez le vérifier régulièrement. Si vous continuez à parrainer des amis après que nous ayons modifié les termes et conditions, cela signifiera que vous avez accepté les nouveaux termes.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsFr {
 			'referral.referral_code' => 'Code de Parrainage',
 			'referral.referral_link' => 'Lien de Parrainage',
 			'referral.referral_rules' => 'Règles de Parrainage',
+			'referral.rules.how_to_refer_title' => 'Comment parrainer avec succès',
+			'referral.rules.how_to_refer_content' => 'Vos amis doivent utiliser votre lien de parrainage unique ou entrer votre ID de parrainage lors de l\'inscription pour établir un parrainage réussi. Une fois le parrainage effectué, il ne peut pas être modifié. Une relation de parrainage ne peut pas être établie après que les utilisateurs sont déjà inscrits.',
+			'referral.rules.how_to_earn_title' => 'Comment gagner une commission',
+			'referral.rules.how_to_earn_content' => 'Parrainez un ami et vous recevrez immédiatement une commission lorsqu\'il activera sa carte. Vous gagnerez également des commissions continues sur ses transactions, réglées après 30 jours.\n\nDe plus, nous proposons un programme de parrainage de niveau 2. Vous obtiendrez plus de la commission que votre ami gagne lorsqu\'il parraine d\'autres personnes sans affecter ses gains.',
+			'referral.rules.how_to_earn_more_title' => 'Comment gagner plus de commissions',
+			'referral.rules.how_to_earn_more_content' => 'Augmentez votre niveau de récompenses pour gagner plus de commission.\n\nInvitez des amis à activer leurs cartes et vérifiez votre niveau à tout moment sur la page Parrainage.',
+			'referral.rules.related_statement_title' => 'Déclaration associée',
+			'referral.rules.related_statement_content' => 'Nous pouvons modifier les termes et conditions du programme de parrainage à tout moment, veuillez le vérifier régulièrement. Si vous continuez à parrainer des amis après que nous ayons modifié les termes et conditions, cela signifiera que vous avez accepté les nouveaux termes.',
 			_ => null,
 		};
 	}

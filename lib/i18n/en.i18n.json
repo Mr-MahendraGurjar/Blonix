@@ -812,7 +812,17 @@
     "ready_to_claim": "Ready To Claim",
     "referral_code": "Referral Code",
     "referral_link": "Referral Link",
-    "referral_rules": "Referral Rules"
+    "referral_rules": "Referral Rules",
+    "rules": {
+      "how_to_refer_title": "How to refer successfully",
+      "how_to_refer_content": "Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can't be changed. A referral relationship can't be established after users are already registered.",
+      "how_to_earn_title": "How to earn commission",
+      "how_to_earn_content": "Refer a friend, and you'll immediately receive commission when they activate their card. You'll also earn ongoing commissions on their transactions, settled after 30 days.\n\nAdditionally, we offer a Tier 2 referral program. You'll get more of the commission your friend earns when they refer others without affecting their earnings.",
+      "how_to_earn_more_title": "How to earn more commissions",
+      "how_to_earn_more_content": "Increase your rewards level to earn more commission.\n\nInvite friends to activate their cards and check your level anytime on the Referral page.",
+      "related_statement_title": "Related statement",
+      "related_statement_content": "We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms."
+    }
   },
   "success_screen": {
     "payment_to": "Payment to",

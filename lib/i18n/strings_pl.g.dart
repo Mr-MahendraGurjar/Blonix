@@ -599,6 +599,24 @@ class _TranslationsReferralPl implements TranslationsReferralEn {
 	@override String get referral_code => 'Kod Polecający';
 	@override String get referral_link => 'Link Polecający';
 	@override String get referral_rules => 'Zasady Polecania';
+	@override late final _TranslationsReferralRulesPl rules = _TranslationsReferralRulesPl._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesPl implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesPl._(this._root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Jak skutecznie polecać';
+	@override String get how_to_refer_content => 'Twoi znajomi muszą użyć Twojego unikalnego linku polecającego lub wprowadzić Twój ID polecającego podczas rejestracji, aby ustanowić udane polecenie. Po dokonaniu polecenia nie można go zmienić. Relacja polecająca nie może zostać ustanowiona po tym, jak użytkownicy są już zarejestrowani.';
+	@override String get how_to_earn_title => 'Jak zarabiać prowizję';
+	@override String get how_to_earn_content => 'Poleć znajomego, a natychmiast otrzymasz prowizję, gdy aktywuje swoją kartę. Będziesz również zarabiać bieżące prowizje od ich transakcji, rozliczane po 30 dniach.\n\nDodatkowo oferujemy program poleceń poziomu 2. Otrzymasz więcej prowizji, którą zarabia Twój znajomy, gdy poleca innych, bez wpływu na ich zarobki.';
+	@override String get how_to_earn_more_title => 'Jak zarabiać więcej prowizji';
+	@override String get how_to_earn_more_content => 'Zwiększ swój poziom nagród, aby zarabiać więcej prowizji.\n\nZaproś znajomych do aktywacji kart i sprawdzaj swój poziom w dowolnym momencie na stronie Poleceń.';
+	@override String get related_statement_title => 'Powiązane oświadczenie';
+	@override String get related_statement_content => 'Możemy zmienić warunki programu poleceń w dowolnym momencie, prosimy o regularne sprawdzanie. Jeśli będziesz kontynuować polecanie znajomych po wprowadzeniu przez nas zmian w warunkach, będzie to oznaczać, że zaakceptowałeś nowe warunki.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsPl {
 			'referral.referral_code' => 'Kod Polecający',
 			'referral.referral_link' => 'Link Polecający',
 			'referral.referral_rules' => 'Zasady Polecania',
+			'referral.rules.how_to_refer_title' => 'Jak skutecznie polecać',
+			'referral.rules.how_to_refer_content' => 'Twoi znajomi muszą użyć Twojego unikalnego linku polecającego lub wprowadzić Twój ID polecającego podczas rejestracji, aby ustanowić udane polecenie. Po dokonaniu polecenia nie można go zmienić. Relacja polecająca nie może zostać ustanowiona po tym, jak użytkownicy są już zarejestrowani.',
+			'referral.rules.how_to_earn_title' => 'Jak zarabiać prowizję',
+			'referral.rules.how_to_earn_content' => 'Poleć znajomego, a natychmiast otrzymasz prowizję, gdy aktywuje swoją kartę. Będziesz również zarabiać bieżące prowizje od ich transakcji, rozliczane po 30 dniach.\n\nDodatkowo oferujemy program poleceń poziomu 2. Otrzymasz więcej prowizji, którą zarabia Twój znajomy, gdy poleca innych, bez wpływu na ich zarobki.',
+			'referral.rules.how_to_earn_more_title' => 'Jak zarabiać więcej prowizji',
+			'referral.rules.how_to_earn_more_content' => 'Zwiększ swój poziom nagród, aby zarabiać więcej prowizji.\n\nZaproś znajomych do aktywacji kart i sprawdzaj swój poziom w dowolnym momencie na stronie Poleceń.',
+			'referral.rules.related_statement_title' => 'Powiązane oświadczenie',
+			'referral.rules.related_statement_content' => 'Możemy zmienić warunki programu poleceń w dowolnym momencie, prosimy o regularne sprawdzanie. Jeśli będziesz kontynuować polecanie znajomych po wprowadzeniu przez nas zmian w warunkach, będzie to oznaczać, że zaakceptowałeś nowe warunki.',
 			_ => null,
 		};
 	}

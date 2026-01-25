@@ -599,6 +599,24 @@ class _TranslationsReferralHi implements TranslationsReferralEn {
 	@override String get referral_code => 'रेफरल कोड';
 	@override String get referral_link => 'रेफरल लिंक';
 	@override String get referral_rules => 'रेफरल नियम';
+	@override late final _TranslationsReferralRulesHi rules = _TranslationsReferralRulesHi._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesHi implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesHi._(this._root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'सफलतापूर्वक रेफर कैसे करें';
+	@override String get how_to_refer_content => 'आपके दोस्तों को सफल रेफरल स्थापित करने के लिए पंजीकरण के दौरान आपके अद्वितीय रेफरल लिंक का उपयोग करना होगा या आपकी रेफरल आईडी दर्ज करनी होगी। एक बार रेफरल हो जाने के बाद, इसे बदला नहीं जा सकता। उपयोगकर्ताओं के पहले से पंजीकृत होने के बाद रेफरल संबंध स्थापित नहीं किया जा सकता।';
+	@override String get how_to_earn_title => 'कमीशन कैसे कमाएं';
+	@override String get how_to_earn_content => 'एक दोस्त को रेफर करें, और जब वे अपना कार्ड सक्रिय करेंगे तो आपको तुरंत कमीशन मिलेगा। आप उनके लेनदेन पर भी निरंतर कमीशन कमाएंगे, जो 30 दिनों के बाद निपटाया जाएगा।\n\nइसके अतिरिक्त, हम टियर 2 रेफरल प्रोग्राम प्रदान करते हैं। जब आपका दोस्त दूसरों को रेफर करता है तो आपको उनकी कमाई को प्रभावित किए बिना उनके द्वारा अर्जित कमीशन का अधिक हिस्सा मिलेगा।';
+	@override String get how_to_earn_more_title => 'अधिक कमीशन कैसे कमाएं';
+	@override String get how_to_earn_more_content => 'अधिक कमीशन कमाने के लिए अपना रिवॉर्ड लेवल बढ़ाएं।\n\nदोस्तों को अपने कार्ड सक्रिय करने के लिए आमंत्रित करें और रेफरल पेज पर कभी भी अपना लेवल जांचें।';
+	@override String get related_statement_title => 'संबंधित विवरण';
+	@override String get related_statement_content => 'हम किसी भी समय रेफरल प्रोग्राम के नियम और शर्तें बदल सकते हैं, कृपया इसे नियमित रूप से जांचना सुनिश्चित करें। यदि आप नियम और शर्तों में बदलाव करने के बाद भी दोस्तों को रेफर करना जारी रखते हैं, तो इसका मतलब होगा कि आपने नई शर्तें स्वीकार कर ली हैं।';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsHi {
 			'referral.referral_code' => 'रेफरल कोड',
 			'referral.referral_link' => 'रेफरल लिंक',
 			'referral.referral_rules' => 'रेफरल नियम',
+			'referral.rules.how_to_refer_title' => 'सफलतापूर्वक रेफर कैसे करें',
+			'referral.rules.how_to_refer_content' => 'आपके दोस्तों को सफल रेफरल स्थापित करने के लिए पंजीकरण के दौरान आपके अद्वितीय रेफरल लिंक का उपयोग करना होगा या आपकी रेफरल आईडी दर्ज करनी होगी। एक बार रेफरल हो जाने के बाद, इसे बदला नहीं जा सकता। उपयोगकर्ताओं के पहले से पंजीकृत होने के बाद रेफरल संबंध स्थापित नहीं किया जा सकता।',
+			'referral.rules.how_to_earn_title' => 'कमीशन कैसे कमाएं',
+			'referral.rules.how_to_earn_content' => 'एक दोस्त को रेफर करें, और जब वे अपना कार्ड सक्रिय करेंगे तो आपको तुरंत कमीशन मिलेगा। आप उनके लेनदेन पर भी निरंतर कमीशन कमाएंगे, जो 30 दिनों के बाद निपटाया जाएगा।\n\nइसके अतिरिक्त, हम टियर 2 रेफरल प्रोग्राम प्रदान करते हैं। जब आपका दोस्त दूसरों को रेफर करता है तो आपको उनकी कमाई को प्रभावित किए बिना उनके द्वारा अर्जित कमीशन का अधिक हिस्सा मिलेगा।',
+			'referral.rules.how_to_earn_more_title' => 'अधिक कमीशन कैसे कमाएं',
+			'referral.rules.how_to_earn_more_content' => 'अधिक कमीशन कमाने के लिए अपना रिवॉर्ड लेवल बढ़ाएं।\n\nदोस्तों को अपने कार्ड सक्रिय करने के लिए आमंत्रित करें और रेफरल पेज पर कभी भी अपना लेवल जांचें।',
+			'referral.rules.related_statement_title' => 'संबंधित विवरण',
+			'referral.rules.related_statement_content' => 'हम किसी भी समय रेफरल प्रोग्राम के नियम और शर्तें बदल सकते हैं, कृपया इसे नियमित रूप से जांचना सुनिश्चित करें। यदि आप नियम और शर्तों में बदलाव करने के बाद भी दोस्तों को रेफर करना जारी रखते हैं, तो इसका मतलब होगा कि आपने नई शर्तें स्वीकार कर ली हैं।',
 			_ => null,
 		};
 	}

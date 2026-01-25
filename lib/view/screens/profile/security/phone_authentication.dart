@@ -13,7 +13,8 @@ class PhoneAuthentication extends ConsumerStatefulWidget {
   const PhoneAuthentication({super.key});
 
   @override
-  ConsumerState<PhoneAuthentication> createState() => _PhoneAuthenticationState();
+  ConsumerState<PhoneAuthentication> createState() =>
+      _PhoneAuthenticationState();
 }
 
 class _PhoneAuthenticationState extends ConsumerState<PhoneAuthentication> {
@@ -33,10 +34,10 @@ class _PhoneAuthenticationState extends ConsumerState<PhoneAuthentication> {
         _isLoading = true;
       });
     }
-    
+
     final authNotifier = ref.read(authProvider.notifier);
     final phoneData = await authNotifier.getPhoneAuthStatus();
-    
+
     if (mounted) {
       setState(() {
         _isLoading = false;
@@ -70,18 +71,14 @@ class _PhoneAuthenticationState extends ConsumerState<PhoneAuthentication> {
         ),
       ),
       body: _isLoading
-          ? Center(
-              child: CircularProgressIndicator(
-                color: kAppPrimaryColor,
-              ),
-            )
+          ? Center(child: CircularProgressIndicator(color: kAppPrimaryColor))
           : Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 60),
-                  CommonImageView(svgPath: Assets.phoneIc, height: 70, width: 70),
+                  CommonImageView(svgPath: Assets.phone, height: 70, width: 70),
                   MyText(
                     text: t.security.authentication_methods.phone,
                     size: 20,

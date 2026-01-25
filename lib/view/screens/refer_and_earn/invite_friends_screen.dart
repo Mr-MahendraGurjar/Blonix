@@ -2,6 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/refer_and_earn/referal_code_link_widget.dart';
+import 'package:blonix/view/screens/refer_and_earn/referal_rules_screen.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -20,7 +21,8 @@ class InviteFriendsScreen extends ConsumerStatefulWidget {
   final Function(int)? onTabChange;
 
   @override
-  ConsumerState<InviteFriendsScreen> createState() => _InviteFriendsScreenState();
+  ConsumerState<InviteFriendsScreen> createState() =>
+      _InviteFriendsScreenState();
 }
 
 class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
@@ -46,8 +48,8 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
     final authState = ref.watch(authProvider);
     final userProfile = authState.userProfile;
     final referralCode = userProfile?['referralCode'] ?? '';
-    final referralLink = referralCode.isNotEmpty 
-        ? 'https://blonix.app/link/$referralCode' 
+    final referralLink = referralCode.isNotEmpty
+        ? 'https://blonix.app/link/$referralCode'
         : '';
     final referredUsersCount = userProfile?['referredUsersCount'] ?? 0;
     return Scaffold(
@@ -101,12 +103,16 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                           children: [
                             ReferalCodeLinkWidget(
                               title: context.t.referral.referral_code,
-                              value: referralCode.isNotEmpty ? referralCode : 'N/A',
+                              value: referralCode.isNotEmpty
+                                  ? referralCode
+                                  : 'N/A',
                             ),
                             const SizedBox(height: 10),
                             ReferalCodeLinkWidget(
                               title: context.t.referral.referral_link,
-                              value: referralLink.isNotEmpty ? referralLink : 'N/A',
+                              value: referralLink.isNotEmpty
+                                  ? referralLink
+                                  : 'N/A',
                             ),
                           ],
                         ),
@@ -123,8 +129,12 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
                             MaterialPageRoute(
                               builder: (context) {
                                 return CommonShareScreen(
-                                  referralCode: referralCode.isNotEmpty ? referralCode : null,
-                                  referralLink: referralLink.isNotEmpty ? referralLink : null,
+                                  referralCode: referralCode.isNotEmpty
+                                      ? referralCode
+                                      : null,
+                                  referralLink: referralLink.isNotEmpty
+                                      ? referralLink
+                                      : null,
                                 );
                               },
                             ),
@@ -251,15 +261,23 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
             textAlign: TextAlign.center,
             weight: FontWeight.w400,
           ),
-          Text(
-            context.t.referral.referral_rules,
-            style: TextStyle(
-              decoration: TextDecoration.underline,
-              color: kAppGreyColor,
-              decorationColor: kAppGreyColor,
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              fontFamily: "SFPRODISPLAY",
+          InkWell(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ReferralRulesScreen(),
+              ),
+            ),
+            child: Text(
+              context.t.referral.referral_rules,
+              style: TextStyle(
+                decoration: TextDecoration.underline,
+                color: kAppGreyColor,
+                decorationColor: kAppGreyColor,
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+                fontFamily: "SFPRODISPLAY",
+              ),
             ),
           ),
           const SizedBox(height: 10),

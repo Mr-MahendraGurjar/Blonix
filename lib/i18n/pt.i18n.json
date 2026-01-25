@@ -830,6 +830,16 @@
     "ready_to_claim": "Pronto para Reivindicar",
     "referral_code": "Código de Indicação",
     "referral_link": "Link de Indicação",
-    "referral_rules": "Regras de Indicação"
+    "referral_rules": "Regras de Indicação",
+    "rules": {
+      "how_to_refer_title": "Como indicar com sucesso",
+      "how_to_refer_content": "Seus amigos precisam usar seu link de indicação exclusivo ou inserir seu ID de indicação durante o registro para estabelecer uma indicação bem-sucedida. Uma vez feita a indicação, ela não pode ser alterada. Uma relação de indicação não pode ser estabelecida após os usuários já estarem registrados.",
+      "how_to_earn_title": "Como ganhar comissão",
+      "how_to_earn_content": "Indique um amigo e você receberá comissão imediatamente quando ele ativar o cartão. Você também ganhará comissões contínuas em suas transações, liquidadas após 30 dias.\n\nAlém disso, oferecemos um programa de indicação de Nível 2. Você receberá mais da comissão que seu amigo ganha quando ele indicar outros, sem afetar seus ganhos.",
+      "how_to_earn_more_title": "Como ganhar mais comissões",
+      "how_to_earn_more_content": "Aumente seu nível de recompensas para ganhar mais comissão.\n\nConvide amigos para ativar seus cartões e verifique seu nível a qualquer momento na página de Indicação.",
+      "related_statement_title": "Declaração relacionada",
+      "related_statement_content": "Podemos alterar os termos e condições do programa de indicação a qualquer momento, certifique-se de verificá-lo regularmente. Se você continuar indicando amigos após termos feito alterações nos termos e condições, significará que você aceitou os novos termos."
+    }
   }
 }

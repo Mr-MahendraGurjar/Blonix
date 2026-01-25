@@ -599,6 +599,24 @@ class _TranslationsReferralTh implements TranslationsReferralEn {
 	@override String get referral_code => 'รหัสแนะนำ';
 	@override String get referral_link => 'ลิงก์แนะนำ';
 	@override String get referral_rules => 'กฎการแนะนำ';
+	@override late final _TranslationsReferralRulesTh rules = _TranslationsReferralRulesTh._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesTh implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesTh._(this._root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'วิธีแนะนำให้สำเร็จ';
+	@override String get how_to_refer_content => 'เพื่อนของคุณต้องใช้ลิงก์แนะนำเฉพาะของคุณหรือกรอก ID แนะนำของคุณระหว่างการลงทะเบียนเพื่อสร้างการแนะนำที่สำเร็จ เมื่อทำการแนะนำแล้วจะไม่สามารถเปลี่ยนแปลงได้ ความสัมพันธ์การแนะนำไม่สามารถสร้างได้หลังจากผู้ใช้ลงทะเบียนแล้ว';
+	@override String get how_to_earn_title => 'วิธีรับค่าคอมมิชชั่น';
+	@override String get how_to_earn_content => 'แนะนำเพื่อนและคุณจะได้รับค่าคอมมิชชั่นทันทีเมื่อพวกเขาเปิดใช้งานบัตร คุณจะได้รับค่าคอมมิชชั่นต่อเนื่องจากธุรกรรมของพวกเขาด้วย ซึ่งจะชำระหลังจาก 30 วัน\n\nนอกจากนี้ เรายังเสนอโปรแกรมแนะนำระดับ 2 คุณจะได้รับค่าคอมมิชชั่นมากขึ้นจากที่เพื่อนของคุณได้รับเมื่อพวกเขาแนะนำคนอื่น โดยไม่กระทบต่อรายได้ของพวกเขา';
+	@override String get how_to_earn_more_title => 'วิธีรับค่าคอมมิชชั่นมากขึ้น';
+	@override String get how_to_earn_more_content => 'เพิ่มระดับรางวัลของคุณเพื่อรับค่าคอมมิชชั่นมากขึ้น\n\nเชิญเพื่อนเปิดใช้งานบัตรและตรวจสอบระดับของคุณได้ตลอดเวลาที่หน้าแนะนำ';
+	@override String get related_statement_title => 'คำชี้แจงที่เกี่ยวข้อง';
+	@override String get related_statement_content => 'เราอาจเปลี่ยนแปลงข้อกำหนดและเงื่อนไขของโปรแกรมแนะนำได้ตลอดเวลา โปรดตรวจสอบเป็นประจำ หากคุณยังคงแนะนำเพื่อนหลังจากที่เราได้ทำการเปลี่ยนแปลงข้อกำหนดและเงื่อนไข จะหมายความว่าคุณได้ยอมรับข้อกำหนดใหม่แล้ว';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsTh {
 			'referral.referral_code' => 'รหัสแนะนำ',
 			'referral.referral_link' => 'ลิงก์แนะนำ',
 			'referral.referral_rules' => 'กฎการแนะนำ',
+			'referral.rules.how_to_refer_title' => 'วิธีแนะนำให้สำเร็จ',
+			'referral.rules.how_to_refer_content' => 'เพื่อนของคุณต้องใช้ลิงก์แนะนำเฉพาะของคุณหรือกรอก ID แนะนำของคุณระหว่างการลงทะเบียนเพื่อสร้างการแนะนำที่สำเร็จ เมื่อทำการแนะนำแล้วจะไม่สามารถเปลี่ยนแปลงได้ ความสัมพันธ์การแนะนำไม่สามารถสร้างได้หลังจากผู้ใช้ลงทะเบียนแล้ว',
+			'referral.rules.how_to_earn_title' => 'วิธีรับค่าคอมมิชชั่น',
+			'referral.rules.how_to_earn_content' => 'แนะนำเพื่อนและคุณจะได้รับค่าคอมมิชชั่นทันทีเมื่อพวกเขาเปิดใช้งานบัตร คุณจะได้รับค่าคอมมิชชั่นต่อเนื่องจากธุรกรรมของพวกเขาด้วย ซึ่งจะชำระหลังจาก 30 วัน\n\nนอกจากนี้ เรายังเสนอโปรแกรมแนะนำระดับ 2 คุณจะได้รับค่าคอมมิชชั่นมากขึ้นจากที่เพื่อนของคุณได้รับเมื่อพวกเขาแนะนำคนอื่น โดยไม่กระทบต่อรายได้ของพวกเขา',
+			'referral.rules.how_to_earn_more_title' => 'วิธีรับค่าคอมมิชชั่นมากขึ้น',
+			'referral.rules.how_to_earn_more_content' => 'เพิ่มระดับรางวัลของคุณเพื่อรับค่าคอมมิชชั่นมากขึ้น\n\nเชิญเพื่อนเปิดใช้งานบัตรและตรวจสอบระดับของคุณได้ตลอดเวลาที่หน้าแนะนำ',
+			'referral.rules.related_statement_title' => 'คำชี้แจงที่เกี่ยวข้อง',
+			'referral.rules.related_statement_content' => 'เราอาจเปลี่ยนแปลงข้อกำหนดและเงื่อนไขของโปรแกรมแนะนำได้ตลอดเวลา โปรดตรวจสอบเป็นประจำ หากคุณยังคงแนะนำเพื่อนหลังจากที่เราได้ทำการเปลี่ยนแปลงข้อกำหนดและเงื่อนไข จะหมายความว่าคุณได้ยอมรับข้อกำหนดใหม่แล้ว',
 			_ => null,
 		};
 	}

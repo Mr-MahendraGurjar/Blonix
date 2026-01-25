@@ -599,6 +599,24 @@ class _TranslationsReferralTr implements TranslationsReferralEn {
 	@override String get referral_code => 'Tavsiye Kodu';
 	@override String get referral_link => 'Tavsiye Bağlantısı';
 	@override String get referral_rules => 'Tavsiye Kuralları';
+	@override late final _TranslationsReferralRulesTr rules = _TranslationsReferralRulesTr._(_root);
+}
+
+// Path: referral.rules
+class _TranslationsReferralRulesTr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesTr._(this._root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Başarılı bir şekilde nasıl tavsiye edilir';
+	@override String get how_to_refer_content => 'Arkadaşlarınızın başarılı bir tavsiye oluşturmak için kayıt sırasında benzersiz tavsiye bağlantınızı kullanması veya tavsiye kimliğinizi girmesi gerekir. Tavsiye yapıldıktan sonra değiştirilemez. Kullanıcılar zaten kayıtlı olduktan sonra tavsiye ilişkisi kurulamaz.';
+	@override String get how_to_earn_title => 'Komisyon nasıl kazanılır';
+	@override String get how_to_earn_content => 'Bir arkadaşınızı tavsiye edin ve kartlarını etkinleştirdiklerinde hemen komisyon alacaksınız. Ayrıca 30 gün sonra ödenen işlemlerinden sürekli komisyon kazanacaksınız.\n\nEk olarak, 2. Kademe tavsiye programı sunuyoruz. Arkadaşınız başkalarını tavsiye ettiğinde, kazançlarını etkilemeden arkadaşınızın kazandığı komisyondan daha fazlasını alacaksınız.';
+	@override String get how_to_earn_more_title => 'Daha fazla komisyon nasıl kazanılır';
+	@override String get how_to_earn_more_content => 'Daha fazla komisyon kazanmak için ödül seviyenizi artırın.\n\nArkadaşlarınızı kartlarını etkinleştirmeye davet edin ve Tavsiye sayfasında istediğiniz zaman seviyenizi kontrol edin.';
+	@override String get related_statement_title => 'İlgili beyan';
+	@override String get related_statement_content => 'Tavsiye programının şartlarını ve koşullarını istediğimiz zaman değiştirebiliriz, lütfen düzenli olarak kontrol ettiğinizden emin olun. Şartlar ve koşullarda değişiklik yaptıktan sonra arkadaşlarınızı tavsiye etmeye devam ederseniz, yeni şartları kabul etmiş sayılırsınız.';
 }
 
 // Path: onboarding.page1
@@ -2261,6 +2279,14 @@ extension on TranslationsTr {
 			'referral.referral_code' => 'Tavsiye Kodu',
 			'referral.referral_link' => 'Tavsiye Bağlantısı',
 			'referral.referral_rules' => 'Tavsiye Kuralları',
+			'referral.rules.how_to_refer_title' => 'Başarılı bir şekilde nasıl tavsiye edilir',
+			'referral.rules.how_to_refer_content' => 'Arkadaşlarınızın başarılı bir tavsiye oluşturmak için kayıt sırasında benzersiz tavsiye bağlantınızı kullanması veya tavsiye kimliğinizi girmesi gerekir. Tavsiye yapıldıktan sonra değiştirilemez. Kullanıcılar zaten kayıtlı olduktan sonra tavsiye ilişkisi kurulamaz.',
+			'referral.rules.how_to_earn_title' => 'Komisyon nasıl kazanılır',
+			'referral.rules.how_to_earn_content' => 'Bir arkadaşınızı tavsiye edin ve kartlarını etkinleştirdiklerinde hemen komisyon alacaksınız. Ayrıca 30 gün sonra ödenen işlemlerinden sürekli komisyon kazanacaksınız.\n\nEk olarak, 2. Kademe tavsiye programı sunuyoruz. Arkadaşınız başkalarını tavsiye ettiğinde, kazançlarını etkilemeden arkadaşınızın kazandığı komisyondan daha fazlasını alacaksınız.',
+			'referral.rules.how_to_earn_more_title' => 'Daha fazla komisyon nasıl kazanılır',
+			'referral.rules.how_to_earn_more_content' => 'Daha fazla komisyon kazanmak için ödül seviyenizi artırın.\n\nArkadaşlarınızı kartlarını etkinleştirmeye davet edin ve Tavsiye sayfasında istediğiniz zaman seviyenizi kontrol edin.',
+			'referral.rules.related_statement_title' => 'İlgili beyan',
+			'referral.rules.related_statement_content' => 'Tavsiye programının şartlarını ve koşullarını istediğimiz zaman değiştirebiliriz, lütfen düzenli olarak kontrol ettiğinizden emin olun. Şartlar ve koşullarda değişiklik yaptıktan sonra arkadaşlarınızı tavsiye etmeye devam ederseniz, yeni şartları kabul etmiş sayılırsınız.',
 			_ => null,
 		};
 	}
