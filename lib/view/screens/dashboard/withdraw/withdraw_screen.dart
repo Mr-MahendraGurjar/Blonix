@@ -30,28 +30,41 @@ class WithdrawScreen extends ConsumerStatefulWidget {
   ConsumerState<WithdrawScreen> createState() => _WithdrawScreenState();
 }
 
-class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTickerProviderStateMixin {
+class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with TickerProviderStateMixin {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController amountController = TextEditingController();
   final GlobalKey _addressFieldKey = GlobalKey();
   final GlobalKey _amountFieldKey = GlobalKey();
-  late AnimationController _shakeController;
-  late Animation<double> _shakeAnimation;
+  late AnimationController _addressShakeController;
+  late Animation<double> _addressShakeAnimation;
+  late AnimationController _amountShakeController;
+  late Animation<double> _amountShakeAnimation;
   bool _showAddressError = false;
   bool _showAmountError = false;
+  String? _amountErrorMessage;
   String selectedNetwork = 'BNB Smart Chain';
   String selectedNetworkFullName = 'BNB Smart Chain (BEP20)';
 
   @override
   void initState() {
     super.initState();
-    _shakeController = AnimationController(
+    _addressShakeController = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
-    _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
+    _addressShakeAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(
-        parent: _shakeController,
+        parent: _addressShakeController,
+        curve: Curves.elasticOut,
+      ),
+    );
+    _amountShakeController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _amountShakeAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(
+        parent: _amountShakeController,
         curve: Curves.elasticOut,
       ),
     );
@@ -61,20 +74,39 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
   void dispose() {
     addressController.dispose();
     amountController.dispose();
-    _shakeController.dispose();
+    _addressShakeController.dispose();
+    _amountShakeController.dispose();
     super.dispose();
   }
 
-  void _triggerShake() {
-    // Trigger haptic feedback
+  void _triggerAddressShake() {
     HapticFeedback.mediumImpact();
-    // Reset and restart animation to ensure it plays
-    if (_shakeController.isAnimating) {
-      _shakeController.stop();
+    if (_addressShakeController.isAnimating) {
+      _addressShakeController.stop();
     }
-    _shakeController.reset();
-    _shakeController.forward().then((_) {
-      _shakeController.reset();
+    _addressShakeController.reset();
+    _addressShakeController.forward().then((_) {
+      _addressShakeController.reset();
+    });
+  }
+
+  void _triggerAmountShake() {
+    HapticFeedback.mediumImpact();
+    if (_amountShakeController.isAnimating) {
+      _amountShakeController.stop();
+    }
+    _amountShakeController.reset();
+    _amountShakeController.forward().then((_) {
+      _amountShakeController.reset();
+    });
+  }
+
+  void _triggerBothShake() {
+    HapticFeedback.mediumImpact();
+    // Trigger both animations simultaneously but with slight delay for visual difference
+    _triggerAddressShake();
+    Future.delayed(const Duration(milliseconds: 50), () {
+      _triggerAmountShake();
     });
   }
 
@@ -87,22 +119,22 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
       "iconPath": Assets.binanceIcon,
       "iconColor": Colors.amber,
     },
-    {
-      "shortName": "Tron",
-      "fullName": "Tron (TRC20)",
-      "fee": "5.00 USDT",
-      "arrival": "1m",
-      "iconPath": Assets.currencyCryptocurrencyColorUsdt,
-      "iconColor": Colors.red,
-    },
-    {
-      "shortName": "Ethereum",
-      "fullName": "Ethereum (ERC20)",
-      "fee": "1.00 USDT",
-      "arrival": "1m",
-      "iconPath": Assets.currencyCryptocurrencyColorEth,
-      "iconColor": Colors.blue,
-    },
+    // {
+    //   "shortName": "Tron",
+    //   "fullName": "Tron (TRC20)",
+    //   "fee": "5.00 USDT",
+    //   "arrival": "1m",
+    //   "iconPath": Assets.currencyCryptocurrencyColorUsdt,
+    //   "iconColor": Colors.red,
+    // },
+    // {
+    //   "shortName": "Ethereum",
+    //   "fullName": "Ethereum (ERC20)",
+    //   "fee": "1.00 USDT",
+    //   "arrival": "1m",
+    //   "iconPath": Assets.currencyCryptocurrencyColorEth,
+    //   "iconColor": Colors.blue,
+    // },
   ];
 
   double get mainBalance {
@@ -313,63 +345,125 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
   void _handleNext() {
     final address = addressController.text.trim();
     final amountText = amountController.text.trim();
-    bool hasError = false;
 
     // Reset error states
     setState(() {
       _showAddressError = false;
       _showAmountError = false;
+      _amountErrorMessage = null;
     });
 
     // Check if address is empty
-    if (address.isEmpty) {
-      setState(() {
-        _showAddressError = true;
-      });
-      _triggerShake();
-      hasError = true;
-    }
-
+    bool addressEmpty = address.isEmpty;
+    bool amountEmpty = amountText.isEmpty;
+    
     // Check if amount is empty or zero
     final amount = double.tryParse(amountText);
-    if (amountText.isEmpty || amount == null || amount <= 0) {
-      setState(() {
-        _showAmountError = true;
-      });
-      _triggerShake();
-      hasError = true;
-    }
+    bool amountInvalid = amountText.isEmpty || amount == null || amount <= 0;
 
-    if (hasError) {
+    // If both fields are empty, trigger both shakes
+    if (addressEmpty && amountEmpty) {
+      setState(() {
+        _showAddressError = true;
+        _showAmountError = true;
+        _amountErrorMessage = 'Please enter a valid amount';
+      });
+      _triggerBothShake();
       CustomSnackBar.showError(
         context,
         message: 'Please fill in all required fields',
       );
-      // Clear error states after 2 seconds
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
           setState(() {
             _showAddressError = false;
             _showAmountError = false;
+            _amountErrorMessage = null;
           });
         }
       });
       return;
     }
 
-    if (amount != null && amount > mainBalance) {
+    // If only address is empty
+    if (addressEmpty) {
+      setState(() {
+        _showAddressError = true;
+      });
+      _triggerAddressShake();
+      CustomSnackBar.showError(
+        context,
+        message: 'Please enter the withdrawal address',
+      );
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            _showAddressError = false;
+          });
+        }
+      });
+      return;
+    }
+
+    // If only amount is empty or invalid
+    if (amountInvalid) {
       setState(() {
         _showAmountError = true;
+        _amountErrorMessage = 'Please enter a valid amount';
       });
-      _triggerShake();
+      _triggerAmountShake();
+      CustomSnackBar.showError(
+        context,
+        message: 'Please enter a valid amount',
+      );
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            _showAmountError = false;
+            _amountErrorMessage = null;
+          });
+        }
+      });
+      return;
+    }
+
+    // Check minimum amount (10)
+    if (amount < 10) {
+      setState(() {
+        _showAmountError = true;
+        _amountErrorMessage = 'Minimum withdrawal amount is 10 ${widget.currencyCode}';
+      });
+      _triggerAmountShake();
+      CustomSnackBar.showError(
+        context,
+        message: 'Minimum withdrawal amount is 10 ${widget.currencyCode}',
+      );
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            _showAmountError = false;
+            _amountErrorMessage = null;
+          });
+        }
+      });
+      return;
+    }
+
+    if (amount > mainBalance) {
+      setState(() {
+        _showAmountError = true;
+        _amountErrorMessage = 'Amount exceeds available balance';
+      });
+      _triggerAmountShake();
       CustomSnackBar.showError(
         context,
         message: 'Amount exceeds available balance (${mainBalance.toStringAsFixed(2)} ${widget.currencyCode})',
       );
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
           setState(() {
             _showAmountError = false;
+            _amountErrorMessage = null;
           });
         }
       });
@@ -436,7 +530,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                           backgroundColor: _canProceed
                               ? kWhiteColor
                               : kAppGreyColor,
-                          onTap: _canProceed ? _handleNext : () {},
+                          onTap: _handleNext,
                         ),
                         const SizedBox(height: 20),
                       ],
@@ -502,13 +596,13 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
           ),
           const SizedBox(height: 12),
           AnimatedBuilder(
-            animation: _shakeAnimation,
+            animation: _addressShakeAnimation,
             builder: (context, child) {
-              final progress = _shakeAnimation.value;
-              // More aggressive shake: oscillate multiple times
+              final progress = _addressShakeAnimation.value;
+              // Horizontal shake for address field
               final shakeOffset = (progress < 0.5)
-                  ? -12 * (progress * 4)  // Move left
-                  : 12 * ((1 - progress) * 4);  // Move right
+                  ? -15 * (progress * 4)  // Move left
+                  : 15 * ((1 - progress) * 4);  // Move right
               return Transform.translate(
                 offset: Offset(shakeOffset, 0),
                 child: SizedBox(
@@ -570,85 +664,89 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
   }
 
   Widget _buildNetworkSection() {
-    return GestureDetector(
-      onTap: _selectNetwork,
-      child: Stack(
-        children: [
-          Container(
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: const Color(0xff2C2C2E).withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 120),
-            child: LiquidGlassLayer(
-              settings: const LiquidGlassSettings(
-                thickness: 20,
-                blur: 10,
-                visibility: 2,
-                saturation: 1,
-                glassColor: Colors.transparent,
+    return SizedBox(
+      height: 60,
+      child: GestureDetector(
+        onTap: _selectNetwork,
+        behavior: HitTestBehavior.opaque,
+        child: Stack(
+          children: [
+            Container(
+              height: 60,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: const Color(0xff2C2C2E).withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: LiquidGlass(
-                shape: LiquidRoundedSuperellipse(borderRadius: 20),
-                child: Container(
-                  height: 60,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          color: Colors.amber.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: CommonImageView(
-                          svgPath: selectedNetworkIcon,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 120),
+              child: LiquidGlassLayer(
+                settings: const LiquidGlassSettings(
+                  thickness: 20,
+                  blur: 10,
+                  visibility: 2,
+                  saturation: 1,
+                  glassColor: Colors.transparent,
+                ),
+                child: LiquidGlass(
+                  shape: LiquidRoundedSuperellipse(borderRadius: 20),
+                  child: Container(
+                    height: 60,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 32,
                           height: 32,
+                          decoration: BoxDecoration(
+                            color: Colors.amber.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: CommonImageView(
+                            svgPath: selectedNetworkIcon,
+                            height: 32,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            MyText(
-                              text: 'Select Network',
-                              size: 12,
-                              color: kAppGreyColor,
-                            ),
-                            const SizedBox(height: 2),
-                            MyText(
-                              text: selectedNetwork,
-                              size: 16,
-                              weight: FontWeight.w500,
-                              color: Colors.white,
-                              fontFamily: 'SFPRODISPLAY',
-                            ),
-                          ],
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              MyText(
+                                text: 'Select Network',
+                                size: 12,
+                                color: kAppGreyColor,
+                              ),
+                              const SizedBox(height: 2),
+                              MyText(
+                                text: selectedNetwork,
+                                size: 16,
+                                weight: FontWeight.w500,
+                                color: Colors.white,
+                                fontFamily: 'SFPRODISPLAY',
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const Icon(
-                        Icons.arrow_drop_down,
-                        color: Colors.white,
-                        size: 30,
-                      ),
-                    ],
+                        const Icon(
+                          Icons.arrow_drop_down,
+                          color: Colors.white,
+                          size: 30,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -690,15 +788,18 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
               borderRadius: BorderRadius.circular(12),
             ),
             child: AnimatedBuilder(
-              animation: _shakeAnimation,
+              animation: _amountShakeAnimation,
               builder: (context, child) {
-                final progress = _shakeAnimation.value;
-                // More aggressive shake: oscillate multiple times
-                final shakeOffset = (progress < 0.5)
-                    ? -12 * (progress * 4)  // Move left
-                    : 12 * ((1 - progress) * 4);  // Move right
+                final progress = _amountShakeAnimation.value;
+                // Vertical shake for amount field (different from address)
+                final shakeOffsetY = (progress < 0.5)
+                    ? -8 * (progress * 4)  // Move up
+                    : 8 * ((1 - progress) * 4);  // Move down
+                final shakeOffsetX = (progress < 0.3 || (progress > 0.4 && progress < 0.7))
+                    ? -10 * (progress * 2)  // Move left
+                    : 10 * ((1 - progress) * 2);  // Move right
                 return Transform.translate(
-                  offset: Offset(shakeOffset, 0),
+                  offset: Offset(shakeOffsetX, shakeOffsetY),
                   child: Row(
                     key: _amountFieldKey,
                     children: [
@@ -725,6 +826,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
                             setState(() {
                               if (value.isNotEmpty && double.tryParse(value) != null && double.tryParse(value)! > 0) {
                                 _showAmountError = false;
+                                _amountErrorMessage = null;
                               }
                             });
                           },
@@ -762,6 +864,16 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> with SingleTick
               },
             ),
           ),
+          // Inline error message
+          if (_amountErrorMessage != null && _amountErrorMessage!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            MyText(
+              text: _amountErrorMessage!,
+              size: 12,
+              color: Colors.red,
+              fontFamily: "SFPRODISPLAY",
+            ),
+          ],
         ],
       ),
     );

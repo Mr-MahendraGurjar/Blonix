@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
+import 'transfer_detail_screen.dart';
 
 class TransferHistoryScreen extends ConsumerStatefulWidget {
   const TransferHistoryScreen({super.key});
@@ -200,15 +201,24 @@ class _TransferHistoryScreenState extends ConsumerState<TransferHistoryScreen> {
 
   Widget _buildTransferItem(Map<String, dynamic> transfer) {
     final amount = transfer['amount']?.toString() ?? '0';
-    final toUser = transfer['toUser'];
-    final fromUser = transfer['fromUser'];
-    final toAddress = toUser?['address']?.toString() ?? '';
-    final fromAddress = fromUser?['address']?.toString() ?? '';
-    final transactionId = transfer['transactionId']?.toString();
+    final asset = transfer['asset']?.toString() ?? 'USDT';
+    final metadata = transfer['metadata'] as Map<String, dynamic>?;
+    final transferType = metadata?['transferType']?.toString() ?? 'send';
+    final recipientAddress = transfer['recipientAddress']?.toString() ?? '';
+    final walletAddress = transfer['walletAddress']?.toString() ?? '';
     final createdAt = transfer['createdAt']?.toString() ?? '';
     final status = transfer['status']?.toString() ?? 'completed';
 
-    return Container(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => TransferDetailScreen(transfer: transfer),
+          ),
+        );
+      },
+      child: Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -226,7 +236,7 @@ class _TransferHistoryScreenState extends ConsumerState<TransferHistoryScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MyText(
-                      text: '-$amount USD',
+                      text: transferType == 'send' ? '-$amount $asset' : '+$amount $asset',
                       size: 18,
                       weight: FontWeight.w600,
                       color: Colors.white,
@@ -252,7 +262,34 @@ class _TransferHistoryScreenState extends ConsumerState<TransferHistoryScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          if (toAddress.isNotEmpty) ...[
+          if (recipientAddress.isNotEmpty) ...[
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MyText(
+                        text: transferType == 'send' ? 'To' : 'From',
+                        size: 10,
+                        color: kAppGreyColor,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                      const SizedBox(height: 2),
+                      MyText(
+                        text: _truncateAddress(recipientAddress),
+                        size: 12,
+                        color: Colors.white,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (walletAddress.isNotEmpty && transferType == 'receive') ...[
             Row(
               children: [
                 Expanded(
@@ -267,61 +304,7 @@ class _TransferHistoryScreenState extends ConsumerState<TransferHistoryScreen> {
                       ),
                       const SizedBox(height: 2),
                       MyText(
-                        text: _truncateAddress(toAddress),
-                        size: 12,
-                        color: Colors.white,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (fromAddress.isNotEmpty) ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyText(
-                        text: 'From',
-                        size: 10,
-                        color: kAppGreyColor,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                      const SizedBox(height: 2),
-                      MyText(
-                        text: _truncateAddress(fromAddress),
-                        size: 12,
-                        color: Colors.white,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (transactionId != null && transactionId.isNotEmpty) ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyText(
-                        text: 'Transaction ID',
-                        size: 10,
-                        color: kAppGreyColor,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                      const SizedBox(height: 2),
-                      MyText(
-                        text: _truncateAddress(transactionId),
+                        text: _truncateAddress(walletAddress),
                         size: 12,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",
@@ -340,6 +323,7 @@ class _TransferHistoryScreenState extends ConsumerState<TransferHistoryScreen> {
             fontFamily: "SFPRODISPLAY",
           ),
         ],
+      ),
       ),
     );
   }

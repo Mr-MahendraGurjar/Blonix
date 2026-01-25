@@ -7,6 +7,7 @@ import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../widgets/common_image.dart';
 
@@ -40,6 +41,8 @@ class _ReadyToCliamWidgetState extends ConsumerState<ReadyToCliamWidget> {
     final hasPendingClaim = commissionState.hasPendingClaim ?? false;
     final isLoading = commissionState.isLoading;
     final minimumWithdrawal = commissionState.minimumWithdrawal ?? 0.0;
+    final pendingAmount = commissionState.pendingAmount ?? 0.0;
+    final totalCommissionClaimed = commissionState.totalCommissionClaimed ?? 0.0;
     
     return Container(
       padding: const EdgeInsets.all(15),
@@ -117,22 +120,25 @@ class _ReadyToCliamWidgetState extends ConsumerState<ReadyToCliamWidget> {
                   title: context.t.referral.invite_friends,
                   value: widget.referredUsersCount.toString(),
                   statTextSize: 9,
+                  isLoading: false,
                 ),
               ),
               const SizedBox(width: 16),
               Flexible(
                 child: _buildStatCard(
                   title: 'Processing (USDT)',
-                  value: '0.00',
+                  value: pendingAmount.toStringAsFixed(2),
                   statTextSize: 9,
+                  isLoading: isLoading,
                 ),
               ),
               const SizedBox(width: 16),
               Flexible(
                 child: _buildStatCard(
                   title: 'Settled (USDT)',
-                  value: '0.00',
+                  value: totalCommissionClaimed.toStringAsFixed(2),
                   statTextSize: 9,
+                  isLoading: isLoading,
                 ),
               ),
             ],
@@ -290,6 +296,7 @@ class _ReadyToCliamWidgetState extends ConsumerState<ReadyToCliamWidget> {
     required String title,
     required String value,
     required double statTextSize,
+    bool isLoading = false,
   }) {
     return Stack(
       children: [
@@ -329,13 +336,26 @@ class _ReadyToCliamWidgetState extends ConsumerState<ReadyToCliamWidget> {
                       fontFamily: "SFPRODISPLAY",
                     ),
                     const SizedBox(height: 8),
-                    MyText(
-                      text: value,
-                      size: statTextSize + 2,
-                      weight: FontWeight.w600,
-                      color: kAppTextColor,
-                      fontFamily: "SFPRODISPLAY",
-                    ),
+                    isLoading
+                        ? Shimmer.fromColors(
+                            baseColor: kAppGreyColor.withValues(alpha: 0.3),
+                            highlightColor: kAppGreyColor.withValues(alpha: 0.1),
+                            child: Container(
+                              height: statTextSize + 4,
+                              width: 50,
+                              decoration: BoxDecoration(
+                                color: kAppGreyColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          )
+                        : MyText(
+                            text: value,
+                            size: statTextSize + 2,
+                            weight: FontWeight.w600,
+                            color: kAppTextColor,
+                            fontFamily: "SFPRODISPLAY",
+                          ),
                   ],
                 ),
               ),

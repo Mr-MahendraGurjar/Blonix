@@ -968,8 +968,8 @@ class AuthNotifier extends Notifier<AuthState> {
 
       await _authRepository.deleteAccount(token);
 
-      await prefs.remove('token');
-      // Additional cleanup if needed
+      // Clear all user data including token and user object
+      await prefs.clear();
 
       state = AuthState(); // Reset state
 

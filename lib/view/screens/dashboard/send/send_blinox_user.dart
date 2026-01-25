@@ -1,10 +1,11 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/screens/dashboard/send/transfer_amount_screen.dart';
-
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -22,27 +23,54 @@ class SentToBlonixUser extends StatefulWidget {
   State<SentToBlonixUser> createState() => _SentToBlonixUserState();
 }
 
-class _SentToBlonixUserState extends State<SentToBlonixUser> {
+class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProviderStateMixin {
   int selectedTabIndex = 0;
   final TextEditingController uidController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final List<String> tabs = [
     'UID',
     'Email',
     'Phone',
   ]; // Keeping these hardcoded or localized? Probably generic.
 
+  late AnimationController _shakeController;
+  late Animation<double> _shakeAnimation;
+  String? _errorMessage;
+
   @override
   void initState() {
     super.initState();
+    _shakeController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _shakeController, curve: Curves.elasticIn),
+    );
+    
     uidController.addListener(() {
-      setState(() {});
+      setState(() {
+        _errorMessage = null; // Clear error when user types
+      });
     });
   }
 
   @override
   void dispose() {
+    _shakeController.dispose();
     uidController.dispose();
     super.dispose();
+  }
+
+  void _triggerShake() {
+    HapticFeedback.mediumImpact();
+    if (_shakeController.isAnimating) {
+      _shakeController.stop();
+    }
+    _shakeController.reset();
+    _shakeController.forward().then((_) {
+      _shakeController.reset();
+    });
   }
 
   bool _isValidEmail(String email) {
@@ -65,6 +93,93 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
       default:
         return false;
     }
+  }
+
+  void _handleNext() {
+    final input = uidController.text.trim();
+    
+    // Reset error state
+    setState(() {
+      _errorMessage = null;
+    });
+
+    // Validate based on selected tab
+    if (input.isEmpty) {
+      setState(() {
+        _errorMessage = 'Please enter ${tabs[selectedTabIndex].toLowerCase()}';
+      });
+      _triggerShake();
+      CustomSnackBar.showError(
+        context,
+        message: 'Please enter ${tabs[selectedTabIndex].toLowerCase()}',
+      );
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            _errorMessage = null;
+          });
+        }
+      });
+      return;
+    }
+
+    // Validate format based on tab
+    bool isValid = false;
+    String errorMsg = '';
+    
+    switch (selectedTabIndex) {
+      case 0: // UID
+        isValid = input.isNotEmpty;
+        if (!isValid) {
+          errorMsg = 'Please enter a valid UID';
+        }
+        break;
+      case 1: // Email
+        isValid = _isValidEmail(input);
+        if (!isValid) {
+          errorMsg = 'Please enter a valid email address';
+        }
+        break;
+      case 2: // Phone
+        isValid = _isValidPhone(input);
+        if (!isValid) {
+          errorMsg = 'Please enter a valid phone number';
+        }
+        break;
+    }
+
+    if (!isValid) {
+      setState(() {
+        _errorMessage = errorMsg;
+      });
+      // Trigger validation to show red border
+      _formKey.currentState?.validate();
+      _triggerShake();
+      CustomSnackBar.showError(
+        context,
+        message: errorMsg,
+      );
+      Future.delayed(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            _errorMessage = null;
+          });
+          _formKey.currentState?.validate();
+        }
+      });
+      return;
+    }
+
+    // If valid, navigate to next screen
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TransferAmountScreen(
+          toUniqueId: input,
+          recipientType: tabs[selectedTabIndex],
+        ),
+      ),
+    );
   }
 
   @override
@@ -139,28 +254,55 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> {
               SizedBox(height: 20),
 
               // New Recipient Label
-              MyTextField(
-                label: t.dashboard.send.new_recipient,
-                hint: tabs[selectedTabIndex],
-                controller: uidController,
+              Form(
+                key: _formKey,
+                child: AnimatedBuilder(
+                  animation: _shakeAnimation,
+                  builder: (context, child) {
+                    final progress = _shakeAnimation.value;
+                    // Horizontal shake
+                    final shakeOffset = (progress < 0.5)
+                        ? -15 * (progress * 4)  // Move left
+                        : 15 * ((1 - progress) * 4);  // Move right
+                    return Transform.translate(
+                      offset: Offset(shakeOffset, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          MyTextField(
+                            label: t.dashboard.send.new_recipient,
+                            hint: tabs[selectedTabIndex],
+                            controller: uidController,
+                            validator: (_errorMessage != null && _errorMessage!.isNotEmpty)
+                                ? (_) => ' ' // Return space to trigger error border
+                                : null,
+                            autovalidateMode: AutovalidateMode.always,
+                            marginBottom: 0, // Remove default bottom margin
+                          ),
+                          // Error message with minimal spacing - positioned right below field
+                          if (_errorMessage != null && _errorMessage!.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4, top: 0),
+                              child: MyText(
+                                text: _errorMessage!,
+                                size: 12,
+                                color: kAppRedColor,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
+              
               SizedBox(height: 24),
 
               MyButton.filled(
                 buttonText: t.dashboard.send.next,
-                onTap: () {
-                  if (_isInputValid()) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => TransferAmountScreen(
-                          toUniqueId: uidController.text.trim(),
-                          recipientType: tabs[selectedTabIndex],
-                        ),
-                      ),
-                    );
-                  }
-                },
+                onTap: _handleNext,
                 backgroundColor: _isInputValid() ? kWhiteColor : kAppGreyColor,
                 textColor: _isInputValid() ? kAppGreyColor : kWhiteColor,
               ),

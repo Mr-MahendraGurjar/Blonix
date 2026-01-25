@@ -60,117 +60,6 @@ class _CurrencySelectorState extends State<CurrencySelector> {
     }
   }
 
-  void _showCurrencyPicker() {
-    showCupertinoModalPopup(
-      context: context,
-      builder: (BuildContext context) {
-        return Material(
-          color: kAppBGColor,
-          child: Container(
-            height: 300,
-            decoration: BoxDecoration(
-              color: kWhiteColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: SafeArea(
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Select Currency',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: CupertinoColors.white,
-                          ),
-                        ),
-                        CupertinoButton(
-                          padding: EdgeInsets.zero,
-                          child: Text(
-                            'Done',
-                            style: TextStyle(color: CupertinoColors.activeBlue),
-                          ),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: ListView(
-                      children: [
-                        _buildCurrencyOption(
-                          'USDT',
-                          Assets.currencyCryptocurrencyColorUsdt,
-                        ),
-                        _buildCurrencyOption(
-                          'USDC',
-                          Assets.currencyCryptocurrencyColorUsd,
-                        ),
-                        _buildCurrencyOption(
-                          'BTC',
-                          Assets.currencyCryptocurrencyColorBtc,
-                        ),
-                        _buildCurrencyOption(
-                          'ETH',
-                          Assets.currencyCryptocurrencyColorEth,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildCurrencyOption(String code, String icon) {
-    final isSelected = code == selectedCurrency;
-
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      onPressed: () {
-        setState(() {
-          selectedCurrency = code;
-          iconPath = _getCurrencyIcon(code);
-        });
-        widget.onCurrencyChanged?.call(code);
-        Navigator.pop(context);
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        color: isSelected ? Color(0xff2C2C2E) : Colors.transparent,
-        child: Row(
-          children: [
-            CommonImageView(svgPath: icon, height: 20),
-            SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                code,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: CupertinoColors.white,
-                ),
-              ),
-            ),
-            if (isSelected)
-              Icon(
-                CupertinoIcons.check_mark,
-                color: Color(0xff26A17B),
-                size: 20,
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -204,6 +93,8 @@ class _CurrencySelectorState extends State<CurrencySelector> {
                 borderRadius: BorderRadius.circular(25),
               ),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   CommonImageView(
                     svgPath: iconPath ?? Assets.currencyCryptocurrencyColorUsd,
@@ -217,11 +108,6 @@ class _CurrencySelectorState extends State<CurrencySelector> {
                     color: Colors.white,
                     fontFamily: "SFPRODISPLAY",
                   ),
-                  const Spacer(),
-                  Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.white.withValues(alpha: 0.7),
-                  ),
                 ],
               ),
             ),
@@ -230,9 +116,10 @@ class _CurrencySelectorState extends State<CurrencySelector> {
       ],
     );
 
-    if (widget.isSelectable) {
-      selector = GestureDetector(onTap: _showCurrencyPicker, child: selector);
-    }
+    // Disabled bottom sheet - currency selector is now non-interactive
+    // if (widget.isSelectable) {
+    //   selector = GestureDetector(onTap: _showCurrencyPicker, child: selector);
+    // }
 
     return selector;
   }

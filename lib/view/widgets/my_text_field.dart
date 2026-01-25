@@ -208,6 +208,10 @@ class MyTextFieldState extends State<MyTextField> {
                       borderSide: BorderSide(color: Colors.red, width: 0.8),
                       borderRadius: widget.borderRadius ?? BorderRadius.circular(widget.radius ?? 10),
                     ),
+                    errorStyle: TextStyle(
+                      height: 0,
+                      fontSize: 0,
+                    ), // Hide default error text
                   ),
                 );
               },

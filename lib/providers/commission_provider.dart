@@ -11,6 +11,7 @@ class CommissionState {
   final double? minimumWithdrawal;
   final bool? canClaim;
   final bool? hasPendingClaim;
+  final double? pendingAmount;
   final bool isLoading;
   final String? error;
   final String? successMessage;
@@ -23,6 +24,7 @@ class CommissionState {
     this.minimumWithdrawal,
     this.canClaim,
     this.hasPendingClaim,
+    this.pendingAmount,
     this.isLoading = false,
     this.error,
     this.successMessage,
@@ -36,6 +38,7 @@ class CommissionState {
     double? minimumWithdrawal,
     bool? canClaim,
     bool? hasPendingClaim,
+    double? pendingAmount,
     bool? isLoading,
     String? error,
     String? successMessage,
@@ -48,6 +51,7 @@ class CommissionState {
       minimumWithdrawal: minimumWithdrawal ?? this.minimumWithdrawal,
       canClaim: canClaim ?? this.canClaim,
       hasPendingClaim: hasPendingClaim ?? this.hasPendingClaim,
+      pendingAmount: pendingAmount ?? this.pendingAmount,
       isLoading: isLoading ?? this.isLoading,
       error: error,
       successMessage: successMessage ?? this.successMessage,
@@ -90,6 +94,7 @@ class CommissionNotifier extends Notifier<CommissionState> {
           minimumWithdrawal: (data['minimumWithdrawal'] ?? 0).toDouble(),
           canClaim: data['canClaim'] ?? false,
           hasPendingClaim: data['hasPendingClaim'] ?? false,
+          pendingAmount: (data['pendingAmount'] ?? 0).toDouble(),
           isLoading: false,
           error: null,
         );

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/wallet_provider.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
@@ -5,6 +6,7 @@ import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:blonix/i18n/strings.g.dart';
 
 import '../../../widgets/common_image.dart';
@@ -119,7 +121,7 @@ class SuccessScreen extends ConsumerWidget {
               const SizedBox(height: 20),
               GestureDetector(
                 onTap: () {
-                  _showTransactionDetails(context);
+                  _showTransactionDetails(context, ref);
                 },
                 child: _buildStepRow(
                   icon: Icons.person_add_alt,
@@ -204,7 +206,25 @@ class SuccessScreen extends ConsumerWidget {
     );
   }
 
-  void _showTransactionDetails(BuildContext context) {
+  Future<void> _showTransactionDetails(BuildContext context, WidgetRef ref) async {
+    // Get logged-in user's email from SharedPreferences
+    String userEmail = 'N/A';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final userString = prefs.getString('user');
+      if (userString != null) {
+        final userData = jsonDecode(userString) as Map<String, dynamic>;
+        userEmail = userData['email']?.toString() ?? 'N/A';
+      }
+    } catch (e) {
+      // If parsing fails, keep default 'N/A'
+    }
+    
+    // Get recipient email from paymentTo (which is the toUniqueId passed to transfer)
+    final recipientEmail = paymentTo ?? 'N/A';
+
+    if (!context.mounted) return;
+
     showModalBottomSheet(
       context: context,
       backgroundColor: kLightBlockColor,
@@ -247,29 +267,15 @@ class SuccessScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
             ],
-            if (transferData?['fromUser'] != null) ...[
-              _buildDetailRow(
-                'From Address',
-                transferData!['fromUser']?['address']?.toString() ?? 'N/A',
-              ),
-              const SizedBox(height: 12),
-              _buildDetailRow(
-                'From Balance',
-                '${_formatAmount(transferData!['fromUser']?['newBalance'])} USD',
-              ),
-              const SizedBox(height: 12),
-            ],
-            if (transferData?['toUser'] != null) ...[
-              _buildDetailRow(
-                'To Address',
-                transferData!['toUser']?['address']?.toString() ?? 'N/A',
-              ),
-              const SizedBox(height: 12),
-              _buildDetailRow(
-                'To Balance',
-                '${_formatAmount(transferData!['toUser']?['newBalance'])} USD',
-              ),
-            ],
+            _buildDetailRow(
+              'From',
+              userEmail,
+            ),
+            const SizedBox(height: 12),
+            _buildDetailRow(
+              'To',
+              recipientEmail,
+            ),
             const SizedBox(height: 20),
           ],
         ),

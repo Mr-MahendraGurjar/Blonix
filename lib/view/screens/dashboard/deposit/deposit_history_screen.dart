@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/deposit_history_provider.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit_detail_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -207,14 +208,23 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
     final createdAt = deposit['createdAt']?.toString() ?? '';
     final sweptToAdmin = deposit['sweptToAdmin'] ?? false;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: kLightBlockColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DepositDetailScreen(deposit: deposit),
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: kLightBlockColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -348,6 +358,7 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
             fontFamily: "SFPRODISPLAY",
           ),
         ],
+      ),
       ),
     );
   }

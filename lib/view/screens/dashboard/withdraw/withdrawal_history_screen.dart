@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/withdrawal_history_provider.dart';
+import 'package:blonix/view/screens/dashboard/withdraw/withdrawal_detail_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -176,8 +177,8 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
       itemCount: 5,
       itemBuilder: (context, index) {
         return Shimmer.fromColors(
-          baseColor: kAppGreyColor.withOpacity(0.3),
-          highlightColor: kAppGreyColor.withOpacity(0.1),
+          baseColor: kAppGreyColor.withValues(alpha: 0.3),
+          highlightColor: kAppGreyColor.withValues(alpha: 0.1),
           child: Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
@@ -201,14 +202,23 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
     final fee = withdrawal['fee']?.toString() ?? '0';
     final createdAt = withdrawal['createdAt']?.toString() ?? '';
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: kLightBlockColor,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => WithdrawalDetailScreen(withdrawal: withdrawal),
+          ),
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: kLightBlockColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -240,7 +250,7 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: _getStatusColor(status).withOpacity(0.2),
+                  color: _getStatusColor(status).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: MyText(
@@ -309,6 +319,7 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
             fontFamily: "SFPRODISPLAY",
           ),
         ],
+      ),
       ),
     );
   }
