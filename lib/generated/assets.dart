@@ -75,6 +75,9 @@ class Assets {
   static const String iconsQr = 'assets/icons/qr.svg';
   static const String iconsRe = 'assets/icons/re.svg';
   static const String iconsReferl = 'assets/icons/referl.svg';
+  static const String iconsRefRules1 = 'assets/icons/ref_rules_1.svg';
+  static const String iconsRefRules2 = 'assets/icons/ref_rules_2.svg';
+  static const String iconsRefRules3 = 'assets/icons/ref_rules_3.svg';
   static const String iconsRefresh = 'assets/icons/refresh.svg';
   static const String iconsSc = 'assets/icons/sc.svg';
   static const String iconsScan = 'assets/icons/scan.svg';

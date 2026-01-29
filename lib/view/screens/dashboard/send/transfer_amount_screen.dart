@@ -20,11 +20,15 @@ import 'success_screen.dart';
 class TransferAmountScreen extends ConsumerStatefulWidget {
   final String toUniqueId;
   final String recipientType;
+  final String? initialAmount;
+  final String? initialCurrency;
 
   const TransferAmountScreen({
     super.key,
     required this.toUniqueId,
     required this.recipientType,
+    this.initialAmount,
+    this.initialCurrency,
   });
 
   @override
@@ -32,10 +36,8 @@ class TransferAmountScreen extends ConsumerStatefulWidget {
 }
 
 class _TransferAmountScreenState extends ConsumerState<TransferAmountScreen> with SingleTickerProviderStateMixin {
-  String selectedCurrency = 'USDT';
-  final TextEditingController amountController = TextEditingController(
-    text: '0',
-  );
+  late String selectedCurrency;
+  late TextEditingController amountController;
   final WalletRepository _walletRepository = WalletRepository();
   bool _isLoading = false;
   String? _amountErrorMessage;
@@ -45,6 +47,11 @@ class _TransferAmountScreenState extends ConsumerState<TransferAmountScreen> wit
   @override
   void initState() {
     super.initState();
+    // Initialize with values from QR code if available
+    selectedCurrency = widget.initialCurrency ?? 'USDT';
+    amountController = TextEditingController(
+      text: widget.initialAmount ?? '0',
+    );
     _shakeController = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,

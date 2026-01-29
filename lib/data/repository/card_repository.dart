@@ -1,6 +1,7 @@
 import 'package:blonix/constant/api_constant.dart';
 import 'package:blonix/data/network/api_service.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 class CardRepository {
   final ApiService _apiService = ApiService();
@@ -123,7 +124,7 @@ class CardRepository {
     final endDateStr =
         "${endDate.year}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')} 23:59:59";
 
-    print('📅 [Transaction History] Date Range: $startDateStr to $endDateStr');
+    debugPrint('📅 [Transaction History] Date Range: $startDateStr to $endDateStr');
 
     final data = {
       "cardId": cardId,
@@ -229,6 +230,31 @@ class CardRepository {
         ),
       );
       return response.data;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<dynamic> calculateRechargeFee({
+    required String token,
+    required String cardId,
+    required double amount,
+  }) async {
+    try {
+      final response = await _apiService.post(
+        ApiConstant.calculateRechargeFee,
+        {
+          'cardId': cardId,
+          'amount': amount,
+        },
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
+      return response;
     } catch (e) {
       rethrow;
     }

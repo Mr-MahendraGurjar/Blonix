@@ -1,25 +1,57 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/dashboard/send/set_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/qr_share_screen.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../generated/assets.dart';
 import '../../../widgets/common_image.dart';
 
-class ReceiveScreen extends StatefulWidget {
+class ReceiveScreen extends ConsumerStatefulWidget {
   const ReceiveScreen({super.key});
 
   @override
-  State<ReceiveScreen> createState() => _ReceiveScreenState();
+  ConsumerState<ReceiveScreen> createState() => _ReceiveScreenState();
 }
 
-class _ReceiveScreenState extends State<ReceiveScreen> {
+class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
   String? amountValue; // null means no amount set
   String selectedCurrency = 'USDT';
+  bool _isLoadingProfile = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Fetch profile if not already loaded
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _ensureProfileLoaded();
+    });
+  }
+
+  Future<void> _ensureProfileLoaded() async {
+    final userProfile = ref.read(authProvider).userProfile;
+    if (userProfile == null || userProfile['email'] == null) {
+      setState(() => _isLoadingProfile = true);
+      await ref.read(authProvider.notifier).fetchProfile(context);
+      if (mounted) {
+        setState(() => _isLoadingProfile = false);
+      }
+    }
+  }
+
+  // Get QR code data with user email and optional amount
+  String _getQrData(String? userEmail) {
+    final email = userEmail ?? '';
+    if (amountValue != null && amountValue!.isNotEmpty && amountValue != '0') {
+      return 'blonix://pay?email=$email&amount=$amountValue&currency=$selectedCurrency';
+    }
+    return 'blonix://pay?email=$email';
+  }
 
   // Navigate to Set Amount Screen and get the result
   Future<void> _navigateToSetAmount() async {
@@ -44,6 +76,13 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Get current user's email from auth provider
+    final userProfile = ref.watch(authProvider).userProfile;
+    final userEmail = userProfile?['email'] as String?;
+    
+    // Check if email is available
+    final hasValidEmail = userEmail != null && userEmail.isNotEmpty;
+    
     // Check if amount is set
     bool hasAmount =
         amountValue != null && amountValue!.isNotEmpty && amountValue != '0';
@@ -119,41 +158,76 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: QrImageView(
-                              data: hasAmount
-                                  ? 'https://blonix.app/receive/user123456?amount=$amountValue&currency=$selectedCurrency'
-                                  : 'https://blonix.app/receive/user123456',
-                              version: QrVersions.auto,
-                              size: 250.0,
-                              backgroundColor: Colors.white,
-                              eyeStyle: const QrEyeStyle(
-                                eyeShape: QrEyeShape.square,
-                                color: Colors.black,
-                              ),
-                              dataModuleStyle: const QrDataModuleStyle(
-                                dataModuleShape: QrDataModuleShape.square,
-                                color: Colors.black,
-                              ),
-                            ),
+                            child: _isLoadingProfile
+                                ? SizedBox(
+                                    width: 250,
+                                    height: 250,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color: kAppPrimaryColor,
+                                      ),
+                                    ),
+                                  )
+                                : hasValidEmail
+                                    ? QrImageView(
+                                        data: _getQrData(userEmail),
+                                        version: QrVersions.auto,
+                                        size: 250.0,
+                                        backgroundColor: Colors.white,
+                                        eyeStyle: const QrEyeStyle(
+                                          eyeShape: QrEyeShape.square,
+                                          color: Colors.black,
+                                        ),
+                                        dataModuleStyle: const QrDataModuleStyle(
+                                          dataModuleShape: QrDataModuleShape.square,
+                                          color: Colors.black,
+                                        ),
+                                      )
+                                    : SizedBox(
+                                        width: 250,
+                                        height: 250,
+                                        child: Center(
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.error_outline,
+                                                size: 48,
+                                                color: Colors.grey,
+                                              ),
+                                              SizedBox(height: 12),
+                                              Text(
+                                                'Unable to load QR code.\nPlease try again.',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  color: Colors.grey[600],
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                           ),
-                          // Center Icon Overlay
-                          Container(
-                            width: 60,
-                            height: 60,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF00D9C8), // Turquoise color
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: MyText(
-                                text: selectedCurrency == 'USDT' ? "T" : selectedCurrency.substring(0, 1),
-                                size: 24,
-                                weight: FontWeight.bold,
-                                color: Colors.white,
-                                fontFamily: "SFPRODISPLAY",
+                          // Center Icon Overlay (only show if email is valid and not loading)
+                          if (hasValidEmail && !_isLoadingProfile)
+                            Container(
+                              width: 60,
+                              height: 60,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF00D9C8), // Turquoise color
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: MyText(
+                                  text: selectedCurrency == 'USDT' ? "T" : selectedCurrency.substring(0, 1),
+                                  size: 24,
+                                  weight: FontWeight.bold,
+                                  color: Colors.white,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       ),
 
@@ -238,6 +312,15 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                           isDark: false,
                           icon: Assets.qrCodeIcon,
                           onTap: () {
+                            if (!hasValidEmail) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Unable to share QR code. Please try again.'),
+                                  backgroundColor: Colors.red,
+                                ),
+                              );
+                              return;
+                            }
                             // Share QR code functionality
                             Navigator.push(
                               context,
@@ -245,9 +328,10 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                                 builder: (context) => QrShareScreen(
                                   title: '',
                                   subtitle: 'Scan with the BLONIX App to pay',
-                                  amount: '1,250',
+                                  amount: hasAmount ? _formatAmount(amountValue!) : '0',
                                   tokenSymbol: selectedCurrency,
                                   qrImagePath: Assets.imagesQrCode,
+                                  qrData: _getQrData(userEmail),
                                 ),
                               ),
                             );

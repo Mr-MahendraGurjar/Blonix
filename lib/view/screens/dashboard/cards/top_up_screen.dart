@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/screens/dashboard/cards/deposit_successful_screen.dart';
@@ -24,6 +25,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
   // final double _cardBalance = 44346.95; // Removed hardcoded
   bool _isValidAmount = true;
   bool _isLoading = false;
+  bool _isLoadingFee = false;
+  double? _fee = 0.0;
+  double? _totalCharge = 0.0;
+  Timer? _feeCalculationTimer;
 
   @override
   void initState() {
@@ -51,13 +56,108 @@ class _TopUpScreenState extends State<TopUpScreen> {
           _isMaxSelected = false;
         }
       });
+      
+      // Calculate fee when amount changes (with debounce)
+      _calculateFeeDebounced();
     });
   }
 
   @override
   void dispose() {
     _amountController.dispose();
+    _feeCalculationTimer?.cancel();
     super.dispose();
+  }
+
+  void _calculateFeeDebounced() {
+    _feeCalculationTimer?.cancel();
+    _feeCalculationTimer = Timer(const Duration(milliseconds: 500), () {
+      _calculateFee();
+    });
+  }
+
+  Future<void> _calculateFee() async {
+    final amountText = _amountController.text.trim();
+    if (amountText.isEmpty) {
+      setState(() {
+        _fee = 0.0;
+        _totalCharge = 0.0;
+        _isLoadingFee = false;
+      });
+      return;
+    }
+
+    final amount = double.tryParse(amountText);
+    if (amount == null || amount <= 0) {
+      setState(() {
+        _fee = 0.0;
+        _totalCharge = 0.0;
+        _isLoadingFee = false;
+      });
+      return;
+    }
+
+    setState(() => _isLoadingFee = true);
+
+    try {
+      final token = await _getToken();
+      if (token == null) {
+        setState(() {
+          _fee = 0.0;
+          _totalCharge = amount;
+          _isLoadingFee = false;
+        });
+        return;
+      }
+
+      final response = await CardRepository().calculateRechargeFee(
+        token: token,
+        cardId: widget.cardData['cardId'],
+        amount: amount,
+      );
+
+      if (mounted) {
+        // Handle different possible response formats
+        if (response is Map<String, dynamic>) {
+          // The API returns: { status: "success", data: { feeAmount: 0.28, totalCharge: 14.28, ... } }
+          final fee = response['data']?['feeAmount'] ?? 
+                     response['data']?['fee'] ?? 
+                     response['feeAmount'] ??
+                     response['rechargeFee'] ?? 
+                     response['fee'] ??
+                     0.0;
+          
+          final totalCharge = response['data']?['totalCharge'] ?? 
+                             response['totalCharge'] ??
+                             amount;
+          
+          final feeValue = (fee is num) ? fee.toDouble() : (double.tryParse(fee.toString()) ?? 0.0);
+          final totalChargeValue = (totalCharge is num) ? totalCharge.toDouble() : (double.tryParse(totalCharge.toString()) ?? amount);
+          
+          setState(() {
+            _fee = feeValue;
+            _totalCharge = totalChargeValue;
+          });
+        } else {
+          setState(() {
+            _fee = 0.0;
+            _totalCharge = amount;
+          });
+        }
+      }
+    } catch (e) {
+      // On error, default to 0 fee
+      if (mounted) {
+        setState(() {
+          _fee = 0.0;
+          _totalCharge = amount;
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingFee = false);
+      }
+    }
   }
 
   Future<String?> _getToken() async {
@@ -401,10 +501,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                         fontFamily: "SFPRODISPLAY",
                       ),
                       MyText(
-                        text:
-                            "-0 ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
+                        text: _isLoadingFee
+                            ? "Loading..."
+                            : "${_fee?.toStringAsFixed(2) ?? "0.00"} ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
                         size: 14,
-                        color: Colors.white,
+                        color: _isLoadingFee ? Colors.grey : Colors.white,
                         fontFamily: "SFPRODISPLAY",
                       ),
                     ],
@@ -414,13 +515,13 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       MyText(
-                        text: context.t.cards.top_up.received_amount,
+                        text: 'Total Amount',
                         size: 16,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",
                       ),
                       MyText(
-                        text: "${_amount.isEmpty ? "0" : _amount} USD",
+                        text: "${_totalCharge?.toStringAsFixed(2) ?? "0.00"} ${widget.cardData['cardCurrency'] ?? context.t.dashboard.apply_card.price.split(' ').last}",
                         size: 16,
                         color: const Color(0xFF2ECC71),
                         fontFamily: "SFPRODISPLAY",

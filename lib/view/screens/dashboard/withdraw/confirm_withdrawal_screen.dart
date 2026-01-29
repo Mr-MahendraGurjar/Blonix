@@ -44,11 +44,85 @@ class ConfirmWithdrawalScreen extends ConsumerStatefulWidget {
 class _ConfirmWithdrawalScreenState
     extends ConsumerState<ConfirmWithdrawalScreen> {
   bool isLoading = false;
+  bool isLoadingFee = false;
   final WalletRepository _walletRepository = WalletRepository();
+  String? networkFee;
+  String? networkFeeCurrency;
 
   String _truncateAddress(String address) {
     if (address.length <= 12) return address;
     return '${address.substring(0, 6)}......${address.substring(address.length - 6)}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchWithdrawalFee();
+  }
+
+  Future<void> _fetchWithdrawalFee() async {
+    setState(() => isLoadingFee = true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+
+      if (token == null || token.isEmpty) {
+        setState(() {
+          networkFee = '0';
+          networkFeeCurrency = 'USD';
+          isLoadingFee = false;
+        });
+        return;
+      }
+
+      final response = await _walletRepository.getWithdrawalFee(
+        token: token,
+        amount: widget.amount,
+        network: widget.networkShortName,
+      );
+      
+      if (mounted) {
+        // Handle different possible response formats
+        if (response is Map<String, dynamic>) {
+          // Check for common response formats
+          final fee = response['fee'] ?? 
+                     response['networkFee'] ?? 
+                     response['amount'] ?? 
+                     response['data']?['fee'] ??
+                     response['data']?['networkFee'] ??
+                     response['data']?['amount'] ??
+                     '0';
+          
+          final currency = response['currency'] ?? 
+                          response['currencyCode'] ??
+                          response['data']?['currency'] ??
+                          response['data']?['currencyCode'] ??
+                          'USD';
+          
+          setState(() {
+            networkFee = fee.toString();
+            networkFeeCurrency = currency.toString();
+          });
+        } else {
+          setState(() {
+            networkFee = '0';
+            networkFeeCurrency = 'USD';
+          });
+        }
+      }
+    } catch (e) {
+      // On error, default to 0
+      if (mounted) {
+        setState(() {
+          networkFee = '0';
+          networkFeeCurrency = 'USD';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => isLoadingFee = false);
+      }
+    }
   }
 
   Future<void> _handleConfirm() async {
@@ -180,6 +254,33 @@ class _ConfirmWithdrawalScreenState
     return amount; // USDT is 1:1 with USD
   }
 
+  double get _networkFeeUsd {
+    if (networkFee == null) return 0.0;
+    final fee = double.tryParse(networkFee ?? '0') ?? 0.0;
+    // If the fee is already in USD, return as is
+    // Otherwise, you might need to convert based on currency
+    return fee;
+  }
+
+  double get _totalCost {
+    final amount = double.tryParse(widget.amount) ?? 0.0;
+    return amount - _networkFeeUsd;
+  }
+
+  String get _networkFeeDisplay {
+    if (isLoadingFee) {
+      return 'Loading...';
+    }
+    if (networkFee == null || networkFee == '0' || networkFee == '0.0') {
+      return '-0 USD';
+    }
+    final fee = double.tryParse(networkFee ?? '0') ?? 0.0;
+    if (fee == 0.0) {
+      return '-0 USD';
+    }
+    return '${fee.toStringAsFixed(2)} ${networkFeeCurrency ?? 'USD'}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final walletState = ref.watch(walletProvider);
@@ -268,12 +369,6 @@ class _ConfirmWithdrawalScreenState
                 child: Column(
                   children: [
                     _buildDetailRow(
-                      label: 'From',
-                      value: 'Invincible Investment',
-                      subValue: _truncateAddress(fromAddress),
-                    ),
-                    SizedBox(height: 20),
-                    _buildDetailRow(
                       label: 'To',
                       value: _truncateAddress(widget.toAddress),
                     ),
@@ -294,19 +389,19 @@ class _ConfirmWithdrawalScreenState
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    _buildDetailRow(label: 'Network Fee', value: '-0 USD'),
+                    _buildDetailRow(label: 'Network Fee', value: _networkFeeDisplay),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         MyText(
-                          text: 'Total Cost',
+                          text: 'Received Amount',
                           size: 16,
                           weight: FontWeight.bold,
                           color: Colors.white,
                         ),
                         MyText(
-                          text: '\$ ${widget.amount}',
+                          text: '\$ ${_totalCost.toStringAsFixed(2)}',
                           size: 16,
                           weight: FontWeight.bold,
                           color: kAppGreenColor,

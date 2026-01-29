@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/view/screens/dashboard/send/transfer_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
@@ -6,6 +7,7 @@ import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -36,6 +38,8 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
   late AnimationController _shakeController;
   late Animation<double> _shakeAnimation;
   String? _errorMessage;
+  bool _isChecking = false;
+  final WalletRepository _walletRepository = WalletRepository();
 
   @override
   void initState() {
@@ -95,7 +99,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
     }
   }
 
-  void _handleNext() {
+  Future<void> _handleNext() async {
     final input = uidController.text.trim();
     
     // Reset error state
@@ -170,16 +174,47 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
       return;
     }
 
-    // If valid, navigate to next screen
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => TransferAmountScreen(
-          toUniqueId: input,
-          recipientType: tabs[selectedTabIndex],
+    // Call check-exists API before navigating
+    setState(() {
+      _isChecking = true;
+      _errorMessage = null;
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token') ?? '';
+      if (token.isEmpty && mounted) {
+        setState(() {
+          _errorMessage = 'Please sign in again';
+          _isChecking = false;
+        });
+        _triggerShake();
+        return;
+      }
+      await _walletRepository.checkUserExists(
+        token: token,
+        identifier: input,
+      );
+      if (!mounted) return;
+      setState(() => _isChecking = false);
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => TransferAmountScreen(
+            toUniqueId: input,
+            recipientType: tabs[selectedTabIndex],
+          ),
         ),
-      ),
-    );
+      );
+    } catch (e) {
+      if (!mounted) return;
+      final errorMsg = e.toString().replaceFirst('Exception: ', '');
+      setState(() {
+        _errorMessage = errorMsg;
+        _isChecking = false;
+      });
+      _triggerShake();
+      _formKey.currentState?.validate();
+    }
   }
 
   @override
@@ -301,10 +336,14 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
               SizedBox(height: 24),
 
               MyButton.filled(
-                buttonText: t.dashboard.send.next,
-                onTap: _handleNext,
-                backgroundColor: _isInputValid() ? kWhiteColor : kAppGreyColor,
-                textColor: _isInputValid() ? kAppGreyColor : kWhiteColor,
+                buttonText: _isChecking ? '...' : t.dashboard.send.next,
+                onTap: _isChecking ? () {} : _handleNext,
+                backgroundColor: (_isInputValid() && !_isChecking)
+                    ? kWhiteColor
+                    : kAppGreyColor,
+                textColor: (_isInputValid() && !_isChecking)
+                    ? kAppGreyColor
+                    : kWhiteColor,
               ),
               SizedBox(height: 40),
 
@@ -448,6 +487,23 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
     );
   }
 
+  // Parse Blonix QR code format: blonix://pay?email=...&amount=...&currency=...
+  Map<String, String?> _parseBlonixQrCode(String qrData) {
+    if (qrData.startsWith('blonix://pay?')) {
+      try {
+        final uri = Uri.parse(qrData);
+        return {
+          'email': uri.queryParameters['email'],
+          'amount': uri.queryParameters['amount'],
+          'currency': uri.queryParameters['currency'],
+        };
+      } catch (e) {
+        return {};
+      }
+    }
+    return {};
+  }
+
   // Liquid Glass QR Button
   Widget _buildGlassQRButton() {
     return Stack(
@@ -479,7 +535,43 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                   ),
                 );
                 if (scannedCode != null && scannedCode.isNotEmpty) {
-                  // Validate the scanned code based on current tab
+                  // Check if it's a Blonix QR code format
+                  if (scannedCode.startsWith('blonix://pay?')) {
+                    final parsedData = _parseBlonixQrCode(scannedCode);
+                    final email = parsedData['email'];
+                    final amount = parsedData['amount'];
+                    final currency = parsedData['currency'];
+                    
+                    // If it's a valid Blonix QR code with email
+                    if (email != null && email.isNotEmpty) {
+                      if (mounted) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => TransferAmountScreen(
+                              toUniqueId: email,
+                              recipientType: 'Email',
+                              initialAmount: amount,
+                              initialCurrency: currency,
+                            ),
+                          ),
+                        );
+                      }
+                    } else {
+                      // Blonix QR code but email is empty - show error
+                      if (mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Invalid QR code: recipient email is missing'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                    }
+                    return;
+                  }
+                  
+                  // Not a Blonix QR code - validate based on current tab
                   bool isValid = false;
                   switch (selectedTabIndex) {
                     case 0: // UID

@@ -5,6 +5,27 @@ import 'package:dio/dio.dart';
 class WalletRepository {
   final ApiService _apiService = ApiService();
 
+  /// Check if a user exists by UID, email, or phone. Throws on error (e.g. user not found).
+  Future<dynamic> checkUserExists({
+    required String token,
+    required String identifier,
+  }) async {
+    try {
+      final response = await _apiService.post(
+        ApiConstant.checkUserExists,
+        {'identifier': identifier},
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+          },
+        ),
+      );
+      return response;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<dynamic> getWallet(String token) async {
     try {
       final response = await _apiService.get(
@@ -129,6 +150,35 @@ class WalletRepository {
           'page': page,
           'limit': limit,
         },
+        options: Options(
+          headers: {
+            'Cookie': 'blonixcard-token=$token',
+          },
+        ),
+      );
+      return response.data;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<dynamic> getWithdrawalFee({
+    required String token,
+    String? amount,
+    String? network,
+  }) async {
+    try {
+      final queryParameters = <String, dynamic>{};
+      if (amount != null) {
+        queryParameters['amount'] = amount;
+      }
+      if (network != null) {
+        queryParameters['network'] = network;
+      }
+      
+      final response = await _apiService.get(
+        ApiConstant.withdrawalFee,
+        queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
         options: Options(
           headers: {
             'Cookie': 'blonixcard-token=$token',

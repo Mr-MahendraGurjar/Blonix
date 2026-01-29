@@ -112,6 +112,17 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
       }
     }
 
+    // iOS-specific: Auto-grant camera/microphone permissions to avoid showing URL in dialog
+    if (controller.platform is WebKitWebViewController) {
+      (controller.platform as WebKitWebViewController)
+          .setOnPlatformPermissionRequest((
+            PlatformWebViewPermissionRequest request,
+          ) async {
+            log('iOS Liveness Permission Request: ${request.types}');
+            await request.grant();
+          });
+    }
+
     _controller = controller;
   }
 

@@ -155,14 +155,14 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
 
     return ListView.builder(
       controller: _scrollController,
-      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       itemCount: depositState.deposits.length + (depositState.isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
         if (index >= depositState.deposits.length) {
           // Loading more indicator
-          return Center(
+          return const Center(
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: EdgeInsets.all(20.0),
               child: CircularProgressIndicator(
                 color: kAppPrimaryColor,
               ),
@@ -171,7 +171,9 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
         }
 
         final deposit = depositState.deposits[index];
-        return _buildDepositItem(deposit);
+        // Use unique key based on deposit ID or transaction hash
+        final key = ValueKey(deposit['_id'] ?? deposit['id'] ?? deposit['transactionHash'] ?? 'deposit_$index');
+        return _buildDepositItem(deposit, key: key);
       },
     );
   }
@@ -198,17 +200,16 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
     );
   }
 
-  Widget _buildDepositItem(Map<String, dynamic> deposit) {
+  Widget _buildDepositItem(Map<String, dynamic> deposit, {Key? key}) {
     final amount = deposit['amount']?.toString() ?? '0';
     final asset = deposit['asset']?.toString() ?? 'USDT';
     final status = deposit['status']?.toString() ?? '';
     final fromAddress = deposit['fromAddress']?.toString() ?? '';
     final walletAddress = deposit['walletAddress']?.toString() ?? '';
-    final txHash = deposit['txHash']?.toString();
     final createdAt = deposit['createdAt']?.toString() ?? '';
-    final sweptToAdmin = deposit['sweptToAdmin'] ?? false;
 
     return GestureDetector(
+      key: key,
       onTap: () {
         Navigator.push(
           context,
@@ -241,15 +242,6 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
                       color: Colors.white,
                       fontFamily: "SFPRODISPLAY",
                     ),
-                    if (sweptToAdmin) ...[
-                      const SizedBox(height: 4),
-                      MyText(
-                        text: 'Swept to Admin',
-                        size: 12,
-                        color: kAppGreyColor,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -313,33 +305,6 @@ class _DepositHistoryScreenState extends ConsumerState<DepositHistoryScreen> {
                       const SizedBox(height: 2),
                       MyText(
                         text: _truncateAddress(walletAddress),
-                        size: 12,
-                        color: Colors.white,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (txHash != null && txHash.isNotEmpty) ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyText(
-                        text: 'Tx Hash',
-                        size: 10,
-                        color: kAppGreyColor,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                      const SizedBox(height: 2),
-                      MyText(
-                        text: _truncateAddress(txHash),
                         size: 12,
                         color: Colors.white,
                         fontFamily: "SFPRODISPLAY",

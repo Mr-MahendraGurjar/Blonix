@@ -154,11 +154,8 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
     final type = widget.deposit['type']?.toString() ?? '';
     final fromAddress = widget.deposit['fromAddress']?.toString() ?? '';
     final walletAddress = widget.deposit['walletAddress']?.toString() ?? '';
-    final txHash = widget.deposit['txHash']?.toString();
-    final blockNumber = widget.deposit['blockNumber']?.toString();
     final confirmations = widget.deposit['confirmations']?.toString() ?? '0';
     final sweptToAdmin = widget.deposit['sweptToAdmin'] ?? false;
-    final sweepTxHash = widget.deposit['sweepTxHash']?.toString();
     final gasSponsored = widget.deposit['gasSponsored'] ?? false;
     final createdAt = widget.deposit['createdAt']?.toString() ?? '';
     final completedAt = widget.deposit['completedAt']?.toString() ?? '';
@@ -231,30 +228,6 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                         if (walletAddress.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           _buildDetailRow('Wallet Address', walletAddress),
-                        ],
-                        if (txHash != null && txHash.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Transaction Hash', txHash),
-                        ],
-                        if (sweepTxHash != null && sweepTxHash.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Sweep Transaction Hash', sweepTxHash),
-                        ],
-                        if (blockNumber != null && blockNumber.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Block Number', blockNumber),
-                        ],
-                        if (confirmations != '0') ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Confirmations', confirmations),
-                        ],
-                        if (sweptToAdmin) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Swept to Admin', 'Yes'),
-                        ],
-                        if (gasSponsored) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Gas Sponsored', 'Yes'),
                         ],
                       ],
                     ),

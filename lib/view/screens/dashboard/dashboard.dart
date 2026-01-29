@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
+import 'notifications_screen.dart';
 import 'transaction_history_screen.dart';
 import 'widgets/action_buttons_widget.dart';
 import 'widgets/balance_section_widget.dart';
@@ -200,7 +201,14 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
         ),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const NotificationsScreen(),
+                ),
+              );
+            },
             icon: CommonImageView(svgPath: Assets.iconsNotification),
           ),
         ],
@@ -212,25 +220,25 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
           controller: widget.controller,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
               // Total Balance Section
-              BalanceSectionWidget(),
-              SizedBox(height: 24),
+              const BalanceSectionWidget(),
+              const SizedBox(height: 24),
 
               // Action Buttons Row
               ActionButtonsWidget(onTabChange: widget.onTabChange),
-              SizedBox(height: 32),
+              const SizedBox(height: 32),
 
               // Currency Cards
-              CurrencyCardsWidget(),
-              SizedBox(height: 24),
+              const CurrencyCardsWidget(),
+              const SizedBox(height: 24),
 
               // Banner Carousel
               BannerCarouselWidget(onTabChange: widget.onTabChange),
-              SizedBox(height: 24),
+              const SizedBox(height: 24),
 
               // Stack(
               //   children: [
@@ -348,22 +356,22 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
                 ],
               ),
 
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               // Transaction List
-              TransactionListWidget(),
+              const TransactionListWidget(),
 
-              SizedBox(height: 24),
+              const SizedBox(height: 24),
 
               // Team Up Carousel
-              TeamUpCarouselWidget(),
+              const TeamUpCarouselWidget(),
 
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               // Physical Card Widget
-              PhysicalCardWidget(),
+              const PhysicalCardWidget(),
 
-              SizedBox(height: 150),
+              const SizedBox(height: 150),
               ],
             ),
           ),

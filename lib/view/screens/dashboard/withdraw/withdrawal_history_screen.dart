@@ -150,14 +150,14 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
 
     return ListView.builder(
       controller: _scrollController,
-      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       itemCount: withdrawalState.withdrawals.length + (withdrawalState.isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
         if (index >= withdrawalState.withdrawals.length) {
           // Loading more indicator
-          return Center(
+          return const Center(
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: EdgeInsets.all(20.0),
               child: CircularProgressIndicator(
                 color: kAppPrimaryColor,
               ),
@@ -166,7 +166,9 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
         }
 
         final withdrawal = withdrawalState.withdrawals[index];
-        return _buildWithdrawalItem(withdrawal);
+        // Use unique key based on withdrawal ID or transaction hash
+        final key = ValueKey(withdrawal['_id'] ?? withdrawal['id'] ?? withdrawal['transactionHash'] ?? 'withdrawal_$index');
+        return _buildWithdrawalItem(withdrawal, key: key);
       },
     );
   }
@@ -193,7 +195,7 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
     );
   }
 
-  Widget _buildWithdrawalItem(Map<String, dynamic> withdrawal) {
+  Widget _buildWithdrawalItem(Map<String, dynamic> withdrawal, {Key? key}) {
     final amount = withdrawal['amount']?.toString() ?? '0';
     final asset = withdrawal['asset']?.toString() ?? 'USDT';
     final status = withdrawal['status']?.toString() ?? '';
@@ -203,6 +205,7 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
     final createdAt = withdrawal['createdAt']?.toString() ?? '';
 
     return GestureDetector(
+      key: key,
       onTap: () {
         Navigator.push(
           context,
@@ -286,37 +289,16 @@ class _WithdrawalHistoryScreenState extends ConsumerState<WithdrawalHistoryScree
                   ],
                 ),
               ),
-              if (txHash != null && txHash.isNotEmpty) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyText(
-                        text: 'Tx Hash',
-                        size: 10,
-                        color: kAppGreyColor,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                      const SizedBox(height: 2),
-                      MyText(
-                        text: _truncateAddress(txHash),
-                        size: 12,
-                        color: Colors.white,
-                        fontFamily: "SFPRODISPLAY",
-                      ),
-                    ],
-                  ),
+              Expanded(
+                child: MyText(
+                  textAlign: TextAlign.end,
+                  text: _formatDate(createdAt),
+                  size: 11,
+                  color: kAppGreyColor,
+                  fontFamily: "SFPRODISPLAY",
                 ),
-              ],
+              ),
             ],
-          ),
-          const SizedBox(height: 8),
-          MyText(
-            text: _formatDate(createdAt),
-            size: 11,
-            color: kAppGreyColor,
-            fontFamily: "SFPRODISPLAY",
           ),
         ],
       ),

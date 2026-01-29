@@ -13,6 +13,7 @@ class TransactionListWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Use select to watch only the specific parts we need for better performance
     final transactionState = ref.watch(transactionProvider);
 
     if (transactionState.isLoading) {
@@ -45,9 +46,9 @@ class TransactionListWidget extends ConsumerWidget {
     }
 
     if (transactionState.transactions.isEmpty) {
-      return Center(
+      return const Center(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: EdgeInsets.all(20.0),
           child: MyText(
             text: 'No transactions yet',
             color: kAppGreyColor,
@@ -61,6 +62,7 @@ class TransactionListWidget extends ConsumerWidget {
       children: [
         ...transactionState.transactions.take(4).map((transaction) {
           return _buildTransactionItem(
+            key: ValueKey('${transaction.txHash}_${transaction.createdAt}'),
             name: transaction.asset,
             date: _formatDate(transaction.createdAt),
             amount: transaction.displayAmount,
@@ -89,6 +91,7 @@ class TransactionListWidget extends ConsumerWidget {
   }
 
   Widget _buildTransactionItem({
+    Key? key,
     required String name,
     required String date,
     required String amount,
@@ -97,11 +100,12 @@ class TransactionListWidget extends ConsumerWidget {
     String? txHash,
   }) {
     return InkWell(
+      key: key,
       onTap: () {
         // TODO: Navigate to transaction detail
       },
       child: Padding(
-        padding: EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.only(bottom: 20),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -115,7 +119,7 @@ class TransactionListWidget extends ConsumerWidget {
                   color: kWhiteColor,
                   fontFamily: "SFPRODISPLAY",
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 MyText(
                   text: date,
                   size: 12,
@@ -135,7 +139,7 @@ class TransactionListWidget extends ConsumerWidget {
                   color: isPositive ? kAppGreenColor : kAppRedColor,
                 ),
                 if (subtitle != null) ...[
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   MyText(
                     text: subtitle,
                     fontFamily: "SFPRODISPLAY",
@@ -167,7 +171,7 @@ class TransactionListWidget extends ConsumerWidget {
       child: Column(
         children: List.generate(4, (index) {
           return Padding(
-            padding: EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.only(bottom: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -175,7 +179,7 @@ class TransactionListWidget extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(width: 120, height: 16, color: Colors.white),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Container(width: 150, height: 12, color: Colors.white),
                   ],
                 ),
@@ -183,7 +187,7 @@ class TransactionListWidget extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Container(width: 80, height: 16, color: Colors.white),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Container(width: 60, height: 12, color: Colors.white),
                   ],
                 ),

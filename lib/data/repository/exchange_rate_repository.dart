@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 class ExchangeRateRepository {
   final Dio _dio = Dio(
@@ -33,7 +34,7 @@ class ExchangeRateRepository {
     } catch (e) {
       // If API fails, return 1.0 as USDT is typically pegged to USD
       if (e is DioException) {
-        print('⚠️ [ExchangeRate] Failed to fetch USDT rate: ${e.message}');
+        debugPrint('⚠️ [ExchangeRate] Failed to fetch USDT rate: ${e.message}');
       }
       return 1.0; // Default to 1:1 ratio
     }
@@ -62,7 +63,7 @@ class ExchangeRateRepository {
     } catch (e) {
       // If API fails, return 1.0 as USDC is typically pegged to USD
       if (e is DioException) {
-        print('⚠️ [ExchangeRate] Failed to fetch USDC rate: ${e.message}');
+        debugPrint('⚠️ [ExchangeRate] Failed to fetch USDC rate: ${e.message}');
       }
       return 1.0; // Default to 1:1 ratio
     }

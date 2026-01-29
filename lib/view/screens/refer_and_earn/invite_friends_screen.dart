@@ -48,9 +48,10 @@ class _InviteFriendsScreenState extends ConsumerState<InviteFriendsScreen> {
     final authState = ref.watch(authProvider);
     final userProfile = authState.userProfile;
     final referralCode = userProfile?['referralCode'] ?? '';
+    const signupBaseUrl = 'https://signup.blonix.io';
     final referralLink = referralCode.isNotEmpty
-        ? 'https://blonix.app/link/$referralCode'
-        : '';
+        ? '$signupBaseUrl/invite/$referralCode'
+        : signupBaseUrl;
     final referredUsersCount = userProfile?['referredUsersCount'] ?? 0;
     return Scaffold(
       // appBar: customAppbar(title: 'Invite Friends', context: context,isBackButton: false),

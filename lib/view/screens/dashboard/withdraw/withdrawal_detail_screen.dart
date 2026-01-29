@@ -218,14 +218,6 @@ class _WithdrawalDetailScreenState extends State<WithdrawalDetailScreen> {
                           const SizedBox(height: 12),
                           _buildDetailRow('Wallet Address', walletAddress),
                         ],
-                        if (txHash != null && txHash.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Transaction Hash', txHash),
-                        ],
-                        if (confirmations != '0') ...[
-                          const SizedBox(height: 12),
-                          _buildDetailRow('Confirmations', confirmations),
-                        ],
                       ],
                     ),
                   ),

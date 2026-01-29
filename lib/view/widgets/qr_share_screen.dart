@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 class QrShareScreen extends StatelessWidget {
   final String title;
@@ -19,6 +20,7 @@ class QrShareScreen extends StatelessWidget {
   final String amount;
   final String tokenSymbol;
   final String qrImagePath;
+  final String? qrData; // Dynamic QR data
   final GlobalKey _qrKey = GlobalKey();
 
   QrShareScreen({
@@ -28,6 +30,7 @@ class QrShareScreen extends StatelessWidget {
     this.amount = '\$1,250',
     this.tokenSymbol = 'USDT',
     this.qrImagePath = Assets.imagesQrCode,
+    this.qrData,
   })  : title = title ?? t.send.qr_default_title,
         subtitle = subtitle ?? t.send.qr_default_subtitle;
 
@@ -91,12 +94,34 @@ class QrShareScreen extends StatelessWidget {
           const SizedBox(height: 20),
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: CommonImageView(
-              imagePath: qrImagePath,
-              width: 250,
-              height: 250,
-              fit: BoxFit.cover,
-            ),
+            child: qrData != null
+                ? Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: QrImageView(
+                      data: qrData!,
+                      version: QrVersions.auto,
+                      size: 218,
+                      backgroundColor: Colors.white,
+                      eyeStyle: const QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: Colors.black,
+                      ),
+                      dataModuleStyle: const QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: Colors.black,
+                      ),
+                    ),
+                  )
+                : CommonImageView(
+                    imagePath: qrImagePath,
+                    width: 250,
+                    height: 250,
+                    fit: BoxFit.cover,
+                  ),
           ),
           const SizedBox(height: 24),
           Row(

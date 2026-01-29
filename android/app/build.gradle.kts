@@ -39,6 +39,33 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            
+            // Enable code shrinking, obfuscation, and optimization
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            
+            // Optimize native libraries
+            ndk {
+                debugSymbolLevel = "NONE"
+            }
+        }
+    }
+    
+    // Enable ABI splits to reduce APK size (only for release builds)
+    // For debug builds, we use universal APK for faster development
+    splits {
+        abi {
+            // Enable only when building release with --split-per-abi flag
+            isEnable = gradle.startParameter.taskNames.any { 
+                it.contains("Release") || it.contains("release") 
+            }
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86_64")
+            isUniversalApk = false
         }
     }
 }

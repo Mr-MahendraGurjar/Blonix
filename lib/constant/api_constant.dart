@@ -1,6 +1,9 @@
 class ApiConstant {
   static const String baseUrl = 'https://api.blonix.io/api/v1';
 
+  // User Endpoints
+  static const String checkUserExists = '/user/check-exists';
+
   // Auth Endpoints
   static const String register = '/user/auth/register';
   static const String sendRegisterOtp = '/user/send-register-otp';
@@ -41,6 +44,7 @@ class ApiConstant {
   static const String billDetail = '/card/bill-detail';
   static const String bindCard = '/card/bind-card';
   static const String cardPricing = '/card/pricing';
+  static const String calculateRechargeFee = '/card/calculate-recharge-fee';
 
   // Device Endpoints
   static const String devices = '/devices';
@@ -65,6 +69,11 @@ class ApiConstant {
 
   // Notification/FCM Endpoints
   static const String registerFcmToken = '/user/notifications/fcm-token';
+  static const String notifications = '/user/notifications';
+  static const String notificationsUnreadCount = '/user/notifications/unread-count';
+  static const String notificationsStats = '/user/notifications/stats';
+  static const String notificationRead = '/user/notifications/:id/read';
+  static const String notificationsReadAll = '/user/notifications/read-all';
 
   // Transaction Endpoints (Crypto Base URL)
   static const String transactions = '/crypto/transactions';
@@ -76,6 +85,7 @@ class ApiConstant {
   static const String deposits = '/crypto/deposits';
   static const String transfer = '/crypto/transfer';
   static const String transfers = '/crypto/transfers';
+  static const String withdrawalFee = '/crypto/withdrawal-fee';
   
   // Commission Endpoints
   static const String commissionBalance = '/user/commissions/balance';

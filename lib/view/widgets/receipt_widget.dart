@@ -263,38 +263,6 @@ class ReceiptWidget extends StatelessWidget {
             _buildDetailRow('Wallet Address', walletAddress!, isLongText: true),
           ],
           
-          if (txHash != null && txHash!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Transaction Hash', txHash!, isLongText: true),
-          ],
-          
-          if (sweepTxHash != null && sweepTxHash!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Sweep Transaction Hash', sweepTxHash!, isLongText: true),
-          ],
-          
-          if (blockNumber != null && blockNumber!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Block Number', blockNumber!),
-          ],
-          
-          if (confirmations != null && confirmations!.isNotEmpty && confirmations != '0') ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Confirmations', confirmations!),
-          ],
-          
-          if (sweptToAdmin == true) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Swept to Admin', 'Yes'),
-          ],
-          
-          if (gasSponsored == true) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Gas Sponsored', 'Yes'),
-          ],
-
-          const SizedBox(height: 24),
-          
           // Footer
           Container(
             height: 1,

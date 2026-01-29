@@ -661,89 +661,90 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
   }
 
   Widget _buildNetworkSection() {
-    return SizedBox(
-      height: 60,
-      child: GestureDetector(
-        onTap: _selectNetwork,
-        behavior: HitTestBehavior.opaque,
-        child: Stack(
-          children: [
-            Container(
-              height: 60,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+    return GestureDetector(
+      onTap: _selectNetwork,
+      behavior: HitTestBehavior.opaque,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Container(
               decoration: BoxDecoration(
                 color: const Color(0xff2C2C2E).withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: 120),
-              child: LiquidGlassLayer(
-                settings: const LiquidGlassSettings(
-                  thickness: 20,
-                  blur: 10,
-                  visibility: 2,
-                  saturation: 1,
-                  glassColor: Colors.transparent,
-                ),
-                child: LiquidGlass(
-                  shape: LiquidRoundedSuperellipse(borderRadius: 20),
-                  child: Container(
-                    height: 60,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 32,
+          ),
+          LiquidGlassLayer(
+            settings: const LiquidGlassSettings(
+              thickness: 20,
+              blur: 10,
+              visibility: 2,
+              saturation: 1,
+              glassColor: Colors.transparent,
+            ),
+            child: LiquidGlass(
+              shape: LiquidRoundedSuperellipse(borderRadius: 20),
+              child: IntrinsicHeight(
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 60),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xff2C2C2E).withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: CommonImageView(
+                          svgPath: selectedNetworkIcon,
                           height: 32,
-                          decoration: BoxDecoration(
-                            color: Colors.amber.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: CommonImageView(
-                            svgPath: selectedNetworkIcon,
-                            height: 32,
-                          ),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              MyText(
-                                text: 'Select Network',
-                                size: 12,
-                                color: kAppGreyColor,
-                              ),
-                              const SizedBox(height: 2),
-                              MyText(
-                                text: selectedNetwork,
-                                size: 16,
-                                weight: FontWeight.w500,
-                                color: Colors.white,
-                                fontFamily: 'SFPRODISPLAY',
-                              ),
-                            ],
-                          ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MyText(
+                              text: 'Select Network',
+                              size: 12,
+                              color: kAppGreyColor,
+                            ),
+                            const SizedBox(height: 2),
+                            MyText(
+                              text: selectedNetwork,
+                              size: 16,
+                              weight: FontWeight.w500,
+                              color: Colors.white,
+                              fontFamily: 'SFPRODISPLAY',
+                              maxLines: 2,
+                              textOverflow: TextOverflow.ellipsis,
+                            ),
+                          ],
                         ),
-                        const Icon(
-                          Icons.arrow_drop_down,
-                          color: Colors.white,
-                          size: 30,
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
+                        Icons.arrow_drop_down,
+                        color: Colors.white,
+                        size: 30,
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

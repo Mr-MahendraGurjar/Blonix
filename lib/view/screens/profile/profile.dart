@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile_details.dart';
 import 'package:blonix/providers/verification_provider.dart';
@@ -189,7 +190,14 @@ class _ProfileState extends ConsumerState<Profile> {
                         borderRadius: BorderRadius.circular(8),
                         child: InkWell(
                           onTap: () {
-                            // TODO: Navigate to referral screen
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    const BottomNavBar(currentIndex: 2),
+                              ),
+                              (route) => false,
+                            );
                           },
                           borderRadius: BorderRadius.circular(8),
                           child: Padding(

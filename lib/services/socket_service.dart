@@ -38,8 +38,8 @@ class SocketService {
   // Connection status listeners
   final List<Function(bool)> _connectionStatusListeners = [];
   
-  // Debug mode for logging all events
-  bool _debugMode = true; // Set to true to log all events
+  // Debug mode for logging all events (disabled in release mode for performance)
+  bool _debugMode = kDebugMode;
   
   // Getters
   bool get isConnected => _isConnected;
