@@ -1,7 +1,5 @@
-import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
@@ -59,7 +57,6 @@ class _CurrencySelectorState extends State<CurrencySelector> {
         return Assets.currencyCryptocurrencyColorUsd; // Default fallback
     }
   }
-
 
   @override
   Widget build(BuildContext context) {

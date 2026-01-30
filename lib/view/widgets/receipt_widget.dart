@@ -1,4 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 
 class ReceiptWidget extends StatelessWidget {
@@ -47,7 +50,7 @@ class ReceiptWidget extends StatelessWidget {
     switch (status.toUpperCase()) {
       case 'COMPLETED':
       case 'SUCCESS':
-        return kAppGreenColor;
+        return kAppGreenColor; // Green (#22C55E or similar)
       case 'PENDING':
         return Colors.orange;
       case 'FAILED':
@@ -91,231 +94,372 @@ class ReceiptWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 400,
-      padding: const EdgeInsets.all(24),
+      width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: const Color(0xFF0A0A0A), // Dark background
+        borderRadius: BorderRadius.circular(
+          0,
+        ), // No border radius (full screen)
       ),
       child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-          // Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                '💰',
-                style: TextStyle(fontSize: 32),
+              // Padding for top spacing
+              const SizedBox(height: 35),
+
+              // Header - BLONIX Logo
+              CommonImageView(svgPath: Assets.blonixTextLogo),
+              const SizedBox(height: 25),
+
+              // Success Badge - Star shaped with checkmark
+              SizedBox(
+                width: 80,
+                height: 80,
+                child: CommonImageView(svgPath: Assets.completeIcon),
               ),
-              const SizedBox(width: 8),
-              Text(
-                'BLONIX',
+              const SizedBox(height: 15),
+
+              // Status Label
+              const Text(
+                'COMPLETED',
                 style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                  letterSpacing: 1.2,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  letterSpacing: 1.5,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Transaction Receipt',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 24),
-          
-          // Divider
-          Container(
-            height: 1,
-            color: Colors.grey[300],
-          ),
-          const SizedBox(height: 24),
+              const SizedBox(height: 10),
 
-          // Transaction Type
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                _getTransactionIcon(),
-                style: TextStyle(fontSize: 24),
+              // Date and Time
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    date,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: "SFPRODISPLAY",
+                      color: kAppGreyColor,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  SizedBox(width: 5),
+                  Text(
+                    time,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: "SFPRODISPLAY",
+                      color: kAppGreyColor,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 8),
-              Text(
-                transactionType,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
 
-          // Amount
-          Text(
-            '₹$amount',
-            style: TextStyle(
-              fontSize: 36,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            asset,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          
-          if (fee != null && fee!.isNotEmpty && fee != '0') ...[
-            const SizedBox(height: 12),
-            Text(
-              'Fee: ₹$fee $asset',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[600],
-              ),
-            ),
-          ],
-          
-          const SizedBox(height: 24),
-          
-          // Status Badge
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              color: _getStatusColor().withOpacity(0.1),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: _getStatusColor(),
-                width: 1.5,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  _getStatusEmoji(),
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: _getStatusColor(),
+              // Divider
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 24),
+                height: 1,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.white.withOpacity(0),
+                      Colors.white.withOpacity(0.1),
+                      Colors.white.withOpacity(0),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  status.toUpperCase(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: _getStatusColor(),
+              ),
+              const SizedBox(height: 10),
+
+              // Amount Section
+              Text(
+                '\$$amount',
+                style: const TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  fontFamily: "SFPRODISPLAY",
+                  letterSpacing: -1,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                asset,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontFamily: "SFPRODISPLAY",
+                  color: Colors.white.withOpacity(0.5),
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 1,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Divider(color: kAppGreyColor, thickness: 1),
+              const SizedBox(height: 10),
+              // Transfer From Section
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.white.withOpacity(0.08),
+                    width: 1,
                   ),
                 ),
-              ],
-            ),
-          ),
-          
-          const SizedBox(height: 24),
-          
-          // Divider
-          Container(
-            height: 1,
-            color: Colors.grey[300],
-          ),
-          const SizedBox(height: 20),
+                child: Column(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Transfer From',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: kWhiteColor,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
 
-          // Details Section
-          _buildDetailRow('Date', date, icon: '📅'),
-          const SizedBox(height: 12),
-          _buildDetailRow('Time', time, icon: '🕐'),
-          const SizedBox(height: 12),
-          _buildDetailRow('Transaction ID', transactionId, isLongText: true),
-          
-          if (from != null && from!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('From', from!, isLongText: true),
-          ],
-          
-          if (to != null && to!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('To', to!, isLongText: true),
-          ],
-          
-          if (address != null && address!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Address', address!, isLongText: true),
-          ],
-          
-          if (walletAddress != null && walletAddress!.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _buildDetailRow('Wallet Address', walletAddress!, isLongText: true),
-          ],
-          
-          // Footer
-          Container(
-            height: 1,
-            color: Colors.grey[300],
+                        Container(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: fromColor,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Center(
+                                  child: MyText(
+                                    text: from!.isNotEmpty
+                                        ? from![0].toUpperCase()
+                                        : 'T',
+                                    size: 20,
+                                    weight: FontWeight.bold,
+                                    color: kWhiteColor,
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      from ?? 'Sukardi Mengerti',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: kWhiteColor,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      from ?? '',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: kAppGreyColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    Divider(color: kAppGreyColor, thickness: 1),
+                    // Transfer To Section
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Send To',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: kWhiteColor,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+
+                        Container(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF06B6D4),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Center(
+                                  child: MyText(
+                                    text: to!.isNotEmpty
+                                        ? to![0].toUpperCase()
+                                        : 'T',
+                                    size: 20,
+                                    weight: FontWeight.bold,
+                                    color: kWhiteColor,
+                                    fontFamily: "SFPRODISPLAY",
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      to ?? 'Alimmart Sidoario',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: kWhiteColor,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      to ?? '',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: kAppGreyColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Transaction Details Section
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.white.withOpacity(0.08),
+                    width: 1,
+                  ),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Transaction Details',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontFamily: 'SFPRODISPLAY',
+                        color: kAppGreyColor,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _buildDetailRow('Date', '$date $time'),
+                    const SizedBox(height: 12),
+                    _buildDetailRow(
+                      'Transaction ID',
+                      transactionId,
+                      isCopyable: true,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              const SizedBox(height: 24),
+
+              // Footer Message
+              Text(
+                'Thank you using Blonix!',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontFamily: 'SFPRODISPLAY',
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const SizedBox(height: 32),
+            ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            'Thank you for using Blonix!',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
         ),
       ),
     );
   }
 
-  Widget _buildDetailRow(String label, String value, {String? icon, bool isLongText = false}) {
+  Widget _buildDetailRow(
+    String label,
+    String value, {
+    bool isCopyable = false,
+  }) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (icon != null) ...[
-          Text(icon, style: TextStyle(fontSize: 16)),
-          const SizedBox(width: 6),
-        ],
-        Expanded(
-          flex: 2,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.grey[600],
-              fontWeight: FontWeight.w500,
-            ),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontFamily: 'SFPRODISPLAY',
+            color: kAppGreyColor,
+            fontWeight: FontWeight.w400,
           ),
         ),
         Expanded(
-          flex: 3,
-          child: Text(
-            value,
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.black87,
-              fontWeight: FontWeight.w500,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+                fontFamily: 'SFPRODISPLAY',
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-            maxLines: isLongText ? 3 : 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ),
+        if (isCopyable)
+          Icon(
+            Icons.content_copy,
+            size: 14,
+            color: Colors.white.withOpacity(0.4),
+          ),
       ],
     );
   }

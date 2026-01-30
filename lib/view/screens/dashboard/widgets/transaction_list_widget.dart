@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../../../i18n/strings.g.dart';
 
 class TransactionListWidget extends ConsumerWidget {
   const TransactionListWidget({super.key});

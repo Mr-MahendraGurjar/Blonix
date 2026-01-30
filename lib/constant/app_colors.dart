@@ -18,4 +18,6 @@ const kAppGreyButtonColor = Color(0x59DADADA);
 const kAppBottomNavColor = Color(0xff010102);
 Color kAppBorderColor = Color(0xffEBECF0);
 Color kAppDescriptionColor = Color(0xff81878D);
+const fromColor = Color(0xffFFA5FC);
+const toColor = Color(0xffB8FFED);
 String kAppLogo = "assets/images/app_logo.png";
