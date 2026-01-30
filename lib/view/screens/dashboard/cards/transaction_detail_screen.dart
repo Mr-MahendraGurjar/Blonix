@@ -162,7 +162,13 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     final merchantName = detail['merchantName'] ?? context.t.common.unknown;
     final merchantCity = detail['merchantCity'] ?? '';
     final merchantCountry = detail['merchantCountry'] ?? '';
-    final customerPrincipal = detail['customerPrincipal'] ?? 0;
+    
+    // Get finalPrice from detail array (first item)
+    double displayAmount = 0;
+    final detailList = detail['detail'];
+    if (detailList != null && detailList is List && detailList.isNotEmpty) {
+      displayAmount = (detailList[0]['finalPrice'] ?? 0).toDouble();
+    }
     final principalCurrency = detail['principalCurrency'] ?? 'USD';
     final status = detail['status'] ?? 0;
     final refund = detail['refund'] ?? 0;
@@ -177,8 +183,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     final isFailed =
         status >= 3 || (status == 2 && refund != null && refund > 0);
 
-    // Format amount
-    final amount = customerPrincipal.toStringAsFixed(2);
+    // Format amount - use finalPrice from API
+    final amount = displayAmount.toStringAsFixed(2);
     final formattedAmount = isSuccess ? "-$amount" : amount;
 
     // Format date
@@ -284,7 +290,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             children: [
               _buildDetailRow(
                 context.t.success_screen.amount,
-                "$customerPrincipal $principalCurrency",
+                "$displayAmount $principalCurrency",
               ),
             ],
           ),
@@ -307,7 +313,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   ),
                   const Spacer(),
                   MyText(
-                    text: "$customerPrincipal $principalCurrency",
+                    text: "$displayAmount $principalCurrency",
                     size: 14,
                     weight: FontWeight.w600,
                     color: Colors.white,

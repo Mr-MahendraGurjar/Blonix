@@ -19,6 +19,9 @@ class SocketService {
   bool _isConnecting = false;
   bool _shouldReconnect = true;
   
+  // Track if listeners are already setup to prevent duplicates
+  bool _listenersSetup = false;
+  
   // Authentication token
   String? _authToken;
   
@@ -32,8 +35,11 @@ class SocketService {
   // Socket URL
   static const String _socketUrl = 'https://api.blonix.io';
   
-  // Event callbacks
+  // Event callbacks - use Set to prevent duplicate function references
   final Map<String, List<Function>> _eventCallbacks = {};
+  
+  // Track processed 3DS events to prevent duplicate handling
+  final Set<String> _processed3DSEvents = {};
   
   // Connection status listeners
   final List<Function(bool)> _connectionStatusListeners = [];
@@ -107,6 +113,14 @@ class SocketService {
   /// Setup all socket event listeners
   void _setupSocketListeners() {
     if (_socket == null) return;
+    
+    // IMPORTANT: Prevent duplicate listener registration
+    // This fixes the issue where 3DS screen appears multiple times
+    if (_listenersSetup) {
+      debugPrint('⚠️ [Socket] Listeners already setup, skipping duplicate registration');
+      return;
+    }
+    _listenersSetup = true;
 
     // Connection successful
     _socket!.onConnect((_) {
@@ -176,11 +190,46 @@ class SocketService {
       _setupDebugEventListeners();
     }
 
-    // 3DS Verification event
+    // 3DS Verification event - with de-duplication
     _socket!.on('3ds_verification_required', (data) {
       debugPrint('🔐 [Socket] 3DS Verification Required: $data');
-      _notifyEventListeners('3ds_verification_required', data);
+      _handle3DSEvent(data);
     });
+  }
+  
+  /// Handle 3DS event with de-duplication to prevent multiple screens
+  void _handle3DSEvent(dynamic data) {
+    try {
+      // Extract authId for de-duplication
+      String? authId;
+      if (data is Map) {
+        authId = data['authId']?.toString();
+      }
+      
+      // Check if we've already processed this 3DS event
+      if (authId != null && authId.isNotEmpty) {
+        if (_processed3DSEvents.contains(authId)) {
+          debugPrint('⚠️ [Socket] Duplicate 3DS event ignored (authId: $authId)');
+          return;
+        }
+        
+        // Mark as processed
+        _processed3DSEvents.add(authId);
+        debugPrint('📝 [Socket] Processing 3DS event (authId: $authId)');
+        
+        // Clear old events after 5 minutes to prevent memory leak
+        Future.delayed(const Duration(minutes: 5), () {
+          _processed3DSEvents.remove(authId);
+        });
+      }
+      
+      // Notify listeners
+      _notifyEventListeners('3ds_verification_required', data);
+    } catch (e) {
+      debugPrint('❌ [Socket] Error handling 3DS event: $e');
+      // Still notify listeners even if de-duplication fails
+      _notifyEventListeners('3ds_verification_required', data);
+    }
   }
 
   /// Setup debug event listeners to log all incoming events
@@ -214,8 +263,9 @@ class SocketService {
 
     // Catch-all for custom events
     // Note: Socket.IO doesn't have a built-in catch-all, so we listen to known custom events
+    // IMPORTANT: '3ds_verification_required' is NOT included here because it's handled separately
+    // to prevent duplicate event handling which caused the 3DS screen to appear multiple times
     final customEvents = [
-      '3ds_verification_required',
       'transaction_update',
       'card_status_change',
       'notification',
@@ -301,12 +351,34 @@ class SocketService {
   }
 
   /// Listen to a specific event
+  /// NOTE: This method now prevents duplicate callbacks to fix the issue
+  /// where 3DS screen appears multiple times
   void on(String event, Function callback) {
     if (!_eventCallbacks.containsKey(event)) {
       _eventCallbacks[event] = [];
     }
-    _eventCallbacks[event]!.add(callback);
-    debugPrint('📡 [Socket] Registered listener for event: $event');
+    
+    // Check if this callback is already registered (by reference)
+    // This prevents duplicate registration when initState/setupListener is called multiple times
+    final callbacks = _eventCallbacks[event]!;
+    if (callbacks.contains(callback)) {
+      debugPrint('⚠️ [Socket] Callback already registered for event: $event, skipping');
+      return;
+    }
+    
+    callbacks.add(callback);
+    debugPrint('📡 [Socket] Registered listener for event: $event (total: ${callbacks.length})');
+  }
+  
+  /// Check if a callback is registered for an event
+  bool hasListener(String event) {
+    return _eventCallbacks.containsKey(event) && _eventCallbacks[event]!.isNotEmpty;
+  }
+  
+  /// Remove all listeners for a specific event
+  void offAll(String event) {
+    _eventCallbacks.remove(event);
+    debugPrint('📡 [Socket] Removed all listeners for event: $event');
   }
 
   /// Remove a specific event listener
@@ -380,6 +452,7 @@ class SocketService {
     _isConnected = false;
     _isConnecting = false;
     _reconnectAttempts = 0;
+    _listenersSetup = false; // Reset so listeners can be setup again on reconnect
     _notifyConnectionListeners(false);
     
     debugPrint('✅ [Socket] Disconnected');
@@ -390,6 +463,8 @@ class SocketService {
     debugPrint('🔄 [Socket] Reconnecting with new token');
     disconnect();
     _shouldReconnect = true;
+    // Clear processed 3DS events on token change (new session)
+    _processed3DSEvents.clear();
     await Future.delayed(const Duration(milliseconds: 500));
     await connect(token: token);
   }
@@ -398,6 +473,7 @@ class SocketService {
   void clearAllListeners() {
     _eventCallbacks.clear();
     _connectionStatusListeners.clear();
+    _processed3DSEvents.clear();
     debugPrint('🗑️ [Socket] Cleared all listeners');
   }
 

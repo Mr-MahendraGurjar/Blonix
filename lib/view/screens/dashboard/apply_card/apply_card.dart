@@ -267,9 +267,9 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
 
                           // Check for card limit based on card type
                           if (isVirtual) {
-                            // Count virtual cards (cardCode: "1100")
+                            // Count virtual cards (cardCode: "1303")
                             final virtualCardCount = cardList
-                                .where((card) => card['cardCode'] == "1100")
+                                .where((card) => card['cardCode'] == "1303")
                                 .length;
 
                             if (virtualCardCount >= 5) {

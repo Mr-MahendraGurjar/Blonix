@@ -137,11 +137,11 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(
-                    widget.cardData['cardCode'] == "1100"
+                    widget.cardData['cardCode'] == "1303"
                         ? Assets.virtualCardImg
                         : Assets.imagesVirtualHorizontalCard,
                   ),
-                  fit: widget.cardData['cardCode'] == "1100"
+                  fit: widget.cardData['cardCode'] == "1303"
                       ? BoxFit.contain
                       : BoxFit.fill,
                 ),
@@ -163,7 +163,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 children: [
                   MyText(
                     text:
-                        "${widget.cardData['cardCode'] == "1100" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
+                        "${widget.cardData['cardCode'] == "1303" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
                     size: 14,
                     color: Colors.white,
                     fontFamily: "SFPRODISPLAY",
@@ -261,7 +261,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         context: context,
                         builder: (context) => ChangeCardNameDialog(
                           currentName:
-                              "${widget.cardData['cardCode'] == "1100" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
+                              "${widget.cardData['cardCode'] == "1303" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
                           onConfirm: (newName) {
                             debugPrint("New Name: $newName");
                           },

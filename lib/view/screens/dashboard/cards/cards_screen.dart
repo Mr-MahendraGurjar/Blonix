@@ -17,7 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:blonix/i18n/strings.g.dart';
 
-class CardsScreen extends StatefulWidget {
+class CardsScreen extends ConsumerStatefulWidget {
   final List<dynamic> cardList;
   final String? highlightCardId;
   final VoidCallback? onCardSelected;
@@ -30,23 +30,23 @@ class CardsScreen extends StatefulWidget {
   });
 
   @override
-  State<CardsScreen> createState() => _CardsScreenState();
+  ConsumerState<CardsScreen> createState() => _CardsScreenState();
 }
 
-class _CardsScreenState extends State<CardsScreen> {
+class _CardsScreenState extends ConsumerState<CardsScreen> {
   final PageController _pageController = PageController();
   final ScrollController _scrollController = ScrollController();
   int _currentIndex = 0;
 
   // Filter cards: Only show physical cards (cardCode: "2100") if cardStatus == 4
-  // Virtual cards (cardCode: "1100") are shown regardless of status
+  // Virtual cards (cardCode: "1303") are shown regardless of status
   List<dynamic> get _filteredCardList {
     return widget.cardList.where((card) {
       final cardCode = card['cardCode'];
       final cardStatus = card['cardStatus'];
 
       // Show virtual cards with any status
-      if (cardCode == "1100") {
+      if (cardCode == "1303") {
         return true;
       }
 
@@ -79,16 +79,33 @@ class _CardsScreenState extends State<CardsScreen> {
         });
       }
     }
+
+    // Load transactions for the initial card
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadTransactionsForCurrentCard();
+    });
+  }
+
+  void _loadTransactionsForCurrentCard() {
+    if (_filteredCardList.isNotEmpty && _currentIndex < _filteredCardList.length) {
+      final currentCard = _filteredCardList[_currentIndex];
+      final cardId = currentCard['cardId'];
+      if (cardId != null) {
+        ref.read(transactionHistoryProvider.notifier).loadTransactions(cardId, refresh: true);
+      }
+    }
   }
 
   void _onScroll() {
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
       // Load more when 200px from bottom
-      final currentCard = _filteredCardList[_currentIndex];
-      final cardId = currentCard['cardId'];
-      if (cardId != null) {
-        // Will be called through Consumer
+      if (_filteredCardList.isNotEmpty && _currentIndex < _filteredCardList.length) {
+        final currentCard = _filteredCardList[_currentIndex];
+        final cardId = currentCard['cardId'];
+        if (cardId != null) {
+          ref.read(transactionHistoryProvider.notifier).loadTransactions(cardId);
+        }
       }
     }
   }
@@ -158,7 +175,7 @@ class _CardsScreenState extends State<CardsScreen> {
                       children: [
                         MyText(
                           text:
-                              "${currentCard['cardCode'] == "1100" ? context.t.cards.virtual_card : (currentCard['cardCode'] == "2100" ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
+                              "${currentCard['cardCode'] == "1303" ? context.t.cards.virtual_card : (currentCard['cardCode'] == "2100" ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -198,11 +215,11 @@ class _CardsScreenState extends State<CardsScreen> {
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(
-                                  card['cardCode'] == "1100"
+                                  card['cardCode'] == "1303"
                                       ? Assets.virtualCardImg
                                       : Assets.physicalCardImg,
                                 ),
-                                fit: card['cardCode'] == "1100"
+                                fit: card['cardCode'] == "1303"
                                     ? BoxFit.contain
                                     : BoxFit.fill,
                               ),
@@ -307,22 +324,6 @@ class _CardsScreenState extends State<CardsScreen> {
                     final transactionState = ref.watch(
                       transactionHistoryProvider,
                     );
-
-                    // Load transactions when card changes
-                    ref.listen(transactionHistoryProvider, (previous, next) {
-                      // Auto-load on mount or card change
-                    });
-
-                    // Initial load
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (cardId != null &&
-                          transactionState.transactions.isEmpty &&
-                          !transactionState.isLoading) {
-                        ref
-                            .read(transactionHistoryProvider.notifier)
-                            .loadTransactions(cardId);
-                      }
-                    });
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -582,7 +583,8 @@ class _CardsScreenState extends State<CardsScreen> {
     final eventType = transaction['eventType'] ?? '';
     final status = transaction['status'] ?? 0;
     final principalCurrency = transaction['principalCurrency'] ?? 'USD';
-    final customerPrincipal = transaction['customerPrincipal'] ?? 0;
+    // Use finalPrice directly from API response
+    final displayAmount = (transaction['finalPrice'] ?? 0).toDouble();
     final createTime = transaction['createTime'] ?? '';
     final merchantCountry = transaction['merchantCountry'] ?? '';
     final refund = transaction['refund'] ?? 0;
@@ -609,7 +611,8 @@ class _CardsScreenState extends State<CardsScreen> {
     final statusText = _getStatusText(status, eventType, refund);
 
     // Format amount - show negative for completed successful transactions
-    final amount = customerPrincipal.toStringAsFixed(2);
+    // Use finalPrice from API
+    final amount = displayAmount.toStringAsFixed(2);
     final formattedAmount = isSuccess
         ? "- $amount"
         : (isFailed ? "$amount" : "$amount");

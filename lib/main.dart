@@ -142,16 +142,32 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
+  // Track if socket listener is already setup to prevent duplicate registration
+  bool _socketListenerSetup = false;
+  
+  // Store the callback reference so we can check for duplicates
+  late final Function _socket3DSCallback;
+  
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    
+    // Initialize callback once
+    _socket3DSCallback = (data) {
+      if (mounted) {
+        _handle3DSVerificationWithContext(data);
+      }
+    };
+    
     _setupSocketListener();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    // Remove the listener on dispose to prevent memory leaks
+    SocketService().off('3ds_verification_required', _socket3DSCallback);
     super.dispose();
   }
 
@@ -165,12 +181,18 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 
   void _setupSocketListener() {
+    // Prevent duplicate listener registration
+    // This is critical to fix the issue where 3DS screen appears 2-3 times
+    if (_socketListenerSetup) {
+      debugPrint('⚠️ [MyApp] Socket listener already setup, skipping');
+      return;
+    }
+    _socketListenerSetup = true;
+    
     // Setup 3DS event listener with context reference
-    SocketService().on('3ds_verification_required', (data) {
-      if (mounted) {
-        _handle3DSVerificationWithContext(data);
-      }
-    });
+    // Using the stored callback reference ensures we can check for duplicates
+    SocketService().on('3ds_verification_required', _socket3DSCallback);
+    debugPrint('✅ [MyApp] Socket 3DS listener setup complete');
   }
 
   void _handle3DSVerificationWithContext(dynamic data) {

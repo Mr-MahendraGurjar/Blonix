@@ -12,6 +12,7 @@ import 'billing_address_bottom_sheet.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/providers/card_pricing_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart';
@@ -37,6 +38,15 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
   bool _isLoading = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Fetch card pricing when screen loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(cardPricingProvider.notifier).fetchCardPricing();
+    });
+  }
+
+  @override
   void dispose() {
     promoController.dispose();
     super.dispose();
@@ -44,6 +54,13 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
   @override
   Widget build(BuildContext context) {
+    // Watch the card pricing provider
+    final cardPricingState = ref.watch(cardPricingProvider);
+    final pricing = widget.isVirtual
+        ? cardPricingState.virtualCard
+        : cardPricingState.physicalCard;
+    final price = pricing?.price ?? 0;
+    final priceText = "$price USD";
     return Scaffold(
       appBar: customAppbar(context: context, title: context.t.apply_card.title),
       body: Stack(
@@ -105,7 +122,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                             // Subtotal Row
                             _buildDetailRow(
                               label: context.t.apply_card.subtotal,
-                              value: context.t.dashboard.apply_card.price,
+                              value: priceText,
                               hasAction: false,
                             ),
 
@@ -196,7 +213,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                             // Discount Row
                             _buildDetailRow(
                               label: context.t.apply_card.discount,
-                              value: "-0 ${context.t.dashboard.apply_card.price.split(' ').last}",
+                              value: "-0 USD",
                               hasAction: false,
                             ),
 
@@ -213,7 +230,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                                   fontFamily: "SFPRODISPLAY",
                                 ),
                                 MyText(
-                                  text: context.t.dashboard.apply_card.price,
+                                  text: priceText,
                                   size: 14,
                                   weight: FontWeight.w700,
                                   color: kAppRedColor,
@@ -273,7 +290,7 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                       final response = await _cardRepository.applyCard(
                         token: token,
-                        cardCode: widget.isVirtual ? 1100 : 2100,
+                        cardCode: widget.isVirtual ? 1303 : 2100,
                         dialCode: _billingDaTa!['dialCode'].toString().trim(),
                         phoneNumber: _billingDaTa!['phoneNumber']
                             .toString()

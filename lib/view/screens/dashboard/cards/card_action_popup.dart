@@ -74,7 +74,7 @@ class CardActionPopup extends ConsumerWidget {
                 // Check virtual card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final virtualCardCount = cardList
-                    .where((card) => card['cardCode'] == "1100")
+                    .where((card) => card['cardCode'] == "1303")
                     .length;
 
                 if (virtualCardCount >= 5) {

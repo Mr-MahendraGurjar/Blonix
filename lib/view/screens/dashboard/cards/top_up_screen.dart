@@ -262,10 +262,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
-                          widget.cardData['cardCode'] == "1100"
+                          widget.cardData['cardCode'] == "1303"
                               ? Assets.virtualCardImg
                               : Assets.physicalCardImg,
-                          fit: widget.cardData['cardCode'] == "1100"
+                          fit: widget.cardData['cardCode'] == "1303"
                               ? BoxFit.contain
                               : BoxFit.fill,
                         ),
@@ -288,7 +288,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       children: [
                         MyText(
                           text:
-                              "${widget.cardData['cardCode'] == "1100" ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
+                              "${widget.cardData['cardCode'] == "1303" ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",

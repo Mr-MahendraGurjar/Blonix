@@ -176,41 +176,85 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
 
                       // Extract data and send to Flutter
                       setTimeout(() => {
-                        // Get all span and p elements
-                        const allTextElements = Array.from(document.querySelectorAll('span, p'));
-                        const allValues = [];
+                        // Search ALL elements for text content
+                        const allElements = Array.from(document.querySelectorAll('*'));
+                        const allTextContent = [];
                         
-                        allTextElements.forEach(el => {
-                          const text = el.innerText.trim();
+                        allElements.forEach(el => {
+                          // Get direct text content (not from children)
+                          const text = el.innerText ? el.innerText.trim() : '';
                           if (text && text.length > 0) {
-                            allValues.push(text);
+                            allTextContent.push(text);
+                          }
+                          // Also check value attribute for inputs
+                          if (el.value) {
+                            allTextContent.push(el.value.trim());
+                          }
+                          // Check data attributes
+                          if (el.dataset && el.dataset.value) {
+                            allTextContent.push(el.dataset.value.trim());
                           }
                         });
                         
-                        console.log('All extracted values:', allValues);
+                        // Also get the entire page text
+                        const bodyText = document.body.innerText || '';
+                        console.log('Body text:', bodyText);
                         
-                        // Filter out values that contain labels (they have colons and newlines)
-                        // Keep only pure values (card number, expiry, cvv without labels)
-                        const pureValues = allValues.filter(val => {
-                          // Skip if it contains label text
-                          if (val.includes('Card number:') || 
-                              val.includes('Expiry date:') || 
-                              val.includes('CVV:')) {
-                            return false;
+                        let cardNumber = '';
+                        let expiry = '';
+                        let cvv = '';
+                        
+                        // Find card number from body text using regex
+                        // Card numbers: 13-19 digits, possibly with spaces every 4 digits
+                        const cardNumberMatch = bodyText.match(/(\\d{4}[\\s]?\\d{4}[\\s]?\\d{4}[\\s]?\\d{4}[\\s]?\\d{0,3})/);
+                        if (cardNumberMatch) {
+                          cardNumber = cardNumberMatch[1].trim();
+                          console.log('Found card number via regex:', cardNumber);
+                        }
+                        
+                        // Find expiry - format MM/YY or MM/YYYY
+                        const expiryMatch = bodyText.match(/(\\d{2}\\/\\d{2,4})/);
+                        if (expiryMatch) {
+                          expiry = expiryMatch[1];
+                          console.log('Found expiry via regex:', expiry);
+                        }
+                        
+                        // Find CVV - 3 or 4 digit standalone number
+                        // Look for CVV pattern: "CVV" or "CVC" followed by 3-4 digits, or just 3-4 digits at end
+                        const cvvMatch = bodyText.match(/(?:CVV|CVC|Security)[^\\d]*(\\d{3,4})/i) || 
+                                        bodyText.match(/(\\d{3,4})\\s*\$/);
+                        if (cvvMatch) {
+                          cvv = cvvMatch[1];
+                          console.log('Found CVV via regex:', cvv);
+                        }
+                        
+                        // If card number not found, try searching in all text content
+                        if (!cardNumber) {
+                          for (const text of allTextContent) {
+                            const digitsOnly = text.replace(/\\s/g, '');
+                            if (/^\\d{13,19}\$/.test(digitsOnly)) {
+                              cardNumber = text;
+                              console.log('Found card number in elements:', cardNumber);
+                              break;
+                            }
                           }
-                          return true;
-                        });
+                        }
                         
-                        console.log('Pure values:', pureValues);
+                        console.log('Final extracted - CardNumber:', cardNumber, 'Expiry:', expiry, 'CVV:', cvv);
                         
-                        if (pureValues.length >= 3) {
-                          const message = pureValues[0] + ',' + pureValues[1] + ',' + pureValues[2];
+                        if (cardNumber && expiry && cvv) {
+                          // Remove spaces from card number for cleaner copy
+                          const message = cardNumber + ',' + expiry + ',' + cvv;
                           console.log('Sending to Flutter:', message);
                           window.FlutterCardDetails.postMessage(message);
                         } else {
-                          console.log('Not enough values found:', pureValues.length);
+                          console.log('Could not extract all card details');
+                          // Send whatever we have
+                          const message = (cardNumber || '') + ',' + (expiry || '') + ',' + (cvv || '');
+                          console.log('Partial sending to Flutter:', message);
+                          window.FlutterCardDetails.postMessage(message);
                         }
-                      }, 500);
+                      }, 800);
                     })();
                   ''');
                 },
@@ -369,7 +413,8 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                       const SizedBox(height: 12),
                       _buildCopyAction(
                         label: context.t.cards.details.copy_number,
-                        value: _cardNumber!.replaceAll(' ', ''),
+                        value: _cardNumber!,
+                        copyValue: _cardNumber!.replaceAll(' ', ''),
                       ),
                       const SizedBox(height: 12),
                       _buildCopyAction(
@@ -400,7 +445,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
     );
   }
 
-  Widget _buildCopyAction({required String label, required String value}) {
+  Widget _buildCopyAction({
+    required String label,
+    required String value,
+    String? copyValue,
+  }) {
+    final textToCopy = copyValue ?? value;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -412,7 +462,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
         color: Colors.transparent,
         child: InkWell(
           onTap: () {
-            Clipboard.setData(ClipboardData(text: value));
+            Clipboard.setData(ClipboardData(text: textToCopy));
             CustomSnackBar.showSuccess(
               context,
               message: context.t.cards.details.copied_success(label: label),
@@ -424,12 +474,27 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                MyText(
-                  text: label,
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: kAppTextColor,
-                  fontFamily: "SFPRODISPLAY",
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MyText(
+                        text: label,
+                        size: 10,
+                        weight: FontWeight.w400,
+                        color: kAppGreyColor,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                      const SizedBox(height: 4),
+                      MyText(
+                        text: value.isNotEmpty ? value : '---',
+                        size: 16,
+                        weight: FontWeight.w600,
+                        color: kAppTextColor,
+                        fontFamily: "SFPRODISPLAY",
+                      ),
+                    ],
+                  ),
                 ),
                 Icon(
                   Icons.copy_rounded,
