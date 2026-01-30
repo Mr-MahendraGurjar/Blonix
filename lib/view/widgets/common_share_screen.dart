@@ -28,8 +28,8 @@ class CommonShareScreen extends StatefulWidget {
     this.referralLink = 'https://blonix.app/link/11230s',
     this.imageAssets = const [
       Assets.shareImage,
-      Assets.imagesOnb,
-      Assets.shareImage,
+      Assets.shareImage2,
+      Assets.shareImage3,
     ],
     this.currentPage = 0,
   });
@@ -155,11 +155,27 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _shareButton(context, Assets.saveIcon, t.send.share_labels.save),
+                  _shareButton(
+                    context,
+                    Assets.saveIcon,
+                    t.send.share_labels.save,
+                  ),
                   _shareButton(context, Assets.xIcon, t.send.share_labels.x),
-                  _shareButton(context, Assets.telegramIcon, t.send.share_labels.telegram),
-                  _shareButton(context, Assets.whatsAppIcon, t.send.share_labels.whatsapp),
-                  _shareButton(context, Assets.moreIcon, t.send.share_labels.more),
+                  _shareButton(
+                    context,
+                    Assets.telegramIcon,
+                    t.send.share_labels.telegram,
+                  ),
+                  _shareButton(
+                    context,
+                    Assets.whatsAppIcon,
+                    t.send.share_labels.whatsapp,
+                  ),
+                  _shareButton(
+                    context,
+                    Assets.moreIcon,
+                    t.send.share_labels.more,
+                  ),
                 ],
               ),
             ),
@@ -209,7 +225,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
       final telegramLabel = t.send.share_labels.telegram;
       final whatsappLabel = t.send.share_labels.whatsapp;
       final moreLabel = t.send.share_labels.more;
-      
+
       if (action == saveLabel) {
         await _saveToGallery(context);
       } else if (action == xLabel) {
@@ -272,7 +288,10 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
         _showErrorSnackbar(context, t.common.failed_to_save_image);
       }
     } catch (e) {
-      _showErrorSnackbar(context, '${t.common.error}: saving image: ${e.toString()}');
+      _showErrorSnackbar(
+        context,
+        '${t.common.error}: saving image: ${e.toString()}',
+      );
     }
   }
 

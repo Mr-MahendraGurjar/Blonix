@@ -31,8 +31,8 @@ class QrShareScreen extends StatelessWidget {
     this.tokenSymbol = 'USDT',
     this.qrImagePath = Assets.imagesQrCode,
     this.qrData,
-  })  : title = title ?? t.send.qr_default_title,
-        subtitle = subtitle ?? t.send.qr_default_subtitle;
+  }) : title = title ?? t.send.qr_default_title,
+       subtitle = subtitle ?? t.send.qr_default_subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -92,36 +92,78 @@ class QrShareScreen extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: qrData != null
-                ? Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: QrImageView(
-                      data: qrData!,
-                      version: QrVersions.auto,
-                      size: 218,
-                      backgroundColor: Colors.white,
-                      eyeStyle: const QrEyeStyle(
-                        eyeShape: QrEyeShape.square,
-                        color: Colors.black,
-                      ),
-                      dataModuleStyle: const QrDataModuleStyle(
-                        dataModuleShape: QrDataModuleShape.square,
-                        color: Colors.black,
-                      ),
-                    ),
-                  )
-                : CommonImageView(
-                    imagePath: qrImagePath,
-                    width: 250,
-                    height: 250,
-                    fit: BoxFit.cover,
+          // ClipRRect(
+          //   borderRadius: BorderRadius.circular(16),
+          //   child: qrData != null
+          //       ? Container(
+          //           padding: const EdgeInsets.all(16),
+          //           decoration: BoxDecoration(
+          //             color: Colors.black,
+          //             borderRadius: BorderRadius.circular(16),
+          //           ),
+          //           child: QrImageView(
+          //             data: qrData!,
+          //             version: QrVersions.auto,
+          //             size: 218,
+          //             backgroundColor: Colors.black,
+          //             eyeStyle: const QrEyeStyle(
+          //               eyeShape: QrEyeShape.square,
+          //               color: kWhiteColor,
+          //             ),
+          //             dataModuleStyle: const QrDataModuleStyle(
+          //               dataModuleShape: QrDataModuleShape.square,
+          //               color: kWhiteColor,
+          //             ),
+          //           ),
+          //         )
+          //       : CommonImageView(
+          //           imagePath: qrImagePath,
+          //           width: 250,
+          //           height: 250,
+          //           fit: BoxFit.cover,
+          //         ),
+          // ),
+          // QR Code with Center Icon
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: QrImageView(
+                  data: qrData!,
+                  version: QrVersions.auto,
+                  size: 250.0,
+                  backgroundColor: Colors.black,
+                  eyeStyle: const QrEyeStyle(
+                    eyeShape: QrEyeShape.square,
+                    color: kWhiteColor,
                   ),
+                  dataModuleStyle: const QrDataModuleStyle(
+                    dataModuleShape: QrDataModuleShape.square,
+                    color: kWhiteColor,
+                  ),
+                ),
+              ),
+
+              // Center Icon Overlay (only show if email is valid and not loading)
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  // color: Color(0xFF00D9C8), // Turquoise color
+                  shape: BoxShape.circle,
+                ),
+                child: CommonImageView(
+                  svgPath: Assets.currencyCryptocurrencyColorUsdt,
+                  height: 35,
+                  width: 35,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 24),
           Row(
@@ -153,7 +195,7 @@ class QrShareScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 CommonImageView(
-                  svgPath: Assets.iconsUsdt,
+                  svgPath: Assets.currencyCryptocurrencyColorUsdt,
                   width: 18,
                   height: 18,
                 ),
@@ -190,8 +232,16 @@ class QrShareScreen extends StatelessWidget {
             children: [
               _shareButton(context, Assets.saveIcon, t.send.share_labels.save),
               _shareButton(context, Assets.xIcon, t.send.share_labels.x),
-              _shareButton(context, Assets.telegramIcon, t.send.share_labels.telegram),
-              _shareButton(context, Assets.whatsAppIcon, t.send.share_labels.whatsapp),
+              _shareButton(
+                context,
+                Assets.telegramIcon,
+                t.send.share_labels.telegram,
+              ),
+              _shareButton(
+                context,
+                Assets.whatsAppIcon,
+                t.send.share_labels.whatsapp,
+              ),
               _shareButton(context, Assets.moreIcon, t.send.share_labels.more),
             ],
           ),
@@ -240,7 +290,7 @@ class QrShareScreen extends StatelessWidget {
       final telegramLabel = t.send.share_labels.telegram;
       final whatsappLabel = t.send.share_labels.whatsapp;
       final moreLabel = t.send.share_labels.more;
-      
+
       if (action == saveLabel) {
         await _saveToGallery(context);
       } else if (action == xLabel) {
@@ -299,7 +349,10 @@ class QrShareScreen extends StatelessWidget {
         _showErrorSnackbar(context, t.common.failed_to_save_image);
       }
     } catch (e) {
-      _showErrorSnackbar(context, '${t.common.error_prefix} saving image: ${e.toString()}');
+      _showErrorSnackbar(
+        context,
+        '${t.common.error_prefix} saving image: ${e.toString()}',
+      );
     }
   }
 
@@ -321,7 +374,9 @@ class QrShareScreen extends StatelessWidget {
   Future<void> _shareToTwitter(BuildContext context) async {
     try {
       final file = await _captureAndSaveQrCode();
-      final text = t.send.pay_me_via_blonix.replaceAll('{amount}', amount).replaceAll('{tokenSymbol}', tokenSymbol);
+      final text = t.send.pay_me_via_blonix
+          .replaceAll('{amount}', amount)
+          .replaceAll('{tokenSymbol}', tokenSymbol);
 
       // Try to open Twitter app first, then fallback to web
       final twitterUrl = 'twitter://post?message=${Uri.encodeComponent(text)}';
@@ -347,7 +402,9 @@ class QrShareScreen extends StatelessWidget {
   Future<void> _shareToTelegram(BuildContext context) async {
     try {
       final file = await _captureAndSaveQrCode();
-      final text = t.send.pay_me_via_blonix.replaceAll('{amount}', amount).replaceAll('{tokenSymbol}', tokenSymbol);
+      final text = t.send.pay_me_via_blonix
+          .replaceAll('{amount}', amount)
+          .replaceAll('{tokenSymbol}', tokenSymbol);
 
       // Try to open Telegram app
       final telegramUrl = 'tg://msg?text=${Uri.encodeComponent(text)}';
@@ -367,7 +424,9 @@ class QrShareScreen extends StatelessWidget {
   Future<void> _shareToWhatsApp(BuildContext context) async {
     try {
       final file = await _captureAndSaveQrCode();
-      final text = t.send.pay_me_via_blonix.replaceAll('{amount}', amount).replaceAll('{tokenSymbol}', tokenSymbol);
+      final text = t.send.pay_me_via_blonix
+          .replaceAll('{amount}', amount)
+          .replaceAll('{tokenSymbol}', tokenSymbol);
 
       // Try to open WhatsApp
       final whatsappUrl = 'whatsapp://send?text=${Uri.encodeComponent(text)}';
@@ -387,7 +446,9 @@ class QrShareScreen extends StatelessWidget {
   Future<void> _shareMore(BuildContext context) async {
     try {
       final file = await _captureAndSaveQrCode();
-      final text = t.send.pay_me_via_blonix.replaceAll('{amount}', amount).replaceAll('{tokenSymbol}', tokenSymbol);
+      final text = t.send.pay_me_via_blonix
+          .replaceAll('{amount}', amount)
+          .replaceAll('{tokenSymbol}', tokenSymbol);
 
       await Share.shareXFiles(
         [XFile(file.path)],

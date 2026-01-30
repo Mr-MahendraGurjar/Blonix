@@ -79,10 +79,10 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
     // Get current user's email from auth provider
     final userProfile = ref.watch(authProvider).userProfile;
     final userEmail = userProfile?['email'] as String?;
-    
+
     // Check if email is available
     final hasValidEmail = userEmail != null && userEmail.isNotEmpty;
-    
+
     // Check if amount is set
     bool hasAmount =
         amountValue != null && amountValue!.isNotEmpty && amountValue != '0';
@@ -155,7 +155,7 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                           Container(
                             padding: EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Colors.black,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: _isLoadingProfile
@@ -169,45 +169,46 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                                     ),
                                   )
                                 : hasValidEmail
-                                    ? QrImageView(
-                                        data: _getQrData(userEmail),
-                                        version: QrVersions.auto,
-                                        size: 250.0,
-                                        backgroundColor: Colors.white,
-                                        eyeStyle: const QrEyeStyle(
-                                          eyeShape: QrEyeShape.square,
-                                          color: Colors.black,
-                                        ),
-                                        dataModuleStyle: const QrDataModuleStyle(
-                                          dataModuleShape: QrDataModuleShape.square,
-                                          color: Colors.black,
-                                        ),
-                                      )
-                                    : SizedBox(
-                                        width: 250,
-                                        height: 250,
-                                        child: Center(
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              Icon(
-                                                Icons.error_outline,
-                                                size: 48,
-                                                color: Colors.grey,
-                                              ),
-                                              SizedBox(height: 12),
-                                              Text(
-                                                'Unable to load QR code.\nPlease try again.',
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  color: Colors.grey[600],
-                                                  fontSize: 14,
-                                                ),
-                                              ),
-                                            ],
+                                ? QrImageView(
+                                    data: _getQrData(userEmail),
+                                    version: QrVersions.auto,
+                                    size: 250.0,
+                                    backgroundColor: Colors.black,
+                                    eyeStyle: const QrEyeStyle(
+                                      eyeShape: QrEyeShape.square,
+                                      color: kWhiteColor,
+                                    ),
+                                    dataModuleStyle: const QrDataModuleStyle(
+                                      dataModuleShape: QrDataModuleShape.square,
+                                      color: kWhiteColor,
+                                    ),
+                                  )
+                                : SizedBox(
+                                    width: 250,
+                                    height: 250,
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.error_outline,
+                                            size: 48,
+                                            color: Colors.grey,
                                           ),
-                                        ),
+                                          SizedBox(height: 12),
+                                          Text(
+                                            'Unable to load QR code.\nPlease try again.',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: Colors.grey[600],
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ],
                                       ),
+                                    ),
+                                  ),
                           ),
                           // Center Icon Overlay (only show if email is valid and not loading)
                           if (hasValidEmail && !_isLoadingProfile)
@@ -215,17 +216,13 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                               width: 60,
                               height: 60,
                               decoration: BoxDecoration(
-                                color: Color(0xFF00D9C8), // Turquoise color
+                                // color: Color(0xFF00D9C8), // Turquoise color
                                 shape: BoxShape.circle,
                               ),
-                              child: Center(
-                                child: MyText(
-                                  text: selectedCurrency == 'USDT' ? "T" : selectedCurrency.substring(0, 1),
-                                  size: 24,
-                                  weight: FontWeight.bold,
-                                  color: Colors.white,
-                                  fontFamily: "SFPRODISPLAY",
-                                ),
+                              child: CommonImageView(
+                                svgPath: Assets.currencyCryptocurrencyColorUsdt,
+                                height: 35,
+                                width: 35,
                               ),
                             ),
                         ],
@@ -251,8 +248,13 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                                 width: 16,
                                 height: 16,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFF00D9C8),
                                   shape: BoxShape.circle,
+                                ),
+                                child: CommonImageView(
+                                  svgPath:
+                                      Assets.currencyCryptocurrencyColorUsdt,
+                                  height: 16,
+                                  width: 16,
                                 ),
                               ),
                               SizedBox(width: 6),
@@ -296,9 +298,11 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                       // Set Amount / Edit Amount Button
                       Expanded(
                         child: CustomGlassButtonWidget(
-                          text: hasAmount ? context.t.send.edit_amount : context.t.send.set_amount,
+                          text: hasAmount
+                              ? context.t.send.edit_amount
+                              : context.t.send.set_amount,
                           isDark: true,
-                          icon: hasAmount ? Assets.qrCodeIcon : null,
+                          icon: hasAmount ? Assets.edit : Assets.setAmountIcons,
                           onTap: _navigateToSetAmount,
                         ),
                       ),
@@ -310,12 +314,14 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                         child: CustomGlassButtonWidget(
                           text: context.t.send.share_qr_code,
                           isDark: false,
-                          icon: Assets.qrCodeIcon,
+                          icon: Assets.iconsE,
                           onTap: () {
                             if (!hasValidEmail) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Unable to share QR code. Please try again.'),
+                                  content: Text(
+                                    'Unable to share QR code. Please try again.',
+                                  ),
                                   backgroundColor: Colors.red,
                                 ),
                               );
@@ -328,7 +334,9 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                                 builder: (context) => QrShareScreen(
                                   title: '',
                                   subtitle: 'Scan with the BLONIX App to pay',
-                                  amount: hasAmount ? _formatAmount(amountValue!) : '0',
+                                  amount: hasAmount
+                                      ? _formatAmount(amountValue!)
+                                      : '0',
                                   tokenSymbol: selectedCurrency,
                                   qrImagePath: Assets.imagesQrCode,
                                   qrData: _getQrData(userEmail),

@@ -1,5 +1,3 @@
-import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -61,8 +59,8 @@ class CustomGlassButtonWidget extends StatelessWidget {
                     children: [
                       if (icon != null) ...[
                         CommonImageView(
-                          svgPath: Assets.iconsE,
-                          svgColor: kWhiteColor,
+                          svgPath: icon,
+                          svgColor: isDark ? Colors.white : Colors.black,
                         ),
                         SizedBox(width: 8),
                       ],

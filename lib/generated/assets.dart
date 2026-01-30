@@ -91,7 +91,11 @@ class Assets {
   static const String iconsUsdt = 'assets/icons/usdt.svg';
   static const String iconsVoucher = 'assets/icons/voucher.svg';
   static const String iconsWith = 'assets/icons/with.svg';
-  static const String iconsTopUp = 'assets/icons/top_up_icon.svg';
+  // static const String iconsTopUp = 'assets/icons/top_up_icon.svg';
+  static const String iconsTopUp = 'assets/icons/top_up2.svg';
+  static const String completeIcon = 'assets/icons/complete.svg';
+  static const String setAmountIcons = 'assets/icons/set_amount.svg';
+  static const String editIcon = 'assets/icons/edit_icon.svg';
   static const String iconsViewCard = 'assets/icons/view_card_icon.svg';
   static const String iconsSettingCard = 'assets/icons/setting_card_icon.svg';
   static const String iconsNewCard = 'assets/icons/new_card_icon.svg';
@@ -160,6 +164,8 @@ class Assets {
   static const String blonixWhiteIcon = 'assets/icons/blonix_white_icons.svg';
   static const String claimIcon = 'assets/icons/claim_icon.svg';
   static const String shareImage = 'assets/images/share.png';
+  static const String shareImage2 = 'assets/images/share2.png';
+  static const String shareImage3 = 'assets/images/share3.png';
   static const String physicalCardImg = 'assets/images/physical_card_img.png';
   static const String virtualCardImg = 'assets/images/virtual_card_img.png';
   static const String moreIcon = 'assets/icons/share/more.svg';

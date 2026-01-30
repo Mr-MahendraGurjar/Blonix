@@ -53,6 +53,7 @@ dependencies:
   path_provider: ^2.1.5
   device_info_plus: ^12.3.0
   socket_io_client: ^3.1.4
+  liquid_glass_bottom_bar: ^0.0.6
 
 dev_dependencies:
   flutter_test:
