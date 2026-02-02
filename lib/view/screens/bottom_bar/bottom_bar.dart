@@ -1,16 +1,14 @@
 import 'dart:io';
-import 'package:blonix/view/screens/hub/hub.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_floating_bottom_bar/flutter_floating_bottom_bar.dart';
-
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/screens/dashboard/dashboard.dart';
-
 import 'package:blonix/view/screens/dashboard/cards/card_root.dart';
+import 'package:blonix/view/screens/refer_and_earn/invite_friends_screen.dart';
+import 'package:blonix/view/screens/hub/hub.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/i18n/strings.g.dart';
-import 'package:blonix/view/screens/refer_and_earn/invite_friends_screen.dart';
 
 class BottomNavBar extends StatefulWidget {
   const BottomNavBar({super.key, this.currentIndex = 0});
@@ -25,28 +23,6 @@ class _BottomNavBarState extends State<BottomNavBar>
     with SingleTickerProviderStateMixin {
   late int _currentIndex;
 
-  // final List<Widget> screens = [Dashboard(), ChooseCard(), Benefits(), Hub()];
-
-  Widget _buildScreen(ScrollController controller) {
-    switch (_currentIndex) {
-      case 0:
-        return Dashboard(controller: controller, onTabChange: _onTabSelected);
-      case 1:
-        return CardRoot(controller: controller, onTabChange: _onTabSelected);
-      // case 2:
-      //   return Benefits(controller: controller);
-      case 2:
-        return InviteFriendsScreen(
-          controller: controller,
-          onTabChange: _onTabSelected,
-        );
-      case 3:
-        return Hub(controller: controller, onTabChange: _onTabSelected);
-      default:
-        return Dashboard(controller: controller);
-    }
-  }
-
   late AnimationController _blinkController;
   late Animation<double> _blinkAnimation;
 
@@ -54,7 +30,6 @@ class _BottomNavBarState extends State<BottomNavBar>
   void initState() {
     super.initState();
     _currentIndex = widget.currentIndex ?? 0;
-    // updateItems() removed to avoid context access in initState
 
     _blinkController = AnimationController(
       vsync: this,
@@ -78,148 +53,147 @@ class _BottomNavBarState extends State<BottomNavBar>
     super.dispose();
   }
 
-  // updateItems() removed
-
   void _onTabSelected(int index) {
     if (_currentIndex != index) {
       setState(() {
         _currentIndex = index;
-        // updateItems(); removed, build will handle it
-        _blinkController.forward(from: 0); // Trigger blink
+        _blinkController.forward(from: 0);
       });
+    }
+  }
+
+  Widget _buildScreen(ScrollController controller) {
+    switch (_currentIndex) {
+      case 0:
+        return Dashboard(controller: controller, onTabChange: _onTabSelected);
+      case 1:
+        return CardRoot(controller: controller, onTabChange: _onTabSelected);
+      case 2:
+        return InviteFriendsScreen(
+          controller: controller,
+          onTabChange: _onTabSelected,
+        );
+      case 3:
+        return Hub(controller: controller, onTabChange: _onTabSelected);
+      default:
+        return Dashboard(controller: controller);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    // items moved here
-    final List<Map<String, dynamic>> items = [
+    final items = [
       {
-        'image': _currentIndex == 0 ? Assets.bottomDashFill : Assets.bottomDash,
+        'active': Assets.bottomDashFill,
+        'inactive': Assets.bottomDash,
         'label': context.t.bottom_nav.home,
       },
       {
-        'image': _currentIndex == 1 ? Assets.bottomCard : Assets.bottomCardF,
+        'active': Assets.bottomCardF,
+        'inactive': Assets.bottomCard,
         'label': context.t.bottom_nav.card,
       },
       {
-        'image': _currentIndex == 2
-            ? Assets.bottomBenifitsFill
-            : Assets.bottomBenifits,
+        'active': Assets.bottomBenifitsFill,
+        'inactive': Assets.bottomBenifits,
         'label': context.t.bottom_nav.benefits,
       },
       {
-        'image': _currentIndex == 3 ? Assets.bottomHub : Assets.bottomHub,
+        'active': Assets.bottomHub,
+        'inactive': Assets.bottomHub,
         'label': context.t.bottom_nav.hub,
       },
     ];
 
-    final double barHeight = Platform.isIOS ? 75 : 75;
+    final double barHeight = Platform.isIOS ? 75 : 72;
 
     return Scaffold(
       extendBody: true,
       body: Stack(
         children: [
-          // Main content
-          BottomBar(
-            fit: StackFit.expand,
-            barColor: Colors.transparent,
-            borderRadius: BorderRadius.zero,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-            showIcon: false,
-            width: MediaQuery.of(context).size.width,
-            start: 2,
-            end: 0,
-            offset: 0,
-            barAlignment: Alignment.bottomCenter,
-            reverse: false,
-            hideOnScroll: false,
-            scrollOpposite: false,
-            body: (context, controller) => AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              switchInCurve: Curves.easeIn,
-              switchOutCurve: Curves.easeOut,
-              child: _buildScreen(controller),
-            ),
-            child: Stack(
-              children: [
-                Container(
+          /// ================= MAIN CONTENT =================
+          Builder(
+            builder: (context) {
+              final controller = ScrollController();
+              return _buildScreen(controller);
+            },
+          ),
+
+          /// ================= GLASS BOTTOM BAR =================
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 10,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(35),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                child: Container(
                   height: barHeight,
-                  margin: const EdgeInsets.only(
-                    left: 16.0,
-                    right: 16.0,
-                    bottom: 10.0,
-                  ),
                   decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(25), // 👈 glass veil
                     borderRadius: BorderRadius.circular(35),
-                    color: kAppBottomNavColor.withAlpha(150),
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(35),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12.0,
-                        vertical: 6.0,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: List.generate(items.length, (index) {
-                          final isSelected = _currentIndex == index;
-                          return Expanded(
-                            child: InkWell(
-                              splashColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () => _onTabSelected(index),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeInOut,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
+                  child: Row(
+                    children: List.generate(items.length, (index) {
+                      final isSelected = _currentIndex == index;
+
+                      return Expanded(
+                        child: InkWell(
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () => _onTabSelected(index),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeOutCubic,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AnimatedScale(
+                                  scale: isSelected ? 1.1 : 1.0,
+                                  duration: const Duration(milliseconds: 200),
+                                  child: CommonImageView(
+                                    svgColor: isSelected
+                                        ? kAppSecondaryColor
+                                        : kWhiteColor,
+                                    svgPath: isSelected
+                                        ? items[index]['active']
+                                        : items[index]['inactive'],
+                                    height: 20,
+                                  ),
                                 ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    CommonImageView(
-                                      svgPath: items[index]['image'],
-                                      height: 20,
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      items[index]['label'],
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: isSelected
-                                            ? FontWeight.w600
-                                            : FontWeight.w400,
-                                        color: kAppTextColor,
-                                        fontFamily: "SFPRODISPLAY",
-                                      ),
-                                    ),
-                                  ],
+                                const SizedBox(height: 6),
+                                Text(
+                                  items[index]['label']!,
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    color: kAppTextColor,
+                                    fontFamily: 'SFPRODISPLAY',
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
-                          );
-                        }),
-                      ),
-                    ),
+                          ),
+                        ),
+                      );
+                    }),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
 
-          // 🔥 Blink Overlay Effect
+          /// ================= BLINK EFFECT =================
           AnimatedBuilder(
             animation: _blinkAnimation,
-            builder: (context, child) {
+            builder: (_, __) {
               return IgnorePointer(
                 child: Container(
-                  color: Colors.white.withValues(
-                    alpha: _blinkAnimation.value * 0.3,
-                  ), // blink overlay
+                  color: Colors.white.withOpacity(_blinkAnimation.value * 0.25),
                 ),
               );
             },

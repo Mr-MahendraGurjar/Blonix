@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/models/transaction_model.dart';
 import 'package:blonix/providers/transaction_provider.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -7,15 +8,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../i18n/strings.g.dart';
+import 'transaction_detail_screen.dart';
 
 class TransactionHistoryScreen extends ConsumerStatefulWidget {
   const TransactionHistoryScreen({super.key});
 
   @override
-  ConsumerState<TransactionHistoryScreen> createState() => _TransactionHistoryScreenState();
+  ConsumerState<TransactionHistoryScreen> createState() =>
+      _TransactionHistoryScreenState();
 }
 
-class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScreen> {
+class _TransactionHistoryScreenState
+    extends ConsumerState<TransactionHistoryScreen> {
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -31,10 +35,15 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
   }
 
   void _onScroll() {
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent * 0.8) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent * 0.8) {
       final transactionState = ref.read(transactionProvider);
-      if (transactionState.hasMore && !transactionState.isLoadingMore && !transactionState.isLoading) {
-        ref.read(transactionProvider.notifier).fetchTransactions(loadMore: true);
+      if (transactionState.hasMore &&
+          !transactionState.isLoadingMore &&
+          !transactionState.isLoading) {
+        ref
+            .read(transactionProvider.notifier)
+            .fetchTransactions(loadMore: true);
       }
     }
   }
@@ -81,7 +90,8 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
       return _buildTransactionsShimmer();
     }
 
-    if (transactionState.error != null && transactionState.transactions.isEmpty) {
+    if (transactionState.error != null &&
+        transactionState.transactions.isEmpty) {
       return SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
         child: SizedBox(
@@ -135,22 +145,24 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
     return ListView.builder(
       controller: _scrollController,
       padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-      itemCount: transactionState.transactions.length + (transactionState.isLoadingMore ? 1 : 0),
+      itemCount:
+          transactionState.transactions.length +
+          (transactionState.isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
         if (index >= transactionState.transactions.length) {
           // Loading more indicator
           return Center(
             child: Padding(
               padding: const EdgeInsets.all(20.0),
-              child: CircularProgressIndicator(
-                color: kAppPrimaryColor,
-              ),
+              child: CircularProgressIndicator(color: kAppPrimaryColor),
             ),
           );
         }
 
         final transaction = transactionState.transactions[index];
         return _buildTransactionItem(
+          context: context,
+          transaction: transaction,
           name: transaction.asset,
           date: _formatDate(transaction.createdAt),
           amount: transaction.displayAmount,
@@ -163,6 +175,8 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
   }
 
   Widget _buildTransactionItem({
+    required BuildContext context,
+    required TransactionModel transaction,
     required String name,
     required String date,
     required String amount,
@@ -172,7 +186,13 @@ class _TransactionHistoryScreenState extends ConsumerState<TransactionHistoryScr
   }) {
     return InkWell(
       onTap: () {
-        // TODO: Navigate to transaction detail
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                TransactionDetailScreen(transaction: transaction),
+          ),
+        );
       },
       child: Padding(
         padding: EdgeInsets.only(bottom: 20),

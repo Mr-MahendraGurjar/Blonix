@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/models/transaction_model.dart';
 import 'package:blonix/providers/transaction_provider.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
+import '../transaction_detail_screen.dart';
 
 class TransactionListWidget extends ConsumerWidget {
   const TransactionListWidget({super.key});
@@ -61,6 +63,8 @@ class TransactionListWidget extends ConsumerWidget {
       children: [
         ...transactionState.transactions.take(4).map((transaction) {
           return _buildTransactionItem(
+            context: context,
+            transaction: transaction,
             key: ValueKey('${transaction.txHash}_${transaction.createdAt}'),
             name: transaction.asset,
             date: _formatDate(transaction.createdAt),
@@ -90,6 +94,8 @@ class TransactionListWidget extends ConsumerWidget {
   }
 
   Widget _buildTransactionItem({
+    required BuildContext context,
+    required TransactionModel transaction,
     Key? key,
     required String name,
     required String date,
@@ -101,7 +107,13 @@ class TransactionListWidget extends ConsumerWidget {
     return InkWell(
       key: key,
       onTap: () {
-        // TODO: Navigate to transaction detail
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>
+                TransactionDetailScreen(transaction: transaction),
+          ),
+        );
       },
       child: Padding(
         padding: const EdgeInsets.only(bottom: 20),

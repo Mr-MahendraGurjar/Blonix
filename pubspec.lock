@@ -518,6 +518,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
+  flutter_liquid_glass_plus:
+    dependency: "direct main"
+    description:
+      name: flutter_liquid_glass_plus
+      sha256: a1b7e153954b20a4cfc19e0fd0b6e3d749b7fe47b7e3a15ac7c742cd01fbcd1e
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.7"
   flutter_local_notifications:
     dependency: "direct main"
     description:
@@ -797,14 +805,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
-  liquid_glass_bottom_bar:
-    dependency: "direct main"
-    description:
-      name: liquid_glass_bottom_bar
-      sha256: "31b19d83d6d10435bc75fafd1e7b5c90589334be1aa714b6139f0cbb6d9521df"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.6"
   liquid_glass_renderer:
     dependency: "direct main"
     description:
@@ -913,10 +913,10 @@ packages:
     dependency: transitive
     description:
       name: motor
-      sha256: d6fd00496a2b934f8f54e660acc0d039d0e4bf8e667b6977b0480be97385779e
+      sha256: cbd49f21b00e568c2b1a55f134ed803614a107782f4fea7769693bca32940c58
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.1"
+    version: "1.1.0"
   nm:
     dependency: transitive
     description:
