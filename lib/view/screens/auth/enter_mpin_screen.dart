@@ -16,11 +16,7 @@ class EnterMpinScreen extends ConsumerStatefulWidget {
   final VoidCallback? onVerified;
   final VoidCallback? onForgotPin;
 
-  const EnterMpinScreen({
-    super.key,
-    this.onVerified,
-    this.onForgotPin,
-  });
+  const EnterMpinScreen({super.key, this.onVerified, this.onForgotPin});
 
   @override
   ConsumerState<EnterMpinScreen> createState() => _EnterMpinScreenState();
@@ -48,8 +44,10 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
   void dispose() {
     _pinController.dispose();
     _pinFocusNode.dispose();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
-        overlays: SystemUiOverlay.values);
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: SystemUiOverlay.values,
+    );
     super.dispose();
   }
 
@@ -66,8 +64,10 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
   void _onBackspaceTap() {
     if (_pinController.text.isNotEmpty) {
       setState(() {
-        _pinController.text =
-            _pinController.text.substring(0, _pinController.text.length - 1);
+        _pinController.text = _pinController.text.substring(
+          0,
+          _pinController.text.length - 1,
+        );
         _pinError = null;
       });
     }
@@ -92,7 +92,10 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
 
     try {
       final mpinNotifier = ref.read(mpinProvider.notifier);
-      final success = await mpinNotifier.verifyPin(context, _pinController.text);
+      final success = await mpinNotifier.verifyPin(
+        context,
+        _pinController.text,
+      );
 
       if (success && mounted) {
         widget.onVerified?.call();
@@ -135,14 +138,12 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
                       children: [
                         const SizedBox(height: 28),
                         // App Logo
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CommonImageView(
-                              height: 14,
-                              imagePath: Assets.imagesAppName,
-                            ),
-                          ],
+                        Align(
+                          alignment: Alignment.center,
+                          child: CommonImageView(
+                            height: 14,
+                            imagePath: Assets.imagesAppName,
+                          ),
                         ),
                         const SizedBox(height: 25),
                         // Back Button
@@ -150,7 +151,10 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
                           onTap: () {
                             Navigator.pop(context);
                           },
-                          child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                          child: CommonImageView(
+                            svgPath: Assets.iconsLeftIcon,
+                            height: 15,
+                          ),
                         ),
                         const SizedBox(height: 25),
                         // Title
@@ -218,43 +222,49 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
                         // Continue Button
                         Align(
                           alignment: Alignment.center,
-                          child:   EasyButton(
-                          idleStateWidget: MyText(
-                            text: t.buttons.continue_action,
-                            size: 12,
-                            weight: FontWeight.w600,
-                            color: Colors.black,
+                          child: EasyButton(
+                            idleStateWidget: MyText(
+                              text: t.buttons.continue_action,
+                              size: 12,
+                              weight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                            loadingStateWidget: const CircularProgressIndicator(
+                              strokeWidth: 3.0,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
+                            ),
+                            useWidthAnimation: true,
+                            useEqualLoadingStateWidgetDimension: true,
+                            width: double.infinity,
+                            height: kToolbarHeight - 5,
+                            borderRadius: 12.0,
+                            contentGap: 6.0,
+                            buttonColor: kAppPrimaryColor,
+                            onPressed: mpinState.isLoading ? null : _verifyPin,
                           ),
-                          loadingStateWidget: const CircularProgressIndicator(
-                            strokeWidth: 3.0,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                          useWidthAnimation: true,
-                          useEqualLoadingStateWidgetDimension: true,
-                          width: double.infinity,
-                          height: kToolbarHeight - 5,
-                          borderRadius: 12.0,
-                          contentGap: 6.0,
-                          buttonColor: kAppPrimaryColor,
-                          onPressed: mpinState.isLoading ? null : _verifyPin,
-                        )),
+                        ),
                         const SizedBox(height: 16),
                         // Forgot mPin Link
                         Center(
                           child: GestureDetector(
-                            onTap: widget.onForgotPin ?? () async {
-                              // Navigate to forgot mPIN screen
-                              final reset = await Navigator.push<bool>(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const ForgotMpinScreen(),
-                                ),
-                              );
-                              // If PIN was reset successfully, pop this screen
-                              if (reset == true && mounted) {
-                                Navigator.pop(context, true);
-                              }
-                            },
+                            onTap:
+                                widget.onForgotPin ??
+                                () async {
+                                  // Navigate to forgot mPIN screen
+                                  final reset = await Navigator.push<bool>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const ForgotMpinScreen(),
+                                    ),
+                                  );
+                                  // If PIN was reset successfully, pop this screen
+                                  if (reset == true && mounted) {
+                                    Navigator.pop(context, true);
+                                  }
+                                },
                             child: MyText(
                               text: t.auth.enter_mpin.forgot_mpin,
                               size: 14,

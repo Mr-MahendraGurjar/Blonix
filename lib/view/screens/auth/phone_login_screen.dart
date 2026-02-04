@@ -85,16 +85,24 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 28),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonImageView(
-                        height: 14,
-                        imagePath: Assets.imagesAppName,
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
                   ),
                   const SizedBox(height: 25),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
+                  ),
+                  SizedBox(height: 25),
                   MyText(
                     text: t.auth.phone_login.title,
                     size: 30,

@@ -14,10 +14,7 @@ import '../../../i18n/strings.g.dart';
 class ForgotMpinScreen extends ConsumerStatefulWidget {
   final VoidCallback? onReset;
 
-  const ForgotMpinScreen({
-    super.key,
-    this.onReset,
-  });
+  const ForgotMpinScreen({super.key, this.onReset});
 
   @override
   ConsumerState<ForgotMpinScreen> createState() => _ForgotMpinScreenState();
@@ -28,7 +25,7 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
   final TextEditingController _otpController = TextEditingController();
   final TextEditingController _newPinController = TextEditingController();
   final TextEditingController _confirmPinController = TextEditingController();
-  
+
   bool _otpSent = false;
   String? _pinError;
   String? _confirmPinError;
@@ -59,7 +56,7 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
   Future<void> _sendOtp() async {
     final mpinNotifier = ref.read(mpinProvider.notifier);
     final success = await mpinNotifier.forgotPinSendOtp(context);
-    
+
     if (success && mounted) {
       setState(() {
         _otpSent = true;
@@ -70,10 +67,7 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
   Future<void> _resetPin() async {
     if (_formKey.currentState!.validate()) {
       if (_otpController.text.length != 6) {
-        CustomSnackBar.showError(
-          context,
-          message: t.auth.otp.validator,
-        );
+        CustomSnackBar.showError(context, message: t.auth.otp.validator);
         return;
       }
 
@@ -85,7 +79,7 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
           _otpController.text,
           _newPinController.text,
         );
-        
+
         if (success && mounted) {
           widget.onReset?.call();
           Navigator.pop(context, true);
@@ -112,14 +106,12 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
                 children: [
                   const SizedBox(height: 28),
                   // App Logo
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonImageView(
-                        height: 14,
-                        imagePath: Assets.imagesAppName,
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
                   ),
                   const SizedBox(height: 25),
                   // Back Button
@@ -127,7 +119,10 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
                   const SizedBox(height: 25),
                   // Title
@@ -150,7 +145,7 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
                     color: kAppDescriptionColor,
                   ),
                   const SizedBox(height: 40),
-                  
+
                   if (!_otpSent) ...[
                     // Send OTP Section
                     MyText(
@@ -162,26 +157,31 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
                     ),
                     const SizedBox(height: 30),
                     // Send OTP Button
-                   Align(alignment: Alignment.center, child:  EasyButton(
-                      idleStateWidget: MyText(
-                        text: t.auth.forgot_mpin.send_otp,
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: Colors.black,
+                    Align(
+                      alignment: Alignment.center,
+                      child: EasyButton(
+                        idleStateWidget: MyText(
+                          text: t.auth.forgot_mpin.send_otp,
+                          size: 12,
+                          weight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                        loadingStateWidget: const CircularProgressIndicator(
+                          strokeWidth: 3.0,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
+                        ),
+                        useWidthAnimation: true,
+                        useEqualLoadingStateWidgetDimension: true,
+                        width: double.infinity,
+                        height: kToolbarHeight - 5,
+                        borderRadius: 12.0,
+                        contentGap: 6.0,
+                        buttonColor: kAppPrimaryColor,
+                        onPressed: mpinState.isLoading ? null : _sendOtp,
                       ),
-                      loadingStateWidget: const CircularProgressIndicator(
-                        strokeWidth: 3.0,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                      ),
-                      useWidthAnimation: true,
-                      useEqualLoadingStateWidgetDimension: true,
-                      width: double.infinity,
-                      height: kToolbarHeight - 5,
-                      borderRadius: 12.0,
-                      contentGap: 6.0,
-                      buttonColor: kAppPrimaryColor,
-                      onPressed: mpinState.isLoading ? null : _sendOtp,
-                    )),
+                    ),
                   ] else ...[
                     // OTP Input Section
                     MyText(
@@ -281,26 +281,31 @@ class _ForgotMpinScreenState extends ConsumerState<ForgotMpinScreen> {
                     ],
                     const SizedBox(height: 40),
                     // Reset Pin Button
-                   Align(alignment: Alignment.center, child:  EasyButton(
-                      idleStateWidget: MyText(
-                        text: t.auth.forgot_mpin.reset_pin,
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: Colors.black,
+                    Align(
+                      alignment: Alignment.center,
+                      child: EasyButton(
+                        idleStateWidget: MyText(
+                          text: t.auth.forgot_mpin.reset_pin,
+                          size: 12,
+                          weight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                        loadingStateWidget: const CircularProgressIndicator(
+                          strokeWidth: 3.0,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
+                        ),
+                        useWidthAnimation: true,
+                        useEqualLoadingStateWidgetDimension: true,
+                        width: double.infinity,
+                        height: kToolbarHeight - 5,
+                        borderRadius: 12.0,
+                        contentGap: 6.0,
+                        buttonColor: kAppPrimaryColor,
+                        onPressed: mpinState.isLoading ? null : _resetPin,
                       ),
-                      loadingStateWidget: const CircularProgressIndicator(
-                        strokeWidth: 3.0,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                      ),
-                      useWidthAnimation: true,
-                      useEqualLoadingStateWidgetDimension: true,
-                      width: double.infinity,
-                      height: kToolbarHeight - 5,
-                      borderRadius: 12.0,
-                      contentGap: 6.0,
-                      buttonColor: kAppPrimaryColor,
-                      onPressed: mpinState.isLoading ? null : _resetPin,
-                    )),
+                    ),
                   ],
                   const SizedBox(height: 40),
                 ],

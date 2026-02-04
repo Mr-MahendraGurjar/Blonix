@@ -22,7 +22,8 @@ class SignUp extends ConsumerStatefulWidget {
   ConsumerState<SignUp> createState() => _SignUpState();
 }
 
-class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateMixin {
+class _SignUpState extends ConsumerState<SignUp>
+    with SingleTickerProviderStateMixin {
   bool _isSuccess = false;
   bool _isTermsAccepted = false;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -43,10 +44,7 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
       vsync: this,
     );
     _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(
-        parent: _shakeController,
-        curve: Curves.elasticOut,
-      ),
+      CurvedAnimation(parent: _shakeController, curve: Curves.elasticOut),
     );
   }
 
@@ -83,20 +81,22 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 28),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonImageView(
-                        height: 14,
-                        imagePath: Assets.imagesAppName,
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
                   ),
-                  IconButton(
-                    onPressed: () {
+                  const SizedBox(height: 25),
+                  GestureDetector(
+                    onTap: () {
                       Navigator.pop(context);
                     },
-                    icon: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
 
                   SizedBox(height: 18),
@@ -207,8 +207,9 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
                       // Create oscillating shake effect: shakes left and right
                       final progress = _shakeAnimation.value;
                       final shakeOffset = (progress < 0.5)
-                          ? -8 * (progress * 4)  // Move left
-                          : 8 * ((1 - progress) * 4);  // Move right
+                          ? -8 *
+                                (progress * 4) // Move left
+                          : 8 * ((1 - progress) * 4); // Move right
                       return Transform.translate(
                         offset: Offset(shakeOffset, 0),
                         child: Row(
@@ -315,7 +316,7 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
                         if (!_formKey.currentState!.validate()) {
                           return;
                         }
-                        
+
                         // Then check terms checkbox at the end
                         if (!_isTermsAccepted) {
                           // Trigger haptic feedback
@@ -324,13 +325,15 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
                           _triggerShake();
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('Please accept the Terms of Service and Privacy Policy'),
+                              content: Text(
+                                'Please accept the Terms of Service and Privacy Policy',
+                              ),
                               backgroundColor: Colors.red,
                             ),
                           );
                           return;
                         }
-                        
+
                         // All validations passed, proceed with registration
                         final success = await authNotifier.sendRegisterOtp(
                           context,
@@ -351,8 +354,11 @@ class _SignUpState extends ConsumerState<SignUp> with SingleTickerProviderStateM
                               MaterialPageRoute(
                                 builder: (context) => Otp(
                                   password: _passwordController.text,
-                                  referralCode: _referralCodeController.text.trim().isEmpty 
-                                      ? null 
+                                  referralCode:
+                                      _referralCodeController.text
+                                          .trim()
+                                          .isEmpty
+                                      ? null
                                       : _referralCodeController.text.trim(),
                                 ),
                               ),

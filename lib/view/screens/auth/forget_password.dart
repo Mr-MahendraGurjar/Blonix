@@ -44,13 +44,22 @@ class _ForgetPasswordState extends ConsumerState<ForgetPassword> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 28),
-                  CommonImageView(height: 14, imagePath: Assets.imagesAppName),
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
+                  ),
                   SizedBox(height: 25),
                   GestureDetector(
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
                   SizedBox(height: 25),
                   MyText(
