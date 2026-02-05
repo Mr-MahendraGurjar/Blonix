@@ -56,7 +56,10 @@ class _ReferralScreenState extends ConsumerState<ReferralScreen> {
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
                   SizedBox(height: 25),
                   MyText(

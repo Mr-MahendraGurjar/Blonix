@@ -14,10 +14,7 @@ import '../../../i18n/strings.g.dart';
 class MpinScreen extends ConsumerStatefulWidget {
   final bool canSkip;
 
-  const MpinScreen({
-    super.key,
-    this.canSkip = true,
-  });
+  const MpinScreen({super.key, this.canSkip = true});
 
   @override
   ConsumerState<MpinScreen> createState() => _MpinScreenState();
@@ -68,9 +65,8 @@ class _MpinScreenState extends ConsumerState<MpinScreen> {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
-                builder: (context) => const BiometricAuthScreen(
-                  child: BottomNavBar(),
-                ),
+                builder: (context) =>
+                    const BiometricAuthScreen(child: BottomNavBar()),
               ),
               (route) => false,
             );
@@ -85,14 +81,12 @@ class _MpinScreenState extends ConsumerState<MpinScreen> {
     if (!widget.canSkip) {
       return;
     }
-    
+
     // Normal flow - navigate to dashboard
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (context) => const BiometricAuthScreen(
-          child: BottomNavBar(),
-        ),
+        builder: (context) => const BiometricAuthScreen(child: BottomNavBar()),
       ),
       (route) => false,
     );
@@ -116,14 +110,12 @@ class _MpinScreenState extends ConsumerState<MpinScreen> {
                 children: [
                   const SizedBox(height: 28),
                   // App Logo
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonImageView(
-                        height: 14,
-                        imagePath: Assets.imagesAppName,
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
                   ),
                   const SizedBox(height: 25),
                   // Back Button
@@ -131,7 +123,10 @@ class _MpinScreenState extends ConsumerState<MpinScreen> {
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
                   const SizedBox(height: 25),
                   // Title

@@ -64,21 +64,22 @@ class _OtpState extends ConsumerState<Otp> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 28),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CommonImageView(
-                        height: 14,
-                        imagePath: Assets.imagesAppName,
-                      ), // For balance
-                    ],
+                  Align(
+                    alignment: Alignment.center,
+                    child: CommonImageView(
+                      height: 14,
+                      imagePath: Assets.imagesAppName,
+                    ),
                   ),
                   SizedBox(height: 25),
                   GestureDetector(
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: CommonImageView(svgPath: Assets.iconsLeftIcon),
+                    child: CommonImageView(
+                      svgPath: Assets.iconsLeftIcon,
+                      height: 15,
+                    ),
                   ),
                   SizedBox(height: 25),
                   MyText(
@@ -167,15 +168,19 @@ class _OtpState extends ConsumerState<Otp> {
                             if (success) {
                               if (context.mounted) {
                                 // Check mPIN status after successful login
-                                final mpinNotifier = ref.read(mpinProvider.notifier);
-                                final pinEnabled = await mpinNotifier.checkPinStatus();
-                                
+                                final mpinNotifier = ref.read(
+                                  mpinProvider.notifier,
+                                );
+                                final pinEnabled = await mpinNotifier
+                                    .checkPinStatus();
+
                                 if (!pinEnabled) {
                                   // mPIN not set, show setup screen
                                   Navigator.pushAndRemoveUntil(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => const MpinScreen(canSkip: true),
+                                      builder: (context) =>
+                                          const MpinScreen(canSkip: true),
                                     ),
                                     (route) => false,
                                   );
