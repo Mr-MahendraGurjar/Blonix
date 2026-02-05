@@ -602,23 +602,6 @@ class _TranslationsReferralTr implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesTr rules = _TranslationsReferralRulesTr._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesTr implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesTr._(this._root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'Başarılı bir şekilde nasıl tavsiye edilir';
-	@override String get how_to_refer_content => 'Arkadaşlarınızın başarılı bir tavsiye oluşturmak için kayıt sırasında benzersiz tavsiye bağlantınızı kullanması veya tavsiye kimliğinizi girmesi gerekir. Tavsiye yapıldıktan sonra değiştirilemez. Kullanıcılar zaten kayıtlı olduktan sonra tavsiye ilişkisi kurulamaz.';
-	@override String get how_to_earn_title => 'Komisyon nasıl kazanılır';
-	@override String get how_to_earn_content => 'Bir arkadaşınızı tavsiye edin ve kartlarını etkinleştirdiklerinde hemen komisyon alacaksınız. Ayrıca 30 gün sonra ödenen işlemlerinden sürekli komisyon kazanacaksınız.\n\nEk olarak, 2. Kademe tavsiye programı sunuyoruz. Arkadaşınız başkalarını tavsiye ettiğinde, kazançlarını etkilemeden arkadaşınızın kazandığı komisyondan daha fazlasını alacaksınız.';
-	@override String get how_to_earn_more_title => 'Daha fazla komisyon nasıl kazanılır';
-	@override String get how_to_earn_more_content => 'Daha fazla komisyon kazanmak için ödül seviyenizi artırın.\n\nArkadaşlarınızı kartlarını etkinleştirmeye davet edin ve Tavsiye sayfasında istediğiniz zaman seviyenizi kontrol edin.';
-	@override String get related_statement_title => 'İlgili beyan';
-	@override String get related_statement_content => 'Tavsiye programının şartlarını ve koşullarını istediğimiz zaman değiştirebiliriz, lütfen düzenli olarak kontrol ettiğinizden emin olun. Şartlar ve koşullarda değişiklik yaptıktan sonra arkadaşlarınızı tavsiye etmeye devam ederseniz, yeni şartları kabul etmiş sayılırsınız.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Tr implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Tr._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpTr implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'Zaten hesabınız var mı? ';
 	@override String get any_referral => 'Herhangi bir Tavsiye? ';
 	@override String get apply_code => 'Kodu Uygula';
-	@override String get or_sign_up_with => 'Veya şununla kayıt olun';
 	@override late final _TranslationsAuthSignUpReferalTr referal = _TranslationsAuthSignUpReferalTr._(_root);
+	@override String get or_sign_up_with => 'Veya şununla kayıt olun';
 	@override late final _TranslationsAuthSignUpValidatorsTr validators = _TranslationsAuthSignUpValidatorsTr._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsTr implements TranslationsVerificationStepsE
 	@override String get personal_information => 'Kişisel bilgiler';
 	@override String get kContinue => 'Devam et';
 	@override String get start_over => 'Baştan başla';
+	@override String get go_to_home => 'Ana Sayfaya Git';
 	@override String get liveness_check => 'Canlılık Kontrolü';
 	@override String get follow_instructions => 'Lütfen ekrandaki talimatları takip edin.';
 	@override String get camera => 'Kamera';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsTr implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'Adım {currentStep} Yakında';
 	@override String get verified => 'Doğrulandı';
 	@override String get in_progress => 'İşlemde';
+	@override String get rejected => 'Reddedildi';
 	@override String get verified_success => 'Kimliğiniz başarıyla doğrulandı.';
 	@override String get verification_under_process => 'Doğrulama işlemde, yakında size bildireceğiz';
+	@override String get verification_rejected => 'Doğrulamanız reddedildi. Yardım için lütfen destek ile iletişime geçin.';
 	@override String get facial_recognition => 'Yüz Tanıma';
 	@override String get continue_action => 'Devam et';
 	@override String get kyc_submitted_successfully => 'KYC başarıyla gönderildi';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsTr implements TranslationsCardsDetailsEn {
 	@override String get title => 'Kart Detayları';
 	@override String get security_info_title => 'Güvenlik Bilgileri';
 	@override String get security_info_desc => 'Bu detaylar güvenli bir şekilde alınır ve bu ekrandan ayrılana kadar görünür.';
-	@override String get copy_number => 'Kart Numarasını Kopyala';
-	@override String get copy_expiry => 'Son Kullanma Tarihini Kopyala';
-	@override String get copy_cvv => 'CVV\'yi Kopyala';
+	@override String get copy_number => 'Kart Numarası';
+	@override String get copy_expiry => 'Son Kullanma Tarihi';
+	@override String get copy_cvv => 'CVV Kodu';
 	@override String copied_success({required Object label}) => '${label} panoya kopyalandı';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsTr implements TranslationsSendShareLabelsEn {
 	@override String get more => 'Daha fazla';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesTr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesTr._(this._root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Başarılı bir şekilde nasıl tavsiye edilir';
+	@override String get how_to_refer_content => 'Arkadaşlarınızın başarılı bir tavsiye oluşturmak için kayıt sırasında benzersiz tavsiye bağlantınızı kullanması veya tavsiye kimliğinizi girmesi gerekir. Tavsiye yapıldıktan sonra değiştirilemez. Kullanıcılar zaten kayıtlı olduktan sonra tavsiye ilişkisi kurulamaz.';
+	@override String get how_to_earn_title => 'Komisyon nasıl kazanılır';
+	@override String get how_to_earn_content => 'Bir arkadaşınızı tavsiye edin ve kartlarını etkinleştirdiklerinde hemen komisyon alacaksınız. Ayrıca 30 gün sonra ödenen işlemlerinden sürekli komisyon kazanacaksınız.\n\nEk olarak, 2. Kademe tavsiye programı sunuyoruz. Arkadaşınız başkalarını tavsiye ettiğinde, kazançlarını etkilemeden arkadaşınızın kazandığı komisyondan daha fazlasını alacaksınız.';
+	@override String get how_to_earn_more_title => 'Daha fazla komisyon nasıl kazanılır';
+	@override String get how_to_earn_more_content => 'Daha fazla komisyon kazanmak için ödül seviyenizi artırın.\n\nArkadaşlarınızı kartlarını etkinleştirmeye davet edin ve Tavsiye sayfasında istediğiniz zaman seviyenizi kontrol edin.';
+	@override String get related_statement_title => 'İlgili beyan';
+	@override String get related_statement_content => 'Tavsiye programının şartlarını ve koşullarını istediğimiz zaman değiştirebiliriz, lütfen düzenli olarak kontrol ettiğinizden emin olun. Şartlar ve koşullarda değişiklik yaptıktan sonra arkadaşlarınızı tavsiye etmeye devam ederseniz, yeni şartları kabul etmiş sayılırsınız.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsTr implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsTr._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsTr implements TranslationsAuthSignInValid
 	@override String get password_required => 'Lütfen şifrenizi girin';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsTr implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsTr._(this._root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'Şifre en az 6 karakter olmalıdır';
-	@override String get repeat_password_required => 'Lütfen şifrenizi tekrarlayın';
-	@override String get password_mismatch => 'Şifreler eşleşmiyor';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalTr implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalTr._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalTr implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'Tavsiye kodunuz var mı?';
 	@override String get enter_your_referral_code => 'Ödül kazanmak için tavsiye kodunuzu girin';
 	@override String get enter_referral_code => 'Tavsiye Kodunu Girin ';
-	@override String get continue_action => 'Devam Et';
+	@override String get kContinue => 'Devam Et';
 	@override String get congratulations => 'Tebrikler!';
 	@override String get you_have_earned => 'Kazandınız';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsTr implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsTr._(this._root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'Şifre en az 6 karakter olmalıdır';
+	@override String get repeat_password_required => 'Lütfen şifrenizi tekrarlayın';
+	@override String get password_mismatch => 'Şifreler eşleşmiyor';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsTr implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'Sadece en fazla 5 sanal karta sahip olabilirsiniz.';
 	@override String get physical_limit => 'Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.';
+	@override String get kyc_required => 'Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsTr {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Tavsiye kodunuz var mı?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'Ödül kazanmak için tavsiye kodunuzu girin',
 			'auth.sign_up.referal.enter_referral_code' => 'Tavsiye Kodunu Girin ',
-			'auth.sign_up.referal.continue' => 'Devam Et',
+			'auth.sign_up.referal.kContinue' => 'Devam Et',
 			'auth.sign_up.referal.congratulations' => 'Tebrikler!',
 			'auth.sign_up.referal.you_have_earned' => 'Kazandınız',
 			'auth.sign_up.or_sign_up_with' => 'Veya şununla kayıt olun',
@@ -1749,6 +1753,7 @@ extension on TranslationsTr {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'Sadece en fazla 5 sanal karta sahip olabilirsiniz.',
 			'dashboard.apply_card.errors.physical_limit' => 'Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.',
+			'dashboard.apply_card.errors.kyc_required' => 'Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın.',
 			'dashboard.physical_card.title' => 'Fiziksel kartınızı şimdi alın!',
 			'dashboard.physical_card.subtitle' => 'Seçebileceğiniz 20\'den fazla kartımız var. Kartınızı şimdi seçin!',
 			'dashboard.team_up.deal' => 'Takım Fırsatı',
@@ -1901,6 +1906,7 @@ extension on TranslationsTr {
 			'verification.steps.personal_information' => 'Kişisel bilgiler',
 			'verification.steps.kContinue' => 'Devam et',
 			'verification.steps.start_over' => 'Baştan başla',
+			'verification.steps.go_to_home' => 'Ana Sayfaya Git',
 			'verification.steps.liveness_check' => 'Canlılık Kontrolü',
 			'verification.steps.follow_instructions' => 'Lütfen ekrandaki talimatları takip edin.',
 			'verification.steps.camera' => 'Kamera',
@@ -1909,8 +1915,10 @@ extension on TranslationsTr {
 			'verification.steps.step_coming_soon' => 'Adım {currentStep} Yakında',
 			'verification.steps.verified' => 'Doğrulandı',
 			'verification.steps.in_progress' => 'İşlemde',
+			'verification.steps.rejected' => 'Reddedildi',
 			'verification.steps.verified_success' => 'Kimliğiniz başarıyla doğrulandı.',
 			'verification.steps.verification_under_process' => 'Doğrulama işlemde, yakında size bildireceğiz',
+			'verification.steps.verification_rejected' => 'Doğrulamanız reddedildi. Yardım için lütfen destek ile iletişime geçin.',
 			'verification.steps.facial_recognition' => 'Yüz Tanıma',
 			'verification.steps.continue_action' => 'Devam et',
 			'verification.steps.kyc_submitted_successfully' => 'KYC başarıyla gönderildi',
@@ -2044,9 +2052,9 @@ extension on TranslationsTr {
 			'cards.details.title' => 'Kart Detayları',
 			'cards.details.security_info_title' => 'Güvenlik Bilgileri',
 			'cards.details.security_info_desc' => 'Bu detaylar güvenli bir şekilde alınır ve bu ekrandan ayrılana kadar görünür.',
-			'cards.details.copy_number' => 'Kart Numarasını Kopyala',
-			'cards.details.copy_expiry' => 'Son Kullanma Tarihini Kopyala',
-			'cards.details.copy_cvv' => 'CVV\'yi Kopyala',
+			'cards.details.copy_number' => 'Kart Numarası',
+			'cards.details.copy_expiry' => 'Son Kullanma Tarihi',
+			'cards.details.copy_cvv' => 'CVV Kodu',
 			'cards.details.copied_success' => ({required Object label}) => '${label} panoya kopyalandı',
 			'cards.days.monday' => 'Pazartesi',
 			'cards.days.tuesday' => 'Salı',
@@ -2134,6 +2142,8 @@ extension on TranslationsTr {
 			'hub.working_hard' => 'Bu özelliği size yakında sunmak için çok çalışıyoruz. Güncellemeler için bizi takip edin!',
 			'success_screen.payment_to' => 'Ödeme',
 			'success_screen.amount' => 'Tutar',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'Geçiş Bilgileri',
 			'success_screen.view_details' => 'Geçiş detaylarınızı görüntüleyin',
 			'success_screen.back_home' => 'Ana Sayfaya Dön',
@@ -2146,8 +2156,6 @@ extension on TranslationsTr {
 			'benefits.total_earned' => 'Toplam Kazanç (USDT)',
 			'benefits.friends_referred' => 'Tavsiye Edilen Arkadaşlar',
 			'benefits.exclusive_offers' => 'Özel Teklifler',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'Sınırlı Satış \n%30 indirim',
 			'benefits.lets_invite' => 'Davet Edelim',
 			'benefits.referral_challenge' => 'Tavsiye\nMeydan Okuması',

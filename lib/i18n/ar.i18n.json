@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.",
-        "physical_limit": "يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط."
+        "physical_limit": "يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط.",
+        "kyc_required": "يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة."
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "المعلومات الشخصية",
       "continue": "متابعة",
       "start_over": "ابدأ من جديد",
+      "go_to_home": "الذهاب للرئيسية",
       "liveness_check": "فحص الحياة",
       "follow_instructions": "يرجى اتباع التعليمات على الشاشة.",
       "camera": "الكاميرا",
@@ -390,8 +392,10 @@
       "step_coming_soon": "الخطوة {currentStep} قريباً",
       "verified": "تم التحقق",
       "in_progress": "قيد المعالجة",
+      "rejected": "مرفوض",
       "verified_success": "تم التحقق من هويتك بنجاح.",
       "verification_under_process": "التحقق قيد المعالجة، سنخطرك قريباً",
+      "verification_rejected": "تم رفض التحقق الخاص بك. يرجى الاتصال بالدعم للحصول على المساعدة.",
       "facial_recognition": "التعرف على الوجه",
       "continue_action": "متابعة",
       "kyc_submitted_successfully": "تم إرسال KYC بنجاح"

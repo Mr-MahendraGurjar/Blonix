@@ -100,7 +100,7 @@ class _ReferralScreenState extends ConsumerState<ReferralScreen> {
 
                   // Continue Button
                   MyButton.filled(
-                    buttonText: context.t.auth.sign_up.referal.continue_action,
+                    buttonText: context.t.auth.sign_up.referal.kContinue,
                     onTap: () async {
                       if (context.mounted) {
                         Navigator.push(

@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../widgets/qr_share_screen.dart';
+import 'deposit_history_screen.dart';
 
 class DepositDetailsScreen extends ConsumerStatefulWidget {
   final String network;
@@ -48,8 +49,12 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
         actions: [
           IconButton(
             onPressed: () {
-              // Refresh wallet data
-              ref.read(walletProvider.notifier).refresh();
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const DepositHistoryScreen(),
+                ),
+              );
             },
             icon: CommonImageView(svgPath: Assets.iconsRefresh),
           ),

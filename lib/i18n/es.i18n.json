@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "Solo puedes tener hasta 5 tarjetas virtuales.",
-        "physical_limit": "Solo puedes tener hasta 5 tarjetas físicas."
+        "physical_limit": "Solo puedes tener hasta 5 tarjetas físicas.",
+        "kyc_required": "Completa la verificación de identidad (KYC) para solicitar una tarjeta."
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "Información personal",
       "continue": "Continuar",
       "start_over": "Empezar de nuevo",
+      "go_to_home": "Ir a Inicio",
       "liveness_check": "Verificación de Vida",
       "follow_instructions": "Por favor sigue las instrucciones en la pantalla.",
       "camera": "Cámara",
@@ -390,8 +392,10 @@
       "step_coming_soon": "Paso {currentStep} Próximamente",
       "verified": "Verificado",
       "in_progress": "En Proceso",
+      "rejected": "Rechazado",
       "verified_success": "Tu identidad ha sido verificada exitosamente.",
       "verification_under_process": "La verificación está en proceso, te notificaremos pronto",
+      "verification_rejected": "Tu verificación fue rechazada. Por favor contacta a soporte para asistencia.",
       "facial_recognition": "Reconocimiento Facial",
       "continue_action": "Continuar",
       "kyc_submitted_successfully": "KYC enviado exitosamente"

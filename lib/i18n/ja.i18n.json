@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "バーチャルカードは5枚までです。",
-        "physical_limit": "物理カードは5枚までです。"
+        "physical_limit": "物理カードは5枚までです。",
+        "kyc_required": "カードを申し込むには本人確認（KYC）を完了してください。"
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "個人情報",
       "continue": "続ける",
       "start_over": "最初からやり直す",
+      "go_to_home": "ホームに戻る",
       "liveness_check": "ライブネスチェック",
       "follow_instructions": "画面の指示に従ってください。",
       "camera": "カメラ",
@@ -390,8 +392,10 @@
       "step_coming_soon": "ステップ {currentStep} 近日公開",
       "verified": "確認済み",
       "in_progress": "処理中",
+      "rejected": "拒否されました",
       "verified_success": "あなたの身元が正常に確認されました。",
       "verification_under_process": "確認処理中です。すぐにお知らせします",
+      "verification_rejected": "認証が拒否されました。サポートにお問い合わせください。",
       "facial_recognition": "顔認識",
       "continue_action": "続ける",
       "kyc_submitted_successfully": "KYCが正常に送信されました"

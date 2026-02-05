@@ -7,8 +7,16 @@ import 'package:flutter/material.dart';
 class VerificationStatus extends StatelessWidget {
   final String status;
   final VoidCallback onDone;
+  final VoidCallback? onStartOver;
+  final VoidCallback? onGoToHome;
 
-  const VerificationStatus({super.key, required this.status, required this.onDone});
+  const VerificationStatus({
+    super.key,
+    required this.status,
+    required this.onDone,
+    this.onStartOver,
+    this.onGoToHome,
+  });
 
   @override
   @override
@@ -19,6 +27,7 @@ class VerificationStatus extends StatelessWidget {
     // The design shows "In Progress".
 
     bool isSuccess = status.toLowerCase().contains('success') || status.toLowerCase().contains('approved');
+    bool isRejected = status.toLowerCase().contains('rejected');
     bool isPending =
         status.toLowerCase().contains('inprogress') ||
         status.toLowerCase().contains('pending') ||
@@ -26,7 +35,7 @@ class VerificationStatus extends StatelessWidget {
         status.toLowerCase().contains('review'); // fallback
 
     // Default to pending style if status is unknown/waiting
-    if (!isSuccess && !isPending) {
+    if (!isSuccess && !isPending && !isRejected) {
       isPending = true;
     }
 
@@ -38,6 +47,16 @@ class VerificationStatus extends StatelessWidget {
           // Icon
           if (isSuccess)
             Icon(Icons.check_circle, size: 80, color: Colors.green)
+          else if (isRejected)
+            Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                color: Colors.red.withValues(alpha: 0.2),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.cancel, size: 50, color: Colors.red),
+            )
           else
             Container(
               width: 80,
@@ -53,7 +72,11 @@ class VerificationStatus extends StatelessWidget {
 
           // Title
           MyText(
-            text: isSuccess ? context.t.verification.steps.verified : context.t.verification.steps.in_progress,
+            text: isSuccess 
+                ? context.t.verification.steps.verified 
+                : isRejected 
+                    ? context.t.verification.steps.rejected
+                    : context.t.verification.steps.in_progress,
             size: 28,
             weight: FontWeight.w700,
             textAlign: TextAlign.center,
@@ -66,7 +89,9 @@ class VerificationStatus extends StatelessWidget {
           MyText(
             text: isSuccess
                 ? context.t.verification.steps.verified_success
-                : context.t.verification.steps.verification_under_process,
+                : isRejected
+                    ? context.t.verification.steps.verification_rejected
+                    : context.t.verification.steps.verification_under_process,
             size: 14,
             color: kAppGreyColor,
             textAlign: TextAlign.center,
@@ -74,8 +99,8 @@ class VerificationStatus extends StatelessWidget {
 
           SizedBox(height: 40),
 
-          // Steps Card
-          if (!isSuccess)
+          // Steps Card (only show for pending, not for rejected or success)
+          if (isPending && !isRejected)
             Container(
               padding: EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -119,31 +144,29 @@ class VerificationStatus extends StatelessWidget {
               ),
             ),
 
-          isSuccess ? Spacer() : SizedBox(height: 60),
+          (isSuccess || isRejected) ? Spacer() : SizedBox(height: 60),
 
           // Buttons
-          MyButton.filled(
-            buttonText: context.t.verification.steps.continue_action,
-            onTap: onDone,
-            backgroundColor: kWhiteColor,
-            textColor: Colors.black,
-          ),
-
-          // if (!isSuccess) ...[
-          //   SizedBox(height: 16),
-          //   MyButton.outline(
-          //     buttonText: "Start Over",
-          //     onTap: () {
-          //       // Logic to restart? Usually status means done.
-          //       // If user wants to restart, maybe close or reset provider.
-          //       // For now, same as Done/Close or maybe reset provider.
-          //       onDone();
-          //     },
-          //     outlineColor: Colors.white.withValues(alpha: 0.2),
-          //     textColor: kWhiteColor,
-          //   ),
-          // ],
-          // SizedBox(height: 40),
+          if (isRejected && onStartOver != null) ...[
+            MyButton.filled(
+              buttonText: context.t.verification.steps.start_over,
+              onTap: onStartOver!,
+              backgroundColor: kWhiteColor,
+              textColor: Colors.black,
+            ),
+            SizedBox(height: 16),
+            MyButton.outline(
+              buttonText: context.t.verification.steps.go_to_home,
+              onTap: onGoToHome ?? onDone,
+              outlineColor: Colors.white.withValues(alpha: 0.8),
+            ),
+          ] else
+            MyButton.filled(
+              buttonText: context.t.verification.steps.continue_action,
+              onTap: onDone,
+              backgroundColor: kWhiteColor,
+              textColor: Colors.black,
+            ),
         ],
       ),
     );

@@ -1,12 +1,16 @@
 import 'dart:io';
 import 'package:blonix/constant/api_constant.dart';
 import 'package:blonix/main.dart';
+import 'package:blonix/services/socket_service.dart';
 import 'package:blonix/view/screens/auth/sign_in.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// Global flag to prevent multiple 401 handlers from navigating at once.
+bool _isHandling401 = false;
 
 class ApiService {
   late final Dio _dio;
@@ -19,26 +23,14 @@ class ApiService {
       ),
     );
 
-    // Add authentication error interceptor
+    // Add 401 interceptor first so it runs before the logger when an error occurs.
+    // Use QueuedInterceptor so async session-clear and navigation are awaited.
     _dio.interceptors.add(
-      InterceptorsWrapper(
+      QueuedInterceptorsWrapper(
         onError: (DioException error, ErrorInterceptorHandler handler) async {
-          // Check if the error is a 401 Unauthorized
           if (error.response?.statusCode == 401) {
-            // Clear user session
-            final prefs = await SharedPreferences.getInstance();
-            await prefs.clear();
-
-            // Navigate to login screen
-            if (navigatorKey.currentContext != null) {
-              Navigator.pushAndRemoveUntil(
-                navigatorKey.currentContext!,
-                MaterialPageRoute(builder: (context) => const SignIn()),
-                (route) => false,
-              );
-            }
+            await _handle401Unauthorized();
           }
-          // Continue with the error
           handler.next(error);
         },
       ),
@@ -46,17 +38,42 @@ class ApiService {
 
     // Only enable logging in debug mode to avoid performance overhead in release
     if (kDebugMode) {
-      _dio.interceptors.add(
-        PrettyDioLogger(
-          requestHeader: true,
-          requestBody: true,
-          responseBody: true,
-          responseHeader: false,
-          error: true,
-          compact: true,
-          maxWidth: 90,
-        ),
-      );
+      _dio.interceptors.add(_UnauthorizedAwareLogger());
+    }
+  }
+
+  /// Handles 401 Unauthorized in one place: clear session, disconnect socket, go to sign-in.
+  static Future<void> _handle401Unauthorized() async {
+    if (_isHandling401) return;
+    _isHandling401 = true;
+
+    try {
+      if (kDebugMode) {
+        debugPrint('🔐 Session expired (401 Unauthorized). Signing out and redirecting to login.');
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.clear();
+
+      SocketService().disconnect();
+
+      if (navigatorKey.currentContext != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final context = navigatorKey.currentContext;
+          if (context != null && context.mounted) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const SignIn()),
+              (route) => false,
+            );
+          }
+        });
+      }
+    } finally {
+      // Allow handling again after a short delay (e.g. if user logs in again and gets 401)
+      Future.delayed(const Duration(seconds: 2), () {
+        _isHandling401 = false;
+      });
     }
   }
 
@@ -534,5 +551,42 @@ class ApiService {
       }
       throw Exception('Failed to register FCM token: ${e.message}');
     }
+  }
+}
+
+/// Logger that delegates to PrettyDioLogger but skips logging 401 errors
+/// (handled centrally; avoids noisy DioError output for session expiry).
+class _UnauthorizedAwareLogger extends Interceptor {
+  late final PrettyDioLogger _logger = PrettyDioLogger(
+    requestHeader: true,
+    requestBody: true,
+    responseBody: true,
+    responseHeader: false,
+    error: true,
+    compact: true,
+    maxWidth: 90,
+  );
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    _logger.onRequest(options, handler);
+  }
+
+  @override
+  void onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) {
+    if (response.statusCode == 401) return handler.next(response);
+    _logger.onResponse(response, handler);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.response?.statusCode == 401) {
+      handler.next(err);
+      return;
+    }
+    _logger.onError(err, handler);
   }
 }

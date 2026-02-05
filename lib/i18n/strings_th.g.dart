@@ -602,23 +602,6 @@ class _TranslationsReferralTh implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesTh rules = _TranslationsReferralRulesTh._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesTh implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesTh._(this._root);
-
-	final TranslationsTh _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'วิธีแนะนำให้สำเร็จ';
-	@override String get how_to_refer_content => 'เพื่อนของคุณต้องใช้ลิงก์แนะนำเฉพาะของคุณหรือกรอก ID แนะนำของคุณระหว่างการลงทะเบียนเพื่อสร้างการแนะนำที่สำเร็จ เมื่อทำการแนะนำแล้วจะไม่สามารถเปลี่ยนแปลงได้ ความสัมพันธ์การแนะนำไม่สามารถสร้างได้หลังจากผู้ใช้ลงทะเบียนแล้ว';
-	@override String get how_to_earn_title => 'วิธีรับค่าคอมมิชชั่น';
-	@override String get how_to_earn_content => 'แนะนำเพื่อนและคุณจะได้รับค่าคอมมิชชั่นทันทีเมื่อพวกเขาเปิดใช้งานบัตร คุณจะได้รับค่าคอมมิชชั่นต่อเนื่องจากธุรกรรมของพวกเขาด้วย ซึ่งจะชำระหลังจาก 30 วัน\n\nนอกจากนี้ เรายังเสนอโปรแกรมแนะนำระดับ 2 คุณจะได้รับค่าคอมมิชชั่นมากขึ้นจากที่เพื่อนของคุณได้รับเมื่อพวกเขาแนะนำคนอื่น โดยไม่กระทบต่อรายได้ของพวกเขา';
-	@override String get how_to_earn_more_title => 'วิธีรับค่าคอมมิชชั่นมากขึ้น';
-	@override String get how_to_earn_more_content => 'เพิ่มระดับรางวัลของคุณเพื่อรับค่าคอมมิชชั่นมากขึ้น\n\nเชิญเพื่อนเปิดใช้งานบัตรและตรวจสอบระดับของคุณได้ตลอดเวลาที่หน้าแนะนำ';
-	@override String get related_statement_title => 'คำชี้แจงที่เกี่ยวข้อง';
-	@override String get related_statement_content => 'เราอาจเปลี่ยนแปลงข้อกำหนดและเงื่อนไขของโปรแกรมแนะนำได้ตลอดเวลา โปรดตรวจสอบเป็นประจำ หากคุณยังคงแนะนำเพื่อนหลังจากที่เราได้ทำการเปลี่ยนแปลงข้อกำหนดและเงื่อนไข จะหมายความว่าคุณได้ยอมรับข้อกำหนดใหม่แล้ว';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Th implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Th._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpTh implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'มีบัญชีอยู่แล้วใช่ไหม? ';
 	@override String get any_referral => 'มีการแนะนำหรือไม่? ';
 	@override String get apply_code => 'ใช้รหัส';
-	@override String get or_sign_up_with => 'หรือสมัครด้วย';
 	@override late final _TranslationsAuthSignUpReferalTh referal = _TranslationsAuthSignUpReferalTh._(_root);
+	@override String get or_sign_up_with => 'หรือสมัครด้วย';
 	@override late final _TranslationsAuthSignUpValidatorsTh validators = _TranslationsAuthSignUpValidatorsTh._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsTh implements TranslationsVerificationStepsE
 	@override String get personal_information => 'ข้อมูลส่วนตัว';
 	@override String get kContinue => 'ดำเนินการต่อ';
 	@override String get start_over => 'เริ่มใหม่';
+	@override String get go_to_home => 'ไปหน้าหลัก';
 	@override String get liveness_check => 'ตรวจสอบความมีชีวิต';
 	@override String get follow_instructions => 'กรุณาทำตามคำแนะนำบนหน้าจอ';
 	@override String get camera => 'กล้อง';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsTh implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'ขั้นตอน {currentStep} เร็วๆ นี้';
 	@override String get verified => 'ยืนยันแล้ว';
 	@override String get in_progress => 'กำลังดำเนินการ';
+	@override String get rejected => 'ถูกปฏิเสธ';
 	@override String get verified_success => 'ยืนยันตัวตนของคุณสำเร็จแล้ว';
 	@override String get verification_under_process => 'การยืนยันอยู่ระหว่างดำเนินการ เราจะแจ้งให้คุณทราบเร็วๆ นี้';
+	@override String get verification_rejected => 'การยืนยันของคุณถูกปฏิเสธ กรุณาติดต่อฝ่ายสนับสนุนเพื่อขอความช่วยเหลือ';
 	@override String get facial_recognition => 'การจดจำใบหน้า';
 	@override String get continue_action => 'ดำเนินการต่อ';
 	@override String get kyc_submitted_successfully => 'ส่ง KYC สำเร็จแล้ว';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsTh implements TranslationsCardsDetailsEn {
 	@override String get title => 'รายละเอียดบัตร';
 	@override String get security_info_title => 'ข้อมูลความปลอดภัย';
 	@override String get security_info_desc => 'รายละเอียดเหล่านี้ถูกดึงมาอย่างปลอดภัยและจะมองเห็นได้เฉพาะเมื่อคุณออกจากหน้าจอนี้';
-	@override String get copy_number => 'คัดลอกหมายเลขบัตร';
-	@override String get copy_expiry => 'คัดลอกวันหมดอายุ';
-	@override String get copy_cvv => 'คัดลอก CVV';
+	@override String get copy_number => 'หมายเลขบัตร';
+	@override String get copy_expiry => 'วันหมดอายุ';
+	@override String get copy_cvv => 'รหัส CVV';
 	@override String copied_success({required Object label}) => 'คัดลอก ${label} ไปยังคลิปบอร์ดแล้ว';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsTh implements TranslationsSendShareLabelsEn {
 	@override String get more => 'เพิ่มเติม';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesTh implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesTh._(this._root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'วิธีแนะนำให้สำเร็จ';
+	@override String get how_to_refer_content => 'เพื่อนของคุณต้องใช้ลิงก์แนะนำเฉพาะของคุณหรือกรอก ID แนะนำของคุณระหว่างการลงทะเบียนเพื่อสร้างการแนะนำที่สำเร็จ เมื่อทำการแนะนำแล้วจะไม่สามารถเปลี่ยนแปลงได้ ความสัมพันธ์การแนะนำไม่สามารถสร้างได้หลังจากผู้ใช้ลงทะเบียนแล้ว';
+	@override String get how_to_earn_title => 'วิธีรับค่าคอมมิชชั่น';
+	@override String get how_to_earn_content => 'แนะนำเพื่อนและคุณจะได้รับค่าคอมมิชชั่นทันทีเมื่อพวกเขาเปิดใช้งานบัตร คุณจะได้รับค่าคอมมิชชั่นต่อเนื่องจากธุรกรรมของพวกเขาด้วย ซึ่งจะชำระหลังจาก 30 วัน\n\nนอกจากนี้ เรายังเสนอโปรแกรมแนะนำระดับ 2 คุณจะได้รับค่าคอมมิชชั่นมากขึ้นจากที่เพื่อนของคุณได้รับเมื่อพวกเขาแนะนำคนอื่น โดยไม่กระทบต่อรายได้ของพวกเขา';
+	@override String get how_to_earn_more_title => 'วิธีรับค่าคอมมิชชั่นมากขึ้น';
+	@override String get how_to_earn_more_content => 'เพิ่มระดับรางวัลของคุณเพื่อรับค่าคอมมิชชั่นมากขึ้น\n\nเชิญเพื่อนเปิดใช้งานบัตรและตรวจสอบระดับของคุณได้ตลอดเวลาที่หน้าแนะนำ';
+	@override String get related_statement_title => 'คำชี้แจงที่เกี่ยวข้อง';
+	@override String get related_statement_content => 'เราอาจเปลี่ยนแปลงข้อกำหนดและเงื่อนไขของโปรแกรมแนะนำได้ตลอดเวลา โปรดตรวจสอบเป็นประจำ หากคุณยังคงแนะนำเพื่อนหลังจากที่เราได้ทำการเปลี่ยนแปลงข้อกำหนดและเงื่อนไข จะหมายความว่าคุณได้ยอมรับข้อกำหนดใหม่แล้ว';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsTh implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsTh._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsTh implements TranslationsAuthSignInValid
 	@override String get password_required => 'กรุณาป้อนรหัสผ่านของคุณ';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsTh implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsTh._(this._root);
-
-	final TranslationsTh _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
-	@override String get repeat_password_required => 'กรุณาป้อนรหัสผ่านอีกครั้ง';
-	@override String get password_mismatch => 'รหัสผ่านไม่ตรงกัน';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalTh implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalTh._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalTh implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'คุณมีรหัสแนะนำหรือไม่?';
 	@override String get enter_your_referral_code => 'ใส่รหัสแนะนำของคุณเพื่อรับรางวัล';
 	@override String get enter_referral_code => 'ใส่รหัสแนะนำ ';
-	@override String get continue_action => 'ดำเนินการต่อ';
+	@override String get kContinue => 'ดำเนินการต่อ';
 	@override String get congratulations => 'ยินดีด้วย!';
 	@override String get you_have_earned => 'คุณได้รับ';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsTh implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsTh._(this._root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
+	@override String get repeat_password_required => 'กรุณาป้อนรหัสผ่านอีกครั้ง';
+	@override String get password_mismatch => 'รหัสผ่านไม่ตรงกัน';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsTh implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น';
 	@override String get physical_limit => 'คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น';
+	@override String get kyc_required => 'กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsTh {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'คุณมีรหัสแนะนำหรือไม่?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'ใส่รหัสแนะนำของคุณเพื่อรับรางวัล',
 			'auth.sign_up.referal.enter_referral_code' => 'ใส่รหัสแนะนำ ',
-			'auth.sign_up.referal.continue' => 'ดำเนินการต่อ',
+			'auth.sign_up.referal.kContinue' => 'ดำเนินการต่อ',
 			'auth.sign_up.referal.congratulations' => 'ยินดีด้วย!',
 			'auth.sign_up.referal.you_have_earned' => 'คุณได้รับ',
 			'auth.sign_up.or_sign_up_with' => 'หรือสมัครด้วย',
@@ -1749,6 +1753,7 @@ extension on TranslationsTh {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น',
 			'dashboard.apply_card.errors.physical_limit' => 'คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น',
+			'dashboard.apply_card.errors.kyc_required' => 'กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร',
 			'dashboard.physical_card.title' => 'รับบัตรจริงของคุณตอนนี้!',
 			'dashboard.physical_card.subtitle' => 'เรามีบัตรมากกว่า 20 ใบให้คุณเลือก เลือกบัตรของคุณตอนนี้เลย!',
 			'dashboard.team_up.deal' => 'ดีลทีม',
@@ -1901,6 +1906,7 @@ extension on TranslationsTh {
 			'verification.steps.personal_information' => 'ข้อมูลส่วนตัว',
 			'verification.steps.kContinue' => 'ดำเนินการต่อ',
 			'verification.steps.start_over' => 'เริ่มใหม่',
+			'verification.steps.go_to_home' => 'ไปหน้าหลัก',
 			'verification.steps.liveness_check' => 'ตรวจสอบความมีชีวิต',
 			'verification.steps.follow_instructions' => 'กรุณาทำตามคำแนะนำบนหน้าจอ',
 			'verification.steps.camera' => 'กล้อง',
@@ -1909,8 +1915,10 @@ extension on TranslationsTh {
 			'verification.steps.step_coming_soon' => 'ขั้นตอน {currentStep} เร็วๆ นี้',
 			'verification.steps.verified' => 'ยืนยันแล้ว',
 			'verification.steps.in_progress' => 'กำลังดำเนินการ',
+			'verification.steps.rejected' => 'ถูกปฏิเสธ',
 			'verification.steps.verified_success' => 'ยืนยันตัวตนของคุณสำเร็จแล้ว',
 			'verification.steps.verification_under_process' => 'การยืนยันอยู่ระหว่างดำเนินการ เราจะแจ้งให้คุณทราบเร็วๆ นี้',
+			'verification.steps.verification_rejected' => 'การยืนยันของคุณถูกปฏิเสธ กรุณาติดต่อฝ่ายสนับสนุนเพื่อขอความช่วยเหลือ',
 			'verification.steps.facial_recognition' => 'การจดจำใบหน้า',
 			'verification.steps.continue_action' => 'ดำเนินการต่อ',
 			'verification.steps.kyc_submitted_successfully' => 'ส่ง KYC สำเร็จแล้ว',
@@ -2044,9 +2052,9 @@ extension on TranslationsTh {
 			'cards.details.title' => 'รายละเอียดบัตร',
 			'cards.details.security_info_title' => 'ข้อมูลความปลอดภัย',
 			'cards.details.security_info_desc' => 'รายละเอียดเหล่านี้ถูกดึงมาอย่างปลอดภัยและจะมองเห็นได้เฉพาะเมื่อคุณออกจากหน้าจอนี้',
-			'cards.details.copy_number' => 'คัดลอกหมายเลขบัตร',
-			'cards.details.copy_expiry' => 'คัดลอกวันหมดอายุ',
-			'cards.details.copy_cvv' => 'คัดลอก CVV',
+			'cards.details.copy_number' => 'หมายเลขบัตร',
+			'cards.details.copy_expiry' => 'วันหมดอายุ',
+			'cards.details.copy_cvv' => 'รหัส CVV',
 			'cards.details.copied_success' => ({required Object label}) => 'คัดลอก ${label} ไปยังคลิปบอร์ดแล้ว',
 			'cards.days.monday' => 'จันทร์',
 			'cards.days.tuesday' => 'อังคาร',
@@ -2134,6 +2142,8 @@ extension on TranslationsTh {
 			'hub.working_hard' => 'เรากำลังทำงานอย่างหนักเพื่อนำคุณสมบัตินี้มาให้คุณเร็วๆ นี้ ติดตามอัปเดต!',
 			'success_screen.payment_to' => 'ชำระเงินให้',
 			'success_screen.amount' => 'จำนวนเงิน',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'ข้อมูลการเปลี่ยนผ่าน',
 			'success_screen.view_details' => 'ดูรายละเอียดการเปลี่ยนผ่านของคุณ',
 			'success_screen.back_home' => 'กลับหน้าแรก',
@@ -2146,8 +2156,6 @@ extension on TranslationsTh {
 			'benefits.total_earned' => 'รายได้รวม (USDT)',
 			'benefits.friends_referred' => 'เพื่อนที่แนะนำ',
 			'benefits.exclusive_offers' => 'ข้อเสนอพิเศษ',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'การขายจำกัด \nลด 30%',
 			'benefits.lets_invite' => 'เชิญกันเลย',
 			'benefits.referral_challenge' => 'การแนะนำ\nความท้าทาย',

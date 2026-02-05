@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।",
-        "physical_limit": "आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।"
+        "physical_limit": "आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।",
+        "kyc_required": "कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।"
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "व्यक्तिगत जानकारी",
       "continue": "जारी रखें",
       "start_over": "शुरू से शुरू करें",
+      "go_to_home": "होम पर जाएं",
       "liveness_check": "लाइवनेस जांच",
       "follow_instructions": "कृपया स्क्रीन पर दिए गए निर्देशों का पालन करें।",
       "camera": "कैमरा",
@@ -390,8 +392,10 @@
       "step_coming_soon": "चरण {currentStep} जल्द आ रहा है",
       "verified": "सत्यापित",
       "in_progress": "प्रगति में",
+      "rejected": "अस्वीकृत",
       "verified_success": "आपकी पहचान सफलतापूर्वक सत्यापित हो गई है।",
       "verification_under_process": "सत्यापन प्रक्रिया में है, हम जल्द ही आपको सूचित करेंगे",
+      "verification_rejected": "आपका सत्यापन अस्वीकृत कर दिया गया। सहायता के लिए कृपया सहायता से संपर्क करें।",
       "facial_recognition": "चेहरा पहचान",
       "continue_action": "जारी रखें",
       "kyc_submitted_successfully": "KYC सफलतापूर्वक जमा किया गया"

@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "가상 카드는 최대 5개까지 보유할 수 있습니다.",
-        "physical_limit": "실물 카드는 최대 5개까지 보유할 수 있습니다."
+        "physical_limit": "실물 카드는 최대 5개까지 보유할 수 있습니다.",
+        "kyc_required": "카드를 신청하려면 신원 확인(KYC)을 완료해 주세요."
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "개인 정보",
       "continue": "계속",
       "start_over": "처음부터 다시 시작",
+      "go_to_home": "홈으로 이동",
       "liveness_check": "라이브니스 확인",
       "follow_instructions": "화면의 지시사항을 따르세요.",
       "camera": "카메라",
@@ -390,8 +392,10 @@
       "step_coming_soon": "단계 {currentStep} 곧 출시",
       "verified": "확인됨",
       "in_progress": "진행 중",
+      "rejected": "거절됨",
       "verified_success": "신원이 성공적으로 확인되었습니다.",
       "verification_under_process": "확인 처리 중입니다. 곧 알려드리겠습니다",
+      "verification_rejected": "인증이 거절되었습니다. 도움이 필요하시면 지원팀에 문의하세요.",
       "facial_recognition": "얼굴 인식",
       "continue_action": "계속",
       "kyc_submitted_successfully": "KYC가 성공적으로 제출되었습니다"

@@ -602,23 +602,6 @@ class _TranslationsReferralPl implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesPl rules = _TranslationsReferralRulesPl._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesPl implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesPl._(this._root);
-
-	final TranslationsPl _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'Jak skutecznie polecać';
-	@override String get how_to_refer_content => 'Twoi znajomi muszą użyć Twojego unikalnego linku polecającego lub wprowadzić Twój ID polecającego podczas rejestracji, aby ustanowić udane polecenie. Po dokonaniu polecenia nie można go zmienić. Relacja polecająca nie może zostać ustanowiona po tym, jak użytkownicy są już zarejestrowani.';
-	@override String get how_to_earn_title => 'Jak zarabiać prowizję';
-	@override String get how_to_earn_content => 'Poleć znajomego, a natychmiast otrzymasz prowizję, gdy aktywuje swoją kartę. Będziesz również zarabiać bieżące prowizje od ich transakcji, rozliczane po 30 dniach.\n\nDodatkowo oferujemy program poleceń poziomu 2. Otrzymasz więcej prowizji, którą zarabia Twój znajomy, gdy poleca innych, bez wpływu na ich zarobki.';
-	@override String get how_to_earn_more_title => 'Jak zarabiać więcej prowizji';
-	@override String get how_to_earn_more_content => 'Zwiększ swój poziom nagród, aby zarabiać więcej prowizji.\n\nZaproś znajomych do aktywacji kart i sprawdzaj swój poziom w dowolnym momencie na stronie Poleceń.';
-	@override String get related_statement_title => 'Powiązane oświadczenie';
-	@override String get related_statement_content => 'Możemy zmienić warunki programu poleceń w dowolnym momencie, prosimy o regularne sprawdzanie. Jeśli będziesz kontynuować polecanie znajomych po wprowadzeniu przez nas zmian w warunkach, będzie to oznaczać, że zaakceptowałeś nowe warunki.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Pl implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Pl._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpPl implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'Masz już konto? ';
 	@override String get any_referral => 'Jakieś Polecenie? ';
 	@override String get apply_code => 'Zastosuj Kod';
-	@override String get or_sign_up_with => 'Lub zarejestruj się przez';
 	@override late final _TranslationsAuthSignUpReferalPl referal = _TranslationsAuthSignUpReferalPl._(_root);
+	@override String get or_sign_up_with => 'Lub zarejestruj się przez';
 	@override late final _TranslationsAuthSignUpValidatorsPl validators = _TranslationsAuthSignUpValidatorsPl._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsPl implements TranslationsVerificationStepsE
 	@override String get personal_information => 'Informacje osobiste';
 	@override String get kContinue => 'Kontynuuj';
 	@override String get start_over => 'Zacznij od nowa';
+	@override String get go_to_home => 'Idź do Strony Głównej';
 	@override String get liveness_check => 'Sprawdzenie żywości';
 	@override String get follow_instructions => 'Proszę postępować zgodnie z instrukcjami na ekranie.';
 	@override String get camera => 'Aparat';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsPl implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'Krok {currentStep} Wkrótce';
 	@override String get verified => 'Zweryfikowano';
 	@override String get in_progress => 'W toku';
+	@override String get rejected => 'Odrzucony';
 	@override String get verified_success => 'Twoja tożsamość została pomyślnie zweryfikowana.';
 	@override String get verification_under_process => 'Weryfikacja jest w toku, wkrótce Cię powiadomimy';
+	@override String get verification_rejected => 'Twoja weryfikacja została odrzucona. Skontaktuj się z pomocą techniczną.';
 	@override String get facial_recognition => 'Rozpoznawanie twarzy';
 	@override String get continue_action => 'Kontynuuj';
 	@override String get kyc_submitted_successfully => 'KYC przesłane pomyślnie';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsPl implements TranslationsCardsDetailsEn {
 	@override String get title => 'Szczegóły Karty';
 	@override String get security_info_title => 'Informacje o Bezpieczeństwie';
 	@override String get security_info_desc => 'Te szczegóły są bezpiecznie pobierane i widoczne tylko do momentu opuszczenia tego ekranu.';
-	@override String get copy_number => 'Kopiuj Numer Karty';
-	@override String get copy_expiry => 'Kopiuj Datę Ważności';
-	@override String get copy_cvv => 'Kopiuj CVV';
+	@override String get copy_number => 'Numer Karty';
+	@override String get copy_expiry => 'Data Ważności';
+	@override String get copy_cvv => 'Kod CVV';
 	@override String copied_success({required Object label}) => '${label} skopiowano do schowka';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsPl implements TranslationsSendShareLabelsEn {
 	@override String get more => 'Więcej';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesPl implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesPl._(this._root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Jak skutecznie polecać';
+	@override String get how_to_refer_content => 'Twoi znajomi muszą użyć Twojego unikalnego linku polecającego lub wprowadzić Twój ID polecającego podczas rejestracji, aby ustanowić udane polecenie. Po dokonaniu polecenia nie można go zmienić. Relacja polecająca nie może zostać ustanowiona po tym, jak użytkownicy są już zarejestrowani.';
+	@override String get how_to_earn_title => 'Jak zarabiać prowizję';
+	@override String get how_to_earn_content => 'Poleć znajomego, a natychmiast otrzymasz prowizję, gdy aktywuje swoją kartę. Będziesz również zarabiać bieżące prowizje od ich transakcji, rozliczane po 30 dniach.\n\nDodatkowo oferujemy program poleceń poziomu 2. Otrzymasz więcej prowizji, którą zarabia Twój znajomy, gdy poleca innych, bez wpływu na ich zarobki.';
+	@override String get how_to_earn_more_title => 'Jak zarabiać więcej prowizji';
+	@override String get how_to_earn_more_content => 'Zwiększ swój poziom nagród, aby zarabiać więcej prowizji.\n\nZaproś znajomych do aktywacji kart i sprawdzaj swój poziom w dowolnym momencie na stronie Poleceń.';
+	@override String get related_statement_title => 'Powiązane oświadczenie';
+	@override String get related_statement_content => 'Możemy zmienić warunki programu poleceń w dowolnym momencie, prosimy o regularne sprawdzanie. Jeśli będziesz kontynuować polecanie znajomych po wprowadzeniu przez nas zmian w warunkach, będzie to oznaczać, że zaakceptowałeś nowe warunki.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsPl implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsPl._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsPl implements TranslationsAuthSignInValid
 	@override String get password_required => 'Proszę wprowadzić hasło';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsPl implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsPl._(this._root);
-
-	final TranslationsPl _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'Hasło musi mieć co najmniej 6 znaków';
-	@override String get repeat_password_required => 'Proszę powtórzyć hasło';
-	@override String get password_mismatch => 'Hasła nie pasują do siebie';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalPl implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalPl._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalPl implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'Czy masz kod polecający?';
 	@override String get enter_your_referral_code => 'Wprowadź swój kod polecający, aby zdobyć nagrody';
 	@override String get enter_referral_code => 'Wprowadź Kod Polecający ';
-	@override String get continue_action => 'Kontynuuj';
+	@override String get kContinue => 'Kontynuuj';
 	@override String get congratulations => 'Gratulacje!';
 	@override String get you_have_earned => 'Zarobiłeś';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsPl implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsPl._(this._root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'Hasło musi mieć co najmniej 6 znaków';
+	@override String get repeat_password_required => 'Proszę powtórzyć hasło';
+	@override String get password_mismatch => 'Hasła nie pasują do siebie';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsPl implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'Możesz mieć tylko do 5 kart wirtualnych.';
 	@override String get physical_limit => 'Możesz mieć tylko do 5 kart fizycznych.';
+	@override String get kyc_required => 'Aby złożyć wniosek o kartę, ukończ weryfikację tożsamości (KYC).';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsPl {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Czy masz kod polecający?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'Wprowadź swój kod polecający, aby zdobyć nagrody',
 			'auth.sign_up.referal.enter_referral_code' => 'Wprowadź Kod Polecający ',
-			'auth.sign_up.referal.continue' => 'Kontynuuj',
+			'auth.sign_up.referal.kContinue' => 'Kontynuuj',
 			'auth.sign_up.referal.congratulations' => 'Gratulacje!',
 			'auth.sign_up.referal.you_have_earned' => 'Zarobiłeś',
 			'auth.sign_up.or_sign_up_with' => 'Lub zarejestruj się przez',
@@ -1749,6 +1753,7 @@ extension on TranslationsPl {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'Możesz mieć tylko do 5 kart wirtualnych.',
 			'dashboard.apply_card.errors.physical_limit' => 'Możesz mieć tylko do 5 kart fizycznych.',
+			'dashboard.apply_card.errors.kyc_required' => 'Aby złożyć wniosek o kartę, ukończ weryfikację tożsamości (KYC).',
 			'dashboard.physical_card.title' => 'Odbierz swoją fizyczną kartę teraz!',
 			'dashboard.physical_card.subtitle' => 'Mamy ponad 20 kart do wyboru. Wybierz swoją kartę teraz!',
 			'dashboard.team_up.deal' => 'Oferta Zespołowa',
@@ -1901,6 +1906,7 @@ extension on TranslationsPl {
 			'verification.steps.personal_information' => 'Informacje osobiste',
 			'verification.steps.kContinue' => 'Kontynuuj',
 			'verification.steps.start_over' => 'Zacznij od nowa',
+			'verification.steps.go_to_home' => 'Idź do Strony Głównej',
 			'verification.steps.liveness_check' => 'Sprawdzenie żywości',
 			'verification.steps.follow_instructions' => 'Proszę postępować zgodnie z instrukcjami na ekranie.',
 			'verification.steps.camera' => 'Aparat',
@@ -1909,8 +1915,10 @@ extension on TranslationsPl {
 			'verification.steps.step_coming_soon' => 'Krok {currentStep} Wkrótce',
 			'verification.steps.verified' => 'Zweryfikowano',
 			'verification.steps.in_progress' => 'W toku',
+			'verification.steps.rejected' => 'Odrzucony',
 			'verification.steps.verified_success' => 'Twoja tożsamość została pomyślnie zweryfikowana.',
 			'verification.steps.verification_under_process' => 'Weryfikacja jest w toku, wkrótce Cię powiadomimy',
+			'verification.steps.verification_rejected' => 'Twoja weryfikacja została odrzucona. Skontaktuj się z pomocą techniczną.',
 			'verification.steps.facial_recognition' => 'Rozpoznawanie twarzy',
 			'verification.steps.continue_action' => 'Kontynuuj',
 			'verification.steps.kyc_submitted_successfully' => 'KYC przesłane pomyślnie',
@@ -2044,9 +2052,9 @@ extension on TranslationsPl {
 			'cards.details.title' => 'Szczegóły Karty',
 			'cards.details.security_info_title' => 'Informacje o Bezpieczeństwie',
 			'cards.details.security_info_desc' => 'Te szczegóły są bezpiecznie pobierane i widoczne tylko do momentu opuszczenia tego ekranu.',
-			'cards.details.copy_number' => 'Kopiuj Numer Karty',
-			'cards.details.copy_expiry' => 'Kopiuj Datę Ważności',
-			'cards.details.copy_cvv' => 'Kopiuj CVV',
+			'cards.details.copy_number' => 'Numer Karty',
+			'cards.details.copy_expiry' => 'Data Ważności',
+			'cards.details.copy_cvv' => 'Kod CVV',
 			'cards.details.copied_success' => ({required Object label}) => '${label} skopiowano do schowka',
 			'cards.days.monday' => 'Poniedziałek',
 			'cards.days.tuesday' => 'Wtorek',
@@ -2134,6 +2142,8 @@ extension on TranslationsPl {
 			'hub.working_hard' => 'Ciężko pracujemy, aby wkrótce dostarczyć Ci tę funkcję. Bądź na bieżąco z aktualizacjami!',
 			'success_screen.payment_to' => 'Płatność do',
 			'success_screen.amount' => 'Kwota',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'Informacje o przejściu',
 			'success_screen.view_details' => 'Zobacz szczegóły przejścia',
 			'success_screen.back_home' => 'Powrót do strony głównej',
@@ -2146,8 +2156,6 @@ extension on TranslationsPl {
 			'benefits.total_earned' => 'Łącznie Zarobione (USDT)',
 			'benefits.friends_referred' => 'Poleceni Przyjaciele',
 			'benefits.exclusive_offers' => 'Ekskluzywne Oferty',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'Ograniczona Wyprzedaż \n30% zniżki',
 			'benefits.lets_invite' => 'Zaprośmy',
 			'benefits.referral_challenge' => 'Wyzwanie\nPoleceń',

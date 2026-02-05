@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น",
-        "physical_limit": "คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น"
+        "physical_limit": "คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น",
+        "kyc_required": "กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร"
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "ข้อมูลส่วนตัว",
       "continue": "ดำเนินการต่อ",
       "start_over": "เริ่มใหม่",
+      "go_to_home": "ไปหน้าหลัก",
       "liveness_check": "ตรวจสอบความมีชีวิต",
       "follow_instructions": "กรุณาทำตามคำแนะนำบนหน้าจอ",
       "camera": "กล้อง",
@@ -390,8 +392,10 @@
       "step_coming_soon": "ขั้นตอน {currentStep} เร็วๆ นี้",
       "verified": "ยืนยันแล้ว",
       "in_progress": "กำลังดำเนินการ",
+      "rejected": "ถูกปฏิเสธ",
       "verified_success": "ยืนยันตัวตนของคุณสำเร็จแล้ว",
       "verification_under_process": "การยืนยันอยู่ระหว่างดำเนินการ เราจะแจ้งให้คุณทราบเร็วๆ นี้",
+      "verification_rejected": "การยืนยันของคุณถูกปฏิเสธ กรุณาติดต่อฝ่ายสนับสนุนเพื่อขอความช่วยเหลือ",
       "facial_recognition": "การจดจำใบหน้า",
       "continue_action": "ดำเนินการต่อ",
       "kyc_submitted_successfully": "ส่ง KYC สำเร็จแล้ว"

@@ -602,23 +602,6 @@ class _TranslationsReferralKo implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesKo rules = _TranslationsReferralRulesKo._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesKo implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesKo._(this._root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => '성공적으로 추천하는 방법';
-	@override String get how_to_refer_content => '친구들은 등록 시 귀하의 고유 추천 링크를 사용하거나 추천 ID를 입력하여 성공적인 추천을 설정해야 합니다. 추천이 완료되면 변경할 수 없습니다. 사용자가 이미 등록된 후에는 추천 관계를 설정할 수 없습니다.';
-	@override String get how_to_earn_title => '커미션 받는 방법';
-	@override String get how_to_earn_content => '친구를 추천하면 카드를 활성화할 때 즉시 커미션을 받습니다. 또한 30일 후 정산되는 거래에 대해 지속적인 커미션도 받습니다.\n\n또한 2단계 추천 프로그램을 제공합니다. 친구가 다른 사람을 추천할 때 친구의 수익에 영향을 주지 않으면서 더 많은 커미션을 받을 수 있습니다.';
-	@override String get how_to_earn_more_title => '더 많은 커미션 받는 방법';
-	@override String get how_to_earn_more_content => '리워드 레벨을 높여 더 많은 커미션을 받으세요.\n\n친구들을 카드 활성화에 초대하고 추천 페이지에서 언제든지 레벨을 확인하세요.';
-	@override String get related_statement_title => '관련 성명';
-	@override String get related_statement_content => '추천 프로그램의 이용약관은 언제든지 변경될 수 있으니 정기적으로 확인하세요. 이용약관 변경 후에도 계속 친구를 추천하면 새로운 약관에 동의한 것으로 간주됩니다.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Ko implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Ko._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpKo implements TranslationsAuthSignUpEn {
 	@override String get already_account => '이미 계정이 있으신가요? ';
 	@override String get any_referral => '추천인이 있으신가요? ';
 	@override String get apply_code => '코드 적용';
-	@override String get or_sign_up_with => '또는 다음으로 가입';
 	@override late final _TranslationsAuthSignUpReferalKo referal = _TranslationsAuthSignUpReferalKo._(_root);
+	@override String get or_sign_up_with => '또는 다음으로 가입';
 	@override late final _TranslationsAuthSignUpValidatorsKo validators = _TranslationsAuthSignUpValidatorsKo._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsKo implements TranslationsVerificationStepsE
 	@override String get personal_information => '개인 정보';
 	@override String get kContinue => '계속';
 	@override String get start_over => '처음부터 다시 시작';
+	@override String get go_to_home => '홈으로 이동';
 	@override String get liveness_check => '라이브니스 확인';
 	@override String get follow_instructions => '화면의 지시사항을 따르세요.';
 	@override String get camera => '카메라';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsKo implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => '단계 {currentStep} 곧 출시';
 	@override String get verified => '확인됨';
 	@override String get in_progress => '진행 중';
+	@override String get rejected => '거절됨';
 	@override String get verified_success => '신원이 성공적으로 확인되었습니다.';
 	@override String get verification_under_process => '확인 처리 중입니다. 곧 알려드리겠습니다';
+	@override String get verification_rejected => '인증이 거절되었습니다. 도움이 필요하시면 지원팀에 문의하세요.';
 	@override String get facial_recognition => '얼굴 인식';
 	@override String get continue_action => '계속';
 	@override String get kyc_submitted_successfully => 'KYC가 성공적으로 제출되었습니다';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsKo implements TranslationsCardsDetailsEn {
 	@override String get title => '카드 세부정보';
 	@override String get security_info_title => '보안 정보';
 	@override String get security_info_desc => '이 세부정보는 안전하게 검색되며 이 화면을 떠날 때까지만 표시됩니다.';
-	@override String get copy_number => '카드 번호 복사';
-	@override String get copy_expiry => '만료일 복사';
-	@override String get copy_cvv => 'CVV 복사';
+	@override String get copy_number => '카드 번호';
+	@override String get copy_expiry => '만료일';
+	@override String get copy_cvv => 'CVV 코드';
 	@override String copied_success({required Object label}) => '${label}이 클립보드에 복사되었습니다';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsKo implements TranslationsSendShareLabelsEn {
 	@override String get more => '더보기';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesKo implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesKo._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => '성공적으로 추천하는 방법';
+	@override String get how_to_refer_content => '친구들은 등록 시 귀하의 고유 추천 링크를 사용하거나 추천 ID를 입력하여 성공적인 추천을 설정해야 합니다. 추천이 완료되면 변경할 수 없습니다. 사용자가 이미 등록된 후에는 추천 관계를 설정할 수 없습니다.';
+	@override String get how_to_earn_title => '커미션 받는 방법';
+	@override String get how_to_earn_content => '친구를 추천하면 카드를 활성화할 때 즉시 커미션을 받습니다. 또한 30일 후 정산되는 거래에 대해 지속적인 커미션도 받습니다.\n\n또한 2단계 추천 프로그램을 제공합니다. 친구가 다른 사람을 추천할 때 친구의 수익에 영향을 주지 않으면서 더 많은 커미션을 받을 수 있습니다.';
+	@override String get how_to_earn_more_title => '더 많은 커미션 받는 방법';
+	@override String get how_to_earn_more_content => '리워드 레벨을 높여 더 많은 커미션을 받으세요.\n\n친구들을 카드 활성화에 초대하고 추천 페이지에서 언제든지 레벨을 확인하세요.';
+	@override String get related_statement_title => '관련 성명';
+	@override String get related_statement_content => '추천 프로그램의 이용약관은 언제든지 변경될 수 있으니 정기적으로 확인하세요. 이용약관 변경 후에도 계속 친구를 추천하면 새로운 약관에 동의한 것으로 간주됩니다.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsKo implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsKo._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsKo implements TranslationsAuthSignInValid
 	@override String get password_required => '비밀번호를 입력해주세요';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsKo implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsKo._(this._root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => '비밀번호는 최소 6자여야 합니다';
-	@override String get repeat_password_required => '비밀번호를 다시 입력해주세요';
-	@override String get password_mismatch => '비밀번호가 일치하지 않습니다';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalKo implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalKo._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalKo implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => '추천 코드가 있으신가요?';
 	@override String get enter_your_referral_code => '추천 코드를 입력하여 보상을 받으세요';
 	@override String get enter_referral_code => '추천 코드 입력 ';
-	@override String get continue_action => '계속';
+	@override String get kContinue => '계속';
 	@override String get congratulations => '축하합니다!';
 	@override String get you_have_earned => '획득하셨습니다';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsKo implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsKo._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => '비밀번호는 최소 6자여야 합니다';
+	@override String get repeat_password_required => '비밀번호를 다시 입력해주세요';
+	@override String get password_mismatch => '비밀번호가 일치하지 않습니다';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsKo implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => '가상 카드는 최대 5개까지 보유할 수 있습니다.';
 	@override String get physical_limit => '실물 카드는 최대 5개까지 보유할 수 있습니다.';
+	@override String get kyc_required => '카드를 신청하려면 신원 확인(KYC)을 완료해 주세요.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsKo {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => '추천 코드가 있으신가요?',
 			'auth.sign_up.referal.enter_your_referral_code' => '추천 코드를 입력하여 보상을 받으세요',
 			'auth.sign_up.referal.enter_referral_code' => '추천 코드 입력 ',
-			'auth.sign_up.referal.continue' => '계속',
+			'auth.sign_up.referal.kContinue' => '계속',
 			'auth.sign_up.referal.congratulations' => '축하합니다!',
 			'auth.sign_up.referal.you_have_earned' => '획득하셨습니다',
 			'auth.sign_up.or_sign_up_with' => '또는 다음으로 가입',
@@ -1749,6 +1753,7 @@ extension on TranslationsKo {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => '가상 카드는 최대 5개까지 보유할 수 있습니다.',
 			'dashboard.apply_card.errors.physical_limit' => '실물 카드는 최대 5개까지 보유할 수 있습니다.',
+			'dashboard.apply_card.errors.kyc_required' => '카드를 신청하려면 신원 확인(KYC)을 완료해 주세요.',
 			'dashboard.physical_card.title' => '지금 실물 카드를 받으세요!',
 			'dashboard.physical_card.subtitle' => '20개 이상의 카드를 선택할 수 있습니다. 지금 카드를 선택하세요!',
 			'dashboard.team_up.deal' => '팀 업 딜',
@@ -1901,6 +1906,7 @@ extension on TranslationsKo {
 			'verification.steps.personal_information' => '개인 정보',
 			'verification.steps.kContinue' => '계속',
 			'verification.steps.start_over' => '처음부터 다시 시작',
+			'verification.steps.go_to_home' => '홈으로 이동',
 			'verification.steps.liveness_check' => '라이브니스 확인',
 			'verification.steps.follow_instructions' => '화면의 지시사항을 따르세요.',
 			'verification.steps.camera' => '카메라',
@@ -1909,8 +1915,10 @@ extension on TranslationsKo {
 			'verification.steps.step_coming_soon' => '단계 {currentStep} 곧 출시',
 			'verification.steps.verified' => '확인됨',
 			'verification.steps.in_progress' => '진행 중',
+			'verification.steps.rejected' => '거절됨',
 			'verification.steps.verified_success' => '신원이 성공적으로 확인되었습니다.',
 			'verification.steps.verification_under_process' => '확인 처리 중입니다. 곧 알려드리겠습니다',
+			'verification.steps.verification_rejected' => '인증이 거절되었습니다. 도움이 필요하시면 지원팀에 문의하세요.',
 			'verification.steps.facial_recognition' => '얼굴 인식',
 			'verification.steps.continue_action' => '계속',
 			'verification.steps.kyc_submitted_successfully' => 'KYC가 성공적으로 제출되었습니다',
@@ -2044,9 +2052,9 @@ extension on TranslationsKo {
 			'cards.details.title' => '카드 세부정보',
 			'cards.details.security_info_title' => '보안 정보',
 			'cards.details.security_info_desc' => '이 세부정보는 안전하게 검색되며 이 화면을 떠날 때까지만 표시됩니다.',
-			'cards.details.copy_number' => '카드 번호 복사',
-			'cards.details.copy_expiry' => '만료일 복사',
-			'cards.details.copy_cvv' => 'CVV 복사',
+			'cards.details.copy_number' => '카드 번호',
+			'cards.details.copy_expiry' => '만료일',
+			'cards.details.copy_cvv' => 'CVV 코드',
 			'cards.details.copied_success' => ({required Object label}) => '${label}이 클립보드에 복사되었습니다',
 			'cards.days.monday' => '월요일',
 			'cards.days.tuesday' => '화요일',
@@ -2134,6 +2142,8 @@ extension on TranslationsKo {
 			'hub.working_hard' => '이 기능을 곧 제공하기 위해 열심히 노력하고 있습니다. 업데이트를 기다려 주세요!',
 			'success_screen.payment_to' => '결제 대상',
 			'success_screen.amount' => '금액',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => '전환 정보',
 			'success_screen.view_details' => '전환 세부정보 보기',
 			'success_screen.back_home' => '홈으로 돌아가기',
@@ -2146,8 +2156,6 @@ extension on TranslationsKo {
 			'benefits.total_earned' => '총 적립액 (USDT)',
 			'benefits.friends_referred' => '추천한 친구',
 			'benefits.exclusive_offers' => '독점 오퍼',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => '한정 세일 \n30% 할인',
 			'benefits.lets_invite' => '초대하기',
 			'benefits.referral_challenge' => '추천\n챌린지',

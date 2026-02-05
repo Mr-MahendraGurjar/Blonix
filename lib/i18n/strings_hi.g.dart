@@ -602,23 +602,6 @@ class _TranslationsReferralHi implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesHi rules = _TranslationsReferralRulesHi._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesHi implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesHi._(this._root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'सफलतापूर्वक रेफर कैसे करें';
-	@override String get how_to_refer_content => 'आपके दोस्तों को सफल रेफरल स्थापित करने के लिए पंजीकरण के दौरान आपके अद्वितीय रेफरल लिंक का उपयोग करना होगा या आपकी रेफरल आईडी दर्ज करनी होगी। एक बार रेफरल हो जाने के बाद, इसे बदला नहीं जा सकता। उपयोगकर्ताओं के पहले से पंजीकृत होने के बाद रेफरल संबंध स्थापित नहीं किया जा सकता।';
-	@override String get how_to_earn_title => 'कमीशन कैसे कमाएं';
-	@override String get how_to_earn_content => 'एक दोस्त को रेफर करें, और जब वे अपना कार्ड सक्रिय करेंगे तो आपको तुरंत कमीशन मिलेगा। आप उनके लेनदेन पर भी निरंतर कमीशन कमाएंगे, जो 30 दिनों के बाद निपटाया जाएगा।\n\nइसके अतिरिक्त, हम टियर 2 रेफरल प्रोग्राम प्रदान करते हैं। जब आपका दोस्त दूसरों को रेफर करता है तो आपको उनकी कमाई को प्रभावित किए बिना उनके द्वारा अर्जित कमीशन का अधिक हिस्सा मिलेगा।';
-	@override String get how_to_earn_more_title => 'अधिक कमीशन कैसे कमाएं';
-	@override String get how_to_earn_more_content => 'अधिक कमीशन कमाने के लिए अपना रिवॉर्ड लेवल बढ़ाएं।\n\nदोस्तों को अपने कार्ड सक्रिय करने के लिए आमंत्रित करें और रेफरल पेज पर कभी भी अपना लेवल जांचें।';
-	@override String get related_statement_title => 'संबंधित विवरण';
-	@override String get related_statement_content => 'हम किसी भी समय रेफरल प्रोग्राम के नियम और शर्तें बदल सकते हैं, कृपया इसे नियमित रूप से जांचना सुनिश्चित करें। यदि आप नियम और शर्तों में बदलाव करने के बाद भी दोस्तों को रेफर करना जारी रखते हैं, तो इसका मतलब होगा कि आपने नई शर्तें स्वीकार कर ली हैं।';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Hi implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Hi._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpHi implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'क्या आपके पास पहले से एक खाता है? ';
 	@override String get any_referral => 'कोई रेफरल? ';
 	@override String get apply_code => 'कोड लागू करें';
-	@override String get or_sign_up_with => 'या इसके साथ साइन अप करें';
 	@override late final _TranslationsAuthSignUpReferalHi referal = _TranslationsAuthSignUpReferalHi._(_root);
+	@override String get or_sign_up_with => 'या इसके साथ साइन अप करें';
 	@override late final _TranslationsAuthSignUpValidatorsHi validators = _TranslationsAuthSignUpValidatorsHi._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsHi implements TranslationsVerificationStepsE
 	@override String get personal_information => 'व्यक्तिगत जानकारी';
 	@override String get kContinue => 'जारी रखें';
 	@override String get start_over => 'शुरू से शुरू करें';
+	@override String get go_to_home => 'होम पर जाएं';
 	@override String get liveness_check => 'लाइवनेस जांच';
 	@override String get follow_instructions => 'कृपया स्क्रीन पर दिए गए निर्देशों का पालन करें।';
 	@override String get camera => 'कैमरा';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsHi implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'चरण {currentStep} जल्द आ रहा है';
 	@override String get verified => 'सत्यापित';
 	@override String get in_progress => 'प्रगति में';
+	@override String get rejected => 'अस्वीकृत';
 	@override String get verified_success => 'आपकी पहचान सफलतापूर्वक सत्यापित हो गई है।';
 	@override String get verification_under_process => 'सत्यापन प्रक्रिया में है, हम जल्द ही आपको सूचित करेंगे';
+	@override String get verification_rejected => 'आपका सत्यापन अस्वीकृत कर दिया गया। सहायता के लिए कृपया सहायता से संपर्क करें।';
 	@override String get facial_recognition => 'चेहरा पहचान';
 	@override String get continue_action => 'जारी रखें';
 	@override String get kyc_submitted_successfully => 'KYC सफलतापूर्वक जमा किया गया';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsHi implements TranslationsCardsDetailsEn {
 	@override String get title => 'कार्ड विवरण';
 	@override String get security_info_title => 'सुरक्षा जानकारी';
 	@override String get security_info_desc => 'ये विवरण सुरक्षित रूप से प्राप्त किए गए हैं और केवल तब तक दिखाई देते हैं जब तक आप इस स्क्रीन को छोड़ नहीं देते।';
-	@override String get copy_number => 'कार्ड नंबर कॉपी करें';
-	@override String get copy_expiry => 'समाप्ति तिथि कॉपी करें';
-	@override String get copy_cvv => 'CVV कॉपी करें';
+	@override String get copy_number => 'कार्ड नंबर';
+	@override String get copy_expiry => 'समाप्ति तिथि';
+	@override String get copy_cvv => 'CVV कोड';
 	@override String copied_success({required Object label}) => '${label} क्लिपबोर्ड पर कॉपी किया गया';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsHi implements TranslationsSendShareLabelsEn {
 	@override String get more => 'अधिक';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesHi implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesHi._(this._root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'सफलतापूर्वक रेफर कैसे करें';
+	@override String get how_to_refer_content => 'आपके दोस्तों को सफल रेफरल स्थापित करने के लिए पंजीकरण के दौरान आपके अद्वितीय रेफरल लिंक का उपयोग करना होगा या आपकी रेफरल आईडी दर्ज करनी होगी। एक बार रेफरल हो जाने के बाद, इसे बदला नहीं जा सकता। उपयोगकर्ताओं के पहले से पंजीकृत होने के बाद रेफरल संबंध स्थापित नहीं किया जा सकता।';
+	@override String get how_to_earn_title => 'कमीशन कैसे कमाएं';
+	@override String get how_to_earn_content => 'एक दोस्त को रेफर करें, और जब वे अपना कार्ड सक्रिय करेंगे तो आपको तुरंत कमीशन मिलेगा। आप उनके लेनदेन पर भी निरंतर कमीशन कमाएंगे, जो 30 दिनों के बाद निपटाया जाएगा।\n\nइसके अतिरिक्त, हम टियर 2 रेफरल प्रोग्राम प्रदान करते हैं। जब आपका दोस्त दूसरों को रेफर करता है तो आपको उनकी कमाई को प्रभावित किए बिना उनके द्वारा अर्जित कमीशन का अधिक हिस्सा मिलेगा।';
+	@override String get how_to_earn_more_title => 'अधिक कमीशन कैसे कमाएं';
+	@override String get how_to_earn_more_content => 'अधिक कमीशन कमाने के लिए अपना रिवॉर्ड लेवल बढ़ाएं।\n\nदोस्तों को अपने कार्ड सक्रिय करने के लिए आमंत्रित करें और रेफरल पेज पर कभी भी अपना लेवल जांचें।';
+	@override String get related_statement_title => 'संबंधित विवरण';
+	@override String get related_statement_content => 'हम किसी भी समय रेफरल प्रोग्राम के नियम और शर्तें बदल सकते हैं, कृपया इसे नियमित रूप से जांचना सुनिश्चित करें। यदि आप नियम और शर्तों में बदलाव करने के बाद भी दोस्तों को रेफर करना जारी रखते हैं, तो इसका मतलब होगा कि आपने नई शर्तें स्वीकार कर ली हैं।';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsHi implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsHi._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsHi implements TranslationsAuthSignInValid
 	@override String get password_required => 'कृपया अपना पासवर्ड दर्ज करें';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsHi implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsHi._(this._root);
-
-	final TranslationsHi _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'पासवर्ड कम से कम 6 वर्णों का होना चाहिए';
-	@override String get repeat_password_required => 'कृपया अपना पासवर्ड दोहराएं';
-	@override String get password_mismatch => 'पासवर्ड मेल नहीं खाते';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalHi implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalHi._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalHi implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'क्या आपके पास रेफरल कोड है?';
 	@override String get enter_your_referral_code => 'पुरस्कार कमाने के लिए अपना रेफरल कोड दर्ज करें';
 	@override String get enter_referral_code => 'रेफरल कोड दर्ज करें ';
-	@override String get continue_action => 'जारी रखें';
+	@override String get kContinue => 'जारी रखें';
 	@override String get congratulations => 'बधाई हो!';
 	@override String get you_have_earned => 'आपने कमाया है';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsHi implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsHi._(this._root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'पासवर्ड कम से कम 6 वर्णों का होना चाहिए';
+	@override String get repeat_password_required => 'कृपया अपना पासवर्ड दोहराएं';
+	@override String get password_mismatch => 'पासवर्ड मेल नहीं खाते';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsHi implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।';
 	@override String get physical_limit => 'आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।';
+	@override String get kyc_required => 'कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsHi {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'क्या आपके पास रेफरल कोड है?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'पुरस्कार कमाने के लिए अपना रेफरल कोड दर्ज करें',
 			'auth.sign_up.referal.enter_referral_code' => 'रेफरल कोड दर्ज करें ',
-			'auth.sign_up.referal.continue' => 'जारी रखें',
+			'auth.sign_up.referal.kContinue' => 'जारी रखें',
 			'auth.sign_up.referal.congratulations' => 'बधाई हो!',
 			'auth.sign_up.referal.you_have_earned' => 'आपने कमाया है',
 			'auth.sign_up.or_sign_up_with' => 'या इसके साथ साइन अप करें',
@@ -1749,6 +1753,7 @@ extension on TranslationsHi {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।',
 			'dashboard.apply_card.errors.physical_limit' => 'आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।',
+			'dashboard.apply_card.errors.kyc_required' => 'कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।',
 			'dashboard.physical_card.title' => 'अपना भौतिक कार्ड अभी प्राप्त करें!',
 			'dashboard.physical_card.subtitle' => 'हमारे पास आपके चुनने के लिए 20+ कार्ड हैं। अभी अपना कार्ड चुनें!',
 			'dashboard.team_up.deal' => 'टीम डील',
@@ -1901,6 +1906,7 @@ extension on TranslationsHi {
 			'verification.steps.personal_information' => 'व्यक्तिगत जानकारी',
 			'verification.steps.kContinue' => 'जारी रखें',
 			'verification.steps.start_over' => 'शुरू से शुरू करें',
+			'verification.steps.go_to_home' => 'होम पर जाएं',
 			'verification.steps.liveness_check' => 'लाइवनेस जांच',
 			'verification.steps.follow_instructions' => 'कृपया स्क्रीन पर दिए गए निर्देशों का पालन करें।',
 			'verification.steps.camera' => 'कैमरा',
@@ -1909,8 +1915,10 @@ extension on TranslationsHi {
 			'verification.steps.step_coming_soon' => 'चरण {currentStep} जल्द आ रहा है',
 			'verification.steps.verified' => 'सत्यापित',
 			'verification.steps.in_progress' => 'प्रगति में',
+			'verification.steps.rejected' => 'अस्वीकृत',
 			'verification.steps.verified_success' => 'आपकी पहचान सफलतापूर्वक सत्यापित हो गई है।',
 			'verification.steps.verification_under_process' => 'सत्यापन प्रक्रिया में है, हम जल्द ही आपको सूचित करेंगे',
+			'verification.steps.verification_rejected' => 'आपका सत्यापन अस्वीकृत कर दिया गया। सहायता के लिए कृपया सहायता से संपर्क करें।',
 			'verification.steps.facial_recognition' => 'चेहरा पहचान',
 			'verification.steps.continue_action' => 'जारी रखें',
 			'verification.steps.kyc_submitted_successfully' => 'KYC सफलतापूर्वक जमा किया गया',
@@ -2044,9 +2052,9 @@ extension on TranslationsHi {
 			'cards.details.title' => 'कार्ड विवरण',
 			'cards.details.security_info_title' => 'सुरक्षा जानकारी',
 			'cards.details.security_info_desc' => 'ये विवरण सुरक्षित रूप से प्राप्त किए गए हैं और केवल तब तक दिखाई देते हैं जब तक आप इस स्क्रीन को छोड़ नहीं देते।',
-			'cards.details.copy_number' => 'कार्ड नंबर कॉपी करें',
-			'cards.details.copy_expiry' => 'समाप्ति तिथि कॉपी करें',
-			'cards.details.copy_cvv' => 'CVV कॉपी करें',
+			'cards.details.copy_number' => 'कार्ड नंबर',
+			'cards.details.copy_expiry' => 'समाप्ति तिथि',
+			'cards.details.copy_cvv' => 'CVV कोड',
 			'cards.details.copied_success' => ({required Object label}) => '${label} क्लिपबोर्ड पर कॉपी किया गया',
 			'cards.days.monday' => 'सोमवार',
 			'cards.days.tuesday' => 'मंगलवार',
@@ -2134,6 +2142,8 @@ extension on TranslationsHi {
 			'hub.working_hard' => 'हम जल्द ही इस सुविधा को आपके लिए लाने के लिए कड़ी मेहनत कर रहे हैं। अपडेट के लिए बने रहें!',
 			'success_screen.payment_to' => 'भुगतान करने के लिए',
 			'success_screen.amount' => 'राशि',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'संक्रमण जानकारी',
 			'success_screen.view_details' => 'अपने संक्रमण विवरण देखें',
 			'success_screen.back_home' => 'होम पर वापस जाएं',
@@ -2146,8 +2156,6 @@ extension on TranslationsHi {
 			'benefits.total_earned' => 'कुल कमाई (USDT)',
 			'benefits.friends_referred' => 'रेफर किए गए दोस्त',
 			'benefits.exclusive_offers' => 'विशेष ऑफर',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'सीमित बिक्री \n30% छूट',
 			'benefits.lets_invite' => 'चलो आमंत्रित करें',
 			'benefits.referral_challenge' => 'रेफरल\nचैलेंज',

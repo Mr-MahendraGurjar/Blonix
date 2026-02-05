@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
@@ -137,11 +138,11 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage(
-                    widget.cardData['cardCode'] == "1303"
+                    widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                         ? Assets.virtualCardImg
                         : Assets.imagesVirtualHorizontalCard,
                   ),
-                  fit: widget.cardData['cardCode'] == "1303"
+                  fit: widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                       ? BoxFit.contain
                       : BoxFit.fill,
                 ),
@@ -163,7 +164,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 children: [
                   MyText(
                     text:
-                        "${widget.cardData['cardCode'] == "1303" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
+                        "${widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? t.card_settings.virtual_card : (widget.cardData['cardCode']?.toString() == CardConstant.physicalCardCodeStr ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
                     size: 14,
                     color: Colors.white,
                     fontFamily: "SFPRODISPLAY",
@@ -197,7 +198,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                     },
                   ),
                   _buildDivider(),
-                  if (widget.cardData['cardCode'] == "2100") ...[
+                  if (widget.cardData['cardCode']?.toString() == CardConstant.physicalCardCodeStr) ...[
                     _buildSettingItem(
                       iconPath: Assets.cardPin,
                       title: t.card_settings.pin_atm,
@@ -261,7 +262,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         context: context,
                         builder: (context) => ChangeCardNameDialog(
                           currentName:
-                              "${widget.cardData['cardCode'] == "1303" ? t.card_settings.virtual_card : (widget.cardData['cardCode'] == "2100" ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
+                              "${widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? t.card_settings.virtual_card : (widget.cardData['cardCode']?.toString() == CardConstant.physicalCardCodeStr ? t.card_settings.physical_card : "Card")} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ""}",
                           onConfirm: (newName) {
                             debugPrint("New Name: $newName");
                           },

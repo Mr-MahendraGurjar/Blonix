@@ -97,7 +97,7 @@ class CongratulationsScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.0),
                 child: MyButton.filled(
-                  buttonText: context.t.auth.sign_up.referal.continue_action,
+                  buttonText: context.t.auth.sign_up.referal.kContinue,
                   onTap: () {},
                   backgroundColor: kWhiteColor,
                   textColor: Colors.black,

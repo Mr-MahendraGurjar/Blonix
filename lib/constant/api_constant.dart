@@ -45,6 +45,7 @@ class ApiConstant {
   static const String bindCard = '/card/bind-card';
   static const String cardPricing = '/card/pricing';
   static const String calculateRechargeFee = '/card/calculate-recharge-fee';
+  static const String previewPromoCode = '/card/preview-promo-code';
 
   // Device Endpoints
   static const String devices = '/devices';

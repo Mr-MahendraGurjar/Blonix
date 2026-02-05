@@ -602,23 +602,6 @@ class _TranslationsReferralRo implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesRo rules = _TranslationsReferralRulesRo._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesRo implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesRo._(this._root);
-
-	final TranslationsRo _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'Cum să recomanzi cu succes';
-	@override String get how_to_refer_content => 'Prietenii tăi trebuie să folosească linkul tău unic de recomandare sau să introducă ID-ul tău de recomandare în timpul înregistrării pentru a stabili o recomandare de succes. Odată făcută recomandarea, nu poate fi schimbată. O relație de recomandare nu poate fi stabilită după ce utilizatorii sunt deja înregistrați.';
-	@override String get how_to_earn_title => 'Cum să câștigi comision';
-	@override String get how_to_earn_content => 'Recomandă un prieten și vei primi imediat comision când își activează cardul. Vei câștiga și comisioane continue din tranzacțiile lor, decontate după 30 de zile.\n\nÎn plus, oferim un program de recomandare de Nivel 2. Vei primi mai mult din comisionul pe care îl câștigă prietenul tău când recomandă pe alții, fără a le afecta câștigurile.';
-	@override String get how_to_earn_more_title => 'Cum să câștigi mai multe comisioane';
-	@override String get how_to_earn_more_content => 'Crește-ți nivelul de recompense pentru a câștiga mai mult comision.\n\nInvită prieteni să-și activeze cardurile și verifică-ți nivelul oricând pe pagina de Recomandare.';
-	@override String get related_statement_title => 'Declarație aferentă';
-	@override String get related_statement_content => 'Putem modifica termenii și condițiile programului de recomandare în orice moment, te rugăm să le verifici regulat. Dacă continui să recomanzi prieteni după ce am făcut modificări la termeni și condiții, aceasta va însemna că ai acceptat noii termeni.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Ro implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Ro._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpRo implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'Ai deja un cont? ';
 	@override String get any_referral => 'Vreo Recomandare? ';
 	@override String get apply_code => 'Aplică Codul';
-	@override String get or_sign_up_with => 'Sau înscrie-te cu';
 	@override late final _TranslationsAuthSignUpReferalRo referal = _TranslationsAuthSignUpReferalRo._(_root);
+	@override String get or_sign_up_with => 'Sau înscrie-te cu';
 	@override late final _TranslationsAuthSignUpValidatorsRo validators = _TranslationsAuthSignUpValidatorsRo._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsRo implements TranslationsVerificationStepsE
 	@override String get personal_information => 'Informații personale';
 	@override String get kContinue => 'Continuă';
 	@override String get start_over => 'Începe din nou';
+	@override String get go_to_home => 'Mergi la Acasă';
 	@override String get liveness_check => 'Verificare Viață';
 	@override String get follow_instructions => 'Te rugăm să urmezi instrucțiunile de pe ecran.';
 	@override String get camera => 'Cameră';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsRo implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'Pasul {currentStep} În curând';
 	@override String get verified => 'Verificat';
 	@override String get in_progress => 'În Proces';
+	@override String get rejected => 'Respins';
 	@override String get verified_success => 'Identitatea ta a fost verificată cu succes.';
 	@override String get verification_under_process => 'Verificarea este în proces, te vom notifica în curând';
+	@override String get verification_rejected => 'Verificarea ta a fost respinsă. Te rugăm să contactezi suportul pentru asistență.';
 	@override String get facial_recognition => 'Recunoaștere Facială';
 	@override String get continue_action => 'Continuă';
 	@override String get kyc_submitted_successfully => 'KYC trimis cu succes';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsRo implements TranslationsCardsDetailsEn {
 	@override String get title => 'Detalii Card';
 	@override String get security_info_title => 'Informații de Securitate';
 	@override String get security_info_desc => 'Aceste detalii sunt preluate în siguranță și sunt vizibile doar până când părăsiți acest ecran.';
-	@override String get copy_number => 'Copiază Numărul Cardului';
-	@override String get copy_expiry => 'Copiază Data Expirării';
-	@override String get copy_cvv => 'Copiază CVV';
+	@override String get copy_number => 'Numărul Cardului';
+	@override String get copy_expiry => 'Data Expirării';
+	@override String get copy_cvv => 'Cod CVV';
 	@override String copied_success({required Object label}) => '${label} copiat în clipboard';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsRo implements TranslationsSendShareLabelsEn {
 	@override String get more => 'Mai mult';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesRo implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesRo._(this._root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Cum să recomanzi cu succes';
+	@override String get how_to_refer_content => 'Prietenii tăi trebuie să folosească linkul tău unic de recomandare sau să introducă ID-ul tău de recomandare în timpul înregistrării pentru a stabili o recomandare de succes. Odată făcută recomandarea, nu poate fi schimbată. O relație de recomandare nu poate fi stabilită după ce utilizatorii sunt deja înregistrați.';
+	@override String get how_to_earn_title => 'Cum să câștigi comision';
+	@override String get how_to_earn_content => 'Recomandă un prieten și vei primi imediat comision când își activează cardul. Vei câștiga și comisioane continue din tranzacțiile lor, decontate după 30 de zile.\n\nÎn plus, oferim un program de recomandare de Nivel 2. Vei primi mai mult din comisionul pe care îl câștigă prietenul tău când recomandă pe alții, fără a le afecta câștigurile.';
+	@override String get how_to_earn_more_title => 'Cum să câștigi mai multe comisioane';
+	@override String get how_to_earn_more_content => 'Crește-ți nivelul de recompense pentru a câștiga mai mult comision.\n\nInvită prieteni să-și activeze cardurile și verifică-ți nivelul oricând pe pagina de Recomandare.';
+	@override String get related_statement_title => 'Declarație aferentă';
+	@override String get related_statement_content => 'Putem modifica termenii și condițiile programului de recomandare în orice moment, te rugăm să le verifici regulat. Dacă continui să recomanzi prieteni după ce am făcut modificări la termeni și condiții, aceasta va însemna că ai acceptat noii termeni.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsRo implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsRo._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsRo implements TranslationsAuthSignInValid
 	@override String get password_required => 'Te rugăm să introduci parola';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsRo implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsRo._(this._root);
-
-	final TranslationsRo _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'Parola trebuie să aibă cel puțin 6 caractere';
-	@override String get repeat_password_required => 'Te rugăm să repeți parola';
-	@override String get password_mismatch => 'Parolele nu se potrivesc';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalRo implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalRo._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalRo implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'Ai un cod de recomandare?';
 	@override String get enter_your_referral_code => 'Introdu codul tău de recomandare pentru a câștiga recompense';
 	@override String get enter_referral_code => 'Introdu Codul de Recomandare ';
-	@override String get continue_action => 'Continuă';
+	@override String get kContinue => 'Continuă';
 	@override String get congratulations => 'Felicitări!';
 	@override String get you_have_earned => 'Ai câștigat';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsRo implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsRo._(this._root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'Parola trebuie să aibă cel puțin 6 caractere';
+	@override String get repeat_password_required => 'Te rugăm să repeți parola';
+	@override String get password_mismatch => 'Parolele nu se potrivesc';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsRo implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'Poți avea doar până la 5 carduri virtuale.';
 	@override String get physical_limit => 'Poți avea doar până la 5 carduri fizice.';
+	@override String get kyc_required => 'Finalizează verificarea identității (KYC) pentru a aplica pentru un card.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsRo {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Ai un cod de recomandare?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'Introdu codul tău de recomandare pentru a câștiga recompense',
 			'auth.sign_up.referal.enter_referral_code' => 'Introdu Codul de Recomandare ',
-			'auth.sign_up.referal.continue' => 'Continuă',
+			'auth.sign_up.referal.kContinue' => 'Continuă',
 			'auth.sign_up.referal.congratulations' => 'Felicitări!',
 			'auth.sign_up.referal.you_have_earned' => 'Ai câștigat',
 			'auth.sign_up.or_sign_up_with' => 'Sau înscrie-te cu',
@@ -1749,6 +1753,7 @@ extension on TranslationsRo {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'Poți avea doar până la 5 carduri virtuale.',
 			'dashboard.apply_card.errors.physical_limit' => 'Poți avea doar până la 5 carduri fizice.',
+			'dashboard.apply_card.errors.kyc_required' => 'Finalizează verificarea identității (KYC) pentru a aplica pentru un card.',
 			'dashboard.physical_card.title' => 'Obține cardul fizic acum!',
 			'dashboard.physical_card.subtitle' => 'Avem peste 20 de carduri din care să alegi. Selectează-ți cardul acum!',
 			'dashboard.team_up.deal' => 'Ofertă de Echipă',
@@ -1901,6 +1906,7 @@ extension on TranslationsRo {
 			'verification.steps.personal_information' => 'Informații personale',
 			'verification.steps.kContinue' => 'Continuă',
 			'verification.steps.start_over' => 'Începe din nou',
+			'verification.steps.go_to_home' => 'Mergi la Acasă',
 			'verification.steps.liveness_check' => 'Verificare Viață',
 			'verification.steps.follow_instructions' => 'Te rugăm să urmezi instrucțiunile de pe ecran.',
 			'verification.steps.camera' => 'Cameră',
@@ -1909,8 +1915,10 @@ extension on TranslationsRo {
 			'verification.steps.step_coming_soon' => 'Pasul {currentStep} În curând',
 			'verification.steps.verified' => 'Verificat',
 			'verification.steps.in_progress' => 'În Proces',
+			'verification.steps.rejected' => 'Respins',
 			'verification.steps.verified_success' => 'Identitatea ta a fost verificată cu succes.',
 			'verification.steps.verification_under_process' => 'Verificarea este în proces, te vom notifica în curând',
+			'verification.steps.verification_rejected' => 'Verificarea ta a fost respinsă. Te rugăm să contactezi suportul pentru asistență.',
 			'verification.steps.facial_recognition' => 'Recunoaștere Facială',
 			'verification.steps.continue_action' => 'Continuă',
 			'verification.steps.kyc_submitted_successfully' => 'KYC trimis cu succes',
@@ -2044,9 +2052,9 @@ extension on TranslationsRo {
 			'cards.details.title' => 'Detalii Card',
 			'cards.details.security_info_title' => 'Informații de Securitate',
 			'cards.details.security_info_desc' => 'Aceste detalii sunt preluate în siguranță și sunt vizibile doar până când părăsiți acest ecran.',
-			'cards.details.copy_number' => 'Copiază Numărul Cardului',
-			'cards.details.copy_expiry' => 'Copiază Data Expirării',
-			'cards.details.copy_cvv' => 'Copiază CVV',
+			'cards.details.copy_number' => 'Numărul Cardului',
+			'cards.details.copy_expiry' => 'Data Expirării',
+			'cards.details.copy_cvv' => 'Cod CVV',
 			'cards.details.copied_success' => ({required Object label}) => '${label} copiat în clipboard',
 			'cards.days.monday' => 'Luni',
 			'cards.days.tuesday' => 'Marți',
@@ -2134,6 +2142,8 @@ extension on TranslationsRo {
 			'hub.working_hard' => 'Lucrăm din greu pentru a vă aduce această funcție în curând. Rămâneți la curent cu actualizările!',
 			'success_screen.payment_to' => 'Plată către',
 			'success_screen.amount' => 'Sumă',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'Informații Tranziție',
 			'success_screen.view_details' => 'Vezi detaliile tranziției tale',
 			'success_screen.back_home' => 'Înapoi Acasă',
@@ -2146,8 +2156,6 @@ extension on TranslationsRo {
 			'benefits.total_earned' => 'Total Câștigat (USDT)',
 			'benefits.friends_referred' => 'Prieteni Recomandați',
 			'benefits.exclusive_offers' => 'Oferte Exclusiviste',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'Vânzare Limitată \n30% reducere',
 			'benefits.lets_invite' => 'Să Invităm',
 			'benefits.referral_challenge' => 'Provocare\nRecomandări',

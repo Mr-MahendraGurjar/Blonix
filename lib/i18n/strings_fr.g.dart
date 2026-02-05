@@ -602,23 +602,6 @@ class _TranslationsReferralFr implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesFr rules = _TranslationsReferralRulesFr._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesFr implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesFr._(this._root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'Comment parrainer avec succès';
-	@override String get how_to_refer_content => 'Vos amis doivent utiliser votre lien de parrainage unique ou entrer votre ID de parrainage lors de l\'inscription pour établir un parrainage réussi. Une fois le parrainage effectué, il ne peut pas être modifié. Une relation de parrainage ne peut pas être établie après que les utilisateurs sont déjà inscrits.';
-	@override String get how_to_earn_title => 'Comment gagner une commission';
-	@override String get how_to_earn_content => 'Parrainez un ami et vous recevrez immédiatement une commission lorsqu\'il activera sa carte. Vous gagnerez également des commissions continues sur ses transactions, réglées après 30 jours.\n\nDe plus, nous proposons un programme de parrainage de niveau 2. Vous obtiendrez plus de la commission que votre ami gagne lorsqu\'il parraine d\'autres personnes sans affecter ses gains.';
-	@override String get how_to_earn_more_title => 'Comment gagner plus de commissions';
-	@override String get how_to_earn_more_content => 'Augmentez votre niveau de récompenses pour gagner plus de commission.\n\nInvitez des amis à activer leurs cartes et vérifiez votre niveau à tout moment sur la page Parrainage.';
-	@override String get related_statement_title => 'Déclaration associée';
-	@override String get related_statement_content => 'Nous pouvons modifier les termes et conditions du programme de parrainage à tout moment, veuillez le vérifier régulièrement. Si vous continuez à parrainer des amis après que nous ayons modifié les termes et conditions, cela signifiera que vous avez accepté les nouveaux termes.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Fr implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Fr._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpFr implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'Vous avez déjà un compte ? ';
 	@override String get any_referral => 'Un Parrainage ? ';
 	@override String get apply_code => 'Appliquer le Code';
-	@override String get or_sign_up_with => 'Ou inscrivez-vous avec';
 	@override late final _TranslationsAuthSignUpReferalFr referal = _TranslationsAuthSignUpReferalFr._(_root);
+	@override String get or_sign_up_with => 'Ou inscrivez-vous avec';
 	@override late final _TranslationsAuthSignUpValidatorsFr validators = _TranslationsAuthSignUpValidatorsFr._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsFr implements TranslationsVerificationStepsE
 	@override String get personal_information => 'Informations personnelles';
 	@override String get kContinue => 'Continuer';
 	@override String get start_over => 'Recommencer';
+	@override String get go_to_home => 'Aller à l\'Accueil';
 	@override String get liveness_check => 'Vérification de Vivacité';
 	@override String get follow_instructions => 'Veuillez suivre les instructions à l\'écran.';
 	@override String get camera => 'Caméra';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsFr implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'Étape {currentStep} Bientôt Disponible';
 	@override String get verified => 'Vérifié';
 	@override String get in_progress => 'En Cours';
+	@override String get rejected => 'Rejeté';
 	@override String get verified_success => 'Votre identité a été vérifiée avec succès.';
 	@override String get verification_under_process => 'La vérification est en cours, nous vous notifierons bientôt';
+	@override String get verification_rejected => 'Votre vérification a été rejetée. Veuillez contacter le support pour obtenir de l\'aide.';
 	@override String get facial_recognition => 'Reconnaissance Faciale';
 	@override String get continue_action => 'Continuer';
 	@override String get kyc_submitted_successfully => 'KYC soumis avec succès';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsFr implements TranslationsCardsDetailsEn {
 	@override String get title => 'Détails de la Carte';
 	@override String get security_info_title => 'Informations de Sécurité';
 	@override String get security_info_desc => 'Ces détails sont récupérés en toute sécurité et ne sont visibles que jusqu\'à ce que vous quittiez cet écran.';
-	@override String get copy_number => 'Copier le Numéro de Carte';
-	@override String get copy_expiry => 'Copier la Date d\'Expiration';
-	@override String get copy_cvv => 'Copier le CVV';
+	@override String get copy_number => 'Numéro de Carte';
+	@override String get copy_expiry => 'Date d\'Expiration';
+	@override String get copy_cvv => 'Code CVV';
 	@override String copied_success({required Object label}) => '${label} copié dans le presse-papiers';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsFr implements TranslationsSendShareLabelsEn {
 	@override String get more => 'Plus';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesFr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesFr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Comment parrainer avec succès';
+	@override String get how_to_refer_content => 'Vos amis doivent utiliser votre lien de parrainage unique ou entrer votre ID de parrainage lors de l\'inscription pour établir un parrainage réussi. Une fois le parrainage effectué, il ne peut pas être modifié. Une relation de parrainage ne peut pas être établie après que les utilisateurs sont déjà inscrits.';
+	@override String get how_to_earn_title => 'Comment gagner une commission';
+	@override String get how_to_earn_content => 'Parrainez un ami et vous recevrez immédiatement une commission lorsqu\'il activera sa carte. Vous gagnerez également des commissions continues sur ses transactions, réglées après 30 jours.\n\nDe plus, nous proposons un programme de parrainage de niveau 2. Vous obtiendrez plus de la commission que votre ami gagne lorsqu\'il parraine d\'autres personnes sans affecter ses gains.';
+	@override String get how_to_earn_more_title => 'Comment gagner plus de commissions';
+	@override String get how_to_earn_more_content => 'Augmentez votre niveau de récompenses pour gagner plus de commission.\n\nInvitez des amis à activer leurs cartes et vérifiez votre niveau à tout moment sur la page Parrainage.';
+	@override String get related_statement_title => 'Déclaration associée';
+	@override String get related_statement_content => 'Nous pouvons modifier les termes et conditions du programme de parrainage à tout moment, veuillez le vérifier régulièrement. Si vous continuez à parrainer des amis après que nous ayons modifié les termes et conditions, cela signifiera que vous avez accepté les nouveaux termes.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsFr implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsFr._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsFr implements TranslationsAuthSignInValid
 	@override String get password_required => 'Veuillez entrer votre mot de passe';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsFr implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsFr._(this._root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'Le mot de passe doit contenir au moins 6 caractères';
-	@override String get repeat_password_required => 'Veuillez répéter votre mot de passe';
-	@override String get password_mismatch => 'Les mots de passe ne correspondent pas';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalFr implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalFr._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalFr implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'Avez-vous un code de parrainage ?';
 	@override String get enter_your_referral_code => 'Entrez votre code de parrainage pour gagner des récompenses';
 	@override String get enter_referral_code => 'Entrer le Code de Parrainage ';
-	@override String get continue_action => 'Continuer';
+	@override String get kContinue => 'Continuer';
 	@override String get congratulations => 'Félicitations !';
 	@override String get you_have_earned => 'Vous avez gagné';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsFr implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsFr._(this._root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'Le mot de passe doit contenir au moins 6 caractères';
+	@override String get repeat_password_required => 'Veuillez répéter votre mot de passe';
+	@override String get password_mismatch => 'Les mots de passe ne correspondent pas';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsFr implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'Vous ne pouvez avoir que jusqu\'à 5 cartes virtuelles.';
 	@override String get physical_limit => 'Vous ne pouvez avoir que jusqu\'à 5 cartes physiques.';
+	@override String get kyc_required => 'Veuillez compléter la vérification d\'identité (KYC) pour demander une carte.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsFr {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Avez-vous un code de parrainage ?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'Entrez votre code de parrainage pour gagner des récompenses',
 			'auth.sign_up.referal.enter_referral_code' => 'Entrer le Code de Parrainage ',
-			'auth.sign_up.referal.continue' => 'Continuer',
+			'auth.sign_up.referal.kContinue' => 'Continuer',
 			'auth.sign_up.referal.congratulations' => 'Félicitations !',
 			'auth.sign_up.referal.you_have_earned' => 'Vous avez gagné',
 			'auth.sign_up.or_sign_up_with' => 'Ou inscrivez-vous avec',
@@ -1749,6 +1753,7 @@ extension on TranslationsFr {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'Vous ne pouvez avoir que jusqu\'à 5 cartes virtuelles.',
 			'dashboard.apply_card.errors.physical_limit' => 'Vous ne pouvez avoir que jusqu\'à 5 cartes physiques.',
+			'dashboard.apply_card.errors.kyc_required' => 'Veuillez compléter la vérification d\'identité (KYC) pour demander une carte.',
 			'dashboard.physical_card.title' => 'Obtenez votre carte physique maintenant !',
 			'dashboard.physical_card.subtitle' => 'Nous avons plus de 20 cartes à choisir. Sélectionnez votre carte maintenant !',
 			'dashboard.team_up.deal' => 'Offre d\'Équipe',
@@ -1901,6 +1906,7 @@ extension on TranslationsFr {
 			'verification.steps.personal_information' => 'Informations personnelles',
 			'verification.steps.kContinue' => 'Continuer',
 			'verification.steps.start_over' => 'Recommencer',
+			'verification.steps.go_to_home' => 'Aller à l\'Accueil',
 			'verification.steps.liveness_check' => 'Vérification de Vivacité',
 			'verification.steps.follow_instructions' => 'Veuillez suivre les instructions à l\'écran.',
 			'verification.steps.camera' => 'Caméra',
@@ -1909,8 +1915,10 @@ extension on TranslationsFr {
 			'verification.steps.step_coming_soon' => 'Étape {currentStep} Bientôt Disponible',
 			'verification.steps.verified' => 'Vérifié',
 			'verification.steps.in_progress' => 'En Cours',
+			'verification.steps.rejected' => 'Rejeté',
 			'verification.steps.verified_success' => 'Votre identité a été vérifiée avec succès.',
 			'verification.steps.verification_under_process' => 'La vérification est en cours, nous vous notifierons bientôt',
+			'verification.steps.verification_rejected' => 'Votre vérification a été rejetée. Veuillez contacter le support pour obtenir de l\'aide.',
 			'verification.steps.facial_recognition' => 'Reconnaissance Faciale',
 			'verification.steps.continue_action' => 'Continuer',
 			'verification.steps.kyc_submitted_successfully' => 'KYC soumis avec succès',
@@ -2044,9 +2052,9 @@ extension on TranslationsFr {
 			'cards.details.title' => 'Détails de la Carte',
 			'cards.details.security_info_title' => 'Informations de Sécurité',
 			'cards.details.security_info_desc' => 'Ces détails sont récupérés en toute sécurité et ne sont visibles que jusqu\'à ce que vous quittiez cet écran.',
-			'cards.details.copy_number' => 'Copier le Numéro de Carte',
-			'cards.details.copy_expiry' => 'Copier la Date d\'Expiration',
-			'cards.details.copy_cvv' => 'Copier le CVV',
+			'cards.details.copy_number' => 'Numéro de Carte',
+			'cards.details.copy_expiry' => 'Date d\'Expiration',
+			'cards.details.copy_cvv' => 'Code CVV',
 			'cards.details.copied_success' => ({required Object label}) => '${label} copié dans le presse-papiers',
 			'cards.days.monday' => 'Lundi',
 			'cards.days.tuesday' => 'Mardi',
@@ -2134,6 +2142,8 @@ extension on TranslationsFr {
 			'hub.working_hard' => 'Nous travaillons dur pour vous apporter cette fonctionnalité bientôt. Restez à l\'écoute pour les mises à jour !',
 			'success_screen.payment_to' => 'Paiement à',
 			'success_screen.amount' => 'Montant',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'Informations de Transaction',
 			'success_screen.view_details' => 'Voir les détails de votre transaction',
 			'success_screen.back_home' => 'Retour à l\'Accueil',
@@ -2146,8 +2156,6 @@ extension on TranslationsFr {
 			'benefits.total_earned' => 'Total Gagné (USDT)',
 			'benefits.friends_referred' => 'Amis Parrainés',
 			'benefits.exclusive_offers' => 'Offres Exclusives',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'Vente Limitée\n30% de réduction',
 			'benefits.lets_invite' => 'Inviter',
 			'benefits.referral_challenge' => 'Défi de\nParrainage',

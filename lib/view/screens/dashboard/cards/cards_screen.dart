@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/providers/mpin_provider.dart';
 import 'package:blonix/view/screens/auth/enter_mpin_screen.dart';
@@ -38,20 +39,20 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
   final ScrollController _scrollController = ScrollController();
   int _currentIndex = 0;
 
-  // Filter cards: Only show physical cards (cardCode: "2100") if cardStatus == 4
-  // Virtual cards (cardCode: "1303") are shown regardless of status
+  // Filter cards: Only show physical cards if cardStatus == 4
+  // Virtual cards are shown regardless of status
   List<dynamic> get _filteredCardList {
     return widget.cardList.where((card) {
-      final cardCode = card['cardCode'];
+      final cardCode = card['cardCode']?.toString();
       final cardStatus = card['cardStatus'];
 
       // Show virtual cards with any status
-      if (cardCode == "1303") {
+      if (cardCode == CardConstant.virtualCardCodeStr) {
         return true;
       }
 
       // Only show physical cards if cardStatus is 4
-      if (cardCode == "2100") {
+      if (cardCode == CardConstant.physicalCardCodeStr) {
         return cardStatus == 4;
       }
 
@@ -175,7 +176,7 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                       children: [
                         MyText(
                           text:
-                              "${currentCard['cardCode'] == "1303" ? context.t.cards.virtual_card : (currentCard['cardCode'] == "2100" ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
+                              "${currentCard['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? context.t.cards.virtual_card : (currentCard['cardCode']?.toString() == CardConstant.physicalCardCodeStr ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -215,11 +216,11 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(
-                                  card['cardCode'] == "1303"
+                                  card['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                                       ? Assets.virtualCardImg
                                       : Assets.physicalCardImg,
                                 ),
-                                fit: card['cardCode'] == "1303"
+                                fit: card['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                                     ? BoxFit.contain
                                     : BoxFit.fill,
                               ),

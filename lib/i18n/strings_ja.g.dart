@@ -602,23 +602,6 @@ class _TranslationsReferralJa implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesJa rules = _TranslationsReferralRulesJa._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesJa implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesJa._(this._root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => '紹介を成功させる方法';
-	@override String get how_to_refer_content => '友達は登録時にあなたの紹介リンクを使用するか、紹介IDを入力して紹介を成立させる必要があります。紹介が完了すると変更できません。ユーザーが既に登録済みの場合、紹介関係を確立することはできません。';
-	@override String get how_to_earn_title => 'コミッションを獲得する方法';
-	@override String get how_to_earn_content => '友達を紹介すると、カードを有効化した時点ですぐにコミッションを受け取れます。また、30日後に決済される取引に対して継続的なコミッションも獲得できます。\n\nさらに、ティア2紹介プログラムを提供しています。友達が他の人を紹介した際に、友達の収益に影響を与えることなく、より多くのコミッションを獲得できます。';
-	@override String get how_to_earn_more_title => 'より多くのコミッションを獲得する方法';
-	@override String get how_to_earn_more_content => 'リワードレベルを上げてより多くのコミッションを獲得しましょう。\n\n友達をカード有効化に招待し、紹介ページでいつでもレベルを確認できます。';
-	@override String get related_statement_title => '関連する声明';
-	@override String get related_statement_content => '紹介プログラムの利用規約はいつでも変更される場合がありますので、定期的にご確認ください。利用規約の変更後も友達を紹介し続ける場合、新しい規約に同意したことになります。';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Ja implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Ja._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpJa implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'すでにアカウントをお持ちですか？ ';
 	@override String get any_referral => '紹介はありますか？ ';
 	@override String get apply_code => 'コードを適用';
-	@override String get or_sign_up_with => 'または次で登録';
 	@override late final _TranslationsAuthSignUpReferalJa referal = _TranslationsAuthSignUpReferalJa._(_root);
+	@override String get or_sign_up_with => 'または次で登録';
 	@override late final _TranslationsAuthSignUpValidatorsJa validators = _TranslationsAuthSignUpValidatorsJa._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsJa implements TranslationsVerificationStepsE
 	@override String get personal_information => '個人情報';
 	@override String get kContinue => '続ける';
 	@override String get start_over => '最初からやり直す';
+	@override String get go_to_home => 'ホームに戻る';
 	@override String get liveness_check => 'ライブネスチェック';
 	@override String get follow_instructions => '画面の指示に従ってください。';
 	@override String get camera => 'カメラ';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsJa implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'ステップ {currentStep} 近日公開';
 	@override String get verified => '確認済み';
 	@override String get in_progress => '処理中';
+	@override String get rejected => '拒否されました';
 	@override String get verified_success => 'あなたの身元が正常に確認されました。';
 	@override String get verification_under_process => '確認処理中です。すぐにお知らせします';
+	@override String get verification_rejected => '認証が拒否されました。サポートにお問い合わせください。';
 	@override String get facial_recognition => '顔認識';
 	@override String get continue_action => '続ける';
 	@override String get kyc_submitted_successfully => 'KYCが正常に送信されました';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsJa implements TranslationsCardsDetailsEn {
 	@override String get title => 'カード詳細';
 	@override String get security_info_title => 'セキュリティ情報';
 	@override String get security_info_desc => 'これらの詳細は安全に取得され、この画面を離れるまでのみ表示されます。';
-	@override String get copy_number => 'カード番号をコピー';
-	@override String get copy_expiry => '有効期限をコピー';
-	@override String get copy_cvv => 'CVVをコピー';
+	@override String get copy_number => 'カード番号';
+	@override String get copy_expiry => '有効期限';
+	@override String get copy_cvv => 'CVVコード';
 	@override String copied_success({required Object label}) => '${label}がクリップボードにコピーされました';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsJa implements TranslationsSendShareLabelsEn {
 	@override String get more => 'その他';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesJa implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesJa._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => '紹介を成功させる方法';
+	@override String get how_to_refer_content => '友達は登録時にあなたの紹介リンクを使用するか、紹介IDを入力して紹介を成立させる必要があります。紹介が完了すると変更できません。ユーザーが既に登録済みの場合、紹介関係を確立することはできません。';
+	@override String get how_to_earn_title => 'コミッションを獲得する方法';
+	@override String get how_to_earn_content => '友達を紹介すると、カードを有効化した時点ですぐにコミッションを受け取れます。また、30日後に決済される取引に対して継続的なコミッションも獲得できます。\n\nさらに、ティア2紹介プログラムを提供しています。友達が他の人を紹介した際に、友達の収益に影響を与えることなく、より多くのコミッションを獲得できます。';
+	@override String get how_to_earn_more_title => 'より多くのコミッションを獲得する方法';
+	@override String get how_to_earn_more_content => 'リワードレベルを上げてより多くのコミッションを獲得しましょう。\n\n友達をカード有効化に招待し、紹介ページでいつでもレベルを確認できます。';
+	@override String get related_statement_title => '関連する声明';
+	@override String get related_statement_content => '紹介プログラムの利用規約はいつでも変更される場合がありますので、定期的にご確認ください。利用規約の変更後も友達を紹介し続ける場合、新しい規約に同意したことになります。';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsJa implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsJa._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsJa implements TranslationsAuthSignInValid
 	@override String get password_required => 'パスワードを入力してください';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsJa implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsJa._(this._root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'パスワードは6文字以上である必要があります';
-	@override String get repeat_password_required => 'パスワードを再入力してください';
-	@override String get password_mismatch => 'パスワードが一致しません';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalJa implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalJa._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalJa implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => '紹介コードをお持ちですか？';
 	@override String get enter_your_referral_code => '紹介コードを入力して報酬を獲得';
 	@override String get enter_referral_code => '紹介コードを入力 ';
-	@override String get continue_action => '続ける';
+	@override String get kContinue => '続ける';
 	@override String get congratulations => 'おめでとうございます！';
 	@override String get you_have_earned => '獲得しました';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsJa implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsJa._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'パスワードは6文字以上である必要があります';
+	@override String get repeat_password_required => 'パスワードを再入力してください';
+	@override String get password_mismatch => 'パスワードが一致しません';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsJa implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'バーチャルカードは5枚までです。';
 	@override String get physical_limit => '物理カードは5枚までです。';
+	@override String get kyc_required => 'カードを申し込むには本人確認（KYC）を完了してください。';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsJa {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => '紹介コードをお持ちですか？',
 			'auth.sign_up.referal.enter_your_referral_code' => '紹介コードを入力して報酬を獲得',
 			'auth.sign_up.referal.enter_referral_code' => '紹介コードを入力 ',
-			'auth.sign_up.referal.continue' => '続ける',
+			'auth.sign_up.referal.kContinue' => '続ける',
 			'auth.sign_up.referal.congratulations' => 'おめでとうございます！',
 			'auth.sign_up.referal.you_have_earned' => '獲得しました',
 			'auth.sign_up.or_sign_up_with' => 'または次で登録',
@@ -1749,6 +1753,7 @@ extension on TranslationsJa {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'バーチャルカードは5枚までです。',
 			'dashboard.apply_card.errors.physical_limit' => '物理カードは5枚までです。',
+			'dashboard.apply_card.errors.kyc_required' => 'カードを申し込むには本人確認（KYC）を完了してください。',
 			'dashboard.physical_card.title' => '今すぐ物理カードを入手！',
 			'dashboard.physical_card.subtitle' => '20種類以上のカードから選べます。今すぐ選択！',
 			'dashboard.team_up.deal' => 'チームアップ取引',
@@ -1901,6 +1906,7 @@ extension on TranslationsJa {
 			'verification.steps.personal_information' => '個人情報',
 			'verification.steps.kContinue' => '続ける',
 			'verification.steps.start_over' => '最初からやり直す',
+			'verification.steps.go_to_home' => 'ホームに戻る',
 			'verification.steps.liveness_check' => 'ライブネスチェック',
 			'verification.steps.follow_instructions' => '画面の指示に従ってください。',
 			'verification.steps.camera' => 'カメラ',
@@ -1909,8 +1915,10 @@ extension on TranslationsJa {
 			'verification.steps.step_coming_soon' => 'ステップ {currentStep} 近日公開',
 			'verification.steps.verified' => '確認済み',
 			'verification.steps.in_progress' => '処理中',
+			'verification.steps.rejected' => '拒否されました',
 			'verification.steps.verified_success' => 'あなたの身元が正常に確認されました。',
 			'verification.steps.verification_under_process' => '確認処理中です。すぐにお知らせします',
+			'verification.steps.verification_rejected' => '認証が拒否されました。サポートにお問い合わせください。',
 			'verification.steps.facial_recognition' => '顔認識',
 			'verification.steps.continue_action' => '続ける',
 			'verification.steps.kyc_submitted_successfully' => 'KYCが正常に送信されました',
@@ -2044,9 +2052,9 @@ extension on TranslationsJa {
 			'cards.details.title' => 'カード詳細',
 			'cards.details.security_info_title' => 'セキュリティ情報',
 			'cards.details.security_info_desc' => 'これらの詳細は安全に取得され、この画面を離れるまでのみ表示されます。',
-			'cards.details.copy_number' => 'カード番号をコピー',
-			'cards.details.copy_expiry' => '有効期限をコピー',
-			'cards.details.copy_cvv' => 'CVVをコピー',
+			'cards.details.copy_number' => 'カード番号',
+			'cards.details.copy_expiry' => '有効期限',
+			'cards.details.copy_cvv' => 'CVVコード',
 			'cards.details.copied_success' => ({required Object label}) => '${label}がクリップボードにコピーされました',
 			'cards.days.monday' => '月曜日',
 			'cards.days.tuesday' => '火曜日',
@@ -2134,6 +2142,8 @@ extension on TranslationsJa {
 			'hub.working_hard' => 'この機能をできるだけ早くお届けするために一生懸命取り組んでいます。更新情報をお待ちください！',
 			'success_screen.payment_to' => '支払い先',
 			'success_screen.amount' => '金額',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => '移行情報',
 			'success_screen.view_details' => '移行詳細を表示',
 			'success_screen.back_home' => 'ホームに戻る',
@@ -2146,8 +2156,6 @@ extension on TranslationsJa {
 			'benefits.total_earned' => '総収益 (USDT)',
 			'benefits.friends_referred' => '紹介した友達',
 			'benefits.exclusive_offers' => '限定オファー',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => '限定セール \n30%オフ',
 			'benefits.lets_invite' => '招待しよう',
 			'benefits.referral_challenge' => '紹介\nチャレンジ',

@@ -14,6 +14,7 @@ class CardRepository {
     required String email,
     required Map<String, dynamic> address,
     required bool isVirtual,
+    String? promoCode,
   }) async {
     final data = {
       "cardCode": cardCode,
@@ -21,6 +22,7 @@ class CardRepository {
       "phoneNumber": phoneNumber,
       "email": email,
       if (isVirtual) "billingAddress": address else "postalAddress": address,
+      if (promoCode != null && promoCode.isNotEmpty) "promoCode": promoCode,
     };
 
     return await _apiService.post(
@@ -258,5 +260,27 @@ class CardRepository {
     } catch (e) {
       rethrow;
     }
+  }
+
+  Future<dynamic> previewPromoCode({
+    required String token,
+    required String promoCode,
+    required String cardType,
+  }) async {
+    final data = {
+      "promoCode": promoCode,
+      "cardType": cardType,
+    };
+
+    return await _apiService.post(
+      ApiConstant.previewPromoCode,
+      data,
+      options: Options(
+        headers: {
+          'Cookie': 'blonixcard-token=$token',
+          'Content-Type': 'application/json',
+        },
+      ),
+    );
   }
 }

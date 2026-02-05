@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "You can only have up to 5 virtual cards.",
-        "physical_limit": "You can only have up to 5 physical cards."
+        "physical_limit": "You can only have up to 5 physical cards.",
+        "kyc_required": "Please complete identity verification (KYC) to apply for a card."
       }
     },
     "physical_card": {
@@ -373,6 +374,7 @@
       "continue_action": "Continue",
       "kyc_submitted_successfully": "KYC Submitted Successfully",
       "start_over": "Start Over",
+      "go_to_home": "Go to Home",
       "liveness_check": "Liveness Check",
       "follow_instructions": "Please follow the instructions on the screen.",
       "camera": "Camera",
@@ -381,8 +383,10 @@
       "step_coming_soon": "Step {currentStep} Coming Soon",
       "verified": "Verified",
       "in_progress": "In Progress",
+      "rejected": "Rejected",
       "verified_success": "Your identity has been verified successfully.",
       "verification_under_process": "Verification is under process, we'll notify you soon",
+      "verification_rejected": "Your verification was rejected. Please contact support for assistance.",
       "facial_recognition": "Facial Recognition"
     }
   },

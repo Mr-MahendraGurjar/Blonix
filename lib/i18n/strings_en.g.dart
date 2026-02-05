@@ -1099,39 +1099,6 @@ class TranslationsReferralEn {
 	late final TranslationsReferralRulesEn rules = TranslationsReferralRulesEn._(_root);
 }
 
-// Path: referral.rules
-class TranslationsReferralRulesEn {
-	TranslationsReferralRulesEn._(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'How to refer successfully'
-	String get how_to_refer_title => 'How to refer successfully';
-
-	/// en: 'Your friends need to use your unique referral link...'
-	String get how_to_refer_content => 'Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can\'t be changed. A referral relationship can\'t be established after users are already registered.';
-
-	/// en: 'How to earn commission'
-	String get how_to_earn_title => 'How to earn commission';
-
-	/// en: 'Refer a friend, and you\'ll immediately receive commission...'
-	String get how_to_earn_content => 'Refer a friend, and you\'ll immediately receive commission when they activate their card. You\'ll also earn ongoing commissions on their transactions, settled after 30 days.\n\nAdditionally, we offer a Tier 2 referral program. You\'ll get more of the commission your friend earns when they refer others without affecting their earnings.';
-
-	/// en: 'How to earn more commissions'
-	String get how_to_earn_more_title => 'How to earn more commissions';
-
-	/// en: 'Increase your rewards level to earn more commission...'
-	String get how_to_earn_more_content => 'Increase your rewards level to earn more commission.\n\nInvite friends to activate their cards and check your level anytime on the Referral page.';
-
-	/// en: 'Related statement'
-	String get related_statement_title => 'Related statement';
-
-	/// en: 'We may change the terms and conditions...'
-	String get related_statement_content => 'We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms.';
-}
-
 // Path: success_screen
 class TranslationsSuccessScreenEn {
 	TranslationsSuccessScreenEn._(this._root);
@@ -1268,16 +1235,17 @@ class TranslationsAuthSignUpEn {
 	/// en: 'Already have an account? '
 	String get already_account => 'Already have an account? ';
 
-  /// en: 'Any Referral? '
+	/// en: 'Any Referral? '
 	String get any_referral => 'Any Referral? ';
 
-  /// en: 'Apply Code '
-	String get apply_code => 'Apply Code';
+	/// en: 'Apply Code '
+	String get apply_code => 'Apply Code ';
+
+	late final TranslationsAuthSignUpReferalEn referal = TranslationsAuthSignUpReferalEn._(_root);
 
 	/// en: 'Or sign up with'
 	String get or_sign_up_with => 'Or sign up with';
 
-	late final TranslationsAuthSignUpReferalEn referal = TranslationsAuthSignUpReferalEn._(_root);
 	late final TranslationsAuthSignUpValidatorsEn validators = TranslationsAuthSignUpValidatorsEn._(_root);
 }
 
@@ -1932,6 +1900,9 @@ class TranslationsVerificationStepsEn {
 	/// en: 'Start Over'
 	String get start_over => 'Start Over';
 
+	/// en: 'Go to Home'
+	String get go_to_home => 'Go to Home';
+
 	/// en: 'Liveness Check'
 	String get liveness_check => 'Liveness Check';
 
@@ -1956,11 +1927,17 @@ class TranslationsVerificationStepsEn {
 	/// en: 'In Progress'
 	String get in_progress => 'In Progress';
 
+	/// en: 'Rejected'
+	String get rejected => 'Rejected';
+
 	/// en: 'Your identity has been verified successfully.'
 	String get verified_success => 'Your identity has been verified successfully.';
 
 	/// en: 'Verification is under process, we'll notify you soon'
 	String get verification_under_process => 'Verification is under process, we\'ll notify you soon';
+
+	/// en: 'Your verification was rejected. Please contact support for assistance.'
+	String get verification_rejected => 'Your verification was rejected. Please contact support for assistance.';
 
 	/// en: 'Facial Recognition'
 	String get facial_recognition => 'Facial Recognition';
@@ -2316,13 +2293,13 @@ class TranslationsCardsDetailsEn {
 	/// en: 'These details are retrieved securely and are only visible until you leave this screen.'
 	String get security_info_desc => 'These details are retrieved securely and are only visible until you leave this screen.';
 
-	/// en: 'Copy Card Number'
+	/// en: 'Card Number'
 	String get copy_number => 'Card Number';
 
-	/// en: 'Copy Expiry Date'
+	/// en: 'Expiry Date'
 	String get copy_expiry => 'Expiry Date';
 
-	/// en: 'Copy CVV'
+	/// en: 'CVV Code'
 	String get copy_cvv => 'CVV Code';
 
 	/// en: '$label copied to clipboard'
@@ -2572,6 +2549,39 @@ class TranslationsSendShareLabelsEn {
 	String get more => 'More';
 }
 
+// Path: referral.rules
+class TranslationsReferralRulesEn {
+	TranslationsReferralRulesEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How to refer successfully'
+	String get how_to_refer_title => 'How to refer successfully';
+
+	/// en: 'Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can't be changed. A referral relationship can't be established after users are already registered.'
+	String get how_to_refer_content => 'Your friends need to use your unique referral link or enter your referral ID during registration to establish a successful referral. Once the referral is done, it can\'t be changed. A referral relationship can\'t be established after users are already registered.';
+
+	/// en: 'How to earn commission'
+	String get how_to_earn_title => 'How to earn commission';
+
+	/// en: 'Refer a friend, and you'll immediately receive commission when they activate their card. You'll also earn ongoing commissions on their transactions, settled after 30 days. Additionally, we offer a Tier 2 referral program. You'll get more of the commission your friend earns when they refer others without affecting their earnings.'
+	String get how_to_earn_content => 'Refer a friend, and you\'ll immediately receive commission when they activate their card. You\'ll also earn ongoing commissions on their transactions, settled after 30 days.\n\nAdditionally, we offer a Tier 2 referral program. You\'ll get more of the commission your friend earns when they refer others without affecting their earnings.';
+
+	/// en: 'How to earn more commissions'
+	String get how_to_earn_more_title => 'How to earn more commissions';
+
+	/// en: 'Increase your rewards level to earn more commission. Invite friends to activate their cards and check your level anytime on the Referral page.'
+	String get how_to_earn_more_content => 'Increase your rewards level to earn more commission.\n\nInvite friends to activate their cards and check your level anytime on the Referral page.';
+
+	/// en: 'Related statement'
+	String get related_statement_title => 'Related statement';
+
+	/// en: 'We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms.'
+	String get related_statement_content => 'We may change the terms and conditions of the referral program at any time, please be sure to check it regularly. If you continue to refer friends after we have made changes to the terms and conditions will mean that you have accepted the new terms.';
+}
+
 // Path: auth.sign_in.validators
 class TranslationsAuthSignInValidatorsEn {
 	TranslationsAuthSignInValidatorsEn._(this._root);
@@ -2608,7 +2618,7 @@ class TranslationsAuthSignUpReferalEn {
 	String get enter_referral_code => 'Enter Referral Code ';
 
 	/// en: 'Continue'
-	String get continue_action => 'Continue';
+	String get kContinue => 'Continue';
 
 	/// en: 'Congratulations!'
 	String get congratulations => 'Congratulations!';
@@ -2729,6 +2739,9 @@ class TranslationsDashboardApplyCardErrorsEn {
 
 	/// en: 'You can only have up to 5 physical cards.'
 	String get physical_limit => 'You can only have up to 5 physical cards.';
+
+	/// en: 'Please complete identity verification (KYC) to apply for a card.'
+	String get kyc_required => 'Please complete identity verification (KYC) to apply for a card.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -2975,14 +2988,14 @@ extension on Translations {
 			'auth.sign_up.repeat_password_hint' => '***********',
 			'auth.sign_up.repeat_password_label' => 'Repeat Password',
 			'auth.sign_up.already_account' => 'Already have an account? ',
-      'auth.sign_up.any_referral' => 'Any Referral? ',
-      'auth.sign_up.apply_code' => 'Apply Code ',
-      'auth.sign_up.referal.do_you_have_a_referral_code' => 'Do you have a referral code ?',
-      'auth.sign_up.referal.enter_your_referral_code' => 'Enter your referral code to earn rewards',
-      'auth.sign_up.referal.enter_referral_code' => 'Enter Referral Code ',
-      'auth.sign_up.referal.continue' => 'Continue',
-      'auth.sign_up.referal.congratulations' => 'Congratulations!',
-      'auth.sign_up.referal.you_have_earned' => 'You have earned',
+			'auth.sign_up.any_referral' => 'Any Referral? ',
+			'auth.sign_up.apply_code' => 'Apply Code ',
+			'auth.sign_up.referal.do_you_have_a_referral_code' => 'Do you have a referral code ?',
+			'auth.sign_up.referal.enter_your_referral_code' => 'Enter your referral code to earn rewards',
+			'auth.sign_up.referal.enter_referral_code' => 'Enter Referral Code ',
+			'auth.sign_up.referal.kContinue' => 'Continue',
+			'auth.sign_up.referal.congratulations' => 'Congratulations!',
+			'auth.sign_up.referal.you_have_earned' => 'You have earned',
 			'auth.sign_up.or_sign_up_with' => 'Or sign up with',
 			'auth.sign_up.validators.password_length' => 'Password must be at least 6 characters',
 			'auth.sign_up.validators.repeat_password_required' => 'Please repeat your password',
@@ -3057,6 +3070,7 @@ extension on Translations {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'You can only have up to 5 virtual cards.',
 			'dashboard.apply_card.errors.physical_limit' => 'You can only have up to 5 physical cards.',
+			'dashboard.apply_card.errors.kyc_required' => 'Please complete identity verification (KYC) to apply for a card.',
 			'dashboard.physical_card.title' => 'Get your physical card now!',
 			'dashboard.physical_card.subtitle' => 'We have 20+ cards for you to choose from. Select your card now!',
 			'dashboard.team_up.deal' => 'Team Up Deal',
@@ -3200,6 +3214,7 @@ extension on Translations {
 			'verification.steps.continue_action' => 'Continue',
 			'verification.steps.kyc_submitted_successfully' => 'KYC Submitted Successfully',
 			'verification.steps.start_over' => 'Start Over',
+			'verification.steps.go_to_home' => 'Go to Home',
 			'verification.steps.liveness_check' => 'Liveness Check',
 			'verification.steps.follow_instructions' => 'Please follow the instructions on the screen.',
 			'verification.steps.camera' => 'Camera',
@@ -3208,8 +3223,10 @@ extension on Translations {
 			'verification.steps.step_coming_soon' => 'Step {currentStep} Coming Soon',
 			'verification.steps.verified' => 'Verified',
 			'verification.steps.in_progress' => 'In Progress',
+			'verification.steps.rejected' => 'Rejected',
 			'verification.steps.verified_success' => 'Your identity has been verified successfully.',
 			'verification.steps.verification_under_process' => 'Verification is under process, we\'ll notify you soon',
+			'verification.steps.verification_rejected' => 'Your verification was rejected. Please contact support for assistance.',
 			'verification.steps.facial_recognition' => 'Facial Recognition',
 			'card_detail.expiry_date' => 'Expiry Date',
 			'card_detail.card_holder' => 'Card Holder',
@@ -3442,6 +3459,8 @@ extension on Translations {
 			'cards.days.sunday' => 'Sunday',
 			'cards.months.jan' => 'Jan',
 			'cards.months.feb' => 'Feb',
+			_ => null,
+		} ?? switch (path) {
 			'cards.months.mar' => 'Mar',
 			'cards.months.apr' => 'Apr',
 			'cards.months.may' => 'May',
@@ -3454,8 +3473,6 @@ extension on Translations {
 			'cards.months.dec' => 'Dec',
 			'cards.transaction_status.authorization' => 'Authorization',
 			'cards.transaction_status.completed' => 'Completed',
-			_ => null,
-		} ?? switch (path) {
 			'cards.transaction_status.refunded' => 'Refunded',
 			'cards.transaction_status.failed' => 'Failed',
 			'cards.card_pin.title' => 'Card Pin',

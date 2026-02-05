@@ -63,6 +63,10 @@ class _ProfileState extends ConsumerState<Profile> {
       statusText = t.verification.steps.in_progress;
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
+    } else if (verificationStatus.toUpperCase().contains('REJECTED')) {
+      statusText = t.verification.steps.rejected;
+      statusColor = Colors.red;
+      statusBgColor = Colors.red.withValues(alpha: 0.2);
     } else if (verificationStatus == 'ERROR') {
       statusText = "-";
       statusColor = kAppGreyColor;
@@ -276,7 +280,9 @@ class _ProfileState extends ConsumerState<Profile> {
                       child: Material(
                         color: Colors.transparent,
                         child: InkWell(
-                          onTap: () async {
+                          onTap: isLoading
+                              ? null
+                              : () async {
                             if (verificationStatus == 'ERROR') return;
 
                             // Only allow opening if not verified, or allow anyway to see status?

@@ -22,24 +22,23 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 class NotificationService {
   // Singleton pattern to ensure one instance management
   static final NotificationService _instance = NotificationService._internal();
+
   factory NotificationService() => _instance;
+
   NotificationService._internal();
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   final ApiService _apiService = ApiService();
   final DeviceInfoPlugin _deviceInfo = DeviceInfoPlugin();
 
   // Android channel definition
-  static const AndroidNotificationChannel _androidChannel =
-      AndroidNotificationChannel(
-        'high_importance_channel', // id
-        'High Importance Notifications', // title
-        description:
-            'This channel is used for important notifications.', // description
-        importance: Importance.high,
-      );
+  static const AndroidNotificationChannel _androidChannel = AndroidNotificationChannel(
+    'high_importance_channel', // id
+    'High Importance Notifications', // title
+    description: 'This channel is used for important notifications.', // description
+    importance: Importance.high,
+  );
 
   // Keys for SharedPreferences
   static const String _fcmTokenKey = 'fcm_token';
@@ -137,18 +136,18 @@ class NotificationService {
           'platform': 'ios',
         };
       } else {
-        return {
-          'deviceId': 'web',
-          'deviceName': 'Web Browser',
-          'platform': 'web',
-        };
+        return {'deviceId': 'web', 'deviceName': 'Web Browser', 'platform': 'web'};
       }
     } catch (e) {
       log('⚠️ [FCM] Error getting device info: $e');
       return {
         'deviceId': 'unknown',
         'deviceName': 'Unknown Device',
-        'platform': Platform.isAndroid ? 'android' : Platform.isIOS ? 'ios' : 'web',
+        'platform': Platform.isAndroid
+            ? 'android'
+            : Platform.isIOS
+            ? 'ios'
+            : 'web',
       };
     }
   }
@@ -171,8 +170,7 @@ class NotificationService {
 
       if (lastRegistration != null && savedToken == fcmToken) {
         final lastTime = DateTime.tryParse(lastRegistration);
-        if (lastTime != null &&
-            DateTime.now().difference(lastTime).inHours < 24) {
+        if (lastTime != null && DateTime.now().difference(lastTime).inHours < 24) {
           log('✅ [FCM] Token was recently registered, skipping');
           return true;
         }
@@ -198,10 +196,7 @@ class NotificationService {
       log('✅ [FCM] Token registered successfully: $response');
 
       // Save registration timestamp
-      await prefs.setString(
-        _lastTokenRegistrationKey,
-        DateTime.now().toIso8601String(),
-      );
+      await prefs.setString(_lastTokenRegistrationKey, DateTime.now().toIso8601String());
 
       return true;
     } catch (e) {
@@ -251,37 +246,33 @@ class NotificationService {
     // Create Android Notification Channel
     if (Platform.isAndroid) {
       await _flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
+          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
           ?.createNotificationChannel(_androidChannel);
     }
 
     // Initialization Settings
     // NOTE: '@mipmap/ic_launcher' is the default icon. Change if you have a custom one.
-    const AndroidInitializationSettings initializationSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/launcher_icon');
+    const AndroidInitializationSettings initializationSettingsAndroid = AndroidInitializationSettings(
+      '@mipmap/launcher_icon',
+    );
 
-    const DarwinInitializationSettings initializationSettingsDarwin =
-        DarwinInitializationSettings(
-          requestSoundPermission: true,
-          requestBadgePermission: true,
-          requestAlertPermission: true,
-        );
+    const DarwinInitializationSettings initializationSettingsDarwin = DarwinInitializationSettings(
+      requestSoundPermission: true,
+      requestBadgePermission: true,
+      requestAlertPermission: true,
+    );
 
-    const InitializationSettings initializationSettings =
-        InitializationSettings(
-          android: initializationSettingsAndroid,
-          iOS: initializationSettingsDarwin,
-        );
+    const InitializationSettings initializationSettings = InitializationSettings(
+      android: initializationSettingsAndroid,
+      iOS: initializationSettingsDarwin,
+    );
 
     await _flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
-      onDidReceiveNotificationResponse:
-          (NotificationResponse notificationResponse) {
-            log('Local notification tapped: ${notificationResponse.payload}');
-            // Handle navigation here based on payload
-          },
+      settings: initializationSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse notificationResponse) {
+        log('Local notification tapped: ${notificationResponse.payload}');
+        // Handle navigation here based on payload
+      },
     );
 
     // Update iOS Foreground presentation options
@@ -323,25 +314,25 @@ class NotificationService {
   void _handleMessageOpen(RemoteMessage message) {
     try {
       log('📬 [FCM] Handling notification tap: ${message.data}');
-      
+
       final type = message.data['type'];
-      
+
       // Handle different notification types
       switch (type) {
         case '3ds_verification_required':
           _handle3DSVerificationNotification(message);
           break;
-        
+
         case 'transaction':
           log('📬 [FCM] Transaction notification tapped');
           // TODO: Navigate to transaction detail screen
           break;
-        
+
         case 'card_status':
           log('📬 [FCM] Card status notification tapped');
           // TODO: Navigate to card screen
           break;
-        
+
         default:
           log('📬 [FCM] Unknown notification type: $type');
           // Navigate to dashboard or home screen
@@ -356,13 +347,13 @@ class NotificationService {
   void _handle3DSVerificationNotification(RemoteMessage message) {
     try {
       final data = message.data;
-      
+
       // Parse expiresInSeconds as int
       int expiresInSeconds = 0;
       if (data['expiresInSeconds'] != null) {
         expiresInSeconds = int.tryParse(data['expiresInSeconds'].toString()) ?? 0;
       }
-      
+
       // Create ThreeDSModel from notification data
       final verification = ThreeDSModel(
         type: data['type'] ?? '3ds_verification_required',
@@ -379,12 +370,12 @@ class NotificationService {
         createdAt: data['createdAt'] ?? DateTime.now().toIso8601String(),
         actionRequired: data['actionRequired'] ?? 'verify',
       );
-      
+
       log('🔐 [FCM] Navigating to 3DS verification screen');
       log('   Auth ID: ${verification.authId}');
       log('   Amount: ${verification.transactionAmount} ${verification.transactionCurrency}');
       log('   Expires in: ${verification.expiresInSeconds}s');
-      
+
       // Navigate to 3DS verification screen using navigatorKey
       // Only works for background state (app is already running)
       // For terminated state, dashboard will handle it via getInitialMessage()
@@ -413,10 +404,10 @@ class NotificationService {
     // On iOS, we rely on setForegroundNotificationPresentationOptions to show the system alert
     if (Platform.isAndroid && notification != null && android != null) {
       _flutterLocalNotificationsPlugin.show(
-        notification.hashCode,
-        notification.title,
-        notification.body,
-        NotificationDetails(
+        id: notification.hashCode,
+        title: notification.title,
+        body: notification.body,
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             _androidChannel.id,
             _androidChannel.name,

@@ -602,23 +602,6 @@ class _TranslationsReferralEs implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesEs rules = _TranslationsReferralRulesEs._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesEs implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesEs._(this._root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'Cómo referir exitosamente';
-	@override String get how_to_refer_content => 'Tus amigos deben usar tu enlace de referencia único o ingresar tu ID de referencia durante el registro para establecer una referencia exitosa. Una vez realizada la referencia, no se puede cambiar. No se puede establecer una relación de referencia después de que los usuarios ya estén registrados.';
-	@override String get how_to_earn_title => 'Cómo ganar comisión';
-	@override String get how_to_earn_content => 'Refiere a un amigo y recibirás comisión inmediatamente cuando active su tarjeta. También ganarás comisiones continuas en sus transacciones, liquidadas después de 30 días.\n\nAdemás, ofrecemos un programa de referencia de Nivel 2. Obtendrás más de la comisión que tu amigo gana cuando refiera a otros sin afectar sus ganancias.';
-	@override String get how_to_earn_more_title => 'Cómo ganar más comisiones';
-	@override String get how_to_earn_more_content => 'Aumenta tu nivel de recompensas para ganar más comisión.\n\nInvita amigos a activar sus tarjetas y verifica tu nivel en cualquier momento en la página de Referidos.';
-	@override String get related_statement_title => 'Declaración relacionada';
-	@override String get related_statement_content => 'Podemos cambiar los términos y condiciones del programa de referidos en cualquier momento, asegúrate de revisarlo regularmente. Si continúas refiriendo amigos después de que hayamos realizado cambios en los términos y condiciones, significará que has aceptado los nuevos términos.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Es implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Es._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpEs implements TranslationsAuthSignUpEn {
 	@override String get already_account => '¿Ya tienes una cuenta? ';
 	@override String get any_referral => '¿Alguna Referencia? ';
 	@override String get apply_code => 'Aplicar Código';
-	@override String get or_sign_up_with => 'O regístrate con';
 	@override late final _TranslationsAuthSignUpReferalEs referal = _TranslationsAuthSignUpReferalEs._(_root);
+	@override String get or_sign_up_with => 'O regístrate con';
 	@override late final _TranslationsAuthSignUpValidatorsEs validators = _TranslationsAuthSignUpValidatorsEs._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsEs implements TranslationsVerificationStepsE
 	@override String get personal_information => 'Información personal';
 	@override String get kContinue => 'Continuar';
 	@override String get start_over => 'Empezar de nuevo';
+	@override String get go_to_home => 'Ir a Inicio';
 	@override String get liveness_check => 'Verificación de Vida';
 	@override String get follow_instructions => 'Por favor sigue las instrucciones en la pantalla.';
 	@override String get camera => 'Cámara';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsEs implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'Paso {currentStep} Próximamente';
 	@override String get verified => 'Verificado';
 	@override String get in_progress => 'En Proceso';
+	@override String get rejected => 'Rechazado';
 	@override String get verified_success => 'Tu identidad ha sido verificada exitosamente.';
 	@override String get verification_under_process => 'La verificación está en proceso, te notificaremos pronto';
+	@override String get verification_rejected => 'Tu verificación fue rechazada. Por favor contacta a soporte para asistencia.';
 	@override String get facial_recognition => 'Reconocimiento Facial';
 	@override String get continue_action => 'Continuar';
 	@override String get kyc_submitted_successfully => 'KYC enviado exitosamente';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsEs implements TranslationsCardsDetailsEn {
 	@override String get title => 'Detalles de la Tarjeta';
 	@override String get security_info_title => 'Información de Seguridad';
 	@override String get security_info_desc => 'Estos detalles se recuperan de forma segura y solo son visibles hasta que abandone esta pantalla.';
-	@override String get copy_number => 'Copiar Número de Tarjeta';
-	@override String get copy_expiry => 'Copiar Fecha de Vencimiento';
-	@override String get copy_cvv => 'Copiar CVV';
+	@override String get copy_number => 'Número de Tarjeta';
+	@override String get copy_expiry => 'Fecha de Vencimiento';
+	@override String get copy_cvv => 'Código CVV';
 	@override String copied_success({required Object label}) => '${label} copiado al portapapeles';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsEs implements TranslationsSendShareLabelsEn {
 	@override String get more => 'Más';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesEs implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'Cómo referir exitosamente';
+	@override String get how_to_refer_content => 'Tus amigos deben usar tu enlace de referencia único o ingresar tu ID de referencia durante el registro para establecer una referencia exitosa. Una vez realizada la referencia, no se puede cambiar. No se puede establecer una relación de referencia después de que los usuarios ya estén registrados.';
+	@override String get how_to_earn_title => 'Cómo ganar comisión';
+	@override String get how_to_earn_content => 'Refiere a un amigo y recibirás comisión inmediatamente cuando active su tarjeta. También ganarás comisiones continuas en sus transacciones, liquidadas después de 30 días.\n\nAdemás, ofrecemos un programa de referencia de Nivel 2. Obtendrás más de la comisión que tu amigo gana cuando refiera a otros sin afectar sus ganancias.';
+	@override String get how_to_earn_more_title => 'Cómo ganar más comisiones';
+	@override String get how_to_earn_more_content => 'Aumenta tu nivel de recompensas para ganar más comisión.\n\nInvita amigos a activar sus tarjetas y verifica tu nivel en cualquier momento en la página de Referidos.';
+	@override String get related_statement_title => 'Declaración relacionada';
+	@override String get related_statement_content => 'Podemos cambiar los términos y condiciones del programa de referidos en cualquier momento, asegúrate de revisarlo regularmente. Si continúas refiriendo amigos después de que hayamos realizado cambios en los términos y condiciones, significará que has aceptado los nuevos términos.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsEs implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsEs._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsEs implements TranslationsAuthSignInValid
 	@override String get password_required => 'Por favor ingresa tu contraseña';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsEs implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsEs._(this._root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'La contraseña debe tener al menos 6 caracteres';
-	@override String get repeat_password_required => 'Por favor repite tu contraseña';
-	@override String get password_mismatch => 'Las contraseñas no coinciden';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalEs implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalEs._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalEs implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => '¿Tienes un código de referencia?';
 	@override String get enter_your_referral_code => 'Ingresa tu código de referencia para ganar recompensas';
 	@override String get enter_referral_code => 'Ingresar Código de Referencia ';
-	@override String get continue_action => 'Continuar';
+	@override String get kContinue => 'Continuar';
 	@override String get congratulations => '¡Felicidades!';
 	@override String get you_have_earned => 'Has ganado';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsEs implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsEs._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'La contraseña debe tener al menos 6 caracteres';
+	@override String get repeat_password_required => 'Por favor repite tu contraseña';
+	@override String get password_mismatch => 'Las contraseñas no coinciden';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsEs implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'Solo puedes tener hasta 5 tarjetas virtuales.';
 	@override String get physical_limit => 'Solo puedes tener hasta 5 tarjetas físicas.';
+	@override String get kyc_required => 'Completa la verificación de identidad (KYC) para solicitar una tarjeta.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsEs {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => '¿Tienes un código de referencia?',
 			'auth.sign_up.referal.enter_your_referral_code' => 'Ingresa tu código de referencia para ganar recompensas',
 			'auth.sign_up.referal.enter_referral_code' => 'Ingresar Código de Referencia ',
-			'auth.sign_up.referal.continue' => 'Continuar',
+			'auth.sign_up.referal.kContinue' => 'Continuar',
 			'auth.sign_up.referal.congratulations' => '¡Felicidades!',
 			'auth.sign_up.referal.you_have_earned' => 'Has ganado',
 			'auth.sign_up.or_sign_up_with' => 'O regístrate con',
@@ -1749,6 +1753,7 @@ extension on TranslationsEs {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'Solo puedes tener hasta 5 tarjetas virtuales.',
 			'dashboard.apply_card.errors.physical_limit' => 'Solo puedes tener hasta 5 tarjetas físicas.',
+			'dashboard.apply_card.errors.kyc_required' => 'Completa la verificación de identidad (KYC) para solicitar una tarjeta.',
 			'dashboard.physical_card.title' => '¡Obtén tu tarjeta física ahora!',
 			'dashboard.physical_card.subtitle' => 'Tenemos más de 20 tarjetas para que elijas. ¡Selecciona tu tarjeta ahora!',
 			'dashboard.team_up.deal' => 'Oferta en Equipo',
@@ -1901,6 +1906,7 @@ extension on TranslationsEs {
 			'verification.steps.personal_information' => 'Información personal',
 			'verification.steps.kContinue' => 'Continuar',
 			'verification.steps.start_over' => 'Empezar de nuevo',
+			'verification.steps.go_to_home' => 'Ir a Inicio',
 			'verification.steps.liveness_check' => 'Verificación de Vida',
 			'verification.steps.follow_instructions' => 'Por favor sigue las instrucciones en la pantalla.',
 			'verification.steps.camera' => 'Cámara',
@@ -1909,8 +1915,10 @@ extension on TranslationsEs {
 			'verification.steps.step_coming_soon' => 'Paso {currentStep} Próximamente',
 			'verification.steps.verified' => 'Verificado',
 			'verification.steps.in_progress' => 'En Proceso',
+			'verification.steps.rejected' => 'Rechazado',
 			'verification.steps.verified_success' => 'Tu identidad ha sido verificada exitosamente.',
 			'verification.steps.verification_under_process' => 'La verificación está en proceso, te notificaremos pronto',
+			'verification.steps.verification_rejected' => 'Tu verificación fue rechazada. Por favor contacta a soporte para asistencia.',
 			'verification.steps.facial_recognition' => 'Reconocimiento Facial',
 			'verification.steps.continue_action' => 'Continuar',
 			'verification.steps.kyc_submitted_successfully' => 'KYC enviado exitosamente',
@@ -2044,9 +2052,9 @@ extension on TranslationsEs {
 			'cards.details.title' => 'Detalles de la Tarjeta',
 			'cards.details.security_info_title' => 'Información de Seguridad',
 			'cards.details.security_info_desc' => 'Estos detalles se recuperan de forma segura y solo son visibles hasta que abandone esta pantalla.',
-			'cards.details.copy_number' => 'Copiar Número de Tarjeta',
-			'cards.details.copy_expiry' => 'Copiar Fecha de Vencimiento',
-			'cards.details.copy_cvv' => 'Copiar CVV',
+			'cards.details.copy_number' => 'Número de Tarjeta',
+			'cards.details.copy_expiry' => 'Fecha de Vencimiento',
+			'cards.details.copy_cvv' => 'Código CVV',
 			'cards.details.copied_success' => ({required Object label}) => '${label} copiado al portapapeles',
 			'cards.days.monday' => 'Lunes',
 			'cards.days.tuesday' => 'Martes',
@@ -2134,6 +2142,8 @@ extension on TranslationsEs {
 			'hub.working_hard' => '¡Estamos trabajando duro para traerte esta función pronto. ¡Mantente atento a las actualizaciones!',
 			'success_screen.payment_to' => 'Pago a',
 			'success_screen.amount' => 'Monto',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'Información de Transacción',
 			'success_screen.view_details' => 'Ver detalles de tu transacción',
 			'success_screen.back_home' => 'Volver al Inicio',
@@ -2146,8 +2156,6 @@ extension on TranslationsEs {
 			'benefits.total_earned' => 'Total Ganado (USDT)',
 			'benefits.friends_referred' => 'Amigos Referidos',
 			'benefits.exclusive_offers' => 'Ofertas Exclusivas',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'Venta Limitada\n30% descuento',
 			'benefits.lets_invite' => 'Invitemos',
 			'benefits.referral_challenge' => 'Desafío de\nReferidos',

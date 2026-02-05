@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "Sadece en fazla 5 sanal karta sahip olabilirsiniz.",
-        "physical_limit": "Sadece en fazla 5 fiziksel karta sahip olabilirsiniz."
+        "physical_limit": "Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.",
+        "kyc_required": "Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın."
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "Kişisel bilgiler",
       "continue": "Devam et",
       "start_over": "Baştan başla",
+      "go_to_home": "Ana Sayfaya Git",
       "liveness_check": "Canlılık Kontrolü",
       "follow_instructions": "Lütfen ekrandaki talimatları takip edin.",
       "camera": "Kamera",
@@ -390,8 +392,10 @@
       "step_coming_soon": "Adım {currentStep} Yakında",
       "verified": "Doğrulandı",
       "in_progress": "İşlemde",
+      "rejected": "Reddedildi",
       "verified_success": "Kimliğiniz başarıyla doğrulandı.",
       "verification_under_process": "Doğrulama işlemde, yakında size bildireceğiz",
+      "verification_rejected": "Doğrulamanız reddedildi. Yardım için lütfen destek ile iletişime geçin.",
       "facial_recognition": "Yüz Tanıma",
       "continue_action": "Devam et",
       "kyc_submitted_successfully": "KYC başarıyla gönderildi"

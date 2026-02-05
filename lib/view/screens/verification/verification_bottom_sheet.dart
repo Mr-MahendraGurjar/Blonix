@@ -3,6 +3,7 @@ import 'dart:ui'; // Add import for ImageFilter
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/verification_provider.dart';
+import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -235,6 +236,21 @@ class _VerificationBottomSheetState
             } else {
               Navigator.pop(context);
             }
+          },
+          onStartOver: () {
+            // Reset verification state and go to form page (step 1)
+            ref.read(verificationProvider.notifier).reset();
+            ref.read(verificationProvider.notifier).nextStep(); // Move to step 1 (form)
+          },
+          onGoToHome: () {
+            Navigator.pop(context); // Close bottom sheet first
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const BottomNavBar(currentIndex: 0),
+              ),
+              (route) => false,
+            );
           },
         );
       default:

@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
@@ -42,7 +43,7 @@ class CardActionPopup extends ConsumerWidget {
                 // Check physical card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final physicalCardCount = cardList
-                    .where((card) => card['cardCode'] == "2100")
+                    .where((card) => card['cardCode']?.toString() == CardConstant.physicalCardCodeStr)
                     .length;
 
                 if (physicalCardCount >= 5) {
@@ -74,7 +75,7 @@ class CardActionPopup extends ConsumerWidget {
                 // Check virtual card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final virtualCardCount = cardList
-                    .where((card) => card['cardCode'] == "1303")
+                    .where((card) => card['cardCode']?.toString() == CardConstant.virtualCardCodeStr)
                     .length;
 
                 if (virtualCardCount >= 5) {

@@ -243,6 +243,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
         }
       } else if (kycStatus == 'not_submitted') {
         state = state.copyWith(verificationStatus: 'not_submitted');
+      } else if (kycStatus == 'rejected') {
+        state = state.copyWith(verificationStatus: 'REJECTED');
       } else {
         // Unknown or other status
         state = state.copyWith(verificationStatus: null);
@@ -252,6 +254,29 @@ class VerificationNotifier extends Notifier<VerificationState> {
       // debugPrint("Error fetching profile status: $e");
     } finally {
       state = state.copyWith(isLoading: false);
+    }
+  }
+
+  /// Returns true if KYC is completed (approved, or submitted with liveness done).
+  /// Use before allowing card application.
+  Future<bool> isKycCompletedForCardApplication() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null) return false;
+
+      final response = await _verificationRepository.getKycStatus(token);
+      final kycStatus = response['data']?['kycStatus'];
+
+      if (kycStatus == 'approved') return true;
+      if (kycStatus != 'submitted') return false;
+
+      final livenessResponse =
+          await _verificationRepository.getLivenessStatus(token);
+      final livenessData = livenessResponse['data'];
+      return livenessData?['completed'] == true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -282,7 +307,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
         }
       }
 
-      if (kycStatus == 'submitted' || kycStatus == 'approved') {
+      if (kycStatus == 'rejected') {
+        // KYC was rejected, show status screen with rejected status
+        state = state.copyWith(verificationStatus: 'REJECTED', currentStep: 5);
+      } else if (kycStatus == 'submitted' || kycStatus == 'approved') {
         // Step 2: Check Liveness Status
         try {
           final isCompleted = livenessData?['completed'] == true;

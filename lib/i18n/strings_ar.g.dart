@@ -602,23 +602,6 @@ class _TranslationsReferralAr implements TranslationsReferralEn {
 	@override late final _TranslationsReferralRulesAr rules = _TranslationsReferralRulesAr._(_root);
 }
 
-// Path: referral.rules
-class _TranslationsReferralRulesAr implements TranslationsReferralRulesEn {
-	_TranslationsReferralRulesAr._(this._root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get how_to_refer_title => 'كيفية الإحالة بنجاح';
-	@override String get how_to_refer_content => 'يجب على أصدقائك استخدام رابط الإحالة الفريد الخاص بك أو إدخال معرف الإحالة الخاص بك أثناء التسجيل لإنشاء إحالة ناجحة. بمجرد إتمام الإحالة، لا يمكن تغييرها. لا يمكن إنشاء علاقة إحالة بعد تسجيل المستخدمين بالفعل.';
-	@override String get how_to_earn_title => 'كيفية كسب العمولة';
-	@override String get how_to_earn_content => 'قم بإحالة صديق وستحصل فورًا على عمولة عندما يقوم بتفعيل بطاقته. ستكسب أيضًا عمولات مستمرة على معاملاته، تُسوى بعد 30 يومًا.\n\nبالإضافة إلى ذلك، نقدم برنامج إحالة من المستوى الثاني. ستحصل على المزيد من العمولة التي يكسبها صديقك عندما يحيل آخرين دون التأثير على أرباحه.';
-	@override String get how_to_earn_more_title => 'كيفية كسب المزيد من العمولات';
-	@override String get how_to_earn_more_content => 'قم بزيادة مستوى مكافآتك لكسب المزيد من العمولة.\n\nادعُ الأصدقاء لتفعيل بطاقاتهم وتحقق من مستواك في أي وقت على صفحة الإحالة.';
-	@override String get related_statement_title => 'بيان ذو صلة';
-	@override String get related_statement_content => 'قد نغير شروط وأحكام برنامج الإحالة في أي وقت، يرجى التأكد من مراجعتها بانتظام. إذا استمررت في إحالة الأصدقاء بعد إجراء تغييرات على الشروط والأحكام، فهذا يعني أنك قبلت الشروط الجديدة.';
-}
-
 // Path: onboarding.page1
 class _TranslationsOnboardingPage1Ar implements TranslationsOnboardingPage1En {
 	_TranslationsOnboardingPage1Ar._(this._root);
@@ -687,8 +670,8 @@ class _TranslationsAuthSignUpAr implements TranslationsAuthSignUpEn {
 	@override String get already_account => 'لديك حساب بالفعل؟ ';
 	@override String get any_referral => 'أي إحالة؟ ';
 	@override String get apply_code => 'تطبيق الكود';
-	@override String get or_sign_up_with => 'أو اشترك بـ';
 	@override late final _TranslationsAuthSignUpReferalAr referal = _TranslationsAuthSignUpReferalAr._(_root);
+	@override String get or_sign_up_with => 'أو اشترك بـ';
 	@override late final _TranslationsAuthSignUpValidatorsAr validators = _TranslationsAuthSignUpValidatorsAr._(_root);
 }
 
@@ -1066,6 +1049,7 @@ class _TranslationsVerificationStepsAr implements TranslationsVerificationStepsE
 	@override String get personal_information => 'المعلومات الشخصية';
 	@override String get kContinue => 'متابعة';
 	@override String get start_over => 'ابدأ من جديد';
+	@override String get go_to_home => 'الذهاب للرئيسية';
 	@override String get liveness_check => 'فحص الحياة';
 	@override String get follow_instructions => 'يرجى اتباع التعليمات على الشاشة.';
 	@override String get camera => 'الكاميرا';
@@ -1074,8 +1058,10 @@ class _TranslationsVerificationStepsAr implements TranslationsVerificationStepsE
 	@override String get step_coming_soon => 'الخطوة {currentStep} قريباً';
 	@override String get verified => 'تم التحقق';
 	@override String get in_progress => 'قيد المعالجة';
+	@override String get rejected => 'مرفوض';
 	@override String get verified_success => 'تم التحقق من هويتك بنجاح.';
 	@override String get verification_under_process => 'التحقق قيد المعالجة، سنخطرك قريباً';
+	@override String get verification_rejected => 'تم رفض التحقق الخاص بك. يرجى الاتصال بالدعم للحصول على المساعدة.';
 	@override String get facial_recognition => 'التعرف على الوجه';
 	@override String get continue_action => 'متابعة';
 	@override String get kyc_submitted_successfully => 'تم إرسال KYC بنجاح';
@@ -1222,9 +1208,9 @@ class _TranslationsCardsDetailsAr implements TranslationsCardsDetailsEn {
 	@override String get title => 'تفاصيل البطاقة';
 	@override String get security_info_title => 'معلومات الأمان';
 	@override String get security_info_desc => 'يتم استرداد هذه التفاصيل بأمان وهي مرئية فقط حتى تغادر هذه الشاشة.';
-	@override String get copy_number => 'نسخ رقم البطاقة';
-	@override String get copy_expiry => 'نسخ تاريخ انتهاء الصلاحية';
-	@override String get copy_cvv => 'نسخ CVV';
+	@override String get copy_number => 'رقم البطاقة';
+	@override String get copy_expiry => 'تاريخ انتهاء الصلاحية';
+	@override String get copy_cvv => 'رمز CVV';
 	@override String copied_success({required Object label}) => 'تم نسخ ${label} إلى الحافظة';
 }
 
@@ -1391,6 +1377,23 @@ class _TranslationsSendShareLabelsAr implements TranslationsSendShareLabelsEn {
 	@override String get more => 'المزيد';
 }
 
+// Path: referral.rules
+class _TranslationsReferralRulesAr implements TranslationsReferralRulesEn {
+	_TranslationsReferralRulesAr._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get how_to_refer_title => 'كيفية الإحالة بنجاح';
+	@override String get how_to_refer_content => 'يجب على أصدقائك استخدام رابط الإحالة الفريد الخاص بك أو إدخال معرف الإحالة الخاص بك أثناء التسجيل لإنشاء إحالة ناجحة. بمجرد إتمام الإحالة، لا يمكن تغييرها. لا يمكن إنشاء علاقة إحالة بعد تسجيل المستخدمين بالفعل.';
+	@override String get how_to_earn_title => 'كيفية كسب العمولة';
+	@override String get how_to_earn_content => 'قم بإحالة صديق وستحصل فورًا على عمولة عندما يقوم بتفعيل بطاقته. ستكسب أيضًا عمولات مستمرة على معاملاته، تُسوى بعد 30 يومًا.\n\nبالإضافة إلى ذلك، نقدم برنامج إحالة من المستوى الثاني. ستحصل على المزيد من العمولة التي يكسبها صديقك عندما يحيل آخرين دون التأثير على أرباحه.';
+	@override String get how_to_earn_more_title => 'كيفية كسب المزيد من العمولات';
+	@override String get how_to_earn_more_content => 'قم بزيادة مستوى مكافآتك لكسب المزيد من العمولة.\n\nادعُ الأصدقاء لتفعيل بطاقاتهم وتحقق من مستواك في أي وقت على صفحة الإحالة.';
+	@override String get related_statement_title => 'بيان ذو صلة';
+	@override String get related_statement_content => 'قد نغير شروط وأحكام برنامج الإحالة في أي وقت، يرجى التأكد من مراجعتها بانتظام. إذا استمررت في إحالة الأصدقاء بعد إجراء تغييرات على الشروط والأحكام، فهذا يعني أنك قبلت الشروط الجديدة.';
+}
+
 // Path: auth.sign_in.validators
 class _TranslationsAuthSignInValidatorsAr implements TranslationsAuthSignInValidatorsEn {
 	_TranslationsAuthSignInValidatorsAr._(this._root);
@@ -1403,18 +1406,6 @@ class _TranslationsAuthSignInValidatorsAr implements TranslationsAuthSignInValid
 	@override String get password_required => 'يرجى إدخال كلمة المرور';
 }
 
-// Path: auth.sign_up.validators
-class _TranslationsAuthSignUpValidatorsAr implements TranslationsAuthSignUpValidatorsEn {
-	_TranslationsAuthSignUpValidatorsAr._(this._root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get password_length => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل';
-	@override String get repeat_password_required => 'يرجى تكرار كلمة المرور';
-	@override String get password_mismatch => 'كلمات المرور غير متطابقة';
-}
-
 // Path: auth.sign_up.referal
 class _TranslationsAuthSignUpReferalAr implements TranslationsAuthSignUpReferalEn {
 	_TranslationsAuthSignUpReferalAr._(this._root);
@@ -1425,9 +1416,21 @@ class _TranslationsAuthSignUpReferalAr implements TranslationsAuthSignUpReferalE
 	@override String get do_you_have_a_referral_code => 'هل لديك رمز إحالة؟';
 	@override String get enter_your_referral_code => 'أدخل رمز الإحالة الخاص بك لكسب المكافآت';
 	@override String get enter_referral_code => 'أدخل رمز الإحالة ';
-	@override String get continue_action => 'متابعة';
+	@override String get kContinue => 'متابعة';
 	@override String get congratulations => 'تهانينا!';
 	@override String get you_have_earned => 'لقد ربحت';
+}
+
+// Path: auth.sign_up.validators
+class _TranslationsAuthSignUpValidatorsAr implements TranslationsAuthSignUpValidatorsEn {
+	_TranslationsAuthSignUpValidatorsAr._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get password_length => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل';
+	@override String get repeat_password_required => 'يرجى تكرار كلمة المرور';
+	@override String get password_mismatch => 'كلمات المرور غير متطابقة';
 }
 
 // Path: auth.biometric.types
@@ -1496,6 +1499,7 @@ class _TranslationsDashboardApplyCardErrorsAr implements TranslationsDashboardAp
 	// Translations
 	@override String get virtual_limit => 'يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.';
 	@override String get physical_limit => 'يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط.';
+	@override String get kyc_required => 'يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة.';
 }
 
 // Path: dashboard.deposit.select_currency
@@ -1672,7 +1676,7 @@ extension on TranslationsAr {
 			'auth.sign_up.referal.do_you_have_a_referral_code' => 'هل لديك رمز إحالة؟',
 			'auth.sign_up.referal.enter_your_referral_code' => 'أدخل رمز الإحالة الخاص بك لكسب المكافآت',
 			'auth.sign_up.referal.enter_referral_code' => 'أدخل رمز الإحالة ',
-			'auth.sign_up.referal.continue' => 'متابعة',
+			'auth.sign_up.referal.kContinue' => 'متابعة',
 			'auth.sign_up.referal.congratulations' => 'تهانينا!',
 			'auth.sign_up.referal.you_have_earned' => 'لقد ربحت',
 			'auth.sign_up.or_sign_up_with' => 'أو اشترك بـ',
@@ -1749,6 +1753,7 @@ extension on TranslationsAr {
 			'dashboard.apply_card.price' => '10 USD',
 			'dashboard.apply_card.errors.virtual_limit' => 'يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.',
 			'dashboard.apply_card.errors.physical_limit' => 'يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط.',
+			'dashboard.apply_card.errors.kyc_required' => 'يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة.',
 			'dashboard.physical_card.title' => 'احصل على بطاقتك الفعلية الآن!',
 			'dashboard.physical_card.subtitle' => 'لدينا أكثر من 20 بطاقة لتختار منها. اختر بطاقتك الآن!',
 			'dashboard.team_up.deal' => 'صفقة الفريق',
@@ -1901,6 +1906,7 @@ extension on TranslationsAr {
 			'verification.steps.personal_information' => 'المعلومات الشخصية',
 			'verification.steps.kContinue' => 'متابعة',
 			'verification.steps.start_over' => 'ابدأ من جديد',
+			'verification.steps.go_to_home' => 'الذهاب للرئيسية',
 			'verification.steps.liveness_check' => 'فحص الحياة',
 			'verification.steps.follow_instructions' => 'يرجى اتباع التعليمات على الشاشة.',
 			'verification.steps.camera' => 'الكاميرا',
@@ -1909,8 +1915,10 @@ extension on TranslationsAr {
 			'verification.steps.step_coming_soon' => 'الخطوة {currentStep} قريباً',
 			'verification.steps.verified' => 'تم التحقق',
 			'verification.steps.in_progress' => 'قيد المعالجة',
+			'verification.steps.rejected' => 'مرفوض',
 			'verification.steps.verified_success' => 'تم التحقق من هويتك بنجاح.',
 			'verification.steps.verification_under_process' => 'التحقق قيد المعالجة، سنخطرك قريباً',
+			'verification.steps.verification_rejected' => 'تم رفض التحقق الخاص بك. يرجى الاتصال بالدعم للحصول على المساعدة.',
 			'verification.steps.facial_recognition' => 'التعرف على الوجه',
 			'verification.steps.continue_action' => 'متابعة',
 			'verification.steps.kyc_submitted_successfully' => 'تم إرسال KYC بنجاح',
@@ -2044,9 +2052,9 @@ extension on TranslationsAr {
 			'cards.details.title' => 'تفاصيل البطاقة',
 			'cards.details.security_info_title' => 'معلومات الأمان',
 			'cards.details.security_info_desc' => 'يتم استرداد هذه التفاصيل بأمان وهي مرئية فقط حتى تغادر هذه الشاشة.',
-			'cards.details.copy_number' => 'نسخ رقم البطاقة',
-			'cards.details.copy_expiry' => 'نسخ تاريخ انتهاء الصلاحية',
-			'cards.details.copy_cvv' => 'نسخ CVV',
+			'cards.details.copy_number' => 'رقم البطاقة',
+			'cards.details.copy_expiry' => 'تاريخ انتهاء الصلاحية',
+			'cards.details.copy_cvv' => 'رمز CVV',
 			'cards.details.copied_success' => ({required Object label}) => 'تم نسخ ${label} إلى الحافظة',
 			'cards.days.monday' => 'الاثنين',
 			'cards.days.tuesday' => 'الثلاثاء',
@@ -2134,6 +2142,8 @@ extension on TranslationsAr {
 			'hub.working_hard' => 'نحن نعمل بجد لجلب هذه الميزة لك قريباً. ترقبوا التحديثات!',
 			'success_screen.payment_to' => 'الدفع إلى',
 			'success_screen.amount' => 'المبلغ',
+			_ => null,
+		} ?? switch (path) {
 			'success_screen.transition_info' => 'معلومات التحويل',
 			'success_screen.view_details' => 'عرض تفاصيل التحويل',
 			'success_screen.back_home' => 'العودة للرئيسية',
@@ -2146,8 +2156,6 @@ extension on TranslationsAr {
 			'benefits.total_earned' => 'إجمالي الأرباح (USDT)',
 			'benefits.friends_referred' => 'الأصدقاء المحالون',
 			'benefits.exclusive_offers' => 'عروض حصرية',
-			_ => null,
-		} ?? switch (path) {
 			'benefits.limited_sale' => 'بيع محدود\nخصم 30%',
 			'benefits.lets_invite' => 'دعنا ندعو',
 			'benefits.referral_challenge' => 'تحدي\nالإحالة',

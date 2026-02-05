@@ -1,6 +1,9 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/providers/card_pricing_provider.dart';
+import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/card_application_order.dart';
+import 'package:blonix/view/screens/verification/verification_bottom_sheet.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +33,7 @@ class ChooseCard extends ConsumerStatefulWidget {
 class _ChooseCardState extends ConsumerState<ChooseCard>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  bool _isApplyCardLoading = false;
 
   @override
   void initState() {
@@ -259,17 +263,17 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  onTap: cardListAsync.isLoading
+                  onTap: (cardListAsync.isLoading || _isApplyCardLoading)
                       ? null
-                      : () {
+                      : () async {
                           // Get card list from the async value
                           final cardList = cardListAsync.asData?.value ?? [];
 
                           // Check for card limit based on card type
                           if (isVirtual) {
-                            // Count virtual cards (cardCode: "1303")
+                            // Count virtual cards
                             final virtualCardCount = cardList
-                                .where((card) => card['cardCode'] == "1303")
+                                .where((card) => card['cardCode']?.toString() == CardConstant.virtualCardCodeStr)
                                 .length;
 
                             if (virtualCardCount >= 5) {
@@ -281,9 +285,9 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                               return;
                             }
                           } else {
-                            // Count physical cards (cardCode: "2100")
+                            // Count physical cards
                             final physicalCardCount = cardList
-                                .where((card) => card['cardCode'] == "2100")
+                                .where((card) => card['cardCode']?.toString() == CardConstant.physicalCardCodeStr)
                                 .length;
 
                             if (physicalCardCount >= 5) {
@@ -299,24 +303,64 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                             }
                           }
 
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  CardApplicationOrder(isVirtual: isVirtual),
-                            ),
-                          );
+                          setState(() => _isApplyCardLoading = true);
+                          try {
+                            // Check KYC is completed before allowing card application
+                            final isKycCompleted = await ref
+                                .read(verificationProvider.notifier)
+                                .isKycCompletedForCardApplication();
+                            if (!mounted) return;
+                            if (!isKycCompleted) {
+                              CustomSnackBar.showError(
+                                context,
+                                message: t.dashboard.apply_card.errors.kyc_required,
+                              );
+                              showModalBottomSheet<void>(
+                                context: context,
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (context) => const VerificationBottomSheet(),
+                              );
+                              return;
+                            }
+
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    CardApplicationOrder(isVirtual: isVirtual),
+                              ),
+                            );
+                          } finally {
+                            if (mounted) {
+                              setState(() => _isApplyCardLoading = false);
+                            }
+                          }
                         },
                   borderRadius: BorderRadius.circular(28),
                   child: Center(
-                    child: cardListAsync.isLoading
-                        ? SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              color: isVirtual ? kAppBGColor : kWhiteColor,
-                              strokeWidth: 2,
-                            ),
+                    child: (cardListAsync.isLoading || _isApplyCardLoading)
+                        ? Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                height: 18,
+                                width: 18,
+                                child: CircularProgressIndicator(
+                                  color: isVirtual ? kAppBGColor : kWhiteColor,
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              MyText(
+                                text: t.profile.loading,
+                                size: 10,
+                                weight: FontWeight.w500,
+                                color: isVirtual ? kAppBGColor : kWhiteColor,
+                                fontFamily: "SFPRODISPLAY",
+                              ),
+                            ],
                           )
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -342,7 +386,7 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               ),
             ),
           ),
-          SizedBox(height: 80),
+          SizedBox(height: 120),
         ],
       ),
     );

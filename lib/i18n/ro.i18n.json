@@ -176,7 +176,8 @@
       "price": "10 USD",
       "errors": {
         "virtual_limit": "Poți avea doar până la 5 carduri virtuale.",
-        "physical_limit": "Poți avea doar până la 5 carduri fizice."
+        "physical_limit": "Poți avea doar până la 5 carduri fizice.",
+        "kyc_required": "Finalizează verificarea identității (KYC) pentru a aplica pentru un card."
       }
     },
     "physical_card": {
@@ -382,6 +383,7 @@
       "personal_information": "Informații personale",
       "continue": "Continuă",
       "start_over": "Începe din nou",
+      "go_to_home": "Mergi la Acasă",
       "liveness_check": "Verificare Viață",
       "follow_instructions": "Te rugăm să urmezi instrucțiunile de pe ecran.",
       "camera": "Cameră",
@@ -390,8 +392,10 @@
       "step_coming_soon": "Pasul {currentStep} În curând",
       "verified": "Verificat",
       "in_progress": "În Proces",
+      "rejected": "Respins",
       "verified_success": "Identitatea ta a fost verificată cu succes.",
       "verification_under_process": "Verificarea este în proces, te vom notifica în curând",
+      "verification_rejected": "Verificarea ta a fost respinsă. Te rugăm să contactezi suportul pentru asistență.",
       "facial_recognition": "Recunoaștere Facială",
       "continue_action": "Continuă",
       "kyc_submitted_successfully": "KYC trimis cu succes"

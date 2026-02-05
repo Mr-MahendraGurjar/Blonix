@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/screens/dashboard/cards/deposit_successful_screen.dart';
@@ -262,10 +263,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
-                          widget.cardData['cardCode'] == "1303"
+                          widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                               ? Assets.virtualCardImg
                               : Assets.physicalCardImg,
-                          fit: widget.cardData['cardCode'] == "1303"
+                          fit: widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
                               ? BoxFit.contain
                               : BoxFit.fill,
                         ),
@@ -288,7 +289,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       children: [
                         MyText(
                           text:
-                              "${widget.cardData['cardCode'] == "1303" ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
+                              "${widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
