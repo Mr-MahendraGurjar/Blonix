@@ -106,7 +106,10 @@ class _VerificationBottomSheetState
                           children: [
                             GestureDetector(
                               onTap: () {
-                                if (currentStep == 5 || currentStep == 4) {
+                                if (currentStep == 0) {
+                                  // First screen: close bottom sheet
+                                  Navigator.pop(context);
+                                } else if (currentStep == 5 || currentStep == 4) {
                                   if (widget.onDone != null) {
                                     widget.onDone!();
                                   } else {

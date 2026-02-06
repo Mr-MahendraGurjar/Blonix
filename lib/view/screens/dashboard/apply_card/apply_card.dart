@@ -311,10 +311,6 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                                 .isKycCompletedForCardApplication();
                             if (!mounted) return;
                             if (!isKycCompleted) {
-                              CustomSnackBar.showError(
-                                context,
-                                message: t.dashboard.apply_card.errors.kyc_required,
-                              );
                               showModalBottomSheet<void>(
                                 context: context,
                                 isScrollControlled: true,
