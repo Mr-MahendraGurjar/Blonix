@@ -134,7 +134,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
     }
 
     if (!isPassport && state.idBackImage == null) {
-      CustomSnackBar.showError(context, message: t.verification.scan.upload_id_back);
+      CustomSnackBar.showError(
+        context,
+        message: t.verification.scan.upload_id_back,
+      );
       return false;
     }
 
@@ -173,7 +176,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
       }
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        CustomSnackBar.showError(
+          context,
+          message: t.apply_card.something_went_wrong,
+        );
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -198,7 +204,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 4);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        CustomSnackBar.showError(
+          context,
+          message: t.apply_card.something_went_wrong,
+        );
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -221,10 +230,12 @@ class VerificationNotifier extends Notifier<VerificationState> {
       final response = await _verificationRepository.getKycStatus(token);
       final kycStatus = response['data']?['kycStatus'];
 
-      if (kycStatus == 'submitted' || kycStatus == 'approved') {
+      if (kycStatus == 'approved') {
+        state = state.copyWith(verificationStatus: 'SUCCESS');
+      } else if (kycStatus == 'submitted') {
         try {
-          final livenessResponse = await _verificationRepository
-              .getLivenessStatus(token);
+          final livenessResponse =
+              await _verificationRepository.getLivenessStatus(token);
           final livenessData = livenessResponse['data'];
           final isCompleted = livenessData?['completed'] == true;
           final status = livenessData?['status'] ?? 'Unknown';
@@ -275,14 +286,16 @@ class VerificationNotifier extends Notifier<VerificationState> {
         final response = await _verificationRepository.getKycStatus(token);
         kycStatus = response['data']?['kycStatus'];
 
-        if (kycStatus == 'submitted' || kycStatus == 'approved') {
+        if (kycStatus == 'submitted') {
           final livenessResponse = await _verificationRepository
               .getLivenessStatus(token);
           livenessData = livenessResponse['data'];
         }
       }
 
-      if (kycStatus == 'submitted' || kycStatus == 'approved') {
+      if (kycStatus == 'approved') {
+        state = state.copyWith(verificationStatus: 'SUCCESS', currentStep: 5);
+      } else if (kycStatus == 'submitted') {
         // Step 2: Check Liveness Status
         try {
           final isCompleted = livenessData?['completed'] == true;
@@ -306,7 +319,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
       // If 'not_submitted', do nothing (stay on form step 0/1)
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        CustomSnackBar.showError(
+          context,
+          message: t.apply_card.something_went_wrong,
+        );
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -331,7 +347,10 @@ class VerificationNotifier extends Notifier<VerificationState> {
       state = state.copyWith(currentStep: 5);
     } catch (e) {
       if (context.mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        CustomSnackBar.showError(
+          context,
+          message: t.apply_card.something_went_wrong,
+        );
       }
     } finally {
       state = state.copyWith(isLoading: false);
