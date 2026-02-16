@@ -17,6 +17,11 @@ import '../../../generated/assets.dart';
 import '../../widgets/common_image.dart';
 import '../../widgets/my_text_widget.dart';
 import '../../../i18n/strings.g.dart';
+import 'webview_screen.dart';
+
+/// URLs for legal pages (opened in-app WebView).
+const String _termsAndConditionsUrl = 'https://www.blonix.io/terms-and-conditions';
+const String _privacyPolicyUrl = 'https://www.blonix.io/privacy-policy';
 
 class Profile extends ConsumerStatefulWidget {
   const Profile({super.key});
@@ -434,10 +439,10 @@ class _ProfileState extends ConsumerState<Profile> {
                         );
                       },
                     ),
-                    CustomMenuListItem(
-                      icon: Assets.iconsCenter,
-                      title: t.profile.general.support,
-                    ),
+                    // CustomMenuListItem(
+                    //   icon: Assets.iconsCenter,
+                    //   title: t.profile.general.support,
+                    // ),
                     CustomMenuListItem(
                       icon: Assets.iconsCommunity,
                       title: t.profile.general.community,
@@ -471,6 +476,36 @@ class _ProfileState extends ConsumerState<Profile> {
                       title: t.profile.general.about,
                       trailing: "v 2.4.3.4",
                       trailingColor: Colors.grey.shade400,
+                    ),
+                    CustomMenuListItem(
+                      icon: Assets.iconsRefRules1,
+                      title: 'Terms and Conditions',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => WebViewScreen(
+                              url: _termsAndConditionsUrl,
+                              title: 'Terms and Conditions',
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    CustomMenuListItem(
+                      icon: Assets.cardPrivacyControlIc,
+                      title: 'Privacy Policy',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => WebViewScreen(
+                              url: _privacyPolicyUrl,
+                              title: 'Privacy Policy',
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     SizedBox(height: 24),
                     Material(

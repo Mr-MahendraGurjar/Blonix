@@ -175,8 +175,8 @@
       "apply_button": "Apply Card • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "You can only have up to 5 virtual cards.",
-        "physical_limit": "You can only have up to 5 physical cards.",
+        "virtual_limit": "You can only have up to 2 virtual cards.",
+        "physical_limit": "You can only have up to 3 physical cards.",
         "kyc_required": "Please complete identity verification (KYC) to apply for a card."
       }
     },
@@ -292,7 +292,9 @@
       "support": "Support Center",
       "community": "Community",
       "share": "Share",
-      "about": "About Us"
+      "about": "About Us",
+      "terms_and_conditions": "Terms and Conditions",
+      "privacy_policy": "Privacy Policy"
     },
     "action": {
       "logout": "Log Out"

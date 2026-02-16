@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralTr implements TranslationsProfileGeneralEn {
 	@override String get community => 'Topluluk';
 	@override String get share => 'Paylaş';
 	@override String get about => 'Hakkımızda';
+	@override String get terms_and_conditions => 'Şartlar ve Koşullar';
+	@override String get privacy_policy => 'Gizlilik Politikası';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsTr implements TranslationsDashboardAp
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'Sadece en fazla 5 sanal karta sahip olabilirsiniz.';
-	@override String get physical_limit => 'Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.';
+	@override String get virtual_limit => 'Sadece en fazla 2 sanal karta sahip olabilirsiniz.';
+	@override String get physical_limit => 'Sadece en fazla 3 fiziksel karta sahip olabilirsiniz.';
 	@override String get kyc_required => 'Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsTr {
 			'dashboard.apply_card.physical_card.subtitle' => 'Dokun ve Öde • ATM Çekimi',
 			'dashboard.apply_card.apply_button' => 'Kart Başvurusu • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'Sadece en fazla 5 sanal karta sahip olabilirsiniz.',
-			'dashboard.apply_card.errors.physical_limit' => 'Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.',
+			'dashboard.apply_card.errors.virtual_limit' => 'Sadece en fazla 2 sanal karta sahip olabilirsiniz.',
+			'dashboard.apply_card.errors.physical_limit' => 'Sadece en fazla 3 fiziksel karta sahip olabilirsiniz.',
 			'dashboard.apply_card.errors.kyc_required' => 'Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın.',
 			'dashboard.physical_card.title' => 'Fiziksel kartınızı şimdi alın!',
 			'dashboard.physical_card.subtitle' => 'Seçebileceğiniz 20\'den fazla kartımız var. Kartınızı şimdi seçin!',
@@ -1840,6 +1842,8 @@ extension on TranslationsTr {
 			'profile.general.community' => 'Topluluk',
 			'profile.general.share' => 'Paylaş',
 			'profile.general.about' => 'Hakkımızda',
+			'profile.general.terms_and_conditions' => 'Şartlar ve Koşullar',
+			'profile.general.privacy_policy' => 'Gizlilik Politikası',
 			'profile.action.logout' => 'Çıkış Yap',
 			'profile.change_email' => 'E-postayı Değiştir',
 			'profile.new_email_address' => 'Yeni E-posta Adresi',
@@ -2140,10 +2144,10 @@ extension on TranslationsTr {
 			'hub.coming_soon' => 'Yakında',
 			'hub.got_it' => 'Anladım',
 			'hub.working_hard' => 'Bu özelliği size yakında sunmak için çok çalışıyoruz. Güncellemeler için bizi takip edin!',
-			'success_screen.payment_to' => 'Ödeme',
-			'success_screen.amount' => 'Tutar',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'Ödeme',
+			'success_screen.amount' => 'Tutar',
 			'success_screen.transition_info' => 'Geçiş Bilgileri',
 			'success_screen.view_details' => 'Geçiş detaylarınızı görüntüleyin',
 			'success_screen.back_home' => 'Ana Sayfaya Dön',

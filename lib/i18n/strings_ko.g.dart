@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralKo implements TranslationsProfileGeneralEn {
 	@override String get community => '커뮤니티';
 	@override String get share => '공유';
 	@override String get about => '회사 소개';
+	@override String get terms_and_conditions => '이용약관';
+	@override String get privacy_policy => '개인정보 처리방침';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsKo implements TranslationsDashboardAp
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => '가상 카드는 최대 5개까지 보유할 수 있습니다.';
-	@override String get physical_limit => '실물 카드는 최대 5개까지 보유할 수 있습니다.';
+	@override String get virtual_limit => '가상 카드는 최대 2개까지 보유할 수 있습니다.';
+	@override String get physical_limit => '실물 카드는 최대 3개까지 보유할 수 있습니다.';
 	@override String get kyc_required => '카드를 신청하려면 신원 확인(KYC)을 완료해 주세요.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsKo {
 			'dashboard.apply_card.physical_card.subtitle' => '탭 & 결제 • ATM 출금',
 			'dashboard.apply_card.apply_button' => '카드 신청 • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => '가상 카드는 최대 5개까지 보유할 수 있습니다.',
-			'dashboard.apply_card.errors.physical_limit' => '실물 카드는 최대 5개까지 보유할 수 있습니다.',
+			'dashboard.apply_card.errors.virtual_limit' => '가상 카드는 최대 2개까지 보유할 수 있습니다.',
+			'dashboard.apply_card.errors.physical_limit' => '실물 카드는 최대 3개까지 보유할 수 있습니다.',
 			'dashboard.apply_card.errors.kyc_required' => '카드를 신청하려면 신원 확인(KYC)을 완료해 주세요.',
 			'dashboard.physical_card.title' => '지금 실물 카드를 받으세요!',
 			'dashboard.physical_card.subtitle' => '20개 이상의 카드를 선택할 수 있습니다. 지금 카드를 선택하세요!',
@@ -1840,6 +1842,8 @@ extension on TranslationsKo {
 			'profile.general.community' => '커뮤니티',
 			'profile.general.share' => '공유',
 			'profile.general.about' => '회사 소개',
+			'profile.general.terms_and_conditions' => '이용약관',
+			'profile.general.privacy_policy' => '개인정보 처리방침',
 			'profile.action.logout' => '로그아웃',
 			'profile.change_email' => '이메일 변경',
 			'profile.new_email_address' => '새 이메일 주소',
@@ -2140,10 +2144,10 @@ extension on TranslationsKo {
 			'hub.coming_soon' => '곧 출시',
 			'hub.got_it' => '알겠습니다',
 			'hub.working_hard' => '이 기능을 곧 제공하기 위해 열심히 노력하고 있습니다. 업데이트를 기다려 주세요!',
-			'success_screen.payment_to' => '결제 대상',
-			'success_screen.amount' => '금액',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => '결제 대상',
+			'success_screen.amount' => '금액',
 			'success_screen.transition_info' => '전환 정보',
 			'success_screen.view_details' => '전환 세부정보 보기',
 			'success_screen.back_home' => '홈으로 돌아가기',

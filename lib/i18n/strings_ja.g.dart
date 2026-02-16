@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralJa implements TranslationsProfileGeneralEn {
 	@override String get community => 'コミュニティ';
 	@override String get share => '共有';
 	@override String get about => '私たちについて';
+	@override String get terms_and_conditions => '利用規約';
+	@override String get privacy_policy => 'プライバシーポリシー';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsJa implements TranslationsDashboardAp
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'バーチャルカードは5枚までです。';
-	@override String get physical_limit => '物理カードは5枚までです。';
+	@override String get virtual_limit => 'バーチャルカードは2枚までです。';
+	@override String get physical_limit => '物理カードは3枚までです。';
 	@override String get kyc_required => 'カードを申し込むには本人確認（KYC）を完了してください。';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsJa {
 			'dashboard.apply_card.physical_card.subtitle' => 'タッチ決済 • ATM出金',
 			'dashboard.apply_card.apply_button' => 'カードを申し込む • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'バーチャルカードは5枚までです。',
-			'dashboard.apply_card.errors.physical_limit' => '物理カードは5枚までです。',
+			'dashboard.apply_card.errors.virtual_limit' => 'バーチャルカードは2枚までです。',
+			'dashboard.apply_card.errors.physical_limit' => '物理カードは3枚までです。',
 			'dashboard.apply_card.errors.kyc_required' => 'カードを申し込むには本人確認（KYC）を完了してください。',
 			'dashboard.physical_card.title' => '今すぐ物理カードを入手！',
 			'dashboard.physical_card.subtitle' => '20種類以上のカードから選べます。今すぐ選択！',
@@ -1840,6 +1842,8 @@ extension on TranslationsJa {
 			'profile.general.community' => 'コミュニティ',
 			'profile.general.share' => '共有',
 			'profile.general.about' => '私たちについて',
+			'profile.general.terms_and_conditions' => '利用規約',
+			'profile.general.privacy_policy' => 'プライバシーポリシー',
 			'profile.action.logout' => 'ログアウト',
 			'profile.change_email' => 'メールを変更',
 			'profile.new_email_address' => '新しいメールアドレス',
@@ -2140,10 +2144,10 @@ extension on TranslationsJa {
 			'hub.coming_soon' => '近日公開',
 			'hub.got_it' => '了解しました',
 			'hub.working_hard' => 'この機能をできるだけ早くお届けするために一生懸命取り組んでいます。更新情報をお待ちください！',
-			'success_screen.payment_to' => '支払い先',
-			'success_screen.amount' => '金額',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => '支払い先',
+			'success_screen.amount' => '金額',
 			'success_screen.transition_info' => '移行情報',
 			'success_screen.view_details' => '移行詳細を表示',
 			'success_screen.back_home' => 'ホームに戻る',

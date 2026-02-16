@@ -39,13 +39,14 @@ class CurrencyCardsWidget extends ConsumerWidget {
         ),
         SizedBox(width: 16),
         Expanded(
-          child: _buildCurrencyCard(
-            currency: "USDC",
-            amount: "\$0.00",
-            subtitle: "≈ 0.00 USD",
-            icon: Assets.currencyCryptocurrencyColorUsdc,
-            comingSoon: true,
-          ),
+          child: SizedBox()
+          // _buildCurrencyCard(
+          //   currency: "USDC",
+          //   amount: "\$0.00",
+          //   subtitle: "≈ 0.00 USD",
+          //   icon: Assets.currencyCryptocurrencyColorUsdc,
+          //   comingSoon: true,
+          // ),
         ),
       ],
     );

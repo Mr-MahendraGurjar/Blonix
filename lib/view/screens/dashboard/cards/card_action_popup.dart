@@ -43,7 +43,7 @@ class CardActionPopup extends ConsumerWidget {
                 // Check physical card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final physicalCardCount = cardList
-                    .where((card) => card['cardCode']?.toString() == CardConstant.physicalCardCodeStr)
+                    .where((card) => CardConstant.isPhysicalCard(card))
                     .length;
 
                 if (physicalCardCount >= 5) {
@@ -57,7 +57,10 @@ class CardActionPopup extends ConsumerWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const ChooseCard(initialIndex: 1),
+                    builder: (context) => const ChooseCard(
+                      initialIndex: 1,
+                      showBackButton: true,
+                    ),
                   ),
                 );
               },
@@ -75,7 +78,7 @@ class CardActionPopup extends ConsumerWidget {
                 // Check virtual card limit
                 final cardList = ref.read(cardListProvider).asData?.value ?? [];
                 final virtualCardCount = cardList
-                    .where((card) => card['cardCode']?.toString() == CardConstant.virtualCardCodeStr)
+                    .where((card) => CardConstant.isVirtualCard(card))
                     .length;
 
                 if (virtualCardCount >= 5) {

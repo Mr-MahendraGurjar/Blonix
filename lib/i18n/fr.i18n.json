@@ -175,8 +175,8 @@
       "apply_button": "Demander Carte • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Vous ne pouvez avoir que jusqu'à 5 cartes virtuelles.",
-        "physical_limit": "Vous ne pouvez avoir que jusqu'à 5 cartes physiques.",
+        "virtual_limit": "Vous ne pouvez avoir que jusqu'à 2 cartes virtuelles.",
+        "physical_limit": "Vous ne pouvez avoir que jusqu'à 3 cartes physiques.",
         "kyc_required": "Veuillez compléter la vérification d'identité (KYC) pour demander une carte."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Centre de Support",
       "community": "Communauté",
       "share": "Partager",
-      "about": "À Propos de Nous"
+      "about": "À Propos de Nous",
+      "terms_and_conditions": "Termes et Conditions",
+      "privacy_policy": "Politique de Confidentialité"
     },
     "action": {
       "logout": "Déconnexion"

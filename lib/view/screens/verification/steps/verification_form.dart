@@ -1,10 +1,12 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/excluded_countries.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/verification_provider.dart'; // Import provider
 import 'package:blonix/view/widgets/custom_drop_down.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,7 +29,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
   late TextEditingController _idNumberController;
   late TextEditingController _expiryDateController;
 
-  String _selectedNationality = "";
+  /// Stores country code (e.g. IN, NG) - same source as apply card country list
+  String _selectedNationalityCode = "";
   String _selectedIdType = "";
 
   @override
@@ -41,7 +44,9 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     _idNumberController = TextEditingController(text: state.idNumber);
     _expiryDateController = TextEditingController(text: state.idExpiryDate);
 
-    _selectedNationality = state.nationality ?? "";
+    // State may store code (2 letters) or legacy name
+    final saved = state.nationality ?? "";
+    _selectedNationalityCode = saved.length == 2 ? saved : _nameToCode(saved);
     _selectedIdType = state.idType ?? "";
   }
 
@@ -56,6 +61,17 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     super.dispose();
   }
 
+  /// Map legacy country names to code (for loading existing state)
+  String _nameToCode(String name) {
+    if (name.isEmpty) return '';
+    const map = {
+      'India': 'IN', 'Nigeria': 'NG', 'Ghana': 'GH', 'Kenya': 'KE',
+      'Uganda': 'UG', 'South Africa': 'ZA', 'Tanzania': 'TZ', 'Rwanda': 'RW',
+      'United States': 'US', 'United Arab Emirates': 'AE', 'United Kingdom': 'GB',
+    };
+    return map[name] ?? '';
+  }
+
   void _saveData() {
     ref
         .read(verificationProvider.notifier)
@@ -63,7 +79,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
           firstName: _firstNameController.text,
           lastName: _lastNameController.text,
           dob: _dateController.text,
-          nationality: _selectedNationality,
+          nationality: _selectedNationalityCode,
           idType: _selectedIdType,
           idNumber: _idNumberController.text,
           idExpiryDate: _expiryDateController.text,
@@ -222,7 +238,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                         },
                       ),
 
-                      // Nationality Dropdown
+                      // Nationality - same country list as apply card (exclude: kExcludedCountryCodes)
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -233,37 +249,106 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                             weight: FontWeight.w500,
                           ),
                           SizedBox(height: 4),
-                          CustomDropDown(
-                            hint: t.verification.form.hint.nationality,
-                            items: [
-                              "India",
-                              "Nigeria",
-                              "Ghana",
-                              "Kenya",
-                              "Uganda",
-                              "South Africa",
-                              "Tanzania",
-                              "Rwanda",
-                              "United States",
-                              "United Arab Emirates",
-                              "United Kingdom",
-                            ],
-                            selectedValue: _selectedNationality.isEmpty
-                                ? t.verification.form.hint.nationality
-                                : _selectedNationality,
-                            onChanged: (val) {
-                              setState(() {
-                                _selectedNationality = val.toString();
-                              });
-                            },
+                          FormField<String>(
+                            initialValue: _selectedNationalityCode,
                             validator: (value) {
-                              if (value == null ||
-                                  value.isEmpty ||
-                                  value ==
-                                      t.verification.form.hint.nationality) {
+                              if (value == null || value.isEmpty) {
                                 return "Please select Nationality";
                               }
                               return null;
+                            },
+                            builder: (formState) {
+                              final displayName = _selectedNationalityCode.isEmpty
+                                  ? t.verification.form.hint.nationality
+                                  : (Country.tryParse(_selectedNationalityCode)?.name ?? _selectedNationalityCode);
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      showCountryPicker(
+                                        context: context,
+                                        exclude: kExcludedCountryCodes,
+                                        showPhoneCode: false,
+                                        onSelect: (Country country) {
+                                          setState(() {
+                                            _selectedNationalityCode = country.countryCode;
+                                            formState.didChange(country.countryCode);
+                                          });
+                                        },
+                                        countryListTheme: CountryListThemeData(
+                                          backgroundColor: kAppBGColor,
+                                          textStyle: TextStyle(color: kWhiteColor),
+                                          searchTextStyle: TextStyle(color: kWhiteColor),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(20.0),
+                                            topRight: Radius.circular(20.0),
+                                          ),
+                                          inputDecoration: InputDecoration(
+                                            labelText: context.t.apply_card.search,
+                                            labelStyle: TextStyle(color: kAppGreyColor),
+                                            hintText: context.t.apply_card.start_typing,
+                                            hintStyle: TextStyle(
+                                              color: kAppGreyColor.withValues(alpha: 0.5),
+                                            ),
+                                            prefixIcon: const Icon(
+                                              Icons.search,
+                                              color: kAppGreyColor,
+                                            ),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color: kAppGreyColor.withValues(alpha: 0.2),
+                                              ),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(color: kAppPrimaryColor),
+                                            ),
+                                            border: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color: kAppGreyColor.withValues(alpha: 0.2),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      height: 52,
+                                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(color: kAppGreyColor),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          MyText(
+                                            text: displayName,
+                                            size: 14,
+                                            color: _selectedNationalityCode.isEmpty
+                                                ? kAppGreyColor
+                                                : kWhiteColor,
+                                          ),
+                                          const Icon(
+                                            Icons.keyboard_arrow_down,
+                                            color: kAppGreyColor,
+                                            size: 20,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  if (formState.hasError)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 6),
+                                      child: MyText(
+                                        text: formState.errorText!,
+                                        size: 12,
+                                        color: kAppRedColor,
+                                      ),
+                                    ),
+                                ],
+                              );
                             },
                           ),
                         ],

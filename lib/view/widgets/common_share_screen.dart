@@ -3,12 +3,14 @@ import 'dart:ui' as ui;
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import '../screens/refer_and_earn/referal_code_link_widget.dart';
 import 'package:path_provider/path_provider.dart';
@@ -16,7 +18,10 @@ import 'package:share_plus/share_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class CommonShareScreen extends StatefulWidget {
+/// Base URL for referral/signup links (used when building dynamic link from profile).
+const String _referralSignupBaseUrl = 'https://signup.blonix.io';
+
+class CommonShareScreen extends ConsumerStatefulWidget {
   final String? referralCode;
   final String? referralLink;
   final List<String>? imageAssets;
@@ -24,8 +29,8 @@ class CommonShareScreen extends StatefulWidget {
 
   const CommonShareScreen({
     super.key,
-    this.referralCode = '11230s',
-    this.referralLink = 'https://blonix.app/link/11230s',
+    this.referralCode,
+    this.referralLink,
     this.imageAssets = const [
       Assets.shareImage,
       Assets.shareImage2,
@@ -35,10 +40,10 @@ class CommonShareScreen extends StatefulWidget {
   });
 
   @override
-  State<CommonShareScreen> createState() => _CommonShareScreenState();
+  ConsumerState<CommonShareScreen> createState() => _CommonShareScreenState();
 }
 
-class _CommonShareScreenState extends State<CommonShareScreen> {
+class _CommonShareScreenState extends ConsumerState<CommonShareScreen> {
   late int _currentPage;
   final GlobalKey _shareCardKey = GlobalKey();
 
@@ -50,6 +55,16 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+    final userProfile = authState.userProfile;
+    final effectiveCode = widget.referralCode?.trim().isNotEmpty == true
+        ? widget.referralCode!
+        : (userProfile?['referralCode']?.toString() ?? '').trim();
+    final effectiveLink = widget.referralLink?.trim().isNotEmpty == true
+        ? widget.referralLink!
+        : (effectiveCode.isNotEmpty
+            ? '$_referralSignupBaseUrl/invite/$effectiveCode'
+            : _referralSignupBaseUrl);
     return Scaffold(
       backgroundColor: kAppBGColor,
       appBar: customAppbar(title: t.common.share, context: context),
@@ -135,7 +150,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 18.0),
               child: ReferalCodeLinkWidget(
                 title: 'Referral Code',
-                value: widget.referralCode ?? 'i1230ts',
+                value: effectiveCode.isNotEmpty ? effectiveCode : '—',
               ),
             ),
             const SizedBox(height: 10),
@@ -143,7 +158,7 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 18.0),
               child: ReferalCodeLinkWidget(
                 title: 'Referral Link',
-                value: widget.referralLink ?? 'https://url.fk/i/en/i12dew3',
+                value: effectiveLink,
               ),
             ),
 
@@ -159,22 +174,36 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
                     context,
                     Assets.saveIcon,
                     t.send.share_labels.save,
+                    effectiveCode,
+                    effectiveLink,
                   ),
-                  _shareButton(context, Assets.xIcon, t.send.share_labels.x),
+                  _shareButton(
+                    context,
+                    Assets.xIcon,
+                    t.send.share_labels.x,
+                    effectiveCode,
+                    effectiveLink,
+                  ),
                   _shareButton(
                     context,
                     Assets.telegramIcon,
                     t.send.share_labels.telegram,
+                    effectiveCode,
+                    effectiveLink,
                   ),
                   _shareButton(
                     context,
                     Assets.whatsAppIcon,
                     t.send.share_labels.whatsapp,
+                    effectiveCode,
+                    effectiveLink,
                   ),
                   _shareButton(
                     context,
                     Assets.moreIcon,
                     t.send.share_labels.more,
+                    effectiveCode,
+                    effectiveLink,
                   ),
                 ],
               ),
@@ -186,9 +215,15 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
   }
 
   /// 🔘 Share Icon Button
-  Widget _shareButton(BuildContext context, String svgPath, String label) {
+  Widget _shareButton(
+    BuildContext context,
+    String svgPath,
+    String label,
+    String referralCode,
+    String referralLink,
+  ) {
     return GestureDetector(
-      onTap: () => _handleShareAction(context, label),
+      onTap: () => _handleShareAction(context, label, referralCode, referralLink),
       child: Column(
         children: [
           Container(
@@ -218,7 +253,12 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
     );
   }
 
-  Future<void> _handleShareAction(BuildContext context, String action) async {
+  Future<void> _handleShareAction(
+    BuildContext context,
+    String action,
+    String referralCode,
+    String referralLink,
+  ) async {
     try {
       final saveLabel = t.send.share_labels.save;
       final xLabel = t.send.share_labels.x;
@@ -229,13 +269,13 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
       if (action == saveLabel) {
         await _saveToGallery(context);
       } else if (action == xLabel) {
-        await _shareToTwitter(context);
+        await _shareToTwitter(context, referralCode, referralLink);
       } else if (action == telegramLabel) {
-        await _shareToTelegram(context);
+        await _shareToTelegram(context, referralCode, referralLink);
       } else if (action == whatsappLabel) {
-        await _shareToWhatsApp(context);
+        await _shareToWhatsApp(context, referralCode, referralLink);
       } else if (action == moreLabel) {
-        await _shareMore(context);
+        await _shareMore(context, referralCode, referralLink);
       }
     } catch (e) {
       _showErrorSnackbar(context, '${t.common.error_prefix}: ${e.toString()}');
@@ -311,11 +351,15 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
     return file;
   }
 
-  Future<void> _shareToTwitter(BuildContext context) async {
+  Future<void> _shareToTwitter(
+    BuildContext context,
+    String referralCode,
+    String referralLink,
+  ) async {
     try {
       final file = await _captureAndSaveImage();
       final text =
-          'Join BLONIX with my referral code: ${widget.referralCode}\n${widget.referralLink}';
+          'Join BLONIX with my referral code: $referralCode\n$referralLink';
 
       // Try to open Twitter app first, then fallback to web
       final twitterUrl = 'twitter://post?message=${Uri.encodeComponent(text)}';
@@ -338,11 +382,15 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
     }
   }
 
-  Future<void> _shareToTelegram(BuildContext context) async {
+  Future<void> _shareToTelegram(
+    BuildContext context,
+    String referralCode,
+    String referralLink,
+  ) async {
     try {
       final file = await _captureAndSaveImage();
       final text =
-          'Join BLONIX with my referral code: ${widget.referralCode}\n${widget.referralLink}';
+          'Join BLONIX with my referral code: $referralCode\n$referralLink';
 
       // Try to open Telegram app
       final telegramUrl = 'tg://msg?text=${Uri.encodeComponent(text)}';
@@ -358,11 +406,15 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
     }
   }
 
-  Future<void> _shareToWhatsApp(BuildContext context) async {
+  Future<void> _shareToWhatsApp(
+    BuildContext context,
+    String referralCode,
+    String referralLink,
+  ) async {
     try {
       final file = await _captureAndSaveImage();
       final text =
-          'Join BLONIX with my referral code: ${widget.referralCode}\n${widget.referralLink}';
+          'Join BLONIX with my referral code: $referralCode\n$referralLink';
 
       // Try to open WhatsApp
       final whatsappUrl = 'whatsapp://send?text=${Uri.encodeComponent(text)}';
@@ -378,11 +430,15 @@ class _CommonShareScreenState extends State<CommonShareScreen> {
     }
   }
 
-  Future<void> _shareMore(BuildContext context) async {
+  Future<void> _shareMore(
+    BuildContext context,
+    String referralCode,
+    String referralLink,
+  ) async {
     try {
       final file = await _captureAndSaveImage();
       final text =
-          'Join BLONIX with my referral code: ${widget.referralCode}\n${widget.referralLink}';
+          'Join BLONIX with my referral code: $referralCode\n$referralLink';
 
       await Share.shareXFiles(
         [XFile(file.path)],

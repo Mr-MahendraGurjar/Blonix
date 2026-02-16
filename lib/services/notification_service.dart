@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:blonix/data/network/api_service.dart';
 import 'package:blonix/main.dart';
 import 'package:blonix/models/three_ds_model.dart';
+import 'package:blonix/view/screens/dashboard/notifications_screen.dart';
 import 'package:blonix/view/screens/three_ds_verification/three_ds_screen.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -334,13 +335,24 @@ class NotificationService {
           break;
 
         default:
-          log('📬 [FCM] Unknown notification type: $type');
-          // Navigate to dashboard or home screen
+          log('📬 [FCM] Unknown notification type: $type - navigating to notifications');
+          _navigateToNotificationsScreen();
           break;
       }
     } catch (e) {
       log('❌ [FCM] Error handling notification tap: $e');
     }
+  }
+
+  /// Fallback: navigate to notifications screen when type is unknown or unhandled
+  void _navigateToNotificationsScreen() {
+    if (navigatorKey.currentState == null) return;
+    navigatorKey.currentState!.push(
+      MaterialPageRoute(
+        builder: (context) => const NotificationsScreen(),
+      ),
+    );
+    log('✅ [FCM] Navigated to notifications screen');
   }
 
   /// Handle 3DS verification notification tap

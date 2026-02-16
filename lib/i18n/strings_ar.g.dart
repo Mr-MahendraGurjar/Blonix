@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralAr implements TranslationsProfileGeneralEn {
 	@override String get community => 'المجتمع';
 	@override String get share => 'مشاركة';
 	@override String get about => 'معلومات عنا';
+	@override String get terms_and_conditions => 'الشروط والأحكام';
+	@override String get privacy_policy => 'سياسة الخصوصية';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsAr implements TranslationsDashboardAp
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.';
-	@override String get physical_limit => 'يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط.';
+	@override String get virtual_limit => 'يمكنك امتلاك ما يصل إلى 2 بطاقات افتراضية فقط.';
+	@override String get physical_limit => 'يمكنك امتلاك ما يصل إلى 3 بطاقات فعلية فقط.';
 	@override String get kyc_required => 'يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsAr {
 			'dashboard.apply_card.physical_card.subtitle' => 'انقر وادفع • سحب صراف آلي',
 			'dashboard.apply_card.apply_button' => 'طلب بطاقة • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'يمكنك امتلاك ما يصل إلى 5 بطاقات افتراضية فقط.',
-			'dashboard.apply_card.errors.physical_limit' => 'يمكنك امتلاك ما يصل إلى 5 بطاقات فعلية فقط.',
+			'dashboard.apply_card.errors.virtual_limit' => 'يمكنك امتلاك ما يصل إلى 2 بطاقات افتراضية فقط.',
+			'dashboard.apply_card.errors.physical_limit' => 'يمكنك امتلاك ما يصل إلى 3 بطاقات فعلية فقط.',
 			'dashboard.apply_card.errors.kyc_required' => 'يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة.',
 			'dashboard.physical_card.title' => 'احصل على بطاقتك الفعلية الآن!',
 			'dashboard.physical_card.subtitle' => 'لدينا أكثر من 20 بطاقة لتختار منها. اختر بطاقتك الآن!',
@@ -1840,6 +1842,8 @@ extension on TranslationsAr {
 			'profile.general.community' => 'المجتمع',
 			'profile.general.share' => 'مشاركة',
 			'profile.general.about' => 'معلومات عنا',
+			'profile.general.terms_and_conditions' => 'الشروط والأحكام',
+			'profile.general.privacy_policy' => 'سياسة الخصوصية',
 			'profile.action.logout' => 'تسجيل الخروج',
 			'profile.change_email' => 'تغيير البريد الإلكتروني',
 			'profile.new_email_address' => 'عنوان بريد إلكتروني جديد',
@@ -2140,10 +2144,10 @@ extension on TranslationsAr {
 			'hub.coming_soon' => 'قريباً',
 			'hub.got_it' => 'فهمت',
 			'hub.working_hard' => 'نحن نعمل بجد لجلب هذه الميزة لك قريباً. ترقبوا التحديثات!',
-			'success_screen.payment_to' => 'الدفع إلى',
-			'success_screen.amount' => 'المبلغ',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'الدفع إلى',
+			'success_screen.amount' => 'المبلغ',
 			'success_screen.transition_info' => 'معلومات التحويل',
 			'success_screen.view_details' => 'عرض تفاصيل التحويل',
 			'success_screen.back_home' => 'العودة للرئيسية',

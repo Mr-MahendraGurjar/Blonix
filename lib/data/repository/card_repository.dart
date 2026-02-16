@@ -8,7 +8,6 @@ class CardRepository {
 
   Future<dynamic> applyCard({
     required String token,
-    required int cardCode,
     required String dialCode,
     required String phoneNumber,
     required String email,
@@ -17,7 +16,7 @@ class CardRepository {
     String? promoCode,
   }) async {
     final data = {
-      "cardCode": cardCode,
+      "cardType": isVirtual ? "VIRTUAL" : "PHYSICAL",
       "dialCode": dialCode,
       "phoneNumber": phoneNumber,
       "email": email,

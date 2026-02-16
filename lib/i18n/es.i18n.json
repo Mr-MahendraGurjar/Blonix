@@ -175,8 +175,8 @@
       "apply_button": "Solicitar Tarjeta • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Solo puedes tener hasta 5 tarjetas virtuales.",
-        "physical_limit": "Solo puedes tener hasta 5 tarjetas físicas.",
+        "virtual_limit": "Solo puedes tener hasta 2 tarjetas virtuales.",
+        "physical_limit": "Solo puedes tener hasta 3 tarjetas físicas.",
         "kyc_required": "Completa la verificación de identidad (KYC) para solicitar una tarjeta."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Centro de Soporte",
       "community": "Comunidad",
       "share": "Compartir",
-      "about": "Sobre Nosotros"
+      "about": "Sobre Nosotros",
+      "terms_and_conditions": "Términos y Condiciones",
+      "privacy_policy": "Política de Privacidad"
     },
     "action": {
       "logout": "Cerrar Sesión"

@@ -175,8 +175,8 @@
       "apply_button": "Solicitar Cartão • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Você só pode ter até 5 cartões virtuais.",
-        "physical_limit": "Você só pode ter até 5 cartões físicos.",
+        "virtual_limit": "Você só pode ter até 2 cartões virtuais.",
+        "physical_limit": "Você só pode ter até 3 cartões físicos.",
         "kyc_required": "Conclua a verificação de identidade (KYC) para solicitar um cartão."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Centro de Suporte",
       "community": "Comunidade",
       "share": "Compartilhar",
-      "about": "Sobre Nós"
+      "about": "Sobre Nós",
+      "terms_and_conditions": "Termos e Condições",
+      "privacy_policy": "Política de Privacidade"
     },
     "action": {
       "logout": "Sair"

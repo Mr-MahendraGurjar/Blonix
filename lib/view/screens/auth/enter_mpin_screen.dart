@@ -186,10 +186,11 @@ class _EnterMpinScreenState extends ConsumerState<EnterMpinScreen> {
                           color: kWhiteColor,
                         ),
                         const SizedBox(height: 12),
-                        // PIN Input Fields
+                        // PIN Input Fields (custom keypad only – no system keyboard)
                         MyPinCode4(
                           controller: _pinController,
                           obscureText: !_isPinVisible,
+                          useNativeKeyboard: false,
                           onChanged: (val) {
                             setState(() {
                               _pinError = null;

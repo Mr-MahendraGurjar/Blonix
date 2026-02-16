@@ -108,12 +108,24 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
           break;
         
         default:
-          debugPrint('📬 [Dashboard] Unknown notification type: $type');
+          debugPrint('📬 [Dashboard] Unknown notification type: $type - navigating to notifications');
+          _navigateToNotificationsScreen();
           break;
       }
     } catch (e) {
       debugPrint('❌ [Dashboard] Error handling notification tap: $e');
     }
+  }
+
+  /// Fallback: navigate to notifications screen when type is unknown or unhandled
+  void _navigateToNotificationsScreen() {
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => const NotificationsScreen(),
+      ),
+    );
+    debugPrint('✅ [Dashboard] Navigated to notifications screen');
   }
 
   /// Handle 3DS verification notification

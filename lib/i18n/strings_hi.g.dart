@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralHi implements TranslationsProfileGeneralEn {
 	@override String get community => 'समुदाय';
 	@override String get share => 'साझा करें';
 	@override String get about => 'हमारे बारे में';
+	@override String get terms_and_conditions => 'नियम और शर्तें';
+	@override String get privacy_policy => 'गोपनीयता नीति';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsHi implements TranslationsDashboardAp
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।';
-	@override String get physical_limit => 'आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।';
+	@override String get virtual_limit => 'आपके पास केवल 2 वर्चुअल कार्ड हो सकते हैं।';
+	@override String get physical_limit => 'आपके पास केवल 3 भौतिक कार्ड हो सकते हैं।';
 	@override String get kyc_required => 'कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsHi {
 			'dashboard.apply_card.physical_card.subtitle' => 'टैप करें और भुगतान करें • एटीएम निकासी',
 			'dashboard.apply_card.apply_button' => 'कार्ड आवेदन • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'आपके पास केवल 5 वर्चुअल कार्ड हो सकते हैं।',
-			'dashboard.apply_card.errors.physical_limit' => 'आपके पास केवल 5 भौतिक कार्ड हो सकते हैं।',
+			'dashboard.apply_card.errors.virtual_limit' => 'आपके पास केवल 2 वर्चुअल कार्ड हो सकते हैं।',
+			'dashboard.apply_card.errors.physical_limit' => 'आपके पास केवल 3 भौतिक कार्ड हो सकते हैं।',
 			'dashboard.apply_card.errors.kyc_required' => 'कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।',
 			'dashboard.physical_card.title' => 'अपना भौतिक कार्ड अभी प्राप्त करें!',
 			'dashboard.physical_card.subtitle' => 'हमारे पास आपके चुनने के लिए 20+ कार्ड हैं। अभी अपना कार्ड चुनें!',
@@ -1840,6 +1842,8 @@ extension on TranslationsHi {
 			'profile.general.community' => 'समुदाय',
 			'profile.general.share' => 'साझा करें',
 			'profile.general.about' => 'हमारे बारे में',
+			'profile.general.terms_and_conditions' => 'नियम और शर्तें',
+			'profile.general.privacy_policy' => 'गोपनीयता नीति',
 			'profile.action.logout' => 'लॉग आउट',
 			'profile.change_email' => 'ईमेल बदलें',
 			'profile.new_email_address' => 'नया ईमेल पता',
@@ -2140,10 +2144,10 @@ extension on TranslationsHi {
 			'hub.coming_soon' => 'जल्द ही आ रहा है',
 			'hub.got_it' => 'समझ गया',
 			'hub.working_hard' => 'हम जल्द ही इस सुविधा को आपके लिए लाने के लिए कड़ी मेहनत कर रहे हैं। अपडेट के लिए बने रहें!',
-			'success_screen.payment_to' => 'भुगतान करने के लिए',
-			'success_screen.amount' => 'राशि',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'भुगतान करने के लिए',
+			'success_screen.amount' => 'राशि',
 			'success_screen.transition_info' => 'संक्रमण जानकारी',
 			'success_screen.view_details' => 'अपने संक्रमण विवरण देखें',
 			'success_screen.back_home' => 'होम पर वापस जाएं',

@@ -175,8 +175,8 @@
       "apply_button": "Złóż Wniosek o Kartę • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Możesz mieć tylko do 5 kart wirtualnych.",
-        "physical_limit": "Możesz mieć tylko do 5 kart fizycznych.",
+        "virtual_limit": "Możesz mieć tylko do 2 kart wirtualnych.",
+        "physical_limit": "Możesz mieć tylko do 3 kart fizycznych.",
         "kyc_required": "Aby złożyć wniosek o kartę, ukończ weryfikację tożsamości (KYC)."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Centrum Wsparcia",
       "community": "Społeczność",
       "share": "Udostępnij",
-      "about": "O Nas"
+      "about": "O Nas",
+      "terms_and_conditions": "Regulamin",
+      "privacy_policy": "Polityka prywatności"
     },
     "action": {
       "logout": "Wyloguj"

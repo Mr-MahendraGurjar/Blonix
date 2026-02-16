@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralEs implements TranslationsProfileGeneralEn {
 	@override String get community => 'Comunidad';
 	@override String get share => 'Compartir';
 	@override String get about => 'Sobre Nosotros';
+	@override String get terms_and_conditions => 'Términos y Condiciones';
+	@override String get privacy_policy => 'Política de Privacidad';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsEs implements TranslationsDashboardAp
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'Solo puedes tener hasta 5 tarjetas virtuales.';
-	@override String get physical_limit => 'Solo puedes tener hasta 5 tarjetas físicas.';
+	@override String get virtual_limit => 'Solo puedes tener hasta 2 tarjetas virtuales.';
+	@override String get physical_limit => 'Solo puedes tener hasta 3 tarjetas físicas.';
 	@override String get kyc_required => 'Completa la verificación de identidad (KYC) para solicitar una tarjeta.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsEs {
 			'dashboard.apply_card.physical_card.subtitle' => 'Toca y Paga • Retiro en ATM',
 			'dashboard.apply_card.apply_button' => 'Solicitar Tarjeta • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'Solo puedes tener hasta 5 tarjetas virtuales.',
-			'dashboard.apply_card.errors.physical_limit' => 'Solo puedes tener hasta 5 tarjetas físicas.',
+			'dashboard.apply_card.errors.virtual_limit' => 'Solo puedes tener hasta 2 tarjetas virtuales.',
+			'dashboard.apply_card.errors.physical_limit' => 'Solo puedes tener hasta 3 tarjetas físicas.',
 			'dashboard.apply_card.errors.kyc_required' => 'Completa la verificación de identidad (KYC) para solicitar una tarjeta.',
 			'dashboard.physical_card.title' => '¡Obtén tu tarjeta física ahora!',
 			'dashboard.physical_card.subtitle' => 'Tenemos más de 20 tarjetas para que elijas. ¡Selecciona tu tarjeta ahora!',
@@ -1840,6 +1842,8 @@ extension on TranslationsEs {
 			'profile.general.community' => 'Comunidad',
 			'profile.general.share' => 'Compartir',
 			'profile.general.about' => 'Sobre Nosotros',
+			'profile.general.terms_and_conditions' => 'Términos y Condiciones',
+			'profile.general.privacy_policy' => 'Política de Privacidad',
 			'profile.action.logout' => 'Cerrar Sesión',
 			'profile.change_email' => 'Cambiar Correo',
 			'profile.new_email_address' => 'Nueva Dirección de Correo',
@@ -2140,10 +2144,10 @@ extension on TranslationsEs {
 			'hub.coming_soon' => 'Próximamente',
 			'hub.got_it' => 'Entendido',
 			'hub.working_hard' => '¡Estamos trabajando duro para traerte esta función pronto. ¡Mantente atento a las actualizaciones!',
-			'success_screen.payment_to' => 'Pago a',
-			'success_screen.amount' => 'Monto',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'Pago a',
+			'success_screen.amount' => 'Monto',
 			'success_screen.transition_info' => 'Información de Transacción',
 			'success_screen.view_details' => 'Ver detalles de tu transacción',
 			'success_screen.back_home' => 'Volver al Inicio',

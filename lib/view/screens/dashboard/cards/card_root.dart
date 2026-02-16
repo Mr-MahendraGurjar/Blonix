@@ -1,4 +1,6 @@
+import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/providers/card_pricing_provider.dart';
 import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/screens/dashboard/apply_card/apply_card.dart';
 import 'package:blonix/view/screens/dashboard/cards/cards_screen.dart';
@@ -16,13 +18,25 @@ class CardRoot extends ConsumerStatefulWidget {
 }
 
 class _CardRootState extends ConsumerState<CardRoot> {
+  /// Same display filter as CardsScreen: virtual cards always; physical only if cardStatus == 4.
+  static List<dynamic> _filterDisplayableCards(List<dynamic> cardList) {
+    return cardList.where((card) {
+      final cardStatus = card['cardStatus'];
+      if (CardConstant.isVirtualCard(card)) return true;
+      if (CardConstant.isPhysicalCard(card)) return cardStatus == 4;
+      return true;
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cardListAsync = ref.watch(cardListProvider);
+    final cardPricingState = ref.watch(cardPricingProvider);
 
     return cardListAsync.when(
       data: (cardList) {
-        if (cardList.isNotEmpty) {
+        final displayableCards = _filterDisplayableCards(cardList);
+        if (displayableCards.isNotEmpty) {
           final highlightId = ref.watch(cardIdToSelectProvider);
           return CardsScreen(
             cardList: cardList,
@@ -36,6 +50,8 @@ class _CardRootState extends ConsumerState<CardRoot> {
         return ChooseCard(
           controller: widget.controller,
           onTabChange: widget.onTabChange,
+          cardListAsync: cardListAsync,
+          cardPricingState: cardPricingState,
         );
       },
       loading: () => Scaffold(
@@ -44,7 +60,11 @@ class _CardRootState extends ConsumerState<CardRoot> {
           child: Lottie.asset(Assets.lottieLoadingAnimation, height: 100),
         ),
       ),
-      error: (error, stack) => ChooseCard(controller: widget.controller),
+      error: (error, stack) => ChooseCard(
+        controller: widget.controller,
+        cardListAsync: cardListAsync,
+        cardPricingState: cardPricingState,
+      ),
     );
   }
 }

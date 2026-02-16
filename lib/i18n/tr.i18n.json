@@ -175,8 +175,8 @@
       "apply_button": "Kart Başvurusu • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Sadece en fazla 5 sanal karta sahip olabilirsiniz.",
-        "physical_limit": "Sadece en fazla 5 fiziksel karta sahip olabilirsiniz.",
+        "virtual_limit": "Sadece en fazla 2 sanal karta sahip olabilirsiniz.",
+        "physical_limit": "Sadece en fazla 3 fiziksel karta sahip olabilirsiniz.",
         "kyc_required": "Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Destek Merkezi",
       "community": "Topluluk",
       "share": "Paylaş",
-      "about": "Hakkımızda"
+      "about": "Hakkımızda",
+      "terms_and_conditions": "Şartlar ve Koşullar",
+      "privacy_policy": "Gizlilik Politikası"
     },
     "action": {
       "logout": "Çıkış Yap"

@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralRo implements TranslationsProfileGeneralEn {
 	@override String get community => 'Comunitate';
 	@override String get share => 'Partajează';
 	@override String get about => 'Despre Noi';
+	@override String get terms_and_conditions => 'Termeni și Condiții';
+	@override String get privacy_policy => 'Politica de Confidențialitate';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsRo implements TranslationsDashboardAp
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'Poți avea doar până la 5 carduri virtuale.';
-	@override String get physical_limit => 'Poți avea doar până la 5 carduri fizice.';
+	@override String get virtual_limit => 'Poți avea doar până la 2 carduri virtuale.';
+	@override String get physical_limit => 'Poți avea doar până la 3 carduri fizice.';
 	@override String get kyc_required => 'Finalizează verificarea identității (KYC) pentru a aplica pentru un card.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsRo {
 			'dashboard.apply_card.physical_card.subtitle' => 'Atinge & Plătește • Retragere ATM',
 			'dashboard.apply_card.apply_button' => 'Aplică Card • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'Poți avea doar până la 5 carduri virtuale.',
-			'dashboard.apply_card.errors.physical_limit' => 'Poți avea doar până la 5 carduri fizice.',
+			'dashboard.apply_card.errors.virtual_limit' => 'Poți avea doar până la 2 carduri virtuale.',
+			'dashboard.apply_card.errors.physical_limit' => 'Poți avea doar până la 3 carduri fizice.',
 			'dashboard.apply_card.errors.kyc_required' => 'Finalizează verificarea identității (KYC) pentru a aplica pentru un card.',
 			'dashboard.physical_card.title' => 'Obține cardul fizic acum!',
 			'dashboard.physical_card.subtitle' => 'Avem peste 20 de carduri din care să alegi. Selectează-ți cardul acum!',
@@ -1840,6 +1842,8 @@ extension on TranslationsRo {
 			'profile.general.community' => 'Comunitate',
 			'profile.general.share' => 'Partajează',
 			'profile.general.about' => 'Despre Noi',
+			'profile.general.terms_and_conditions' => 'Termeni și Condiții',
+			'profile.general.privacy_policy' => 'Politica de Confidențialitate',
 			'profile.action.logout' => 'Deconectare',
 			'profile.change_email' => 'Schimbă Email',
 			'profile.new_email_address' => 'Adresă Email Nouă',
@@ -2140,10 +2144,10 @@ extension on TranslationsRo {
 			'hub.coming_soon' => 'În curând',
 			'hub.got_it' => 'Am înțeles',
 			'hub.working_hard' => 'Lucrăm din greu pentru a vă aduce această funcție în curând. Rămâneți la curent cu actualizările!',
-			'success_screen.payment_to' => 'Plată către',
-			'success_screen.amount' => 'Sumă',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'Plată către',
+			'success_screen.amount' => 'Sumă',
 			'success_screen.transition_info' => 'Informații Tranziție',
 			'success_screen.view_details' => 'Vezi detaliile tranziției tale',
 			'success_screen.back_home' => 'Înapoi Acasă',

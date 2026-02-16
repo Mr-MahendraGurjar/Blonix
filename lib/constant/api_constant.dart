@@ -1,5 +1,6 @@
 class ApiConstant {
-  static const String baseUrl = 'https://api.blonix.io/api/v1';
+  // static const String baseUrl = 'https://30sl2l7n-8180.inc1.devtunnels.ms/api/v1';
+    static const String baseUrl = 'https://api.blonix.io/api/v1';
 
   // User Endpoints
   static const String checkUserExists = '/user/check-exists';

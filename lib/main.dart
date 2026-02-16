@@ -3,6 +3,8 @@ import 'package:blonix/models/three_ds_model.dart';
 import 'package:blonix/providers/three_ds_provider.dart';
 import 'package:blonix/services/socket_service.dart';
 import 'package:blonix/view/screens/three_ds_verification/three_ds_screen.dart';
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,16 +33,37 @@ void main() async {
   
   // Load saved locale before running the app
   await _loadSavedLocale();
-  
+
+  // Global fix for Android 15/16 edge-to-edge: respect system insets so content
+  // is not drawn under status bar, navigation bar, or display cutouts.
+  await _setupEdgeToEdge();
+
   // Initialize Socket.IO service for 3DS verification
   _initializeSocketService();
-  
+
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]).then((_) {
     runApp(TranslationProvider(child: const ProviderScope(child: MyApp())));
   });
+}
+
+/// Configures edge-to-edge display and transparent system UI so that a single
+/// global [SafeArea] in [MaterialApp.builder] correctly insets content on
+/// Android 15/16 (and other devices with notches/gesture bars).
+Future<void> _setupEdgeToEdge() async {
+  if (!Platform.isAndroid) return;
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.light,
+      systemNavigationBarDividerColor: Colors.transparent,
+    ),
+  );
 }
 
 Future<void> _loadSavedLocale() async {
@@ -250,6 +273,20 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         fontFamily: 'SFPRODISPLAY',
         useMaterial3: true,
       ),
+      // Global safe area for Android 15/16 edge-to-edge: insets content once
+      // and overrides MediaQuery so per-screen SafeArea does not double-pad.
+      builder: (context, child) {
+        if (child == null) return const SizedBox.shrink();
+        return SafeArea(
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              padding: EdgeInsets.zero,
+              viewPadding: EdgeInsets.zero,
+            ),
+            child: child,
+          ),
+        );
+      },
       home: const SplashScreen(),
     );
   }

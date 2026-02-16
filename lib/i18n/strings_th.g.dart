@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralTh implements TranslationsProfileGeneralEn {
 	@override String get community => 'ชุมชน';
 	@override String get share => 'แชร์';
 	@override String get about => 'เกี่ยวกับเรา';
+	@override String get terms_and_conditions => 'ข้อกำหนดและเงื่อนไข';
+	@override String get privacy_policy => 'นโยบายความเป็นส่วนตัว';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsTh implements TranslationsDashboardAp
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น';
-	@override String get physical_limit => 'คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น';
+	@override String get virtual_limit => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 2 ใบเท่านั้น';
+	@override String get physical_limit => 'คุณสามารถมีบัตรจริงได้สูงสุด 3 ใบเท่านั้น';
 	@override String get kyc_required => 'กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsTh {
 			'dashboard.apply_card.physical_card.subtitle' => 'แตะและชำระเงิน • ถอนเงิน ATM',
 			'dashboard.apply_card.apply_button' => 'สมัครบัตร • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 5 ใบเท่านั้น',
-			'dashboard.apply_card.errors.physical_limit' => 'คุณสามารถมีบัตรจริงได้สูงสุด 5 ใบเท่านั้น',
+			'dashboard.apply_card.errors.virtual_limit' => 'คุณสามารถมีบัตรเสมือนได้สูงสุด 2 ใบเท่านั้น',
+			'dashboard.apply_card.errors.physical_limit' => 'คุณสามารถมีบัตรจริงได้สูงสุด 3 ใบเท่านั้น',
 			'dashboard.apply_card.errors.kyc_required' => 'กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร',
 			'dashboard.physical_card.title' => 'รับบัตรจริงของคุณตอนนี้!',
 			'dashboard.physical_card.subtitle' => 'เรามีบัตรมากกว่า 20 ใบให้คุณเลือก เลือกบัตรของคุณตอนนี้เลย!',
@@ -1840,6 +1842,8 @@ extension on TranslationsTh {
 			'profile.general.community' => 'ชุมชน',
 			'profile.general.share' => 'แชร์',
 			'profile.general.about' => 'เกี่ยวกับเรา',
+			'profile.general.terms_and_conditions' => 'ข้อกำหนดและเงื่อนไข',
+			'profile.general.privacy_policy' => 'นโยบายความเป็นส่วนตัว',
 			'profile.action.logout' => 'ออกจากระบบ',
 			'profile.change_email' => 'เปลี่ยนอีเมล',
 			'profile.new_email_address' => 'ที่อยู่อีเมลใหม่',
@@ -2140,10 +2144,10 @@ extension on TranslationsTh {
 			'hub.coming_soon' => 'เร็วๆ นี้',
 			'hub.got_it' => 'เข้าใจแล้ว',
 			'hub.working_hard' => 'เรากำลังทำงานอย่างหนักเพื่อนำคุณสมบัตินี้มาให้คุณเร็วๆ นี้ ติดตามอัปเดต!',
-			'success_screen.payment_to' => 'ชำระเงินให้',
-			'success_screen.amount' => 'จำนวนเงิน',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'ชำระเงินให้',
+			'success_screen.amount' => 'จำนวนเงิน',
 			'success_screen.transition_info' => 'ข้อมูลการเปลี่ยนผ่าน',
 			'success_screen.view_details' => 'ดูรายละเอียดการเปลี่ยนผ่านของคุณ',
 			'success_screen.back_home' => 'กลับหน้าแรก',

@@ -66,14 +66,14 @@ class WithdrawBottomSheet extends StatelessWidget {
                             );
                           },
                         ),
-                        SizedBox(height: 10),
-                        CustomSelectTypeWidget(
-                          svgPath: 'assets/icons/fiat_payout_bs_icon.svg',
-                          title: t.earn.withdraw.fiat.title,
-                          subtitle: t.earn.withdraw.fiat.subtitle,
-                          isComingSoon: true,
-                          onTap: () {},
-                        ),
+                        SizedBox(height: 30),
+                        // CustomSelectTypeWidget(
+                        //   svgPath: 'assets/icons/fiat_payout_bs_icon.svg',
+                        //   title: t.earn.withdraw.fiat.title,
+                        //   subtitle: t.earn.withdraw.fiat.subtitle,
+                        //   isComingSoon: true,
+                        //   onTap: () {},
+                        // ),
                       ],
                     ),
                   ],

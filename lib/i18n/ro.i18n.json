@@ -175,8 +175,8 @@
       "apply_button": "Aplică Card • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "Poți avea doar până la 5 carduri virtuale.",
-        "physical_limit": "Poți avea doar până la 5 carduri fizice.",
+        "virtual_limit": "Poți avea doar până la 2 carduri virtuale.",
+        "physical_limit": "Poți avea doar până la 3 carduri fizice.",
         "kyc_required": "Finalizează verificarea identității (KYC) pentru a aplica pentru un card."
       }
     },
@@ -302,7 +302,9 @@
       "support": "Centru de Suport",
       "community": "Comunitate",
       "share": "Partajează",
-      "about": "Despre Noi"
+      "about": "Despre Noi",
+      "terms_and_conditions": "Termeni și Condiții",
+      "privacy_policy": "Politica de Confidențialitate"
     },
     "action": {
       "logout": "Deconectare"

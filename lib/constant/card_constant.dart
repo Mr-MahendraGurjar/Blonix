@@ -1,21 +1,29 @@
-/// Card type codes used for apply-card API and card list filtering.
-/// API may return [cardCode] as int or string depending on endpoint.
+/// Card type codes used for identifying virtual vs physical from card-list API.
+/// API returns [cardType]: 2 = virtual, 1 = physical.
 class CardConstant {
   CardConstant._();
 
-//// prod - 1303, 2100
-//// staging - 1100, 2100
+  /// Virtual card type (card-list API: cardType field).
+  static const int virtualCardType = 2;
 
+  /// Physical card type (card-list API: cardType field).
+  static const int physicalCardType = 1;
 
-  /// Virtual card code (apply-card API and comparisons).
-  static const int virtualCardCode = 1303;
+  /// Returns cardType as int from a card map (handles int or string from API).
+  static int? cardTypeValue(Map<String, dynamic>? card) {
+    if (card == null) return null;
+    final v = card['cardType'];
+    if (v == null) return null;
+    if (v is int) return v;
+    if (v is String) return int.tryParse(v);
+    return null;
+  }
 
-  /// Physical card code (apply-card API and comparisons).
-  static const int physicalCardCode = 2100;
+  /// True if card is virtual (cardType == 2).
+  static bool isVirtualCard(Map<String, dynamic>? card) =>
+      cardTypeValue(card) == virtualCardType;
 
-  /// Virtual card code as string (when API returns cardCode as string).
-  static const String virtualCardCodeStr = '1303';
-
-  /// Physical card code as string (when API returns cardCode as string).
-  static const String physicalCardCodeStr = '2100';
+  /// True if card is physical (cardType == 1).
+  static bool isPhysicalCard(Map<String, dynamic>? card) =>
+      cardTypeValue(card) == physicalCardType;
 }

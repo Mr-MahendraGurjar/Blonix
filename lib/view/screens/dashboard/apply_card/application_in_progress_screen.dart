@@ -11,11 +11,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ApplicationInProgressScreen extends ConsumerWidget {
   final String? cardId;
+  final String? userCode;
+  final String? cardType;
+  final Map<String, dynamic>? payment;
 
-  const ApplicationInProgressScreen({super.key, this.cardId});
+  const ApplicationInProgressScreen({
+    super.key,
+    this.cardId,
+    this.userCode,
+    this.cardType,
+    this.payment,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final amount = payment != null
+        ? (payment!['amount'] is num
+            ? (payment!['amount'] as num).toDouble()
+            : null)
+        : null;
+    final remainingBalance = payment != null
+        ? (payment!['remainingBalance'] is num
+            ? (payment!['remainingBalance'] as num).toDouble()
+            : null)
+        : null;
+
     return Scaffold(
       appBar: customAppbar(context: context, title: context.t.apply_card.title),
       body: Padding(
@@ -61,6 +81,23 @@ class ApplicationInProgressScreen extends ConsumerWidget {
               fontFamily: "SFPRODISPLAY",
               textAlign: TextAlign.center,
             ),
+            if (userCode != null && userCode!.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: kWhiteColor.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: MyText(
+                  text: 'Ref: $userCode',
+                  size: 13,
+                  weight: FontWeight.w500,
+                  color: kAppGreyColor,
+                  fontFamily: "SFPRODISPLAY",
+                ),
+              ),
+            ],
             const Spacer(),
             MyButton.filled(
               buttonText: context.t.apply_card.back_home,

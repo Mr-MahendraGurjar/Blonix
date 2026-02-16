@@ -175,8 +175,8 @@
       "apply_button": "카드 신청 • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "가상 카드는 최대 5개까지 보유할 수 있습니다.",
-        "physical_limit": "실물 카드는 최대 5개까지 보유할 수 있습니다.",
+        "virtual_limit": "가상 카드는 최대 2개까지 보유할 수 있습니다.",
+        "physical_limit": "실물 카드는 최대 3개까지 보유할 수 있습니다.",
         "kyc_required": "카드를 신청하려면 신원 확인(KYC)을 완료해 주세요."
       }
     },
@@ -302,7 +302,9 @@
       "support": "지원 센터",
       "community": "커뮤니티",
       "share": "공유",
-      "about": "회사 소개"
+      "about": "회사 소개",
+      "terms_and_conditions": "이용약관",
+      "privacy_policy": "개인정보 처리방침"
     },
     "action": {
       "logout": "로그아웃"

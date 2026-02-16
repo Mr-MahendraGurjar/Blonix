@@ -1735,6 +1735,12 @@ class TranslationsProfileGeneralEn {
 
 	/// en: 'About Us'
 	String get about => 'About Us';
+
+	/// en: 'Terms and Conditions'
+	String get terms_and_conditions => 'Terms and Conditions';
+
+	/// en: 'Privacy Policy'
+	String get privacy_policy => 'Privacy Policy';
 }
 
 // Path: profile.action
@@ -2734,11 +2740,11 @@ class TranslationsDashboardApplyCardErrorsEn {
 
 	// Translations
 
-	/// en: 'You can only have up to 5 virtual cards.'
-	String get virtual_limit => 'You can only have up to 5 virtual cards.';
+	/// en: 'You can only have up to 2 virtual cards.'
+	String get virtual_limit => 'You can only have up to 2 virtual cards.';
 
-	/// en: 'You can only have up to 5 physical cards.'
-	String get physical_limit => 'You can only have up to 5 physical cards.';
+	/// en: 'You can only have up to 3 physical cards.'
+	String get physical_limit => 'You can only have up to 3 physical cards.';
 
 	/// en: 'Please complete identity verification (KYC) to apply for a card.'
 	String get kyc_required => 'Please complete identity verification (KYC) to apply for a card.';
@@ -3068,8 +3074,8 @@ extension on Translations {
 			'dashboard.apply_card.physical_card.subtitle' => 'Tap & Pay • ATM withdrawal ',
 			'dashboard.apply_card.apply_button' => 'Apply Card • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'You can only have up to 5 virtual cards.',
-			'dashboard.apply_card.errors.physical_limit' => 'You can only have up to 5 physical cards.',
+			'dashboard.apply_card.errors.virtual_limit' => 'You can only have up to 2 virtual cards.',
+			'dashboard.apply_card.errors.physical_limit' => 'You can only have up to 3 physical cards.',
 			'dashboard.apply_card.errors.kyc_required' => 'Please complete identity verification (KYC) to apply for a card.',
 			'dashboard.physical_card.title' => 'Get your physical card now!',
 			'dashboard.physical_card.subtitle' => 'We have 20+ cards for you to choose from. Select your card now!',
@@ -3147,6 +3153,8 @@ extension on Translations {
 			'profile.general.community' => 'Community',
 			'profile.general.share' => 'Share',
 			'profile.general.about' => 'About Us',
+			'profile.general.terms_and_conditions' => 'Terms and Conditions',
+			'profile.general.privacy_policy' => 'Privacy Policy',
 			'profile.action.logout' => 'Log Out',
 			'profile.change_email' => 'Change Email',
 			'profile.new_email_address' => 'New Email Address',
@@ -3457,10 +3465,10 @@ extension on Translations {
 			'cards.days.friday' => 'Friday',
 			'cards.days.saturday' => 'Saturday',
 			'cards.days.sunday' => 'Sunday',
-			'cards.months.jan' => 'Jan',
-			'cards.months.feb' => 'Feb',
 			_ => null,
 		} ?? switch (path) {
+			'cards.months.jan' => 'Jan',
+			'cards.months.feb' => 'Feb',
 			'cards.months.mar' => 'Mar',
 			'cards.months.apr' => 'Apr',
 			'cards.months.may' => 'May',

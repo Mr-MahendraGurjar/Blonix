@@ -151,9 +151,14 @@ class VerificationNotifier extends Notifier<VerificationState> {
         throw Exception('Authentication token not found');
       }
 
+      // Nationality is stored as country code (same list as apply card) or legacy name
+      final countryArea = (state.nationality != null && state.nationality!.length == 2)
+          ? state.nationality!
+          : _mapCountryToCode(state.nationality ?? '');
+
       await _verificationRepository.submitKyc(
         token: token,
-        countryArea: _mapCountryToCode(state.nationality ?? ''),
+        countryArea: countryArea,
         firstNameEn: state.firstName ?? '',
         lastNameEn: state.lastName ?? '',
         birthday: state.dob ?? '',

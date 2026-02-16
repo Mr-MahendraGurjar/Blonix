@@ -10,6 +10,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../generated/assets.dart';
 import '../../../i18n/strings.g.dart';
@@ -241,9 +242,11 @@ class _SignUpState extends ConsumerState<SignUp>
                                   ),
                                   TextSpan(
                                     recognizer: TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // TODO: Navigate to Terms of Service page
-                                        // Navigator.push(...);
+                                      ..onTap = () async {
+                                        final uri = Uri.parse('https://www.blonix.io/terms-and-conditions');
+                                        if (await canLaunchUrl(uri)) {
+                                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                        }
                                       },
                                     text: 'Terms of Service',
                                     style: TextStyle(
@@ -266,9 +269,11 @@ class _SignUpState extends ConsumerState<SignUp>
                                   ),
                                   TextSpan(
                                     recognizer: TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // TODO: Navigate to Privacy Policy page
-                                        // Navigator.push(...);
+                                      ..onTap = () async {
+                                        final uri = Uri.parse('https://www.blonix.io/privacy-policy');
+                                        if (await canLaunchUrl(uri)) {
+                                          await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                        }
                                       },
                                     text: 'Privacy Policy',
                                     style: TextStyle(

@@ -79,22 +79,22 @@ class _BindCardConfirmationScreenState
                   const SizedBox(height: 16),
                   _buildDetailRow(
                     context.t.apply_card.address_label,
-                    widget.billingData['address'] ?? '',
+                    _toDisplayString(widget.billingData['address']),
                   ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
                     context.t.apply_card.city,
-                    widget.billingData['city'] ?? '',
+                    _toDisplayString(widget.billingData['city']),
                   ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
                     context.t.apply_card.postal_code,
-                    widget.billingData['postCode'] ?? '',
+                    _toDisplayString(widget.billingData['postCode']),
                   ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
                     "Country",
-                    widget.billingData['countryArea'] ?? '',
+                    _toDisplayString(widget.billingData['countryArea']),
                   ),
                   const SizedBox(height: 24),
 
@@ -103,12 +103,12 @@ class _BindCardConfirmationScreenState
                   const SizedBox(height: 16),
                   _buildDetailRow(
                     context.t.apply_card.email,
-                    widget.billingData['email'] ?? '',
+                    _toDisplayString(widget.billingData['email']),
                   ),
                   const SizedBox(height: 12),
                   _buildDetailRow(
                     "Phone",
-                    "+${widget.billingData['dialCode']} ${widget.billingData['phoneNumber']}",
+                    "+${_toDisplayString(widget.billingData['dialCode'])} ${_toDisplayString(widget.billingData['phoneNumber'])}",
                   ),
                   const SizedBox(height: 30),
 
@@ -169,6 +169,15 @@ class _BindCardConfirmationScreenState
     );
   }
 
+  /// Coerce any value to String for display (avoids type error when API/form stores Map).
+  String _toDisplayString(dynamic value) {
+    if (value == null) return '';
+    if (value is String) return value;
+    if (value is num) return value.toString();
+    if (value is Map) return value['msg']?.toString() ?? value['message']?.toString() ?? value.toString();
+    return value.toString();
+  }
+
   Widget _buildDetailRow(String label, String value) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,23 +219,20 @@ class _BindCardConfirmationScreenState
       final token = prefs.getString('token');
 
       if (token == null) {
-        throw Exception(
-          context.t.apply_card.auth_token_missing ??
-              "Authentication token missing",
-        );
+        throw Exception(context.t.apply_card.auth_token_missing);
       }
 
       final bindResponse = await _cardRepository.bindCard(
         token: token,
         activeCode: widget.activeCode,
         cardNumber: widget.cardNumber,
-        address: widget.billingData['address'] ?? '',
-        countryArea: widget.billingData['countryArea'] ?? '',
-        city: widget.billingData['city'] ?? '',
-        postCode: widget.billingData['postCode'] ?? '',
-        dialCode: widget.billingData['dialCode'].toString(),
-        phoneNumber: widget.billingData['phoneNumber'].toString(),
-        email: widget.billingData['email'].toString(),
+        address: _toDisplayString(widget.billingData['address']),
+        countryArea: _toDisplayString(widget.billingData['countryArea']),
+        city: _toDisplayString(widget.billingData['city']),
+        postCode: _toDisplayString(widget.billingData['postCode']),
+        dialCode: _toDisplayString(widget.billingData['dialCode']),
+        phoneNumber: _toDisplayString(widget.billingData['phoneNumber']),
+        email: _toDisplayString(widget.billingData['email']),
       );
 
       // Extract cardId from nested response: data -> data -> cardId
@@ -247,9 +253,11 @@ class _BindCardConfirmationScreenState
           Navigator.of(context).pop();
           isActivationDialogShowing = false;
 
-          // Refresh card list
+          // Refresh card list so the updated list is shown when user lands on cards screen
           ref.invalidate(cardListProvider);
+          await ref.read(cardListProvider.future);
 
+          if (!mounted) return;
           CustomSnackBar.showSuccess(
             context,
             message: context.t.bind_card.bound_success,
@@ -272,10 +280,13 @@ class _BindCardConfirmationScreenState
           Navigator.of(context).pop();
         }
 
-        String message =
-            context.t.apply_card.something_went_wrong ?? "Failed to process";
+        String message = context.t.apply_card.something_went_wrong;
         if (e is DioException) {
-          message = e.response?.data?['message'] ?? message;
+          final data = e.response?.data;
+          if (data != null && data is Map) {
+            final topMsgStr = (data['message']?.toString() ?? '').trim();
+            if (topMsgStr.isNotEmpty) message = topMsgStr;
+          }
         } else {
           message = e.toString().replaceAll('Exception: ', '');
         }

@@ -198,7 +198,6 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                         
                         // Also get the entire page text
                         const bodyText = document.body.innerText || '';
-                        console.log('Body text:', bodyText);
                         
                         let cardNumber = '';
                         let expiry = '';
@@ -209,14 +208,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                         const cardNumberMatch = bodyText.match(/(\\d{4}[\\s]?\\d{4}[\\s]?\\d{4}[\\s]?\\d{4}[\\s]?\\d{0,3})/);
                         if (cardNumberMatch) {
                           cardNumber = cardNumberMatch[1].trim();
-                          console.log('Found card number via regex:', cardNumber);
                         }
                         
                         // Find expiry - format MM/YY or MM/YYYY
                         const expiryMatch = bodyText.match(/(\\d{2}\\/\\d{2,4})/);
                         if (expiryMatch) {
                           expiry = expiryMatch[1];
-                          console.log('Found expiry via regex:', expiry);
                         }
                         
                         // Find CVV - 3 or 4 digit standalone number
@@ -225,7 +222,6 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                                         bodyText.match(/(\\d{3,4})\\s*\$/);
                         if (cvvMatch) {
                           cvv = cvvMatch[1];
-                          console.log('Found CVV via regex:', cvv);
                         }
                         
                         // If card number not found, try searching in all text content
@@ -234,24 +230,16 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                             const digitsOnly = text.replace(/\\s/g, '');
                             if (/^\\d{13,19}\$/.test(digitsOnly)) {
                               cardNumber = text;
-                              console.log('Found card number in elements:', cardNumber);
                               break;
                             }
                           }
                         }
                         
-                        console.log('Final extracted - CardNumber:', cardNumber, 'Expiry:', expiry, 'CVV:', cvv);
-                        
                         if (cardNumber && expiry && cvv) {
-                          // Remove spaces from card number for cleaner copy
                           const message = cardNumber + ',' + expiry + ',' + cvv;
-                          console.log('Sending to Flutter:', message);
                           window.FlutterCardDetails.postMessage(message);
                         } else {
-                          console.log('Could not extract all card details');
-                          // Send whatever we have
                           const message = (cardNumber || '') + ',' + (expiry || '') + ',' + (cvv || '');
-                          console.log('Partial sending to Flutter:', message);
                           window.FlutterCardDetails.postMessage(message);
                         }
                       }, 800);
@@ -324,12 +312,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                         color: const Color(0xFF1C1C1E),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: kWhiteColor.withOpacity(0.1),
+                          color: kWhiteColor.withValues(alpha: 0.1),
                           width: 1,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha:0.5),
                             blurRadius: 20,
                             spreadRadius: 5,
                           ),
@@ -456,7 +444,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF1C1C1E),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: kAppTextColor.withOpacity(0.05)),
+        border: Border.all(color: kAppTextColor.withValues(alpha:0.05)),
       ),
       child: Material(
         color: Colors.transparent,
@@ -498,7 +486,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
                 ),
                 Icon(
                   Icons.copy_rounded,
-                  color: kAppTextColor.withOpacity(0.6),
+                  color: kAppTextColor.withValues(alpha:0.6),
                   size: 18,
                 ),
               ],

@@ -60,14 +60,14 @@ class SendBottomSheet extends StatelessWidget {
                             );
                           },
                         ),
-                        SizedBox(height: 10),
-                        CustomSelectTypeWidget(
-                          svgPath: 'assets/icons/fiat_payout_bs_icon.svg',
-                          title: context.t.dashboard.send.payout.title,
-                          subtitle: context.t.dashboard.send.payout.subtitle,
-                          isComingSoon: true,
-                          onTap: () {},
-                        ),
+                        SizedBox(height: 30),
+                        // CustomSelectTypeWidget(
+                        //   svgPath: 'assets/icons/fiat_payout_bs_icon.svg',
+                        //   title: context.t.dashboard.send.payout.title,
+                        //   subtitle: context.t.dashboard.send.payout.subtitle,
+                        //   isComingSoon: true,
+                        //   onTap: () {},
+                        // ),
                       ],
                     ),
                   ],

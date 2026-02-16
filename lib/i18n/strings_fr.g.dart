@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralFr implements TranslationsProfileGeneralEn {
 	@override String get community => 'Communauté';
 	@override String get share => 'Partager';
 	@override String get about => 'À Propos de Nous';
+	@override String get terms_and_conditions => 'Termes et Conditions';
+	@override String get privacy_policy => 'Politique de Confidentialité';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsFr implements TranslationsDashboardAp
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'Vous ne pouvez avoir que jusqu\'à 5 cartes virtuelles.';
-	@override String get physical_limit => 'Vous ne pouvez avoir que jusqu\'à 5 cartes physiques.';
+	@override String get virtual_limit => 'Vous ne pouvez avoir que jusqu\'à 2 cartes virtuelles.';
+	@override String get physical_limit => 'Vous ne pouvez avoir que jusqu\'à 3 cartes physiques.';
 	@override String get kyc_required => 'Veuillez compléter la vérification d\'identité (KYC) pour demander une carte.';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsFr {
 			'dashboard.apply_card.physical_card.subtitle' => 'Touchez & Payez • Retrait DAB',
 			'dashboard.apply_card.apply_button' => 'Demander Carte • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'Vous ne pouvez avoir que jusqu\'à 5 cartes virtuelles.',
-			'dashboard.apply_card.errors.physical_limit' => 'Vous ne pouvez avoir que jusqu\'à 5 cartes physiques.',
+			'dashboard.apply_card.errors.virtual_limit' => 'Vous ne pouvez avoir que jusqu\'à 2 cartes virtuelles.',
+			'dashboard.apply_card.errors.physical_limit' => 'Vous ne pouvez avoir que jusqu\'à 3 cartes physiques.',
 			'dashboard.apply_card.errors.kyc_required' => 'Veuillez compléter la vérification d\'identité (KYC) pour demander une carte.',
 			'dashboard.physical_card.title' => 'Obtenez votre carte physique maintenant !',
 			'dashboard.physical_card.subtitle' => 'Nous avons plus de 20 cartes à choisir. Sélectionnez votre carte maintenant !',
@@ -1840,6 +1842,8 @@ extension on TranslationsFr {
 			'profile.general.community' => 'Communauté',
 			'profile.general.share' => 'Partager',
 			'profile.general.about' => 'À Propos de Nous',
+			'profile.general.terms_and_conditions' => 'Termes et Conditions',
+			'profile.general.privacy_policy' => 'Politique de Confidentialité',
 			'profile.action.logout' => 'Déconnexion',
 			'profile.change_email' => 'Changer l\'Email',
 			'profile.new_email_address' => 'Nouvelle Adresse Email',
@@ -2140,10 +2144,10 @@ extension on TranslationsFr {
 			'hub.coming_soon' => 'Bientôt disponible',
 			'hub.got_it' => 'Compris',
 			'hub.working_hard' => 'Nous travaillons dur pour vous apporter cette fonctionnalité bientôt. Restez à l\'écoute pour les mises à jour !',
-			'success_screen.payment_to' => 'Paiement à',
-			'success_screen.amount' => 'Montant',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'Paiement à',
+			'success_screen.amount' => 'Montant',
 			'success_screen.transition_info' => 'Informations de Transaction',
 			'success_screen.view_details' => 'Voir les détails de votre transaction',
 			'success_screen.back_home' => 'Retour à l\'Accueil',

@@ -965,6 +965,8 @@ class _TranslationsProfileGeneralPl implements TranslationsProfileGeneralEn {
 	@override String get community => 'Społeczność';
 	@override String get share => 'Udostępnij';
 	@override String get about => 'O Nas';
+	@override String get terms_and_conditions => 'Regulamin';
+	@override String get privacy_policy => 'Polityka prywatności';
 }
 
 // Path: profile.action
@@ -1497,8 +1499,8 @@ class _TranslationsDashboardApplyCardErrorsPl implements TranslationsDashboardAp
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
-	@override String get virtual_limit => 'Możesz mieć tylko do 5 kart wirtualnych.';
-	@override String get physical_limit => 'Możesz mieć tylko do 5 kart fizycznych.';
+	@override String get virtual_limit => 'Możesz mieć tylko do 2 kart wirtualnych.';
+	@override String get physical_limit => 'Możesz mieć tylko do 3 kart fizycznych.';
 	@override String get kyc_required => 'Aby złożyć wniosek o kartę, ukończ weryfikację tożsamości (KYC).';
 }
 
@@ -1751,8 +1753,8 @@ extension on TranslationsPl {
 			'dashboard.apply_card.physical_card.subtitle' => 'Dotknij i płać • Wypłata z bankomatu',
 			'dashboard.apply_card.apply_button' => 'Złóż Wniosek o Kartę • ',
 			'dashboard.apply_card.price' => '10 USD',
-			'dashboard.apply_card.errors.virtual_limit' => 'Możesz mieć tylko do 5 kart wirtualnych.',
-			'dashboard.apply_card.errors.physical_limit' => 'Możesz mieć tylko do 5 kart fizycznych.',
+			'dashboard.apply_card.errors.virtual_limit' => 'Możesz mieć tylko do 2 kart wirtualnych.',
+			'dashboard.apply_card.errors.physical_limit' => 'Możesz mieć tylko do 3 kart fizycznych.',
 			'dashboard.apply_card.errors.kyc_required' => 'Aby złożyć wniosek o kartę, ukończ weryfikację tożsamości (KYC).',
 			'dashboard.physical_card.title' => 'Odbierz swoją fizyczną kartę teraz!',
 			'dashboard.physical_card.subtitle' => 'Mamy ponad 20 kart do wyboru. Wybierz swoją kartę teraz!',
@@ -1840,6 +1842,8 @@ extension on TranslationsPl {
 			'profile.general.community' => 'Społeczność',
 			'profile.general.share' => 'Udostępnij',
 			'profile.general.about' => 'O Nas',
+			'profile.general.terms_and_conditions' => 'Regulamin',
+			'profile.general.privacy_policy' => 'Polityka prywatności',
 			'profile.action.logout' => 'Wyloguj',
 			'profile.change_email' => 'Zmień Email',
 			'profile.new_email_address' => 'Nowy Adres Email',
@@ -2140,10 +2144,10 @@ extension on TranslationsPl {
 			'hub.coming_soon' => 'Wkrótce',
 			'hub.got_it' => 'Rozumiem',
 			'hub.working_hard' => 'Ciężko pracujemy, aby wkrótce dostarczyć Ci tę funkcję. Bądź na bieżąco z aktualizacjami!',
-			'success_screen.payment_to' => 'Płatność do',
-			'success_screen.amount' => 'Kwota',
 			_ => null,
 		} ?? switch (path) {
+			'success_screen.payment_to' => 'Płatność do',
+			'success_screen.amount' => 'Kwota',
 			'success_screen.transition_info' => 'Informacje o przejściu',
 			'success_screen.view_details' => 'Zobacz szczegóły przejścia',
 			'success_screen.back_home' => 'Powrót do strony głównej',

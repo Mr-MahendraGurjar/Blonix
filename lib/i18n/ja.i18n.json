@@ -175,8 +175,8 @@
       "apply_button": "カードを申し込む • ",
       "price": "10 USD",
       "errors": {
-        "virtual_limit": "バーチャルカードは5枚までです。",
-        "physical_limit": "物理カードは5枚までです。",
+        "virtual_limit": "バーチャルカードは2枚までです。",
+        "physical_limit": "物理カードは3枚までです。",
         "kyc_required": "カードを申し込むには本人確認（KYC）を完了してください。"
       }
     },
@@ -302,7 +302,9 @@
       "support": "サポートセンター",
       "community": "コミュニティ",
       "share": "共有",
-      "about": "私たちについて"
+      "about": "私たちについて",
+      "terms_and_conditions": "利用規約",
+      "privacy_policy": "プライバシーポリシー"
     },
     "action": {
       "logout": "ログアウト"

@@ -1,3 +1,4 @@
+# ProGuard/R8: minify + shrink enabled in build.gradle.kts (release).
 # Flutter wrapper
 -keep class io.flutter.app.** { *; }
 -keep class io.flutter.plugin.** { *; }
@@ -52,9 +53,11 @@
 -keep class org.sqlite.** { *; }
 -keep class org.sqlite.database.** { *; }
 
-# Remove logging in release
+# Remove logging in release (keep e = error for crash reports)
 -assumenosideeffects class android.util.Log {
     public static *** d(...);
     public static *** v(...);
     public static *** i(...);
+    public static *** w(...);
 }
+

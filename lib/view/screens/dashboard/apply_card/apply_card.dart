@@ -20,11 +20,19 @@ class ChooseCard extends ConsumerStatefulWidget {
     this.controller,
     this.initialIndex = 0,
     this.onTabChange,
+    this.cardListAsync,
+    this.cardPricingState,
+    this.showBackButton = false,
   });
 
   final ScrollController? controller;
   final int initialIndex;
   final ValueChanged<int>? onTabChange;
+  /// When provided (e.g. from CardRoot), use instead of watching providers to avoid setState-during-build.
+  final AsyncValue<List<dynamic>>? cardListAsync;
+  final CardPricingState? cardPricingState;
+  /// When true (e.g. when navigated from CardsScreen), show a back button in the app bar.
+  final bool showBackButton;
 
   @override
   ConsumerState<ChooseCard> createState() => _ChooseCardState();
@@ -56,7 +64,7 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
   }
 
   Map<String, String> get _virtualCardData => {
-    'image': Assets.imagesPhysical,
+    'image': Assets.imagesVirtualCard,
     'title': t.dashboard.apply_card.virtual_card.title,
     'subtitle': t.dashboard.apply_card.virtual_card.subtitle,
   };
@@ -69,10 +77,11 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
 
   @override
   Widget build(BuildContext context) {
-    // Watch the card list provider to ensure data is loaded
-    final cardListAsync = ref.watch(cardListProvider);
-    // Watch the card pricing provider
-    final cardPricingState = ref.watch(cardPricingProvider);
+    // Use passed values from parent when available to avoid setState-during-build
+    final AsyncValue<List<dynamic>> cardListAsync =
+        widget.cardListAsync ?? ref.watch(cardListProvider);
+    final CardPricingState cardPricingState =
+        widget.cardPricingState ?? ref.watch(cardPricingProvider);
 
     return Scaffold(
       body: Container(
@@ -88,20 +97,41 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
             children: [
               SizedBox(height: 20),
 
-              // Title
+              // Title and optional back button
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    MyText(
-                      text: t.dashboard.apply_card.title,
-                      size: 19,
-                      weight: FontWeight.w700,
-                      color: kWhiteColor,
-                      fontFamily: "SFPRODISPLAY",
+                    if (widget.showBackButton)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(Icons.arrow_back_ios_new),
+                          color: kWhiteColor,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          style: IconButton.styleFrom(
+                            minimumSize: const Size(44, 44),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                        ),
+                      ),
+                    if (widget.showBackButton) const SizedBox(width: 8),
+                    Expanded(
+                      child: Center(
+                        child: MyText(
+                          text: t.dashboard.apply_card.title,
+                          size: 19,
+                          weight: FontWeight.w700,
+                          color: kWhiteColor,
+                          fontFamily: "SFPRODISPLAY",
+                        ),
+                      ),
                     ),
+                    if (widget.showBackButton) const SizedBox(width: 52),
                   ],
                 ),
               ),
@@ -201,7 +231,7 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
         children: [
           // Card Image
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 50),
+            margin: const EdgeInsets.symmetric(horizontal: 40),
             height: MediaQuery.sizeOf(context).height * 0.5,
             width: double.infinity,
             decoration: BoxDecoration(
@@ -269,14 +299,14 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                           // Get card list from the async value
                           final cardList = cardListAsync.asData?.value ?? [];
 
-                          // Check for card limit based on card type
+                          // Check for card limit based on card type (max 2 virtual, max 3 physical)
                           if (isVirtual) {
                             // Count virtual cards
                             final virtualCardCount = cardList
-                                .where((card) => card['cardCode']?.toString() == CardConstant.virtualCardCodeStr)
+                                .where((card) => CardConstant.isVirtualCard(card))
                                 .length;
 
-                            if (virtualCardCount >= 5) {
+                            if (virtualCardCount >= 2) {
                               CustomSnackBar.showError(
                                 context,
                                 message:
@@ -287,10 +317,10 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                           } else {
                             // Count physical cards
                             final physicalCardCount = cardList
-                                .where((card) => card['cardCode']?.toString() == CardConstant.physicalCardCodeStr)
+                                .where((card) => CardConstant.isPhysicalCard(card))
                                 .length;
 
-                            if (physicalCardCount >= 5) {
+                            if (physicalCardCount >= 3) {
                               CustomSnackBar.showError(
                                 context,
                                 message: t
@@ -382,6 +412,7 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
               ),
             ),
           ),
+          // Bottom padding so Apply button stays above bottom nav (bar ~72–75 + bottom 10 + safe area)
           SizedBox(height: 120),
         ],
       ),

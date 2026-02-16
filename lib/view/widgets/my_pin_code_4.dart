@@ -9,6 +9,8 @@ class MyPinCode4 extends StatefulWidget {
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final bool obscureText;
+  /// When false, system keyboard is hidden (use with custom keypad).
+  final bool useNativeKeyboard;
 
   const MyPinCode4({
     super.key,
@@ -18,6 +20,7 @@ class MyPinCode4 extends StatefulWidget {
     this.controller,
     this.validator,
     this.obscureText = true,
+    this.useNativeKeyboard = true,
   });
 
   @override
@@ -59,6 +62,7 @@ class _MyPinCode4State extends State<MyPinCode4> {
       defaultPinTheme: defaultPinTheme,
       focusedPinTheme: focusedPinTheme,
       obscureText: widget.obscureText,
+      useNativeKeyboard: widget.useNativeKeyboard,
       obscuringWidget: Container(
         height: 8,
         width: 8,

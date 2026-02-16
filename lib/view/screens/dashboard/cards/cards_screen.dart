@@ -43,16 +43,15 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
   // Virtual cards are shown regardless of status
   List<dynamic> get _filteredCardList {
     return widget.cardList.where((card) {
-      final cardCode = card['cardCode']?.toString();
       final cardStatus = card['cardStatus'];
 
       // Show virtual cards with any status
-      if (cardCode == CardConstant.virtualCardCodeStr) {
+      if (CardConstant.isVirtualCard(card)) {
         return true;
       }
 
       // Only show physical cards if cardStatus is 4
-      if (cardCode == CardConstant.physicalCardCodeStr) {
+      if (CardConstant.isPhysicalCard(card)) {
         return cardStatus == 4;
       }
 
@@ -176,7 +175,7 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                       children: [
                         MyText(
                           text:
-                              "${currentCard['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? context.t.cards.virtual_card : (currentCard['cardCode']?.toString() == CardConstant.physicalCardCodeStr ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
+                              "${CardConstant.isVirtualCard(currentCard) ? context.t.cards.virtual_card : (CardConstant.isPhysicalCard(currentCard) ? context.t.cards.physical_card : context.t.cards.title)} .. ${currentCard['cardNumber']?.toString().length != null && currentCard['cardNumber'].toString().length >= 4 ? currentCard['cardNumber'].toString().substring(currentCard['cardNumber'].toString().length - 4) : (currentCard['cardNumber'] ?? '')}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -216,11 +215,11 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(
-                                  card['cardCode']?.toString() == CardConstant.virtualCardCodeStr
-                                      ? Assets.virtualCardImg
+                                  CardConstant.isVirtualCard(card)
+                                      ? Assets.physicalCardImg
                                       : Assets.physicalCardImg,
                                 ),
-                                fit: card['cardCode']?.toString() == CardConstant.virtualCardCodeStr
+                                fit: CardConstant.isVirtualCard(card)
                                     ? BoxFit.contain
                                     : BoxFit.fill,
                               ),
@@ -306,7 +305,9 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const ChooseCard(),
+                                builder: (context) => const ChooseCard(
+                                  showBackButton: true,
+                                ),
                               ),
                             );
                           },
@@ -486,14 +487,56 @@ class _CardsScreenState extends ConsumerState<CardsScreen> {
     }
   }
 
+  void _showSettingsLoadingDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return PopScope(
+          canPop: false,
+          child: Dialog(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            child: Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1E1E),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(color: Colors.white),
+                  const SizedBox(height: 16),
+                  MyText(
+                    text: context.t.profile.loading,
+                    size: 14,
+                    color: Colors.white,
+                    fontFamily: "SFPRODISPLAY",
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _handleSettingsCard(
     BuildContext context,
     WidgetRef ref,
     Map<String, dynamic> currentCard,
   ) async {
-    // Check if mPIN is enabled
+    _showSettingsLoadingDialog(context);
+
+    // Check if mPIN is enabled (API call)
     final mpinNotifier = ref.read(mpinProvider.notifier);
     final pinEnabled = await mpinNotifier.checkPinStatus();
+
+    if (context.mounted) {
+      Navigator.of(context).pop(); // Dismiss loader
+    }
 
     if (pinEnabled) {
       // Show mPIN verification screen

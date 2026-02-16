@@ -89,23 +89,20 @@ class ApiService {
       if (e.response != null) {
         final responseData = e.response?.data;
         String errorMessage = 'Something went wrong';
-        
-        // Check for error field first (some APIs use 'error' instead of 'message')
-        if (responseData is Map<String, dynamic>) {
-          errorMessage = responseData['error'] ?? 
-                        responseData['message'] ?? 
-                        errorMessage;
-        }
-        
-        // Extract nested error message if available
-        if (responseData is Map<String, dynamic> && 
-            responseData['errors'] != null &&
-            responseData['errors'] is List) {
-          final errors = responseData['errors'] as List;
-          if (errors.isNotEmpty &&
-              errors.first is Map &&
-              errors.first['message'] != null) {
-            errorMessage = errors.first['message'];
+
+        if (responseData != null && responseData is Map) {
+          final topMsg = responseData['message']?.toString().trim();
+          if (topMsg != null && topMsg.isNotEmpty) {
+            errorMessage = topMsg;
+          }
+          if (responseData['errors'] != null && responseData['errors'] is List) {
+            final errors = responseData['errors'] as List;
+            if (errors.isNotEmpty && errors.first is Map) {
+              final firstMsg = (errors.first as Map)['message']?.toString().trim();
+              if (firstMsg != null && firstMsg.isNotEmpty) {
+                errorMessage = firstMsg;
+              }
+            }
           }
         }
         throw Exception(errorMessage);
@@ -218,7 +215,7 @@ class ApiService {
   }
 
   Future<dynamic> forgotPasswordReset(String password, String token) async {
-    debugPrint('🔐 [API Service] Forgot Password Reset - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Forgot Password Reset');
     try {
       final response = await _dio.post(
         ApiConstant.forgotPasswordReset,
@@ -253,7 +250,7 @@ class ApiService {
   }
 
   Future<dynamic> logout(String token) async {
-    debugPrint('🔐 [API Service] Logout - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Logout');
     return await post(
       ApiConstant.logout,
       {},
@@ -262,7 +259,7 @@ class ApiService {
   }
 
   Future<dynamic> getProfile(String token) async {
-    debugPrint('🔐 [API Service] Get Profile - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Profile');
     try {
       final response = await _dio.get(
         ApiConstant.profile,
@@ -286,7 +283,7 @@ class ApiService {
     File frontImage,
     File? backImage,
   ) async {
-    debugPrint('🔐 [API Service] Submit KYC - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Submit KYC');
     try {
       final formData = FormData.fromMap({
         ...data,
@@ -317,7 +314,7 @@ class ApiService {
   }
 
   Future<dynamic> getLivenessUrl(String token) async {
-    debugPrint('🔐 [API Service] Get Liveness URL - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Liveness URL');
     try {
       final response = await _dio.get(
         ApiConstant.livenessUrl,
@@ -333,7 +330,7 @@ class ApiService {
   }
 
   Future<dynamic> getLivenessStatus(String token) async {
-    debugPrint('🔐 [API Service] Get Liveness Status - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Liveness Status');
     try {
       final response = await _dio.get(
         ApiConstant.livenessStatus,
@@ -349,7 +346,7 @@ class ApiService {
   }
 
   Future<dynamic> getKycStatus(String token) async {
-    debugPrint('🔐 [API Service] Get KYC Status - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get KYC Status');
     try {
       final response = await _dio.get(
         ApiConstant.kycStatus,
@@ -367,7 +364,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardDetail(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Get Card Detail - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Card Detail');
     try {
       final response = await _dio.post(
         ApiConstant.cardDetail,
@@ -386,7 +383,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardPanHtml(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Get Card PAN HTML - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Card PAN HTML');
     try {
       final response = await _dio.post(
         ApiConstant.cardPanHtml,
@@ -405,7 +402,7 @@ class ApiService {
   }
 
   Future<dynamic> freezeCard(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Freeze Card - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Freeze Card');
     try {
       final response = await _dio.post(
         ApiConstant.freezeCard,
@@ -422,7 +419,7 @@ class ApiService {
   }
 
   Future<dynamic> unfreezeCard(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Unfreeze Card - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Unfreeze Card');
     try {
       final response = await _dio.post(
         ApiConstant.unfreezeCard,
@@ -445,7 +442,7 @@ class ApiService {
     String cardId,
     String amount,
   ) async {
-    debugPrint('🔐 [API Service] Recharge Card - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Recharge Card');
     try {
       final response = await _dio.post(
         ApiConstant.rechargeCard,
@@ -464,7 +461,7 @@ class ApiService {
   }
 
   Future<dynamic> destroyCard(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Destroy Card - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Destroy Card');
     try {
       final response = await _dio.post(
         ApiConstant.destroyCard,
@@ -483,7 +480,7 @@ class ApiService {
   }
 
   Future<dynamic> getCardLimitList(String token, String cardId) async {
-    debugPrint('🔐 [API Service] Get Card Limit List - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Card Limit List');
     try {
       final response = await _dio.post(
         ApiConstant.cardLimitList,
@@ -502,7 +499,7 @@ class ApiService {
   }
 
   Future<dynamic> getBillDetail(String token, String orderId) async {
-    debugPrint('🔐 [API Service] Get Bill Detail - Cookie Token: blonixcard-token=$token');
+    if (kDebugMode) debugPrint('🔐 [API Service] Get Bill Detail');
     try {
       final response = await _dio.post(
         ApiConstant.billDetail,
@@ -528,7 +525,7 @@ class ApiService {
     String? deviceName,
     String? platform,
   }) async {
-    debugPrint('🔔 [API Service] Register FCM Token - Cookie Token: blonixcard-token=$authToken');
+    if (kDebugMode) debugPrint('🔔 [API Service] Register FCM Token');
     try {
       final data = {
         'token': fcmToken,

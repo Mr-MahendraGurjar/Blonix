@@ -1,5 +1,4 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/custom_appbar.dart';
@@ -226,9 +225,6 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           : _appliedPromoCode;
                       final response = await _cardRepository.applyCard(
                         token: token,
-                        cardCode: widget.isVirtual
-                            ? CardConstant.virtualCardCode
-                            : CardConstant.physicalCardCode,
                         dialCode: _billingDaTa!['dialCode'].toString().trim(),
                         phoneNumber: _billingDaTa!['phoneNumber']
                             .toString()
@@ -250,8 +246,11 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
 
                     if (status == 'success') {
                       CustomSnackBar.showSuccess(context, message: message);
-                      final cardId =
-                      response['data']['tevau']['data']['cardId'];
+                      final data = response['data'] as Map<String, dynamic>?;
+                      final cardId = data?['cardId'] as String?;
+                      final userCode = data?['userCode'] as String?;
+                      final cardType = data?['cardType'] as String?;
+                      final payment = data?['payment'] as Map<String, dynamic>?;
 
                       // Navigate to different screens based on card type
                       if (widget.isVirtual) {
@@ -264,12 +263,17 @@ class _CardApplicationOrderState extends ConsumerState<CardApplicationOrder> {
                           ),
                         );
                       } else {
-                        // Physical card - show in progress screen
+                        // Physical card - show in progress screen with response data
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                             builder: (context) =>
-                                ApplicationInProgressScreen(cardId: cardId),
+                                ApplicationInProgressScreen(
+                              cardId: cardId,
+                              userCode: userCode,
+                              cardType: cardType,
+                              payment: payment,
+                            ),
                           ),
                         );
                       }

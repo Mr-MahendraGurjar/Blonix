@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/data/repository/card_repository.dart';
+import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/models/wallet_model.dart';
 import 'package:blonix/view/screens/dashboard/cards/deposit_successful_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
@@ -21,11 +23,13 @@ class TopUpScreen extends StatefulWidget {
 
 class _TopUpScreenState extends State<TopUpScreen> {
   final TextEditingController _amountController = TextEditingController();
+  final WalletRepository _walletRepository = WalletRepository();
   String _amount = "";
   bool _isMaxSelected = false;
-  // final double _cardBalance = 44346.95; // Removed hardcoded
+  String? _maxAmountSet; // Amount string when set from wallet (for Max button state)
   bool _isValidAmount = true;
   bool _isLoading = false;
+  bool _isLoadingMax = false;
   bool _isLoadingFee = false;
   double? _fee = 0.0;
   double? _totalCharge = 0.0;
@@ -34,31 +38,12 @@ class _TopUpScreenState extends State<TopUpScreen> {
   @override
   void initState() {
     super.initState();
-    // Use dynamic balance if available, or default to 0.0
-    double currentBalance = (widget.cardData['cardBalance'] is num)
-        ? (widget.cardData['cardBalance'] as num).toDouble()
-        : 0.0;
-
     _amountController.addListener(() {
       setState(() {
         _amount = _amountController.text;
         _isValidAmount = true;
-
-        // This logic seems odd for a recharge screen (Max usually means fill TO limit or distinct wallet balance).
-        // Since this is Top-Up, "Max" likely refers to source wallet balance, but we don't have that here.
-        // If it means "Max limit", that's different.
-        // However, user just asked to SHOW balance.
-        // The existing logic checks _amount == _cardBalance, which might be a copy-paste from a "Transfer" screen.
-        // I will keep it but update _cardBalance variable usage.
-
-        if (_amount == currentBalance.toString()) {
-          _isMaxSelected = true;
-        } else {
-          _isMaxSelected = false;
-        }
+        _isMaxSelected = _maxAmountSet != null && _amount == _maxAmountSet;
       });
-      
-      // Calculate fee when amount changes (with debounce)
       _calculateFeeDebounced();
     });
   }
@@ -166,6 +151,65 @@ class _TopUpScreenState extends State<TopUpScreen> {
     return prefs.getString('token');
   }
 
+  /// Fetches wallet balance from API and sets the amount in the text field (Max button).
+  Future<void> _fetchWalletAndSetMax() async {
+    if (_isLoadingMax) return;
+    setState(() => _isLoadingMax = true);
+    try {
+      final token = await _getToken();
+      if (token == null || token.isEmpty) {
+        if (mounted) {
+          CustomSnackBar.showError(
+            context,
+            message: context.t.apply_card.auth_token_missing,
+          );
+        }
+        return;
+      }
+      final response = await _walletRepository.getWallet(token);
+      if (response is! Map || response['success'] != true) {
+        if (mounted) {
+          CustomSnackBar.showError(
+            context,
+            message: context.t.apply_card.something_went_wrong,
+          );
+        }
+        return;
+      }
+      final data = response['data'];
+      if (data == null || data is! Map<String, dynamic>) {
+        if (mounted) {
+          CustomSnackBar.showError(
+            context,
+            message: context.t.apply_card.something_went_wrong,
+          );
+        }
+        return;
+      }
+      final wallet = WalletModel.fromJson(data);
+      final balance = wallet.mainBalance;
+      final amountStr = balance.toStringAsFixed(2);
+      if (mounted) {
+        setState(() {
+          _amountController.text = amountStr;
+          _maxAmountSet = amountStr;
+          _isMaxSelected = true;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        CustomSnackBar.showError(
+          context,
+          message: e.toString().replaceAll('Exception: ', ''),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingMax = false);
+      }
+    }
+  }
+
   Future<void> _rechargeCard() async {
     final double? amount = double.tryParse(_amount);
     if (amount == null || amount < 10 || amount > 100000) {
@@ -263,10 +307,10 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.asset(
-                          widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
+                          CardConstant.isVirtualCard(widget.cardData)
                               ? Assets.virtualCardImg
                               : Assets.physicalCardImg,
-                          fit: widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr
+                          fit: CardConstant.isVirtualCard(widget.cardData)
                               ? BoxFit.contain
                               : BoxFit.fill,
                         ),
@@ -289,7 +333,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       children: [
                         MyText(
                           text:
-                              "${widget.cardData['cardCode']?.toString() == CardConstant.virtualCardCodeStr ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
+                              "${CardConstant.isVirtualCard(widget.cardData) ? context.t.cards.virtual_card : context.t.cards.physical_card} .. ${widget.cardData['cardNumber']?.toString().length != null && widget.cardData['cardNumber'].toString().length >= 4 ? widget.cardData['cardNumber'].toString().substring(widget.cardData['cardNumber'].toString().length - 4) : ''}",
                           size: 12,
                           color: Colors.white,
                           fontFamily: "SFPRODISPLAY",
@@ -438,22 +482,15 @@ class _TopUpScreenState extends State<TopUpScreen> {
                               const SizedBox(width: 10),
                               GestureDetector(
                                 onTap: () {
+                                  if (_isLoadingMax) return;
                                   if (_isMaxSelected) {
                                     _amountController.clear();
+                                    setState(() {
+                                      _maxAmountSet = null;
+                                      _isMaxSelected = false;
+                                    });
                                   } else {
-                                    // For Top-Up, "Max" logic is ambiguous without wallet balance.
-                                    // Preserving existing behavior but using dynamic card balance?
-                                    // Actually, if this is top-up, Max shouldn't set amount TO card balance.
-                                    // But to minimize logic changes, I'll use the dynamic balance variable defined in initState logic
-                                    // or just access from widget directly.
-                                    // _amountController.text = (widget.cardData['cardBalance'] ?? 0).toString();
-
-                                    // For now, I will NOT change this logic behavior other than removing the _cardBalance dependency
-                                    // if it was creating errors.
-                                    // Since I removed _cardBalance field, I must replace this line.
-                                    _amountController.text =
-                                        (widget.cardData['cardBalance'] ?? 0)
-                                            .toString();
+                                    _fetchWalletAndSetMax();
                                   }
                                 },
                                 child: Container(
@@ -464,7 +501,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                   decoration: BoxDecoration(
                                     color: _isMaxSelected
                                         ? const Color(0xFFFF4D9E)
-                                        : Colors.transparent, // Pink
+                                        : Colors.transparent,
                                     border: _isMaxSelected
                                         ? null
                                         : Border.all(
@@ -472,15 +509,24 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                           ),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
-                                  child: MyText(
-                                    text: context.t.cards.top_up.max,
-                                    size: 12,
-                                    color: _isMaxSelected
-                                        ? Colors.white
-                                        : const Color(0xFFFF4D9E),
-                                    weight: FontWeight.bold,
-                                    fontFamily: "SFPRODISPLAY",
-                                  ),
+                                  child: _isLoadingMax
+                                      ? const SizedBox(
+                                          width: 16,
+                                          height: 16,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Color(0xFFFF4D9E),
+                                          ),
+                                        )
+                                      : MyText(
+                                          text: context.t.cards.top_up.max,
+                                          size: 12,
+                                          color: _isMaxSelected
+                                              ? Colors.white
+                                              : const Color(0xFFFF4D9E),
+                                          weight: FontWeight.bold,
+                                          fontFamily: "SFPRODISPLAY",
+                                        ),
                                 ),
                               ),
                             ],

@@ -1,21 +1,22 @@
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:blonix/data/repository/card_repository.dart';
-import 'package:blonix/view/screens/dashboard/cards/card_root.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class CloseCardScreen extends StatefulWidget {
+class CloseCardScreen extends ConsumerStatefulWidget {
   final String cardId;
   const CloseCardScreen({super.key, required this.cardId});
 
   @override
-  State<CloseCardScreen> createState() => _CloseCardScreenState();
+  ConsumerState<CloseCardScreen> createState() => _CloseCardScreenState();
 }
 
-class _CloseCardScreenState extends State<CloseCardScreen> {
+class _CloseCardScreenState extends ConsumerState<CloseCardScreen> {
   bool _isLoading = false;
 
   Future<void> _destroyCard() async {
@@ -44,12 +45,12 @@ class _CloseCardScreenState extends State<CloseCardScreen> {
         final message = response['message'] ?? t.close_card.closed_successfully;
 
         if (status == "success") {
+          ref.invalidate(cardListProvider);
           CustomSnackBar.showSuccess(context, message: message);
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => const CardRoot()),
-            (route) => false,
-          );
+          Navigator.pop(context); // Pop CloseCardScreen
+          if (mounted) {
+            Navigator.pop(context); // Pop CardSettingsScreen -> back to Cards tab with bottom nav
+          }
         } else {
           throw Exception(message);
         }

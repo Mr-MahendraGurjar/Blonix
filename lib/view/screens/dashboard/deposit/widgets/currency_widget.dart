@@ -44,9 +44,10 @@ class CurrencyGlassCard extends StatelessWidget {
                     if (isDepositSelected) {
                       await showModalBottomSheet(
                         context: context,
-                        isScrollControlled: false,
+                        isScrollControlled: true,
                         backgroundColor: Colors.transparent,
-                        builder: (context) => Wrap(children: [DepositBottomSheet()]),
+                        barrierColor: Colors.black.withValues(alpha: 0.5),
+                        builder: (context) => DepositBottomSheet(),
                       );
                     } else {
                       // Navigate to withdraw screen
