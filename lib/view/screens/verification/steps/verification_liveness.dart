@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -94,7 +95,8 @@ class _VerificationLivenessState extends ConsumerState<VerificationLiveness> {
 
     // Android-specific: Enable permissions
     if (controller.platform is AndroidWebViewController) {
-      AndroidWebViewController.enableDebugging(true);
+      // enableDebugging must be false in production (security)
+      AndroidWebViewController.enableDebugging(kDebugMode);
       (controller.platform as AndroidWebViewController)
           .setMediaPlaybackRequiresUserGesture(false);
 

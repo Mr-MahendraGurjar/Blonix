@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDKbImbIvOyiXOMmDms2PQb7ZZQKzqFdok',
-    appId: '1:791757823420:ios:40ba53b477d6b90d149fb9',
+    appId: '1:791757823420:ios:76a9bb217ab409d1149fb9',
     messagingSenderId: '791757823420',
     projectId: 'blonix',
     storageBucket: 'blonix.firebasestorage.app',
-    iosBundleId: 'io.blonix.app',
+    iosBundleId: 'app.blonix.io',
   );
 
 }

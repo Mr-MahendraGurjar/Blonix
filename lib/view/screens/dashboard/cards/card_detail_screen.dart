@@ -73,22 +73,18 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
               onMessageReceived: (JavaScriptMessage message) {
                 try {
                   final data = Uri.decodeComponent(message.message);
-                  debugPrint("Received card data: $data");
                   // The message is a comma separated string: number,expiry,cvv
+                  // Do NOT log card data - sensitive info (PCI DSS, App Store)
                   final parts = data.split(',');
-                  debugPrint("Parts count: ${parts.length}");
                   if (parts.length >= 3) {
-                    debugPrint("Part 0 (cardNumber): ${parts[0]}");
-                    debugPrint("Part 1 (expiry): ${parts[1]}");
-                    debugPrint("Part 2 (cvv): ${parts[2]}");
                     setState(() {
                       _cardNumber = parts[0].trim();
                       _expiry = parts[1].trim();
                       _cvv = parts[2].trim();
                     });
                   }
-                } catch (e) {
-                  debugPrint("Error parsing card details: $e");
+                } catch (_) {
+                  // Do not log - may contain sensitive card data
                 }
               },
             )

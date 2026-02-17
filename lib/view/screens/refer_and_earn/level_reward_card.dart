@@ -79,7 +79,7 @@ class LevelRewardCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Image.asset(
         imagePath,
-        fit: BoxFit.cover,
+        fit: BoxFit.fill,
         width: double.infinity,
         errorBuilder: (context, error, stackTrace) {
           return Container(
