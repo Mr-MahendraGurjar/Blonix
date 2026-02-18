@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardRo implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'Obține cardul fizic acum!';
-	@override String get subtitle => 'Avem peste 20 de carduri din care să alegi. Selectează-ți cardul acum!';
+	@override String get subtitle => 'Cardul tău fizic este la câțiva pași distanță.';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsRo {
 			'dashboard.apply_card.errors.physical_limit' => 'Poți avea doar până la 3 carduri fizice.',
 			'dashboard.apply_card.errors.kyc_required' => 'Finalizează verificarea identității (KYC) pentru a aplica pentru un card.',
 			'dashboard.physical_card.title' => 'Obține cardul fizic acum!',
-			'dashboard.physical_card.subtitle' => 'Avem peste 20 de carduri din care să alegi. Selectează-ți cardul acum!',
+			'dashboard.physical_card.subtitle' => 'Cardul tău fizic este la câțiva pași distanță.',
 			'dashboard.team_up.deal' => 'Ofertă de Echipă',
 			'dashboard.team_up.title' => 'Faceți echipă pentru\n30% reducere',
 			'dashboard.team_up.subtitle' => 'Alătură-te prietenilor tăi și bucurați-vă de reduceri împreună',

@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 
 class SelectNetworkWidget extends StatelessWidget {
   final String name;
-  final String fee;
   final String arrival;
   final bool isSelected;
   final VoidCallback onTap;
@@ -16,7 +15,6 @@ class SelectNetworkWidget extends StatelessWidget {
   const SelectNetworkWidget({
     super.key,
     required this.name,
-    required this.fee,
     required this.arrival,
     required this.isSelected,
     required this.onTap,
@@ -68,18 +66,6 @@ class SelectNetworkWidget extends StatelessWidget {
                     color: Colors.white,
                   ),
                   const SizedBox(height: 5),
-                  Row(
-                    children: [
-                      MyText(
-                        text: context.t.deposit.fee,
-                        size: 12,
-                        color: kAppTextColor.withValues(alpha: 0.5),
-                      ),
-                      const Spacer(),
-                      MyText(text: fee, size: 12, color: kAppTextColor),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
                   Row(
                     children: [
                       MyText(

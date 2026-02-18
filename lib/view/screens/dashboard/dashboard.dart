@@ -373,10 +373,8 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
               // Transaction List
               const TransactionListWidget(),
 
-              const SizedBox(height: 24),
-
               // Team Up Carousel
-              const TeamUpCarouselWidget(),
+              // const TeamUpCarouselWidget(),
 
               const SizedBox(height: 20),
 

@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardFr implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'Obtenez votre carte physique maintenant !';
-	@override String get subtitle => 'Nous avons plus de 20 cartes à choisir. Sélectionnez votre carte maintenant !';
+	@override String get subtitle => 'Votre carte physique n\'est qu\'à quelques pas.';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsFr {
 			'dashboard.apply_card.errors.physical_limit' => 'Vous ne pouvez avoir que jusqu\'à 3 cartes physiques.',
 			'dashboard.apply_card.errors.kyc_required' => 'Veuillez compléter la vérification d\'identité (KYC) pour demander une carte.',
 			'dashboard.physical_card.title' => 'Obtenez votre carte physique maintenant !',
-			'dashboard.physical_card.subtitle' => 'Nous avons plus de 20 cartes à choisir. Sélectionnez votre carte maintenant !',
+			'dashboard.physical_card.subtitle' => 'Votre carte physique n\'est qu\'à quelques pas.',
 			'dashboard.team_up.deal' => 'Offre d\'Équipe',
 			'dashboard.team_up.title' => 'Faites équipe pour\n30% de réduction',
 			'dashboard.team_up.subtitle' => 'Rejoignez vos amis et profitez de réductions ensemble',

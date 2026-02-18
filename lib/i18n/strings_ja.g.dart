@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardJa implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => '今すぐ物理カードを入手！';
-	@override String get subtitle => '20種類以上のカードから選べます。今すぐ選択！';
+	@override String get subtitle => 'あなたの物理カードはあと少しです。';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsJa {
 			'dashboard.apply_card.errors.physical_limit' => '物理カードは3枚までです。',
 			'dashboard.apply_card.errors.kyc_required' => 'カードを申し込むには本人確認（KYC）を完了してください。',
 			'dashboard.physical_card.title' => '今すぐ物理カードを入手！',
-			'dashboard.physical_card.subtitle' => '20種類以上のカードから選べます。今すぐ選択！',
+			'dashboard.physical_card.subtitle' => 'あなたの物理カードはあと少しです。',
 			'dashboard.team_up.deal' => 'チームアップ取引',
 			'dashboard.team_up.title' => 'チームアップで\n30%オフ',
 			'dashboard.team_up.subtitle' => '友達と一緒に参加して割引を楽しもう',

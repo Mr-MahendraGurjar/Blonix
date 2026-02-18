@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardKo implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => '지금 실물 카드를 받으세요!';
-	@override String get subtitle => '20개 이상의 카드를 선택할 수 있습니다. 지금 카드를 선택하세요!';
+	@override String get subtitle => '실물 카드는 몇 단계만 남았습니다.';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsKo {
 			'dashboard.apply_card.errors.physical_limit' => '실물 카드는 최대 3개까지 보유할 수 있습니다.',
 			'dashboard.apply_card.errors.kyc_required' => '카드를 신청하려면 신원 확인(KYC)을 완료해 주세요.',
 			'dashboard.physical_card.title' => '지금 실물 카드를 받으세요!',
-			'dashboard.physical_card.subtitle' => '20개 이상의 카드를 선택할 수 있습니다. 지금 카드를 선택하세요!',
+			'dashboard.physical_card.subtitle' => '실물 카드는 몇 단계만 남았습니다.',
 			'dashboard.team_up.deal' => '팀 업 딜',
 			'dashboard.team_up.title' => '팀 업하고\n30% 할인',
 			'dashboard.team_up.subtitle' => '친구들과 함께하고 할인을 즐기세요',

@@ -19,7 +19,7 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
   int selectedIndex = 0; // Default first item selected
 
   final List<Map<String, dynamic>> networks = [
-    {"name": "BNB Smart Chain (BEP20)", "fee": "1.00 USDT", "arrival": "3m"},
+    {"name": "BNB Smart Chain (BEP20)", "arrival": "3m"},
     // {"name": "Tron (TRC20)", "fee": "1.00 USDT", "arrival": "2m"},
     // {"name": "Ethereum (ERC20)", "fee": "2.50 USDT", "arrival": "5m"},
   ];
@@ -67,7 +67,6 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
                 itemBuilder: (context, index) {
                   return SelectNetworkWidget(
                     name: networks[index]["name"],
-                    fee: networks[index]["fee"],
                     arrival: networks[index]["arrival"],
                     isSelected: selectedIndex == index,
                     onTap: () {

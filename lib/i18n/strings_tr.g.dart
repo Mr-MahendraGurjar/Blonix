@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardTr implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'Fiziksel kartınızı şimdi alın!';
-	@override String get subtitle => 'Seçebileceğiniz 20\'den fazla kartımız var. Kartınızı şimdi seçin!';
+	@override String get subtitle => 'Fiziksel kartınız birkaç adım ötede.';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsTr {
 			'dashboard.apply_card.errors.physical_limit' => 'Sadece en fazla 3 fiziksel karta sahip olabilirsiniz.',
 			'dashboard.apply_card.errors.kyc_required' => 'Kart başvurusu yapmak için lütfen kimlik doğrulamasını (KYC) tamamlayın.',
 			'dashboard.physical_card.title' => 'Fiziksel kartınızı şimdi alın!',
-			'dashboard.physical_card.subtitle' => 'Seçebileceğiniz 20\'den fazla kartımız var. Kartınızı şimdi seçin!',
+			'dashboard.physical_card.subtitle' => 'Fiziksel kartınız birkaç adım ötede.',
 			'dashboard.team_up.deal' => 'Takım Fırsatı',
 			'dashboard.team_up.title' => 'Takım Olun\n%30 İndirim',
 			'dashboard.team_up.subtitle' => 'Arkadaşlarınızla katılın ve birlikte indirimlerin tadını çıkarın',

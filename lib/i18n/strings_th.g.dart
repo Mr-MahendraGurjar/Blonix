@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardTh implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'รับบัตรจริงของคุณตอนนี้!';
-	@override String get subtitle => 'เรามีบัตรมากกว่า 20 ใบให้คุณเลือก เลือกบัตรของคุณตอนนี้เลย!';
+	@override String get subtitle => 'การ์ดจริงของคุณอยู่ใกล้แค่เอื้อม';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsTh {
 			'dashboard.apply_card.errors.physical_limit' => 'คุณสามารถมีบัตรจริงได้สูงสุด 3 ใบเท่านั้น',
 			'dashboard.apply_card.errors.kyc_required' => 'กรุณาทำการยืนยันตัวตน (KYC) ให้เสร็จสิ้นก่อนสมัครบัตร',
 			'dashboard.physical_card.title' => 'รับบัตรจริงของคุณตอนนี้!',
-			'dashboard.physical_card.subtitle' => 'เรามีบัตรมากกว่า 20 ใบให้คุณเลือก เลือกบัตรของคุณตอนนี้เลย!',
+			'dashboard.physical_card.subtitle' => 'การ์ดจริงของคุณอยู่ใกล้แค่เอื้อม',
 			'dashboard.team_up.deal' => 'ดีลทีม',
 			'dashboard.team_up.title' => 'รวมทีมเพื่อ\nรับส่วนลด 30%',
 			'dashboard.team_up.subtitle' => 'เข้าร่วมกับเพื่อนของคุณและเพลิดเพลินกับส่วนลดด้วยกัน',

@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardAr implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'احصل على بطاقتك الفعلية الآن!';
-	@override String get subtitle => 'لدينا أكثر من 20 بطاقة لتختار منها. اختر بطاقتك الآن!';
+	@override String get subtitle => 'بطاقتك الفعلية على بعد خطوات قليلة.';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsAr {
 			'dashboard.apply_card.errors.physical_limit' => 'يمكنك امتلاك ما يصل إلى 3 بطاقات فعلية فقط.',
 			'dashboard.apply_card.errors.kyc_required' => 'يرجى إكمال التحقق من الهوية (KYC) للتقدم بطلب الحصول على بطاقة.',
 			'dashboard.physical_card.title' => 'احصل على بطاقتك الفعلية الآن!',
-			'dashboard.physical_card.subtitle' => 'لدينا أكثر من 20 بطاقة لتختار منها. اختر بطاقتك الآن!',
+			'dashboard.physical_card.subtitle' => 'بطاقتك الفعلية على بعد خطوات قليلة.',
 			'dashboard.team_up.deal' => 'صفقة الفريق',
 			'dashboard.team_up.title' => 'تعاون للحصول على\nخصم 30٪',
 			'dashboard.team_up.subtitle' => 'انضم مع أصدقائك واستمتعوا بالخصومات معًا',

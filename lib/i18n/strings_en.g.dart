@@ -1517,8 +1517,8 @@ class TranslationsDashboardPhysicalCardEn {
 	/// en: 'Get your physical card now!'
 	String get title => 'Get your physical card now!';
 
-	/// en: 'We have 20+ cards for you to choose from. Select your card now!'
-	String get subtitle => 'We have 20+ cards for you to choose from. Select your card now!';
+	/// en: 'Your physical card is just a few steps away.'
+	String get subtitle => 'Your physical card is just a few steps away.';
 }
 
 // Path: dashboard.team_up
@@ -3078,7 +3078,7 @@ extension on Translations {
 			'dashboard.apply_card.errors.physical_limit' => 'You can only have up to 3 physical cards.',
 			'dashboard.apply_card.errors.kyc_required' => 'Please complete identity verification (KYC) to apply for a card.',
 			'dashboard.physical_card.title' => 'Get your physical card now!',
-			'dashboard.physical_card.subtitle' => 'We have 20+ cards for you to choose from. Select your card now!',
+			'dashboard.physical_card.subtitle' => 'Your physical card is just a few steps away.',
 			'dashboard.team_up.deal' => 'Team Up Deal',
 			'dashboard.team_up.title' => 'Team Up for\n30% off',
 			'dashboard.team_up.subtitle' => 'Join with you friends and enjoy discounts together',

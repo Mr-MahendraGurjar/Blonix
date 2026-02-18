@@ -1,5 +1,4 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/generated/assets.dart';
 import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/widgets/common_image.dart';
@@ -160,11 +159,14 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
       statusText = t.verification.steps.in_progress;
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
-    } else if (verificationStatus == 'ERROR') {
+    } else     if (verificationStatus == 'ERROR') {
       statusText = "-";
       statusColor = kAppGreyColor;
       statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
     }
+
+    final profilePic = userProfile?['profilePic']?.toString().trim();
+    final hasProfilePic = profilePic != null && profilePic.isNotEmpty;
 
     return Scaffold(
       backgroundColor: Colors.black, // Explicit black background
@@ -200,13 +202,24 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(50),
-                            child: CommonImageView(
-                              url: userProfile?['profilePic'],
-                              imagePath: Assets.imagesProfile,
-                              height: 100,
-                              width: 100,
-                              fit: BoxFit.cover,
-                            ),
+                            child: hasProfilePic
+                                ? CommonImageView(
+                                    url: profilePic,
+                                    height: 100,
+                                    width: 100,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Container(
+                                    height: 100,
+                                    width: 100,
+                                    color: kLightBlockColor,
+                                    alignment: Alignment.center,
+                                    child: Icon(
+                                      Icons.person,
+                                      size: 50,
+                                      color: kAppGreyColor,
+                                    ),
+                                  ),
                           ),
                           Positioned(
                             bottom: 0,

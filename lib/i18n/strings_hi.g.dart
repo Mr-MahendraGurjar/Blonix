@@ -831,7 +831,7 @@ class _TranslationsDashboardPhysicalCardHi implements TranslationsDashboardPhysi
 
 	// Translations
 	@override String get title => 'अपना भौतिक कार्ड अभी प्राप्त करें!';
-	@override String get subtitle => 'हमारे पास आपके चुनने के लिए 20+ कार्ड हैं। अभी अपना कार्ड चुनें!';
+	@override String get subtitle => 'आपका भौतिक कार्ड कुछ ही कदम दूर है।';
 }
 
 // Path: dashboard.team_up
@@ -1757,7 +1757,7 @@ extension on TranslationsHi {
 			'dashboard.apply_card.errors.physical_limit' => 'आपके पास केवल 3 भौतिक कार्ड हो सकते हैं।',
 			'dashboard.apply_card.errors.kyc_required' => 'कार्ड के लिए आवेदन करने के लिए कृपया पहचान सत्यापन (KYC) पूरा करें।',
 			'dashboard.physical_card.title' => 'अपना भौतिक कार्ड अभी प्राप्त करें!',
-			'dashboard.physical_card.subtitle' => 'हमारे पास आपके चुनने के लिए 20+ कार्ड हैं। अभी अपना कार्ड चुनें!',
+			'dashboard.physical_card.subtitle' => 'आपका भौतिक कार्ड कुछ ही कदम दूर है।',
 			'dashboard.team_up.deal' => 'टीम डील',
 			'dashboard.team_up.title' => 'टीम बनाएं\n30% छूट',
 			'dashboard.team_up.subtitle' => 'अपने दोस्तों के साथ जुड़ें और साथ में छूट का आनंद लें',

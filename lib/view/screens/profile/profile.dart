@@ -3,6 +3,7 @@ import 'package:blonix/providers/auth_provider.dart';
 import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
 import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile_details.dart';
+import 'package:blonix/view/screens/profile/support_center_screen.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/screens/profile/security/security.dart';
 import 'package:blonix/view/screens/profile/setting_screen.dart';
@@ -11,6 +12,7 @@ import 'package:blonix/view/widgets/common_share_screen.dart';
 import 'package:blonix/view/widgets/custom_menu_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../generated/assets.dart';
@@ -31,15 +33,27 @@ class Profile extends ConsumerStatefulWidget {
 }
 
 class _ProfileState extends ConsumerState<Profile> {
+  String? _appVersion;
+
   @override
   void initState() {
     super.initState();
+    _loadAppVersion();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(authProvider.notifier).fetchProfile(context);
       ref
           .read(verificationProvider.notifier)
           .fetchVerificationStatusForProfile();
     });
+  }
+
+  Future<void> _loadAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    if (mounted) {
+      setState(() {
+        _appVersion = 'v ${packageInfo.version}+${packageInfo.buildNumber}';
+      });
+    }
   }
 
   @override
@@ -77,6 +91,9 @@ class _ProfileState extends ConsumerState<Profile> {
       statusColor = kAppGreyColor;
       statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
     }
+
+    final profilePic = ref.watch(authProvider).userProfile?['profilePic']?.toString().trim();
+    final hasProfilePic = profilePic != null && profilePic.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -117,32 +134,26 @@ class _ProfileState extends ConsumerState<Profile> {
                           padding: const EdgeInsets.symmetric(vertical: 8.0),
                           child: Row(
                             children: [
-                              Stack(
-                                children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(60),
-                                    child: CommonImageView(
-                                      url: ref
-                                          .watch(authProvider)
-                                          .userProfile?['profilePic'],
-                                      imagePath:
-                                          Assets.imagesProfile, // Your image
-                                      height: 80,
-                                      width: 80,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  Positioned(
-                                    bottom: 0,
-                                    right: 0,
-                                    child: CommonImageView(
-                                      imagePath:
-                                          Assets.imagesIndiaFlag, // Your flag
-                                      height: 20,
-                                      width: 20,
-                                    ),
-                                  ),
-                                ],
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(60),
+                                child: hasProfilePic
+                                    ? CommonImageView(
+                                        url: profilePic,
+                                        height: 80,
+                                        width: 80,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : Container(
+                                        height: 80,
+                                        width: 80,
+                                        color: kLightBlockColor,
+                                        alignment: Alignment.center,
+                                        child: Icon(
+                                          Icons.person,
+                                          size: 40,
+                                          color: kAppGreyColor,
+                                        ),
+                                      ),
                               ),
                               SizedBox(width: 16),
                               Expanded(
@@ -439,10 +450,19 @@ class _ProfileState extends ConsumerState<Profile> {
                         );
                       },
                     ),
-                    // CustomMenuListItem(
-                    //   icon: Assets.iconsCenter,
-                    //   title: t.profile.general.support,
-                    // ),
+                    CustomMenuListItem(
+                      icon: Assets.iconsCenter,
+                      title: t.profile.general.support,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const SupportCenterScreen(),
+                          ),
+                        );
+                      },
+                    ),
                     CustomMenuListItem(
                       icon: Assets.iconsCommunity,
                       title: t.profile.general.community,
@@ -474,7 +494,7 @@ class _ProfileState extends ConsumerState<Profile> {
                     CustomMenuListItem(
                       icon: Assets.iconsAbout,
                       title: t.profile.general.about,
-                      trailing: "v 2.4.3.4",
+                      trailing: _appVersion ?? '-',
                       trailingColor: Colors.grey.shade400,
                     ),
                     CustomMenuListItem(
