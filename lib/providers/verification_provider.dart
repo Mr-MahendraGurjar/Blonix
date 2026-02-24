@@ -20,6 +20,7 @@ class VerificationState {
   final String? livenessUrl;
   final String? verificationStatus;
   final String? idExpiryDate;
+  final bool idHasNoExpiryDate;
 
   VerificationState({
     this.currentStep = 0,
@@ -35,6 +36,7 @@ class VerificationState {
     this.livenessUrl,
     this.verificationStatus,
     this.idExpiryDate,
+    this.idHasNoExpiryDate = false,
   });
 
   VerificationState copyWith({
@@ -51,6 +53,7 @@ class VerificationState {
     String? livenessUrl,
     String? verificationStatus,
     String? idExpiryDate,
+    bool? idHasNoExpiryDate,
   }) {
     return VerificationState(
       currentStep: currentStep ?? this.currentStep,
@@ -66,6 +69,7 @@ class VerificationState {
       livenessUrl: livenessUrl ?? this.livenessUrl,
       verificationStatus: verificationStatus ?? this.verificationStatus,
       idExpiryDate: idExpiryDate ?? this.idExpiryDate,
+      idHasNoExpiryDate: idHasNoExpiryDate ?? this.idHasNoExpiryDate,
     );
   }
 }
@@ -97,7 +101,9 @@ class VerificationNotifier extends Notifier<VerificationState> {
     String? idType,
     String? idNumber,
     String? idExpiryDate,
+    bool? idHasNoExpiryDate,
   }) {
+    final hasNoExpiryDate = idHasNoExpiryDate ?? state.idHasNoExpiryDate;
     state = state.copyWith(
       firstName: firstName ?? state.firstName,
       lastName: lastName ?? state.lastName,
@@ -105,7 +111,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
       nationality: nationality ?? state.nationality,
       idType: idType ?? state.idType,
       idNumber: idNumber ?? state.idNumber,
-      idExpiryDate: idExpiryDate ?? state.idExpiryDate,
+      idExpiryDate: hasNoExpiryDate ? '' : (idExpiryDate ?? state.idExpiryDate),
+      idHasNoExpiryDate: hasNoExpiryDate,
     );
   }
 
@@ -152,9 +159,13 @@ class VerificationNotifier extends Notifier<VerificationState> {
       }
 
       // Nationality is stored as country code (same list as apply card) or legacy name
-      final countryArea = (state.nationality != null && state.nationality!.length == 2)
+      final countryArea =
+          (state.nationality != null && state.nationality!.length == 2)
           ? state.nationality!
           : _mapCountryToCode(state.nationality ?? '');
+      final cardHasNoExpiry =
+          state.idType == 'Identity Card / National ID' &&
+          state.idHasNoExpiryDate;
 
       await _verificationRepository.submitKyc(
         token: token,
@@ -164,7 +175,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
         birthday: state.dob ?? '',
         identityCardType: _mapIdTypeToCode(state.idType ?? ''),
         identityCard: state.idNumber ?? '',
-        identityCardValidityTime: state.idExpiryDate ?? '',
+        cardHasNoExpiry: cardHasNoExpiry,
+        identityCardValidityTime: cardHasNoExpiry ? null : state.idExpiryDate,
         frontImage: state.idFrontImage!,
         // Reverted debug hack: backImage is nullable for Passport
         backImage: state.idBackImage,
@@ -239,8 +251,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
         state = state.copyWith(verificationStatus: 'SUCCESS');
       } else if (kycStatus == 'submitted') {
         try {
-          final livenessResponse =
-              await _verificationRepository.getLivenessStatus(token);
+          final livenessResponse = await _verificationRepository
+              .getLivenessStatus(token);
           final livenessData = livenessResponse['data'];
           final isCompleted = livenessData?['completed'] == true;
           final status = livenessData?['status'] ?? 'Unknown';
@@ -287,8 +299,9 @@ class VerificationNotifier extends Notifier<VerificationState> {
       if (kycStatus == 'approved') return true;
       if (kycStatus != 'submitted') return false;
 
-      final livenessResponse =
-          await _verificationRepository.getLivenessStatus(token);
+      final livenessResponse = await _verificationRepository.getLivenessStatus(
+        token,
+      );
       final livenessData = livenessResponse['data'];
       return livenessData?['completed'] == true;
     } catch (_) {

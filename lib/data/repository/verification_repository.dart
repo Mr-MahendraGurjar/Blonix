@@ -12,7 +12,8 @@ class VerificationRepository {
     required String birthday,
     required String identityCardType,
     required String identityCard,
-    required String identityCardValidityTime,
+    required bool cardHasNoExpiry,
+    String? identityCardValidityTime,
     required File frontImage,
     File? backImage,
   }) async {
@@ -23,7 +24,9 @@ class VerificationRepository {
       'birthday': birthday,
       'identityCardType': identityCardType,
       'identityCard': identityCard,
-      'identityCardValidityTime': identityCardValidityTime,
+      'cardHasNoExpiry': cardHasNoExpiry,
+      if (!cardHasNoExpiry)
+        'identityCardValidityTime': identityCardValidityTime ?? '',
     };
 
     return await _apiService.submitKyc(token, data, frontImage, backImage);

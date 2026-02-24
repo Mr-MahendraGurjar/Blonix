@@ -21,6 +21,7 @@ class VerificationForm extends ConsumerStatefulWidget {
 
 class _VerificationFormState extends ConsumerState<VerificationForm> {
   final _formKey = GlobalKey<FormState>();
+  static const String _nationalIdType = "Identity Card / National ID";
 
   // Controllers
   late TextEditingController _firstNameController;
@@ -32,6 +33,10 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
   /// Stores country code (e.g. IN, NG) - same source as apply card country list
   String _selectedNationalityCode = "";
   String _selectedIdType = "";
+  bool _documentHasNoExpiryDate = false;
+
+  bool get _hasSelectedIdType => _selectedIdType.isNotEmpty;
+  bool get _isNationalIdTypeSelected => _selectedIdType == _nationalIdType;
 
   @override
   void initState() {
@@ -43,6 +48,11 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     _dateController = TextEditingController(text: state.dob);
     _idNumberController = TextEditingController(text: state.idNumber);
     _expiryDateController = TextEditingController(text: state.idExpiryDate);
+    _documentHasNoExpiryDate =
+        state.idHasNoExpiryDate && state.idType == _nationalIdType;
+    if (_documentHasNoExpiryDate) {
+      _expiryDateController.clear();
+    }
 
     // State may store code (2 letters) or legacy name
     final saved = state.nationality ?? "";
@@ -65,14 +75,23 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
   String _nameToCode(String name) {
     if (name.isEmpty) return '';
     const map = {
-      'India': 'IN', 'Nigeria': 'NG', 'Ghana': 'GH', 'Kenya': 'KE',
-      'Uganda': 'UG', 'South Africa': 'ZA', 'Tanzania': 'TZ', 'Rwanda': 'RW',
-      'United States': 'US', 'United Arab Emirates': 'AE', 'United Kingdom': 'GB',
+      'India': 'IN',
+      'Nigeria': 'NG',
+      'Ghana': 'GH',
+      'Kenya': 'KE',
+      'Uganda': 'UG',
+      'South Africa': 'ZA',
+      'Tanzania': 'TZ',
+      'Rwanda': 'RW',
+      'United States': 'US',
+      'United Arab Emirates': 'AE',
+      'United Kingdom': 'GB',
     };
     return map[name] ?? '';
   }
 
   void _saveData() {
+    final hasNoExpiry = _isNationalIdTypeSelected && _documentHasNoExpiryDate;
     ref
         .read(verificationProvider.notifier)
         .updateFormData(
@@ -82,8 +101,18 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
           nationality: _selectedNationalityCode,
           idType: _selectedIdType,
           idNumber: _idNumberController.text,
-          idExpiryDate: _expiryDateController.text,
+          idExpiryDate: hasNoExpiry ? '' : _expiryDateController.text,
+          idHasNoExpiryDate: hasNoExpiry,
         );
+  }
+
+  void _setNoExpiryDate(bool value) {
+    setState(() {
+      _documentHasNoExpiryDate = value;
+      if (_documentHasNoExpiryDate) {
+        _expiryDateController.clear();
+      }
+    });
   }
 
   Future<void> _showDatePicker() async {
@@ -258,9 +287,13 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                               return null;
                             },
                             builder: (formState) {
-                              final displayName = _selectedNationalityCode.isEmpty
+                              final displayName =
+                                  _selectedNationalityCode.isEmpty
                                   ? t.verification.form.hint.nationality
-                                  : (Country.tryParse(_selectedNationalityCode)?.name ?? _selectedNationalityCode);
+                                  : (Country.tryParse(
+                                          _selectedNationalityCode,
+                                        )?.name ??
+                                        _selectedNationalityCode);
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -272,24 +305,39 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                                         showPhoneCode: false,
                                         onSelect: (Country country) {
                                           setState(() {
-                                            _selectedNationalityCode = country.countryCode;
-                                            formState.didChange(country.countryCode);
+                                            _selectedNationalityCode =
+                                                country.countryCode;
+                                            formState.didChange(
+                                              country.countryCode,
+                                            );
                                           });
                                         },
                                         countryListTheme: CountryListThemeData(
                                           backgroundColor: kAppBGColor,
-                                          textStyle: TextStyle(color: kWhiteColor),
-                                          searchTextStyle: TextStyle(color: kWhiteColor),
+                                          textStyle: TextStyle(
+                                            color: kWhiteColor,
+                                          ),
+                                          searchTextStyle: TextStyle(
+                                            color: kWhiteColor,
+                                          ),
                                           borderRadius: BorderRadius.only(
                                             topLeft: Radius.circular(20.0),
                                             topRight: Radius.circular(20.0),
                                           ),
                                           inputDecoration: InputDecoration(
-                                            labelText: context.t.apply_card.search,
-                                            labelStyle: TextStyle(color: kAppGreyColor),
-                                            hintText: context.t.apply_card.start_typing,
+                                            labelText:
+                                                context.t.apply_card.search,
+                                            labelStyle: TextStyle(
+                                              color: kAppGreyColor,
+                                            ),
+                                            hintText: context
+                                                .t
+                                                .apply_card
+                                                .start_typing,
                                             hintStyle: TextStyle(
-                                              color: kAppGreyColor.withValues(alpha: 0.5),
+                                              color: kAppGreyColor.withValues(
+                                                alpha: 0.5,
+                                              ),
                                             ),
                                             prefixIcon: const Icon(
                                               Icons.search,
@@ -297,15 +345,21 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                                             ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
-                                                color: kAppGreyColor.withValues(alpha: 0.2),
+                                                color: kAppGreyColor.withValues(
+                                                  alpha: 0.2,
+                                                ),
                                               ),
                                             ),
                                             focusedBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(color: kAppPrimaryColor),
+                                              borderSide: BorderSide(
+                                                color: kAppPrimaryColor,
+                                              ),
                                             ),
                                             border: OutlineInputBorder(
                                               borderSide: BorderSide(
-                                                color: kAppGreyColor.withValues(alpha: 0.2),
+                                                color: kAppGreyColor.withValues(
+                                                  alpha: 0.2,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -314,18 +368,24 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                                     },
                                     child: Container(
                                       height: 52,
-                                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: kAppGreyColor),
+                                        border: Border.all(
+                                          color: kAppGreyColor,
+                                        ),
                                       ),
                                       child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           MyText(
                                             text: displayName,
                                             size: 14,
-                                            color: _selectedNationalityCode.isEmpty
+                                            color:
+                                                _selectedNationalityCode.isEmpty
                                                 ? kAppGreyColor
                                                 : kWhiteColor,
                                           ),
@@ -354,6 +414,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                         ],
                       ),
 
+                      SizedBox(height: 16),
                       // ID Type Dropdown
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -368,7 +429,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                           CustomDropDown(
                             hint: t.verification.form.hint.id_type,
                             items: [
-                              "Identity Card / National ID",
+                              _nationalIdType,
                               "Passport",
                               "Driver License",
                               "Resident Permit",
@@ -380,6 +441,9 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                             onChanged: (val) {
                               setState(() {
                                 _selectedIdType = val.toString();
+                                if (!_isNationalIdTypeSelected) {
+                                  _documentHasNoExpiryDate = false;
+                                }
                               });
                             },
                             validator: (value) {
@@ -393,49 +457,84 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                           ),
                         ],
                       ),
-
-                      MyTextField(
-                        controller: _idNumberController,
-                        label: t.verification.form.id_number,
-                        hint: t.verification.form.hint.id_number,
-                        marginBottom: 16,
-                        isFilled: false,
-                        fbordercolor: kAppGreyColor,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "This field is required";
-                          }
-                          return null;
-                        },
-                      ),
-                      // ID Expiry Date
-                      MyTextField(
-                        controller: _expiryDateController,
-                        label: "ID Expiration Date",
-                        // Localize later
-                        hint: "YYYY-MM-DD",
-                        suffixIcon: Icon(
-                          Icons.calendar_month,
-                          color: kAppGreyColor,
-                          size: 20,
+                      if (_hasSelectedIdType) ...[
+                        SizedBox(height: 16),
+                        MyTextField(
+                          controller: _idNumberController,
+                          label: t.verification.form.id_number,
+                          hint: t.verification.form.hint.id_number,
+                          marginBottom: 16,
+                          isFilled: false,
+                          fbordercolor: kAppGreyColor,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return "This field is required";
+                            }
+                            return null;
+                          },
                         ),
-                        marginBottom: 16,
-                        isFilled: false,
-                        fbordercolor: kAppGreyColor,
-                        readOnly: true,
-                        onTap: () {
-                          _showExpiryDatePicker();
-                        },
-                        suffixTap: () {
-                          _showExpiryDatePicker();
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "This field is required";
-                          }
-                          return null;
-                        },
-                      ),
+                        if (_isNationalIdTypeSelected)
+                          Padding(
+                            padding: EdgeInsetsGeometry.zero,
+                            child: CheckboxListTile(
+                              value: _documentHasNoExpiryDate,
+                              onChanged: (value) {
+                                if (value != null) {
+                                  _setNoExpiryDate(value);
+                                }
+                              },
+                              contentPadding: EdgeInsets.zero,
+                              activeColor: kAppPrimaryColor,
+                              checkColor: kWhiteColor,
+                              side: const BorderSide(color: kAppGreyColor),
+                              dense: true,
+                              controlAffinity: ListTileControlAffinity.leading,
+                              title: MyText(
+                                text:
+                                    "This document does not have an expiration date",
+                                size: 13,
+                                color: kWhiteColor,
+                                weight: FontWeight.w500,
+                              ),
+                              subtitle: MyText(
+                                text:
+                                    "Select this only if your ID was issued without an expiry date.",
+                                size: 11,
+                                color: kAppGreyColor,
+                              ),
+                            ),
+                          ),
+                        if (!_isNationalIdTypeSelected ||
+                            !_documentHasNoExpiryDate)
+                          MyTextField(
+                            controller: _expiryDateController,
+                            label: "ID Expiration Date",
+                            hint: "YYYY-MM-DD",
+                            suffixIcon: Icon(
+                              Icons.calendar_month,
+                              color: kAppGreyColor,
+                              size: 20,
+                            ),
+                            marginBottom: 16,
+                            isFilled: false,
+                            fbordercolor: kAppGreyColor,
+                            readOnly: true,
+                            onTap: () {
+                              _showExpiryDatePicker();
+                            },
+                            suffixTap: () {
+                              _showExpiryDatePicker();
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "This field is required";
+                              }
+                              return null;
+                            },
+                          )
+                        else
+                          const SizedBox(height: 4),
+                      ],
                     ],
                   ),
                 ),
