@@ -73,7 +73,9 @@ android {
             )
             
             ndk {
-                debugSymbolLevel = "NONE"
+                // Keep stripped native symbols in bundle metadata for Play Console
+                // and to satisfy Flutter's release AAB symbol verification.
+                debugSymbolLevel = "SYMBOL_TABLE"
             }
         }
     }

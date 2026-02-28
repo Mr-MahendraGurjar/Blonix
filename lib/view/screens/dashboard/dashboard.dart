@@ -246,11 +246,11 @@ class _DashboardState extends ConsumerState<Dashboard> with WidgetsBindingObserv
 
               // Currency Cards
               const CurrencyCardsWidget(),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
 
               // Banner Carousel
               BannerCarouselWidget(onTabChange: widget.onTabChange),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
 
               // Stack(
               //   children: [

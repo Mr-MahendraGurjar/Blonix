@@ -47,7 +47,6 @@ const List<String> kExcludedCountryCodes = [
   'UG', // Uganda
   'MA', // Morocco
   'PH', // Philippines
-  'PK', // Pakistan
   'ZA', // South Africa
   'US', // United States
   'JP', // Japan

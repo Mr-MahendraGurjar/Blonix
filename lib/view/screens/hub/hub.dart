@@ -24,6 +24,8 @@ class Hub extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isAndroid = Theme.of(context).platform == TargetPlatform.android;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -60,7 +62,7 @@ class Hub extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 18),
+                const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -69,29 +71,20 @@ class Hub extends StatelessWidget {
                     weight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
                 Row(
-                //  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // HubCard(
-                    //   icon: Assets.iconsP2pIc,
-                    //   title: context.t.hub.items.p2p,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.p2p,
-                    //   ),
-                    // ),
-                    HubCard(
-                      icon: Assets.iconsWith,
-                      title: context.t.hub.items.withdraw,
-                      onTap: () => showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.black,
-                        useRootNavigator: true,
-                        builder: (context) => WithdrawBottomSheet(),
-                      )),
-                    const SizedBox(width: 22),
+                    if (isAndroid) ...[
+                      HubCard(
+                        icon: Assets.iconsP2pIc,
+                        title: context.t.hub.items.p2p,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.p2p,
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                    ],
                     HubCard(
                       icon: Assets.iconsReferl,
                       title: context.t.hub.items.referral,
@@ -101,51 +94,69 @@ class Hub extends StatelessWidget {
                         }
                       },
                     ),
-                    // HubCard(
-                    //   icon: Assets.iconsGift,
-                    //   title: context.t.hub.items.gift,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.gift,
-                    //   ),
-                    // ),
-                    // HubCard(
-                    //   icon: Assets.iconsVoucher,
-                    //   title: context.t.hub.items.vouchers,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.vouchers,
-                    //   ),
-                    // ),
+                    if (isAndroid) ...[
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsGift,
+                        title: context.t.hub.items.gift,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.gift,
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsVoucher,
+                        title: context.t.hub.items.vouchers,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.vouchers,
+                        ),
+                      ),
+                    ] else ...[
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsWith,
+                        title: context.t.hub.items.withdraw,
+                        onTap: () => showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.black,
+                          useRootNavigator: true,
+                          builder: (context) => WithdrawBottomSheet(),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
-                const SizedBox(height: 16),
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.start,
-                //   children: [
-                //     HubCard(
-                //       icon: Assets.iconsCredit,
-                //       title: context.t.hub.items.credit,
-                //       onTap: () => ComingSoonDialog.show(
-                //         context,
-                //         context.t.hub.items.credit,
-                //       ),
-                //     ),
-                //     const SizedBox(width: 22),
-                //     HubCard(
-                //       icon: Assets.iconsWith,
-                //       title: context.t.hub.items.withdraw,
-                //       onTap: () => showModalBottomSheet(
-                //         context: context,
-                //         isScrollControlled: true,
-                //         backgroundColor: Colors.black,
-                //         useRootNavigator: true,
-                //         builder: (context) => WithdrawBottomSheet(),
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                // const SizedBox(height: 16),
+                if (isAndroid) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      HubCard(
+                        icon: Assets.iconsCredit,
+                        title: context.t.hub.items.credit,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.credit,
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsWith,
+                        title: context.t.hub.items.withdraw,
+                        onTap: () => showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.black,
+                          useRootNavigator: true,
+                          builder: (context) => WithdrawBottomSheet(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -156,7 +167,6 @@ class Hub extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     HubCard(
                       icon: Assets.iconsApply,
@@ -183,7 +193,7 @@ class Hub extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -194,7 +204,6 @@ class Hub extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     HubCard(
                       icon: Assets.iconsDep,
@@ -209,14 +218,18 @@ class Hub extends StatelessWidget {
                         );
                       },
                     ),
-                    // HubCard(
-                    //   icon: Assets.iconsEar,
-                    //   title: context.t.hub.items.earn,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.earn,
-                    //   ),
-                    // ),
+                    if (isAndroid) ...[
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsEar,
+                        title: context.t.hub.items.earn,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.earn,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsSe,
                       title: context.t.hub.items.send,
@@ -230,6 +243,7 @@ class Hub extends StatelessWidget {
                         );
                       },
                     ),
+                    const SizedBox(width: 22),
                     HubCard(
                       icon: Assets.iconsRe,
                       title: context.t.hub.items.receive,
@@ -242,57 +256,61 @@ class Hub extends StatelessWidget {
                         );
                       },
                     ),
-                    HubCard(
-                      icon: Assets.iconsSc,
-                      title: context.t.hub.items.scan,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const QRScannerScreen(),
-                          ),
-                        );
-                      },
-                    ),
+                    if (!isAndroid) ...[
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsSc,
+                        title: context.t.hub.items.scan,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const QRScannerScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ],
                 ),
-                const SizedBox(height: 16),
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.start,
-                //   children: [
-                //     HubCard(
-                //       icon: Assets.iconsSc,
-                //       title: context.t.hub.items.scan,
-                //       onTap: () {
-                //         Navigator.push(
-                //           context,
-                //           MaterialPageRoute(
-                //             builder: (context) => const QRScannerScreen(),
-                //           ),
-                //         );
-                //       },
-                //     ),
-                //     const SizedBox(width: 22),
-                //     HubCard(
-                //       icon: Assets.iconsCo,
-                //       title: context.t.hub.items.convert,
-                //       onTap: () => ComingSoonDialog.show(
-                //         context,
-                //         context.t.hub.items.convert,
-                //       ),
-                //     ),
-                //     const SizedBox(width: 22),
-                //     HubCard(
-                //       icon: Assets.iconsAl,
-                //       title: context.t.hub.items.alert,
-                //       onTap: () => ComingSoonDialog.show(
-                //         context,
-                //         context.t.hub.items.alert,
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                // const SizedBox(height: 16),
+                if (isAndroid) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      HubCard(
+                        icon: Assets.iconsSc,
+                        title: context.t.hub.items.scan,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const QRScannerScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsCo,
+                        title: context.t.hub.items.convert,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.convert,
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsAl,
+                        title: context.t.hub.items.alert,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.alert,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 18),
                 Padding(
                   padding: const EdgeInsets.only(left: 18.0),
                   child: MyText(
@@ -303,17 +321,18 @@ class Hub extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    // HubCard(
-                    //   icon: Assets.iconsHo,
-                    //   title: context.t.hub.items.help,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.help,
-                    //   ),
-                    // ),
-                    // const SizedBox(width: 22),
+                    if (isAndroid) ...[
+                      HubCard(
+                        icon: Assets.iconsHo,
+                        title: context.t.hub.items.help,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.help,
+                        ),
+                      ),
+                      const SizedBox(width: 22),
+                    ],
                     HubCard(
                       icon: Assets.iconsComu,
                       title: context.t.hub.items.community,
@@ -325,20 +344,21 @@ class Hub extends StatelessWidget {
                           ),
                         );
                       },
-                      // onTap: () => ComingSoonDialog.show(context, "Community"),
                     ),
-                    // const SizedBox(width: 22),
-                    // HubCard(
-                    //   icon: Assets.iconsCh,
-                    //   title: context.t.hub.items.chat,
-                    //   onTap: () => ComingSoonDialog.show(
-                    //     context,
-                    //     context.t.hub.items.chat,
-                    //   ),
-                    // ),
+                    if (isAndroid) ...[
+                      const SizedBox(width: 22),
+                      HubCard(
+                        icon: Assets.iconsCh,
+                        title: context.t.hub.items.chat,
+                        onTap: () => ComingSoonDialog.show(
+                          context,
+                          context.t.hub.items.chat,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
-                SizedBox(height: 150),
+                const SizedBox(height: 150),
               ],
             ),
           ),

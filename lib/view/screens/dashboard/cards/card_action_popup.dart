@@ -12,7 +12,9 @@ import 'package:blonix/providers/card_provider.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 
 class CardActionPopup extends ConsumerWidget {
-  const CardActionPopup({super.key});
+  const CardActionPopup({super.key, this.showBindOnly = false});
+
+  final bool showBindOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,63 +33,68 @@ class CardActionPopup extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildActionItem(
-              context,
-              ref: ref,
-              imagePath: Assets.imagesCardTwo,
-              title: context.t.cards.card_actions.apply_physical,
-              subtitle: context.t.cards.card_actions.apply_physical_subtitle,
-              onTap: () {
-                Navigator.pop(context); // Close the dialog
-                
-                // Check physical card limit
-                final cardList = ref.read(cardListProvider).asData?.value ?? [];
-                final physicalCardCount = cardList
-                    .where((card) => CardConstant.isPhysicalCard(card))
-                    .length;
+            if (!showBindOnly) ...[
+              _buildActionItem(
+                context,
+                ref: ref,
+                imagePath: Assets.imagesCardTwo,
+                title: context.t.cards.card_actions.apply_physical,
+                subtitle: context.t.cards.card_actions.apply_physical_subtitle,
+                onTap: () {
+                  Navigator.pop(context); // Close the dialog
 
-                if (physicalCardCount >= 5) {
-                  CustomSnackBar.showError(
+                  // Check physical card limit
+                  final cardList =
+                      ref.read(cardListProvider).asData?.value ?? [];
+                  final physicalCardCount = cardList
+                      .where((card) => CardConstant.isPhysicalCard(card))
+                      .length;
+
+                  if (physicalCardCount >= 5) {
+                    CustomSnackBar.showError(
+                      context,
+                      message:
+                          context.t.dashboard.apply_card.errors.physical_limit,
+                    );
+                    return;
+                  }
+
+                  Navigator.push(
                     context,
-                    message: context.t.dashboard.apply_card.errors.physical_limit,
-                  );
-                  return;
-                }
-
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ChooseCard(
-                      initialIndex: 1,
-                      showBackButton: true,
+                    MaterialPageRoute(
+                      builder: (context) => const ChooseCard(
+                        initialIndex: 1,
+                        showBackButton: true,
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 12),
-            _buildActionItem(
-              context,
-              ref: ref,
-              imagePath: Assets.imagesVirtualHorizontalCard,
-              title: context.t.cards.card_actions.apply_virtual,
-              subtitle: context.t.cards.card_actions.apply_virtual_subtitle,
-              onTap: () {
-                Navigator.pop(context); // Close the dialog
-
-                // Check virtual card limit
-                final cardList = ref.read(cardListProvider).asData?.value ?? [];
-                final virtualCardCount = cardList
-                    .where((card) => CardConstant.isVirtualCard(card))
-                    .length;
-
-                if (virtualCardCount >= 5) {
-                  CustomSnackBar.showError(
-                    context,
-                    message: context.t.dashboard.apply_card.errors.virtual_limit,
                   );
-                  return;
-                }
+                },
+              ),
+              const SizedBox(height: 12),
+              _buildActionItem(
+                context,
+                ref: ref,
+                imagePath: Assets.imagesVirtualHorizontalCard,
+                title: context.t.cards.card_actions.apply_virtual,
+                subtitle: context.t.cards.card_actions.apply_virtual_subtitle,
+                onTap: () {
+                  Navigator.pop(context); // Close the dialog
+
+                  // Check virtual card limit
+                  final cardList =
+                      ref.read(cardListProvider).asData?.value ?? [];
+                  final virtualCardCount = cardList
+                      .where((card) => CardConstant.isVirtualCard(card))
+                      .length;
+
+                  if (virtualCardCount >= 5) {
+                    CustomSnackBar.showError(
+                      context,
+                      message:
+                          context.t.dashboard.apply_card.errors.virtual_limit,
+                    );
+                    return;
+                  }
 
                   Navigator.push(
                     context,
@@ -95,9 +102,10 @@ class CardActionPopup extends ConsumerWidget {
                       builder: (context) => const CardApplicationOrder(),
                     ),
                   );
-              },
-            ),
-            const SizedBox(height: 12),
+                },
+              ),
+              const SizedBox(height: 12),
+            ],
             _buildActionItem(
               context,
               ref: ref,

@@ -37,7 +37,7 @@ class BannerCarouselWidget extends ConsumerWidget {
       },
       child: BannerCarousel(
         imageUrls: imageUrls,
-        height: 160,
+        height: 120,
         autoScrollDuration: const Duration(seconds: 3),
       ),
     );
@@ -48,7 +48,7 @@ class BannerCarouselWidget extends ConsumerWidget {
       baseColor: const Color(0xFF1C1C1E),
       highlightColor: const Color(0xFF2C2C2E),
       child: Container(
-        height: 160,
+        height: 120,
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
