@@ -99,51 +99,6 @@ class VerificationStatus extends StatelessWidget {
 
           SizedBox(height: 40),
 
-          // Steps Card (only show for pending, not for rejected or success)
-          if (isPending && !isRejected)
-            Container(
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Color(0xFF1C1C1E),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MyText(text: context.t.verification.steps.follow_steps, size: 14, color: kAppGreyColor),
-                  SizedBox(height: 20),
-                  _buildStepRow(
-                    icon: Icons.assignment_outlined,
-                    text: context.t.verification.steps.personal_information,
-                    subWidget: Container(
-                      margin: EdgeInsets.only(top: 4),
-                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.flag, size: 12, color: Colors.orange), // Placeholder flag
-                          SizedBox(width: 4),
-                          MyText(text: "India", size: 12, color: kAppGreyColor), // Dynamic?
-                        ],
-                      ),
-                    ),
-                    isCompleted: true,
-                  ),
-                  SizedBox(height: 20),
-                  _buildStepRow(
-                    icon: Icons.face_retouching_natural,
-                    text: context.t.verification.steps.facial_recognition,
-                    isCompleted: true, // Since we are in status screen
-                  ),
-                ],
-              ),
-            ),
-
           (isSuccess || isRejected) ? Spacer() : SizedBox(height: 60),
 
           // Buttons
@@ -169,30 +124,6 @@ class VerificationStatus extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-
-  Widget _buildStepRow({
-    required IconData icon,
-    required String text,
-    Widget? subWidget,
-    bool isCompleted = false,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: kAppGreyColor, size: 24),
-        SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MyText(text: text, size: 16, weight: FontWeight.w500),
-              if (subWidget != null) subWidget,
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

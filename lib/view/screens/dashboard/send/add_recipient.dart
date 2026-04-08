@@ -21,10 +21,11 @@ class _AddRecipientState extends State<AddRecipient> {
   final TextEditingController swiftCodeController = TextEditingController();
   final TextEditingController accountNumberController = TextEditingController();
 
-  String selectedCountry = "India";
-  String selectedFlag = "🇮🇳";
+  String selectedCountry = "Hong Kong";
+  String selectedFlag = "🇭🇰";
 
   final List<Map<String, String>> countries = [
+    {"name": "Hong Kong", "flag": "🇭🇰"},
     {"name": "India", "flag": "🇮🇳"},
     {"name": "United States", "flag": "🇺🇸"},
     {"name": "United Kingdom", "flag": "🇬🇧"},

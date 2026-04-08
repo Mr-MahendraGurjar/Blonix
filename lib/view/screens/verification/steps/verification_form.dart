@@ -54,9 +54,11 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
       _expiryDateController.clear();
     }
 
-    // State may store code (2 letters) or legacy name
+    // State may store code (2 letters) or legacy name; default to Hong Kong when empty
     final saved = state.nationality ?? "";
-    _selectedNationalityCode = saved.length == 2 ? saved : _nameToCode(saved);
+    _selectedNationalityCode = saved.isEmpty
+        ? "HK"
+        : (saved.length == 2 ? saved : _nameToCode(saved));
     _selectedIdType = state.idType ?? "";
   }
 
@@ -86,6 +88,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
       'United States': 'US',
       'United Arab Emirates': 'AE',
       'United Kingdom': 'GB',
+      'Hong Kong': 'HK',
     };
     return map[name] ?? '';
   }
@@ -544,8 +547,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
             Padding(
               padding: const EdgeInsets.only(top: 20),
               child: MyButton.filled(
-                backgroundColor: kAppGreyButtonColor,
-                textColor: kAppTextColor,
+                backgroundColor: kAppPrimaryColor,
+                textColor: Colors.black,
                 buttonText: t.verification.form.button,
                 onTap: () {
                   if (_formKey.currentState!.validate()) {

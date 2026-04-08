@@ -2,7 +2,7 @@ name: blonix
 description: "A new Flutter project sdk version is 3.32.2"
 publish_to: "none"
 
-version: 1.0.0+4
+version: 1.0.6+9
 
 environment:
   sdk: ^3.9.0
@@ -20,6 +20,7 @@ dependencies:
   pinput: ^6.0.2
   dropdown_button2: ^2.3.9
   image_picker: ^1.2.1
+  flutter_image_compress: ^2.3.0
   smooth_page_indicator: ^2.0.1
   entry: ^1.0.3
   flutter_rating_bar: ^4.0.1

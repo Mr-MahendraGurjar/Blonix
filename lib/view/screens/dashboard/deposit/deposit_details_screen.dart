@@ -17,30 +17,46 @@ import 'deposit_history_screen.dart';
 
 class DepositDetailsScreen extends ConsumerStatefulWidget {
   final String network;
+  /// When set (e.g. for Tron), this address is shown instead of fetching from wallet provider.
+  final String? overrideAddress;
 
-  const DepositDetailsScreen({super.key, required this.network});
+  const DepositDetailsScreen({
+    super.key,
+    required this.network,
+    this.overrideAddress,
+  });
 
   @override
   ConsumerState<DepositDetailsScreen> createState() => _DepositDetailsScreenState();
 }
 
 class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
+  bool get _isTron => widget.network.toLowerCase().contains('tron') ||
+      widget.network.toLowerCase().contains('trc20');
+
+  String get _networkShortName => _isTron ? 'TRC20' : 'BSC';
+  String get _networkIcon => _isTron ? Assets.chainIcon : Assets.binanceIcon;
+
   @override
   void initState() {
     super.initState();
-    // Only fetch if wallet data is not already loaded (e.g., direct navigation)
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final walletState = ref.read(walletProvider);
-      if (walletState.wallet == null && !walletState.isLoading) {
-        ref.read(walletProvider.notifier).fetchWallet();
-      }
-    });
+    // Only fetch if no override address and wallet data is not already loaded
+    if (widget.overrideAddress == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final walletState = ref.read(walletProvider);
+        if (walletState.wallet == null && !walletState.isLoading) {
+          ref.read(walletProvider.notifier).fetchWallet();
+        }
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final walletState = ref.watch(walletProvider);
-    final depositAddress = walletState.walletAddress;
+    final depositAddress =
+        widget.overrideAddress ?? walletState.walletAddress;
+    final isLoading = widget.overrideAddress == null && walletState.isLoading;
 
     return Scaffold(
       appBar: customAppbar(
@@ -70,6 +86,12 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
               title: context.t.deposit.send_only_network.replaceAll('{network}', widget.network),
             ),
             const SizedBox(height: 20),
+            // Network icon
+            CommonImageView(
+              svgPath: _networkIcon,
+              height: 48,
+            ),
+            const SizedBox(height: 12),
             // QR Code Container
             Container(
               padding: const EdgeInsets.all(16),
@@ -77,7 +99,7 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                 color: kLightBlockColor,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: walletState.isLoading
+              child: isLoading
                   ? const SizedBox(
                       height: 200,
                       width: 200,
@@ -143,7 +165,7 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                     children: [
                       Expanded(
                         child: MyText(
-                          text: 'BSC',
+                          text: _networkShortName,
                           size: 14,
                           weight: FontWeight.w500,
                           color: kAppTextColor,
@@ -178,7 +200,7 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: walletState.isLoading
+                        child: isLoading
                             ? const SizedBox(
                                 height: 16,
                                 width: 16,
@@ -231,32 +253,11 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                 ),
                 Spacer(),
                 MyText(
-                  text: '10.00 USD',
+                  text: _isTron ? '50.00 USD' : '10.00 USD',
                   size: 14,
                   weight: FontWeight.w500,
                   color: kAppTextColor,
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: MyText(
-                    text: context.t.deposit.contract_address,
-                    size: 12,
-                    weight: FontWeight.w400,
-                    color: kAppTextColor,
-                  ),
-                ),
-                Spacer(),
-                MyText(
-                  text: '*** 29783',
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: kAppTextColor,
-                ),
-                Icon(Icons.arrow_drop_down, color: Colors.grey),
               ],
             ),
 

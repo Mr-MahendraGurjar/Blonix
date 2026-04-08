@@ -1,11 +1,15 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/view/screens/dashboard/deposit/deposit_details_screen.dart';
 import 'package:blonix/view/screens/dashboard/deposit/deposit_history_screen.dart';
 import 'package:blonix/view/screens/dashboard/deposit/widgets/select_network_widget.dart';
 import 'package:blonix/view/widgets/common_image.dart';
+import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SelectNetworkScreen extends StatefulWidget {
   final bool isDepositSelected;
@@ -20,9 +24,78 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
 
   final List<Map<String, dynamic>> networks = [
     {"name": "BNB Smart Chain (BEP20)", "arrival": "3m"},
-    // {"name": "Tron (TRC20)", "fee": "1.00 USDT", "arrival": "2m"},
+    {
+      "name": "Tron (TRC20)",
+      "arrival": "5m",
+      "trailingExtra": "Deposit Fee = 5 USDT",
+    },
     // {"name": "Ethereum (ERC20)", "fee": "2.50 USDT", "arrival": "5m"},
   ];
+
+  /// Fetches deposit address from [GET /crypto/wallet?network=…] (e.g. BSC, TRON).
+  Future<void> _openWalletDepositNetwork(
+    BuildContext ctx, {
+    required String apiNetwork,
+    required String networkLabel,
+  }) async {
+    showDialog(
+      context: ctx,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null || token.isEmpty) {
+        if (ctx.mounted) Navigator.of(ctx).pop(); // dismiss loader
+        if (mounted) {
+          CustomSnackBar.showError(context, message: 'Please sign in again');
+        }
+        return;
+      }
+      final response =
+          await WalletRepository().getWallet(token, network: apiNetwork);
+
+      if (!mounted) return;
+      Navigator.of(context).pop(); // dismiss loader
+
+      if (response is! Map || response['success'] != true) {
+        final msg = response is Map
+            ? (response['message']?.toString() ??
+                'Could not load deposit address')
+            : 'Could not load deposit address';
+        CustomSnackBar.showError(context, message: msg);
+        return;
+      }
+      final walletData = response['data'] as Map<String, dynamic>?;
+      final address = walletData?['address']?.toString() ?? '';
+      if (address.isEmpty) {
+        CustomSnackBar.showError(
+          context,
+          message: 'Could not load deposit address',
+        );
+        return;
+      }
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DepositDetailsScreen(
+            network: networkLabel,
+            overrideAddress: address,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (mounted) {
+        Navigator.of(context).pop(); // dismiss loader on error
+        CustomSnackBar.showError(
+          context,
+          message: 'Failed to load wallet. Please try again.',
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,9 +138,22 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
               child: ListView.builder(
                 itemCount: networks.length,
                 itemBuilder: (context, index) {
+                  final name = networks[index]["name"] as String? ?? '';
+                  final isBnb = name == 'BNB Smart Chain (BEP20)';
+                  final isTron = name == 'Tron (TRC20)';
+                  final String? apiNetwork;
+                  if (isBnb) {
+                    apiNetwork = 'BSC';
+                  } else if (isTron) {
+                    apiNetwork = 'TRON';
+                  } else {
+                    apiNetwork = null;
+                  }
                   return SelectNetworkWidget(
-                    name: networks[index]["name"],
-                    arrival: networks[index]["arrival"],
+                    name: name,
+                    arrival: networks[index]["arrival"] as String? ?? '',
+                    trailingExtra:
+                        networks[index]["trailingExtra"] as String?,
                     isSelected: selectedIndex == index,
                     onTap: () {
                       setState(() {
@@ -75,6 +161,13 @@ class _SelectNetworkScreenState extends State<SelectNetworkScreen> {
                       });
                     },
                     isDepositSelected: widget.isDepositSelected,
+                    customTap: (apiNetwork != null && widget.isDepositSelected)
+                        ? () => _openWalletDepositNetwork(
+                              context,
+                              apiNetwork: apiNetwork!,
+                              networkLabel: name,
+                            )
+                        : null,
                   );
                 },
               ),

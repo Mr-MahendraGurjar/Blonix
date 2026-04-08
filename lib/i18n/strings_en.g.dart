@@ -1939,8 +1939,8 @@ class TranslationsVerificationStepsEn {
 	/// en: 'Your identity has been verified successfully.'
 	String get verified_success => 'Your identity has been verified successfully.';
 
-	/// en: 'Verification is under process, we'll notify you soon'
-	String get verification_under_process => 'Verification is under process, we\'ll notify you soon';
+	/// en: 'KYC verification is in progress. Please do not resubmit your KYC until the current request is approved or rejected.'
+	String get verification_under_process => 'KYC verification is in progress. Please do not resubmit your KYC until the current request is approved or rejected.';
 
 	/// en: 'Your verification was rejected. Please contact support for assistance.'
 	String get verification_rejected => 'Your verification was rejected. Please contact support for assistance.';
@@ -3233,7 +3233,7 @@ extension on Translations {
 			'verification.steps.in_progress' => 'In Progress',
 			'verification.steps.rejected' => 'Rejected',
 			'verification.steps.verified_success' => 'Your identity has been verified successfully.',
-			'verification.steps.verification_under_process' => 'Verification is under process, we\'ll notify you soon',
+			'verification.steps.verification_under_process' => 'KYC verification is in progress. Please do not resubmit your KYC until the current request is approved or rejected.',
 			'verification.steps.verification_rejected' => 'Your verification was rejected. Please contact support for assistance.',
 			'verification.steps.facial_recognition' => 'Facial Recognition',
 			'card_detail.expiry_date' => 'Expiry Date',

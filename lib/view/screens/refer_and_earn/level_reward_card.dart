@@ -2,7 +2,7 @@ import 'package:blonix/constant/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class LevelRewardsListView extends StatefulWidget {
-  LevelRewardsListView({super.key});
+  const LevelRewardsListView({super.key});
 
   static const List<String> levelImagePaths = [
     'assets/images/lvl_1.png',

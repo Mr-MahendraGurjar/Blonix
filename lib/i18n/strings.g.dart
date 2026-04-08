@@ -6,7 +6,7 @@
 /// Locales: 12
 /// Strings: 7969 (664 per locale)
 ///
-/// Built on 2026-02-18 at 07:22 UTC
+/// Built on 2026-03-12 at 06:22 UTC
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import

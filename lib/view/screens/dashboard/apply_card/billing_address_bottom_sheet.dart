@@ -36,9 +36,9 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
   late TextEditingController _lastNameController;
   late TextEditingController _provinceController;
 
-  Country _selectedCountry = Country.parse("IN");
-  Country _selectedPhoneCountry = Country.parse("IN");
-  int _phoneMaxLength = 10;
+  Country _selectedCountry = Country.parse("HK");
+  Country _selectedPhoneCountry = Country.parse("HK");
+  int _phoneMaxLength = 8;
   String _recipientTitle = "Mr";
 
   @override
@@ -81,7 +81,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
       } else if (data['dialCode'] != null) {
         // Fallback if we only have dialCode (less accurate but helpful)
         _selectedPhoneCountry =
-            Country.tryParse(data['dialCode']) ?? Country.parse("IN");
+            Country.tryParse(data['dialCode']) ?? Country.parse("HK");
       }
     }
   }
@@ -332,7 +332,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         // City
                         MyTextField(
                           controller: _cityController,
-                          hint: "e.g. Mumbai",
+                          hint: "e.g. Central",
                           label: context.t.apply_card.city,
                           marginBottom: 0,
                           isFilled: false,
@@ -347,7 +347,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         if (widget.isPhysicalCard) ...[
                           MyTextField(
                             controller: _provinceController,
-                            hint: "e.g. Maharashtra",
+                            hint: "e.g. Kowloon",
                             label: context.t.apply_card.province,
                             marginBottom: 0,
                             isFilled: false,
@@ -384,7 +384,7 @@ class _BillingAddressBottomSheetState extends State<BillingAddressBottomSheet> {
                         // Address
                         MyTextField(
                           controller: _addressController,
-                          hint: "e.g. Street 123",
+                          hint: "e.g. 123 Queen's Road Central",
                           label: context.t.apply_card.address_label,
                           marginBottom: 0,
                           isFilled: false,

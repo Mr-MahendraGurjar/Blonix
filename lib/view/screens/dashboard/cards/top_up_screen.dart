@@ -3,7 +3,7 @@ import 'package:blonix/constant/card_constant.dart';
 import 'package:blonix/data/repository/card_repository.dart';
 import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/generated/assets.dart';
-import 'package:blonix/models/wallet_model.dart';
+import 'package:blonix/models/crypto_balance_model.dart';
 import 'package:blonix/view/screens/dashboard/cards/deposit_successful_screen.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
@@ -166,7 +166,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
         }
         return;
       }
-      final response = await _walletRepository.getWallet(token);
+      final response = await _walletRepository.getCryptoBalance(token);
       if (response is! Map || response['success'] != true) {
         if (mounted) {
           CustomSnackBar.showError(
@@ -186,8 +186,8 @@ class _TopUpScreenState extends State<TopUpScreen> {
         }
         return;
       }
-      final wallet = WalletModel.fromJson(data);
-      final balance = wallet.mainBalance;
+      final balanceData = CryptoBalanceData.fromJson(data);
+      final balance = balanceData.mainBalance;
       final amountStr = balance.toStringAsFixed(2);
       if (mounted) {
         setState(() {

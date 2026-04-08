@@ -1,4 +1,5 @@
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -6,7 +7,7 @@ import 'package:blonix/view/widgets/common_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../generated/assets.dart';
 import '../../../widgets/custom_appbar.dart';
 import '../../../widgets/custom_snackbar.dart';
@@ -15,6 +16,7 @@ import 'withdrawal_history_screen.dart';
 import '../send/qr_scanner_screen.dart';
 import '../../../../providers/wallet_provider.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
+import '../deposit/deposit_details_screen.dart';
 
 class WithdrawScreen extends ConsumerStatefulWidget {
   final String currencyCode;
@@ -117,14 +119,14 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
       "iconPath": Assets.binanceIcon,
       "iconColor": Colors.amber,
     },
-    // {
-    //   "shortName": "Tron",
-    //   "fullName": "Tron (TRC20)",
-    //   "fee": "5.00 USDT",
-    //   "arrival": "1m",
-    //   "iconPath": Assets.currencyCryptocurrencyColorUsdt,
-    //   "iconColor": Colors.red,
-    // },
+    {
+      "shortName": "Tron",
+      "fullName": "Tron (TRC20)",
+      "fee": "5.00 USDT",
+      "arrival": "1m",
+      "iconPath": Assets.currencyCryptocurrencyColorUsdt,
+      "iconColor": Colors.red,
+    },
     // {
     //   "shortName": "Ethereum",
     //   "fullName": "Ethereum (ERC20)",
@@ -166,6 +168,68 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
       setState(() {
         addressController.text = scannedCode;
       });
+    }
+  }
+
+  Future<void> _openTronWalletAddress() async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      if (token == null || token.isEmpty) {
+        if (mounted) {
+          Navigator.of(context).pop(); // dismiss loader
+          CustomSnackBar.showError(
+            context,
+            message: 'Please sign in again',
+          );
+        }
+        return;
+      }
+      final response =
+          await WalletRepository().getWallet(token, network: 'TRON');
+
+      if (!mounted) return;
+      Navigator.of(context).pop(); // dismiss loader
+
+      if (response is! Map || response['success'] != true) {
+        final msg = response is Map
+            ? (response['message']?.toString() ?? 'Could not load Tron address')
+            : 'Could not load Tron address';
+        CustomSnackBar.showError(context, message: msg);
+        return;
+      }
+      final walletData = response['data'] as Map<String, dynamic>?;
+      final address = walletData?['address']?.toString() ?? '';
+      if (address.isEmpty) {
+        CustomSnackBar.showError(
+          context,
+          message: 'Could not load Tron address',
+        );
+        return;
+      }
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DepositDetailsScreen(
+            network: 'Tron (TRC20)',
+            overrideAddress: address,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (mounted) {
+        Navigator.of(context).pop(); // dismiss loader on error
+        CustomSnackBar.showError(
+          context,
+          message: 'Failed to load Tron wallet. Please try again.',
+        );
+      }
     }
   }
 
@@ -226,9 +290,16 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
               child: Column(
                 children: networks.map((network) {
                   final isSelected = selectedNetwork == network['shortName'];
+                  final isTron =
+                      (network['shortName']?.toString() ?? '') == 'Tron';
 
                   return GestureDetector(
-                    onTap: () {
+                    onTap: () async {
+                      if (isTron) {
+                        Navigator.pop(context);
+                        await _openTronWalletAddress();
+                        return;
+                      }
                       setState(() {
                         selectedNetwork =
                             network['shortName']?.toString() ?? '';

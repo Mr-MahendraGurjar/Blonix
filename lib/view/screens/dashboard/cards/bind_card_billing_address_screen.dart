@@ -28,9 +28,9 @@ class _BindCardBillingAddressScreenState
   late TextEditingController _phoneController;
   late TextEditingController _emailController;
 
-  Country _selectedCountry = Country.parse("IN");
-  Country _selectedPhoneCountry = Country.parse("IN");
-  int _phoneMaxLength = 10;
+  Country _selectedCountry = Country.parse("HK");
+  Country _selectedPhoneCountry = Country.parse("HK");
+  int _phoneMaxLength = 8;
 
   @override
   void initState() {
@@ -167,7 +167,7 @@ class _BindCardBillingAddressScreenState
                       // City
                       MyTextField(
                         controller: _cityController,
-                        hint: "e.g. Mumbai",
+                        hint: "e.g. Central",
                         label: context.t.apply_card.city,
                         marginBottom: 0,
                         isFilled: false,
@@ -182,7 +182,7 @@ class _BindCardBillingAddressScreenState
                       // Address
                       MyTextField(
                         controller: _addressController,
-                        hint: "e.g. 123 Main Street",
+                        hint: "e.g. 123 Queen's Road Central",
                         label: context.t.apply_card.address_label,
                         marginBottom: 0,
                         isFilled: false,

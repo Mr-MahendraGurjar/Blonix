@@ -26,6 +26,9 @@ class CurrencyCardsWidget extends ConsumerWidget {
 
     // Calculate USD equivalent using real-time exchange rate
     final usdEquivalent = mainBalanceAmount * exchangeRateState.usdtToUsd;
+    // final tronBalance = walletState.tronMainBalance;
+    // final tronBalanceAmount = double.tryParse(tronBalance) ?? 0.0;
+    // final tronUsdEquivalent = tronBalanceAmount * exchangeRateState.usdtToUsd;
 
     return Row(
       children: [
@@ -37,17 +40,8 @@ class CurrencyCardsWidget extends ConsumerWidget {
             icon: Assets.currencyCryptocurrencyColorUsdt,
           ),
         ),
-        SizedBox(width: 16),
-        Expanded(
-          child: SizedBox()
-          // _buildCurrencyCard(
-          //   currency: "USDC",
-          //   amount: "\$0.00",
-          //   subtitle: "≈ 0.00 USD",
-          //   icon: Assets.currencyCryptocurrencyColorUsdc,
-          //   comingSoon: true,
-          // ),
-        ),
+        const SizedBox(width: 16),
+        const Expanded(child: SizedBox()),
       ],
     );
   }
@@ -153,32 +147,32 @@ class CurrencyCardsWidget extends ConsumerWidget {
               ),
             ),
           ),
-          SizedBox(width: 16),
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(width: 24, height: 24, color: Colors.white),
-                      SizedBox(width: 8),
-                      Container(width: 40, height: 12, color: Colors.white),
-                    ],
-                  ),
-                  SizedBox(height: 12),
-                  Container(width: 80, height: 16, color: Colors.white),
-                  SizedBox(height: 4),
-                  Container(width: 100, height: 12, color: Colors.white),
-                ],
-              ),
-            ),
-          ),
+          // SizedBox(width: 16),
+          // Expanded(
+          //   child: Container(
+          //     padding: EdgeInsets.all(16),
+          //     decoration: BoxDecoration(
+          //       color: Colors.white,
+          //       borderRadius: BorderRadius.circular(8),
+          //     ),
+          //     child: Column(
+          //       crossAxisAlignment: CrossAxisAlignment.start,
+          //       children: [
+          //         Row(
+          //           children: [
+          //             Container(width: 24, height: 24, color: Colors.white),
+          //             SizedBox(width: 8),
+          //             Container(width: 40, height: 12, color: Colors.white),
+          //           ],
+          //         ),
+          //         SizedBox(height: 12),
+          //         Container(width: 80, height: 16, color: Colors.white),
+          //         SizedBox(height: 4),
+          //         Container(width: 100, height: 12, color: Colors.white),
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

@@ -387,7 +387,7 @@
       "in_progress": "In Progress",
       "rejected": "Rejected",
       "verified_success": "Your identity has been verified successfully.",
-      "verification_under_process": "Verification is under process, we'll notify you soon",
+      "verification_under_process": "KYC verification is in progress. Please do not resubmit your KYC until the current request is approved or rejected.",
       "verification_rejected": "Your verification was rejected. Please contact support for assistance.",
       "facial_recognition": "Facial Recognition"
     }

@@ -26,8 +26,8 @@ class PhoneLoginScreen extends ConsumerStatefulWidget {
 class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _phoneController = TextEditingController();
-  Country _selectedCountry = Country.parse("IN");
-  int _phoneMaxLength = 10;
+  Country _selectedCountry = Country.parse("HK");
+  int _phoneMaxLength = 8;
 
   @override
   void initState() {

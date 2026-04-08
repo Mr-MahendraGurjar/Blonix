@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/verification_provider.dart';
+import 'package:blonix/utils/image_compress_util.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:flutter/material.dart';
@@ -38,13 +39,16 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
     try {
       final pickedFile = await picker.pickImage(
         source: source,
-        imageQuality: 80, // Compress to 80% quality for documents
-        maxWidth: 1920, // Limit width to 1920px
-        maxHeight: 1920, // Limit height to 1920px
+        imageQuality: 85,
+        maxWidth: 1920,
+        maxHeight: 1920,
       );
 
       if (pickedFile != null) {
-        final file = File(pickedFile.path);
+        final rawFile = File(pickedFile.path);
+        // Compress to JPG/PNG and ensure size is within 10MB for API
+        final file = await compressImageForUpload(rawFile);
+        if (!mounted) return;
         setState(() {
           _imageFile = file;
           _isCaptured = true;
@@ -171,15 +175,15 @@ class _VerificationScanState extends ConsumerState<VerificationScan> {
             MyButton.filled(
               buttonText: t.verification.scan.continue_action,
               onTap: widget.onNext,
-              backgroundColor: kAppGreyButtonColor,
-              textColor: kAppTextColor,
+              backgroundColor: kAppPrimaryColor,
+              textColor: Colors.black,
             ),
             SizedBox(height: 16),
             MyButton.outline(
               buttonText: t.verification.scan.take_again,
-              outlineColor: kAppGreyButtonColor,
+              outlineColor: kAppPrimaryColor,
               borderRadius: 35,
-              textColor: kAppTextColor,
+              textColor: kAppPrimaryColor,
               onTap: _retake,
             ),
           ] else ...[

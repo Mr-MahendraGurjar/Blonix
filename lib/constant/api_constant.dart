@@ -82,6 +82,8 @@ class ApiConstant {
   
   // Wallet Endpoints
   static const String wallet = '/crypto/wallet';
+  /// Aggregated balances + per-network addresses (replaces wallet for main balance / TRON).
+  static const String cryptoBalance = '/crypto/balance';
   static const String withdraw = '/crypto/withdraw';
   static const String withdrawals = '/crypto/withdrawals';
   static const String deposits = '/crypto/deposits';

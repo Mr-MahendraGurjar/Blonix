@@ -57,7 +57,12 @@ class _CloseCardScreenState extends ConsumerState<CloseCardScreen> {
       }
     } catch (e) {
       if (mounted) {
-        CustomSnackBar.showError(context, message: t.apply_card.something_went_wrong);
+        String message = t.apply_card.something_went_wrong;
+        if (e is Exception) {
+          final msg = e.toString().replaceFirst('Exception: ', '');
+          if (msg.isNotEmpty) message = msg;
+        }
+        CustomSnackBar.showError(context, message: message);
       }
     } finally {
       if (mounted) {

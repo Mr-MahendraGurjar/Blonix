@@ -21,8 +21,8 @@ class _ChangePhoneNumberScreenState extends ConsumerState<ChangePhoneNumberScree
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _otpController = TextEditingController();
-  Country _selectedCountry = Country.parse("IN");
-  int _phoneMaxLength = 10;
+  Country _selectedCountry = Country.parse("HK");
+  int _phoneMaxLength = 8;
   bool _isOtpSent = false;
 
   @override
