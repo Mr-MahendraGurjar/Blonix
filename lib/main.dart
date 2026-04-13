@@ -272,6 +272,35 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         scaffoldBackgroundColor: kAppBGColor,
         fontFamily: 'SFPRODISPLAY',
         useMaterial3: true,
+        // Dark dialog styling so upgrader's AlertDialog matches the app theme
+        dialogTheme: DialogThemeData(
+          backgroundColor: kLightBlockColor,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          titleTextStyle: const TextStyle(
+            color: kWhiteColor,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            fontFamily: 'SFPRODISPLAY',
+          ),
+          contentTextStyle: const TextStyle(
+            color: kAppInfoTextColor,
+            fontSize: 14,
+            fontFamily: 'SFPRODISPLAY',
+            height: 1.5,
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: kAppPrimaryColor,
+            textStyle: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontFamily: 'SFPRODISPLAY',
+            ),
+          ),
+        ),
       ),
       // Global safe area for Android 15/16 edge-to-edge: insets content once
       // and overrides MediaQuery so per-screen SafeArea does not double-pad.
