@@ -79,6 +79,8 @@ class CryptoBalanceData {
 class NetworkBalanceEntry {
   final bool active;
   final String address;
+  /// USDT (or app) balance for this chain from the backend DB.
+  final double dbBalance;
   final String native;
   final String usdt;
   final bool error;
@@ -86,6 +88,7 @@ class NetworkBalanceEntry {
   NetworkBalanceEntry({
     required this.active,
     required this.address,
+    required this.dbBalance,
     required this.native,
     required this.usdt,
     required this.error,
@@ -95,6 +98,7 @@ class NetworkBalanceEntry {
     return NetworkBalanceEntry(
       active: json['active'] == true,
       address: json['address']?.toString() ?? '',
+      dbBalance: CryptoBalanceData._parseDouble(json['dbBalance']),
       native: json['native']?.toString() ?? '0',
       usdt: json['usdt']?.toString() ?? '0',
       error: json['error'] == true,

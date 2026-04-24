@@ -16,7 +16,6 @@ import 'withdrawal_history_screen.dart';
 import '../send/qr_scanner_screen.dart';
 import '../../../../providers/wallet_provider.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
-import '../deposit/deposit_details_screen.dart';
 
 class WithdrawScreen extends ConsumerStatefulWidget {
   final String currencyCode;
@@ -44,7 +43,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
   late Animation<double> _amountShakeAnimation;
   bool _showAddressError = false;
   bool _showAmountError = false;
+  String? _addressErrorMessage;
   String? _amountErrorMessage;
+  bool _isNextLoading = false;
   String selectedNetwork = 'BNB Smart Chain';
   String selectedNetworkFullName = 'BNB Smart Chain (BEP20)';
 
@@ -114,7 +115,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     {
       "shortName": "BNB Smart Chain",
       "fullName": "BNB Smart Chain (BEP20)",
-      "fee": "1.00 USDT",
       "arrival": "1m",
       "iconPath": Assets.binanceIcon,
       "iconColor": Colors.amber,
@@ -122,7 +122,6 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     {
       "shortName": "Tron",
       "fullName": "Tron (TRC20)",
-      "fee": "5.00 USDT",
       "arrival": "1m",
       "iconPath": Assets.currencyCryptocurrencyColorUsdt,
       "iconColor": Colors.red,
@@ -137,7 +136,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     // },
   ];
 
-  double get mainBalance {
+  /// Top-level `mainBalance` from [GET /crypto/balance] (same for all networks on this screen).
+  double get mainBalanceAmount {
     final walletState = ref.watch(walletProvider);
     return double.tryParse(walletState.mainBalance) ?? 0.0;
   }
@@ -171,226 +171,34 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     }
   }
 
-  Future<void> _openTronWalletAddress() async {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => const Center(child: CircularProgressIndicator()),
-    );
-
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
-      if (token == null || token.isEmpty) {
-        if (mounted) {
-          Navigator.of(context).pop(); // dismiss loader
-          CustomSnackBar.showError(
-            context,
-            message: 'Please sign in again',
-          );
-        }
-        return;
-      }
-      final response =
-          await WalletRepository().getWallet(token, network: 'TRON');
-
-      if (!mounted) return;
-      Navigator.of(context).pop(); // dismiss loader
-
-      if (response is! Map || response['success'] != true) {
-        final msg = response is Map
-            ? (response['message']?.toString() ?? 'Could not load Tron address')
-            : 'Could not load Tron address';
-        CustomSnackBar.showError(context, message: msg);
-        return;
-      }
-      final walletData = response['data'] as Map<String, dynamic>?;
-      final address = walletData?['address']?.toString() ?? '';
-      if (address.isEmpty) {
-        CustomSnackBar.showError(
-          context,
-          message: 'Could not load Tron address',
-        );
-        return;
-      }
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => DepositDetailsScreen(
-            network: 'Tron (TRC20)',
-            overrideAddress: address,
-          ),
-        ),
-      );
-    } catch (e) {
-      if (mounted) {
-        Navigator.of(context).pop(); // dismiss loader on error
-        CustomSnackBar.showError(
-          context,
-          message: 'Failed to load Tron wallet. Please try again.',
-        );
-      }
-    }
-  }
-
   Future<void> _selectNetwork() async {
-    showModalBottomSheet(
+    final amountRaw = amountController.text.trim();
+    final parsed = double.tryParse(amountRaw);
+    final amountQuery =
+        (parsed != null && parsed > 0) ? amountRaw : '1';
+
+    await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (context) => _buildNetworkBottomSheet(),
-    );
-  }
-
-  Widget _buildNetworkBottomSheet() {
-    return Container(
-      decoration: BoxDecoration(
-        color: kAppBGColor,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Handle bar
-            Container(
-              margin: const EdgeInsets.symmetric(vertical: 12),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-
-            // Title
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  MyText(
-                    text: 'Select Network',
-                    size: 20,
-                    weight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // Network list
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: networks.map((network) {
-                  final isSelected = selectedNetwork == network['shortName'];
-                  final isTron =
-                      (network['shortName']?.toString() ?? '') == 'Tron';
-
-                  return GestureDetector(
-                    onTap: () async {
-                      if (isTron) {
-                        Navigator.pop(context);
-                        await _openTronWalletAddress();
-                        return;
-                      }
-                      setState(() {
-                        selectedNetwork =
-                            network['shortName']?.toString() ?? '';
-                        selectedNetworkFullName =
-                            network['fullName']?.toString() ?? '';
-                      });
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: kLightBlockColor,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isSelected
-                              ? kAppGreenColor
-                              : kAppTextColor.withValues(alpha: 0.1),
-                          width: isSelected ? 2 : 1,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                MyText(
-                                  text: network['fullName']?.toString() ?? '',
-                                  size: 16,
-                                  weight: FontWeight.w600,
-                                  color: Colors.white,
-                                ),
-                                const SizedBox(height: 8),
-                                Row(
-                                  children: [
-                                    MyText(
-                                      text: 'Fee',
-                                      size: 12,
-                                      color: kAppTextColor.withValues(
-                                        alpha: 0.5,
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    MyText(
-                                      text: network['fee']?.toString() ?? '',
-                                      size: 12,
-                                      color: kAppTextColor,
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                Row(
-                                  children: [
-                                    MyText(
-                                      text: 'Est. arrival',
-                                      size: 12,
-                                      color: kAppTextColor.withValues(
-                                        alpha: 0.5,
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    MyText(
-                                      text:
-                                          network['arrival']?.toString() ?? '',
-                                      size: 12,
-                                      color: kAppTextColor,
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-          ],
-        ),
+      builder: (sheetContext) => _WithdrawNetworkPickerSheet(
+        networks: networks,
+        selectedNetwork: selectedNetwork,
+        amountQuery: amountQuery,
+        currencyCode: widget.currencyCode,
+        onSelect: (short, full) {
+          setState(() {
+            selectedNetwork = short;
+            selectedNetworkFullName = full;
+          });
+        },
       ),
     );
   }
 
   void _setMaxAmount() {
     setState(() {
-      amountController.text = mainBalance.toStringAsFixed(2);
+      amountController.text = mainBalanceAmount.toStringAsFixed(2);
     });
   }
 
@@ -410,7 +218,26 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     return true;
   }
 
-  void _handleNext() {
+  double? _minAmountFromWithdrawalFeeResponse(dynamic response) {
+    Map<String, dynamic>? asMap(dynamic v) {
+      if (v is Map<String, dynamic>) return v;
+      if (v is Map) {
+        return v.map((k, val) => MapEntry(k.toString(), val));
+      }
+      return null;
+    }
+
+    final root = asMap(response);
+    if (root == null || root['success'] != true) return null;
+    final data = asMap(root['data']);
+    if (data == null) return null;
+    final raw = data['minAmount'];
+    if (raw == null) return null;
+    if (raw is num) return raw.toDouble();
+    return double.tryParse(raw.toString());
+  }
+
+  Future<void> _handleNext() async {
     final address = addressController.text.trim();
     final amountText = amountController.text.trim();
 
@@ -418,6 +245,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     setState(() {
       _showAddressError = false;
       _showAmountError = false;
+      _addressErrorMessage = null;
       _amountErrorMessage = null;
     });
 
@@ -433,6 +261,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     if (addressEmpty && amountEmpty) {
       setState(() {
         _showAddressError = true;
+        _addressErrorMessage = 'Please enter the withdrawal address';
         _showAmountError = true;
         _amountErrorMessage = 'Please enter a valid amount';
       });
@@ -445,6 +274,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
         if (mounted) {
           setState(() {
             _showAddressError = false;
+            _addressErrorMessage = null;
             _showAmountError = false;
             _amountErrorMessage = null;
           });
@@ -457,6 +287,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
     if (addressEmpty) {
       setState(() {
         _showAddressError = true;
+        _addressErrorMessage = 'Please enter the withdrawal address';
       });
       _triggerAddressShake();
       CustomSnackBar.showError(
@@ -467,6 +298,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
         if (mounted) {
           setState(() {
             _showAddressError = false;
+            _addressErrorMessage = null;
           });
         }
       });
@@ -495,16 +327,58 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
       return;
     }
 
-    // Check minimum amount (10)
-    if (amount < 10) {
+    final withdrawalAmount = amount;
+
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    if (token == null || token.isEmpty) {
+      if (mounted) {
+        CustomSnackBar.showError(context, message: 'Please sign in again');
+      }
+      return;
+    }
+
+    setState(() => _isNextLoading = true);
+    double? minWithdraw;
+    try {
+      final feeResponse = await WalletRepository().getWithdrawalFee(
+        token: token,
+        amount: amountText,
+        network: selectedNetwork,
+      );
+      minWithdraw = _minAmountFromWithdrawalFeeResponse(feeResponse);
+    } catch (_) {
+      minWithdraw = null;
+    } finally {
+      if (mounted) {
+        setState(() => _isNextLoading = false);
+      }
+    }
+
+    if (!mounted) return;
+
+    if (minWithdraw == null) {
+      CustomSnackBar.showError(
+        context,
+        message: 'Could not load withdrawal limits. Please try again.',
+      );
+      return;
+    }
+
+    if (withdrawalAmount < minWithdraw) {
+      final minLabel = minWithdraw == minWithdraw.roundToDouble()
+          ? minWithdraw.toStringAsFixed(0)
+          : minWithdraw.toStringAsFixed(2);
       setState(() {
         _showAmountError = true;
-        _amountErrorMessage = 'Minimum withdrawal amount is 10 ${widget.currencyCode}';
+        _amountErrorMessage =
+            'Minimum withdrawal amount is $minLabel ${widget.currencyCode}';
       });
       _triggerAmountShake();
       CustomSnackBar.showError(
         context,
-        message: 'Minimum withdrawal amount is 10 ${widget.currencyCode}',
+        message:
+            'Minimum withdrawal amount is $minLabel ${widget.currencyCode}',
       );
       Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
@@ -517,7 +391,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
       return;
     }
 
-    if (amount > mainBalance) {
+    if (withdrawalAmount > mainBalanceAmount) {
       setState(() {
         _showAmountError = true;
         _amountErrorMessage = 'Amount exceeds available balance';
@@ -526,7 +400,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
       CustomSnackBar.showError(
         context,
         message:
-            'Amount exceeds available balance (${mainBalance.toStringAsFixed(2)} ${widget.currencyCode})',
+            'Amount exceeds available balance (${mainBalanceAmount.toStringAsFixed(2)} ${widget.currencyCode})',
       );
       Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
@@ -599,7 +473,8 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
                           backgroundColor: _canProceed
                               ? kWhiteColor
                               : kAppGreyColor,
-                          onTap: _handleNext,
+                          onTap: _isNextLoading ? () {} : _handleNext,
+                          isLoading: _isNextLoading,
                         ),
                         const SizedBox(height: 20),
                       ],
@@ -689,6 +564,7 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
                       setState(() {
                         if (value.isNotEmpty) {
                           _showAddressError = false;
+                          _addressErrorMessage = null;
                         }
                       });
                     },
@@ -697,6 +573,16 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
               );
             },
           ),
+          if (_addressErrorMessage != null &&
+              _addressErrorMessage!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            MyText(
+              text: _addressErrorMessage!,
+              size: 12,
+              color: Colors.red,
+              fontFamily: 'SFPRODISPLAY',
+            ),
+          ],
         ],
       ),
     );
@@ -832,14 +718,14 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MyText(
-            text: 'Amount',
+            text: 'Available Amount',
             size: 16,
             weight: FontWeight.w600,
             color: Colors.white,
           ),
           const SizedBox(height: 4),
           MyText(
-            text: '-\$${mainBalance.toStringAsFixed(2)}',
+            text: '-\$${mainBalanceAmount.toStringAsFixed(2)}',
             size: 12,
             color: kAppGreyColor,
           ),
@@ -950,6 +836,255 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Loads per-network fees from [WalletRepository.getWithdrawalFee] for the picker sheet.
+class _WithdrawNetworkPickerSheet extends StatefulWidget {
+  const _WithdrawNetworkPickerSheet({
+    required this.networks,
+    required this.selectedNetwork,
+    required this.amountQuery,
+    required this.currencyCode,
+    required this.onSelect,
+  });
+
+  final List<Map<String, dynamic>> networks;
+  final String selectedNetwork;
+  final String amountQuery;
+  final String currencyCode;
+  final void Function(String shortName, String fullName) onSelect;
+
+  @override
+  State<_WithdrawNetworkPickerSheet> createState() =>
+      _WithdrawNetworkPickerSheetState();
+}
+
+class _WithdrawNetworkPickerSheetState extends State<_WithdrawNetworkPickerSheet> {
+  Map<String, String> _feeLabelByNetwork = {};
+  bool _loadingFees = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFees();
+  }
+
+  Map<String, dynamic>? _asJsonMap(dynamic v) {
+    if (v is Map<String, dynamic>) return v;
+    if (v is Map) {
+      return v.map((k, val) => MapEntry(k.toString(), val));
+    }
+    return null;
+  }
+
+  (double fee, String currency)? _parseFeeRow(dynamic response) {
+    final root = _asJsonMap(response);
+    if (root == null || root['success'] != true) return null;
+    final data = _asJsonMap(root['data']);
+    if (data == null) return null;
+    final raw = data['fee'];
+    final double? fee = raw is num
+        ? raw.toDouble()
+        : double.tryParse(raw?.toString() ?? '');
+    if (fee == null) return null;
+    final cur = data['currency']?.toString();
+    final currency = (cur != null && cur.isNotEmpty)
+        ? cur
+        : widget.currencyCode;
+    return (fee, currency);
+  }
+
+  String _formatFeeAmount(double fee) {
+    if (fee == fee.roundToDouble()) {
+      return fee.toStringAsFixed(0);
+    }
+    return fee.toStringAsFixed(2);
+  }
+
+  Future<void> _loadFees() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    if (!mounted) return;
+
+    if (token == null || token.isEmpty) {
+      setState(() {
+        _loadingFees = false;
+        _feeLabelByNetwork = {};
+      });
+      return;
+    }
+
+    final repo = WalletRepository();
+    final entries = await Future.wait(
+      widget.networks.map((n) async {
+        final short = n['shortName']?.toString() ?? '';
+        if (short.isEmpty) {
+          return MapEntry('', '');
+        }
+        try {
+          final res = await repo.getWithdrawalFee(
+            token: token,
+            amount: widget.amountQuery,
+            network: short,
+          );
+          final row = _parseFeeRow(res);
+          if (row != null) {
+            final (fee, currency) = row;
+            return MapEntry(
+              short,
+              '${_formatFeeAmount(fee)} $currency',
+            );
+          }
+        } catch (_) {}
+        return MapEntry(short, '—');
+      }),
+    );
+
+    if (!mounted) return;
+    setState(() {
+      _feeLabelByNetwork = {
+        for (final e in entries)
+          if (e.key.isNotEmpty) e.key: e.value,
+      };
+      _loadingFees = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: kAppBGColor,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 12),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  MyText(
+                    text: 'Select Network',
+                    size: 20,
+                    weight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: widget.networks.map((network) {
+                  final short = network['shortName']?.toString() ?? '';
+                  final isSelected = widget.selectedNetwork == short;
+                  final feeText = _loadingFees
+                      ? '…'
+                      : (_feeLabelByNetwork[short] ?? '—');
+
+                  return GestureDetector(
+                    onTap: () {
+                      widget.onSelect(
+                        short,
+                        network['fullName']?.toString() ?? '',
+                      );
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: kLightBlockColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: isSelected
+                              ? kAppGreenColor
+                              : kAppTextColor.withValues(alpha: 0.1),
+                          width: isSelected ? 2 : 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyText(
+                                  text:
+                                      network['fullName']?.toString() ?? '',
+                                  size: 16,
+                                  weight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    MyText(
+                                      text: 'Fee',
+                                      size: 12,
+                                      color: kAppTextColor.withValues(
+                                        alpha: 0.5,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    MyText(
+                                      text: feeText,
+                                      size: 12,
+                                      color: kAppTextColor,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    MyText(
+                                      text: 'Est. arrival',
+                                      size: 12,
+                                      color: kAppTextColor.withValues(
+                                        alpha: 0.5,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    MyText(
+                                      text: network['arrival']?.toString() ??
+                                          '',
+                                      size: 12,
+                                      color: kAppTextColor,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }

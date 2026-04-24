@@ -1,5 +1,4 @@
 import 'package:blonix/constant/app_colors.dart';
-import 'package:blonix/generated/assets.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -52,6 +51,12 @@ class _ConfirmWithdrawalScreenState
   String _truncateAddress(String address) {
     if (address.length <= 12) return address;
     return '${address.substring(0, 6)}......${address.substring(address.length - 6)}';
+  }
+
+  /// API body `network`: `BSC` vs `TRON` (from [networkShortName] on withdraw flow).
+  String get _withdrawApiNetwork {
+    if (widget.networkShortName == 'Tron') return 'TRON';
+    return 'BSC';
   }
 
   @override
@@ -180,6 +185,7 @@ class _ConfirmWithdrawalScreenState
         token: token,
         toAddress: widget.toAddress,
         amount: widget.amount,
+        network: _withdrawApiNetwork,
       );
 
       if (response['success'] == true) {
@@ -329,7 +335,7 @@ class _ConfirmWithdrawalScreenState
                         borderRadius: BorderRadius.circular(24),
                       ),
                       child: CommonImageView(
-                        svgPath: Assets.currencyCryptocurrencyColorUsdt,
+                        svgPath: widget.networkIcon,
                         height: 32,
                       ),
                     ),

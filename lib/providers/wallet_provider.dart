@@ -8,12 +8,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 class WalletState {
   final WalletModel? wallet;
   final WalletModel? tronWallet;
+  /// Per-chain withdrawable balance from `GET /crypto/balance` → `networks.*.dbBalance`.
+  final double bscDbBalance;
+  final double tronDbBalance;
   final bool isLoading;
   final String? error;
 
   WalletState({
     this.wallet,
     this.tronWallet,
+    this.bscDbBalance = 0,
+    this.tronDbBalance = 0,
     this.isLoading = false,
     this.error,
   });
@@ -21,12 +26,16 @@ class WalletState {
   WalletState copyWith({
     WalletModel? wallet,
     WalletModel? tronWallet,
+    double? bscDbBalance,
+    double? tronDbBalance,
     bool? isLoading,
     String? error,
   }) {
     return WalletState(
       wallet: wallet ?? this.wallet,
       tronWallet: tronWallet ?? this.tronWallet,
+      bscDbBalance: bscDbBalance ?? this.bscDbBalance,
+      tronDbBalance: tronDbBalance ?? this.tronDbBalance,
       isLoading: isLoading ?? this.isLoading,
       error: error,
     );
@@ -78,6 +87,8 @@ class WalletNotifier extends Notifier<WalletState> {
           throw Exception('Invalid balance response');
         }
         final data = CryptoBalanceData.fromJson(dataMap);
+        final bscDb = data.networks['bsc']?.dbBalance ?? 0.0;
+        final tronDb = data.networks['tron']?.dbBalance ?? 0.0;
         final wallet = data.buildBscWalletModel() ??
             WalletModel(
               address: '',
@@ -104,6 +115,8 @@ class WalletNotifier extends Notifier<WalletState> {
         state = state.copyWith(
           wallet: wallet,
           tronWallet: tronWallet,
+          bscDbBalance: bscDb,
+          tronDbBalance: tronDb,
           isLoading: false,
           error: null,
         );

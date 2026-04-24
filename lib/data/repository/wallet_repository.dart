@@ -44,11 +44,18 @@ class WalletRepository {
     }
   }
 
-  Future<dynamic> withdraw({required String token, required String toAddress, required String amount}) async {
+  /// [network] must match backend: `BSC` or `TRON`.
+  Future<dynamic> withdraw({
+    required String token,
+    required String toAddress,
+    required String amount,
+    required String network,
+  }) async {
     try {
       final response = await _apiService.post(ApiConstant.withdraw, {
         'toAddress': toAddress,
         'amount': amount,
+        'network': network,
       }, options: Options(headers: {'Cookie': 'blonixcard-token=$token'}));
       return response;
     } catch (e) {
@@ -117,8 +124,8 @@ class WalletRepository {
       if (amount != null) {
         queryParameters['amount'] = amount;
       }
-      if (network != null) {
-        queryParameters['network'] = network;
+      if (network != null && network.isNotEmpty) {
+        queryParameters['network'] = network.toUpperCase();
       }
 
       final response = await _apiService.get(
