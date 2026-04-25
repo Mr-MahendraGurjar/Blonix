@@ -17,6 +17,7 @@ import 'deposit_history_screen.dart';
 
 class DepositDetailsScreen extends ConsumerStatefulWidget {
   final String network;
+
   /// When set (e.g. for Tron), this address is shown instead of fetching from wallet provider.
   final String? overrideAddress;
 
@@ -27,11 +28,13 @@ class DepositDetailsScreen extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<DepositDetailsScreen> createState() => _DepositDetailsScreenState();
+  ConsumerState<DepositDetailsScreen> createState() =>
+      _DepositDetailsScreenState();
 }
 
 class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
-  bool get _isTron => widget.network.toLowerCase().contains('tron') ||
+  bool get _isTron =>
+      widget.network.toLowerCase().contains('tron') ||
       widget.network.toLowerCase().contains('trc20');
 
   String get _networkShortName => _isTron ? 'TRC20' : 'BSC';
@@ -54,8 +57,7 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final walletState = ref.watch(walletProvider);
-    final depositAddress =
-        widget.overrideAddress ?? walletState.walletAddress;
+    final depositAddress = widget.overrideAddress ?? walletState.walletAddress;
     final isLoading = widget.overrideAddress == null && walletState.isLoading;
 
     return Scaffold(
@@ -83,14 +85,14 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
           children: [
             const SizedBox(height: 20),
             NoteWidget(
-              title: context.t.deposit.send_only_network.replaceAll('{network}', widget.network),
+              title: context.t.deposit.send_only_network.replaceAll(
+                '{network}',
+                widget.network,
+              ),
             ),
             const SizedBox(height: 20),
             // Network icon
-            CommonImageView(
-              svgPath: _networkIcon,
-              height: 48,
-            ),
+            CommonImageView(svgPath: _networkIcon, height: 48),
             const SizedBox(height: 12),
             // QR Code Container
             Container(
@@ -110,39 +112,40 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                       ),
                     )
                   : depositAddress.isEmpty
-                      ? Container(
-                          height: 200,
-                          width: 200,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.error_outline,
-                                  color: kAppRedColor,
-                                  size: 48,
-                                ),
-                                const SizedBox(height: 8),
-                                MyText(
-                                  text: walletState.error ?? 'Failed to load address',
-                                  size: 12,
-                                  color: kAppRedColor,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
+                  ? Container(
+                      height: 200,
+                      width: 200,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.error_outline,
+                              color: kAppRedColor,
+                              size: 48,
                             ),
-                          ),
-                        )
-                      : QrImageView(
-                          data: depositAddress,
-                          version: QrVersions.auto,
-                          size: 200.0,
-                          backgroundColor: Colors.white,
+                            const SizedBox(height: 8),
+                            MyText(
+                              text:
+                                  walletState.error ?? 'Failed to load address',
+                              size: 12,
+                              color: kAppRedColor,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
+                      ),
+                    )
+                  : QrImageView(
+                      data: depositAddress,
+                      version: QrVersions.auto,
+                      size: 200.0,
+                      backgroundColor: Colors.white,
+                    ),
             ),
             const SizedBox(height: 20),
 
@@ -211,7 +214,8 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                               )
                             : MyText(
                                 text: depositAddress.isEmpty
-                                    ? (walletState.error ?? 'Address not available')
+                                    ? (walletState.error ??
+                                          'Address not available')
                                     : depositAddress,
                                 size: 14,
                                 weight: FontWeight.w500,
@@ -273,14 +277,15 @@ class _DepositDetailsScreenState extends ConsumerState<DepositDetailsScreen> {
                             builder: (context) => QrShareScreen(
                               title: '',
                               subtitle: 'Scan with the BLONIX App to pay',
-                              amount: '1,250',
+                              amount: '',
                               tokenSymbol: widget.network,
                               qrImagePath: Assets.imagesQrCode,
+                              qrData: depositAddress,
                             ),
                           ),
                         );
                       };
-                
+
                 return MyButton.filled(
                   outlineColor: kWhiteColor,
                   backgroundColor: depositAddress.isEmpty
