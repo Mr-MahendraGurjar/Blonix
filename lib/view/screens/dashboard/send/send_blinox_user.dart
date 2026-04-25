@@ -25,7 +25,8 @@ class SentToBlonixUser extends StatefulWidget {
   State<SentToBlonixUser> createState() => _SentToBlonixUserState();
 }
 
-class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProviderStateMixin {
+class _SentToBlonixUserState extends State<SentToBlonixUser>
+    with TickerProviderStateMixin {
   int selectedTabIndex = 0;
   final TextEditingController uidController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -51,7 +52,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
     _shakeAnimation = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _shakeController, curve: Curves.elasticIn),
     );
-    
+
     uidController.addListener(() {
       setState(() {
         _errorMessage = null; // Clear error when user types
@@ -101,7 +102,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
 
   Future<void> _handleNext() async {
     final input = uidController.text.trim();
-    
+
     // Reset error state
     setState(() {
       _errorMessage = null;
@@ -130,7 +131,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
     // Validate format based on tab
     bool isValid = false;
     String errorMsg = '';
-    
+
     switch (selectedTabIndex) {
       case 0: // UID
         isValid = input.isNotEmpty;
@@ -159,10 +160,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
       // Trigger validation to show red border
       _formKey.currentState?.validate();
       _triggerShake();
-      CustomSnackBar.showError(
-        context,
-        message: errorMsg,
-      );
+      CustomSnackBar.showError(context, message: errorMsg);
       Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
           setState(() {
@@ -190,10 +188,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
         _triggerShake();
         return;
       }
-      await _walletRepository.checkUserExists(
-        token: token,
-        identifier: input,
-      );
+      await _walletRepository.checkUserExists(token: token, identifier: input);
       if (!mounted) return;
       setState(() => _isChecking = false);
       Navigator.push(
@@ -262,95 +257,98 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-              SizedBox(height: 20),
-              // Title
-              MyText(
-                text: t.dashboard.send.title,
-                size: 29,
-                weight: FontWeight.w500,
-                color: Colors.white,
-                fontFamily: "SFPRODISPLAY",
-              ),
-
-              SizedBox(height: 20),
-
-              // Tab Bar with Liquid Glass and QR Button
-              Row(
-                children: [
-                  Expanded(child: _buildGlassTabBar()),
-
-                  SizedBox(width: 56),
-
-                  // QR Code Button
-                  _buildGlassQRButton(),
-                ],
-              ),
-
-              SizedBox(height: 20),
-
-              // New Recipient Label
-              Form(
-                key: _formKey,
-                child: AnimatedBuilder(
-                  animation: _shakeAnimation,
-                  builder: (context, child) {
-                    final progress = _shakeAnimation.value;
-                    // Horizontal shake
-                    final shakeOffset = (progress < 0.5)
-                        ? -15 * (progress * 4)  // Move left
-                        : 15 * ((1 - progress) * 4);  // Move right
-                    return Transform.translate(
-                      offset: Offset(shakeOffset, 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          MyTextField(
-                            label: t.dashboard.send.new_recipient,
-                            hint: tabs[selectedTabIndex],
-                            controller: uidController,
-                            validator: (_errorMessage != null && _errorMessage!.isNotEmpty)
-                                ? (_) => ' ' // Return space to trigger error border
-                                : null,
-                            autovalidateMode: AutovalidateMode.always,
-                            marginBottom: 0, // Remove default bottom margin
-                          ),
-                          // Error message with minimal spacing - positioned right below field
-                          if (_errorMessage != null && _errorMessage!.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(left: 4, top: 0),
-                              child: MyText(
-                                text: _errorMessage!,
-                                size: 12,
-                                color: kAppRedColor,
-                                fontFamily: "SFPRODISPLAY",
-                              ),
-                            ),
-                        ],
-                      ),
-                    );
-                  },
+                SizedBox(height: 20),
+                // Title
+                MyText(
+                  text: t.dashboard.send.title,
+                  size: 29,
+                  weight: FontWeight.w500,
+                  color: Colors.white,
+                  fontFamily: "SFPRODISPLAY",
                 ),
-              ),
-              
-              SizedBox(height: 24),
 
-              MyButton.filled(
-                buttonText: _isChecking ? '...' : t.dashboard.send.next,
-                onTap: _isChecking ? () {} : _handleNext,
-                backgroundColor: (_isInputValid() && !_isChecking)
-                    ? kWhiteColor
-                    : kAppGreyColor,
-                textColor: (_isInputValid() && !_isChecking)
-                    ? kAppGreyColor
-                    : kWhiteColor,
-              ),
-              SizedBox(height: 40),
+                SizedBox(height: 20),
 
-           
-            ],
+                // Tab Bar with Liquid Glass and QR Button
+                Row(
+                  children: [
+                    Expanded(child: _buildGlassTabBar()),
+
+                    SizedBox(width: 56),
+
+                    // QR Code Button
+                    _buildGlassQRButton(),
+                  ],
+                ),
+
+                SizedBox(height: 20),
+
+                // New Recipient Label
+                Form(
+                  key: _formKey,
+                  child: AnimatedBuilder(
+                    animation: _shakeAnimation,
+                    builder: (context, child) {
+                      final progress = _shakeAnimation.value;
+                      // Horizontal shake
+                      final shakeOffset = (progress < 0.5)
+                          ? -15 *
+                                (progress * 4) // Move left
+                          : 15 * ((1 - progress) * 4); // Move right
+                      return Transform.translate(
+                        offset: Offset(shakeOffset, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            MyTextField(
+                              label: t.dashboard.send.new_recipient,
+                              hint: tabs[selectedTabIndex],
+                              controller: uidController,
+                              validator:
+                                  (_errorMessage != null &&
+                                      _errorMessage!.isNotEmpty)
+                                  ? (_) =>
+                                        ' ' // Return space to trigger error border
+                                  : null,
+                              autovalidateMode: AutovalidateMode.always,
+                              marginBottom: 0, // Remove default bottom margin
+                            ),
+                            // Error message with minimal spacing - positioned right below field
+                            if (_errorMessage != null &&
+                                _errorMessage!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 4, top: 0),
+                                child: MyText(
+                                  text: _errorMessage!,
+                                  size: 12,
+                                  color: kAppRedColor,
+                                  fontFamily: "SFPRODISPLAY",
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
+                SizedBox(height: 24),
+
+                MyButton.filled(
+                  buttonText: _isChecking ? '...' : t.dashboard.send.next,
+                  onTap: _isChecking ? () {} : _handleNext,
+                  backgroundColor: (_isInputValid() && !_isChecking)
+                      ? kAppPinkButtonColor
+                      : kAppGreyColor,
+                  textColor: (_isInputValid() && !_isChecking)
+                      ? kLightBlockColor
+                      : kWhiteColor,
+                ),
+                SizedBox(height: 40),
+              ],
+            ),
           ),
-        ),
         ),
       ),
     );
@@ -541,7 +539,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                     final email = parsedData['email'];
                     final amount = parsedData['amount'];
                     final currency = parsedData['currency'];
-                    
+
                     // If it's a valid Blonix QR code with email
                     if (email != null && email.isNotEmpty) {
                       if (mounted) {
@@ -562,7 +560,9 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                       if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('Invalid QR code: recipient email is missing'),
+                            content: Text(
+                              'Invalid QR code: recipient email is missing',
+                            ),
                             backgroundColor: Colors.red,
                           ),
                         );
@@ -570,7 +570,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                     }
                     return;
                   }
-                  
+
                   // Not a Blonix QR code - validate based on current tab
                   bool isValid = false;
                   switch (selectedTabIndex) {
@@ -584,7 +584,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                       isValid = _isValidPhone(scannedCode);
                       break;
                   }
-                  
+
                   if (isValid) {
                     // Navigate directly to transfer amount screen
                     if (mounted) {
@@ -606,7 +606,9 @@ class _SentToBlonixUserState extends State<SentToBlonixUser> with TickerProvider
                       });
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('Invalid ${tabs[selectedTabIndex]} format'),
+                          content: Text(
+                            'Invalid ${tabs[selectedTabIndex]} format',
+                          ),
                           backgroundColor: Colors.red,
                         ),
                       );

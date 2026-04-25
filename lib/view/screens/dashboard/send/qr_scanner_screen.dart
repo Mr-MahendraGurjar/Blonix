@@ -4,6 +4,7 @@ import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'recieve_payment.dart';
@@ -16,51 +17,167 @@ class QRScannerScreen extends StatefulWidget {
 }
 
 class _QRScannerScreenState extends State<QRScannerScreen> {
-  MobileScannerController cameraController = MobileScannerController();
+  final ImagePicker _picker = ImagePicker();
+  final MobileScannerController cameraController = MobileScannerController();
   bool _isProcessing = false;
 
+  // ---------------------------------------------------------------------------
+  // Validation
+  // ---------------------------------------------------------------------------
+
+  /// Returns true if [address] looks like a valid blockchain address.
+  /// Supports:
+  ///   • Ethereum / EVM  — 0x + 40 hex chars  (total 42)
+  ///   • Bitcoin Base58  — 25-34 chars, starts with 1, 3, or bc1
+  ///   • Solana          — 32-44 Base58 chars (no 0x prefix)
+  bool _isValidBlockchainAddress(String address) {
+    final trimmed = address.trim();
+
+    // Ethereum / EVM
+    if (trimmed.startsWith('0x')) {
+      return trimmed.length == 42 &&
+          RegExp(r'^0x[0-9a-fA-F]{40}$').hasMatch(trimmed);
+    }
+
+    // Bitcoin Legacy (P2PKH / P2SH) and SegWit bech32
+    if (trimmed.startsWith('1') ||
+        trimmed.startsWith('3') ||
+        trimmed.toLowerCase().startsWith('bc1')) {
+      return trimmed.length >= 25 && trimmed.length <= 62;
+    }
+
+    // Solana (Base58, 32–44 chars, no prefix)
+    if (RegExp(r'^[1-9A-HJ-NP-Za-km-z]{32,44}$').hasMatch(trimmed)) {
+      return true;
+    }
+
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Camera scan handler — validates before popping
+  // ---------------------------------------------------------------------------
+  void _onBarcodeDetected(BarcodeCapture capture) {
+    if (_isProcessing) return;
+
+    for (final barcode in capture.barcodes) {
+      final raw = barcode.rawValue;
+      if (raw != null) {
+        _isProcessing = true;
+        cameraController.stop();
+
+        if (_isValidBlockchainAddress(raw)) {
+          Navigator.pop(context, raw);
+        } else {
+          // Resume scanning after showing the error
+          _showError(
+            'Invalid blockchain address scanned. Please try again.',
+          );
+          Future.delayed(const Duration(seconds: 2), () {
+            if (mounted) {
+              _isProcessing = false;
+              cameraController.start();
+            }
+          });
+        }
+        break;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Gallery pick + scan + validate
+  // ---------------------------------------------------------------------------
+  Future<void> _pickAndScanQrFromGallery() async {
+    // 1. Pick image from gallery
+    final XFile? image =
+        await _picker.pickImage(source: ImageSource.gallery);
+
+    if (image == null) return; // user cancelled
+
+    // 2. Analyse the image for QR / barcodes
+    final BarcodeCapture? capture =
+        await cameraController.analyzeImage(image.path);
+
+    if (!mounted) return;
+
+    if (capture == null || capture.barcodes.isEmpty) {
+      _showError('No QR code found in the selected image.');
+      return;
+    }
+
+    final raw = capture.barcodes.first.rawValue;
+
+    if (raw == null || raw.isEmpty) {
+      _showError('Could not read QR code data from the image.');
+      return;
+    }
+
+    // 3. Validate blockchain address
+    if (!_isValidBlockchainAddress(raw)) {
+      _showError(
+        'QR code does not contain a valid blockchain address.',
+      );
+      return;
+    }
+
+    // 4. All good — return the address
+    Navigator.pop(context, raw);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Helpers
+  // ---------------------------------------------------------------------------
+  void _showError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: kAppRedColor,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Build
+  // ---------------------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kAppBGColor,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          icon: const Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
+          onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
         actions: [
-          IconButton(
-            icon: Icon(
-              cameraController.torchEnabled ? Icons.flash_on : Icons.flash_off,
-              color: kAppTextColor,
-            ),
-            onPressed: () => cameraController.toggleTorch(),
+          // Torch toggle — uses ValueListenableBuilder to track live state
+          ValueListenableBuilder(
+            valueListenable: cameraController,
+            builder: (context, state, child) {
+              final torchOn =
+                  state.torchState == TorchState.on;
+              return IconButton(
+                icon: Icon(
+                  torchOn ? Icons.flash_on : Icons.flash_off,
+                  color: kAppTextColor,
+                ),
+                onPressed: () => cameraController.toggleTorch(),
+              );
+            },
           ),
         ],
       ),
       body: Stack(
         children: [
+          // ── Camera feed ────────────────────────────────────────────────────
           MobileScanner(
             controller: cameraController,
-            onDetect: (capture) {
-              if (_isProcessing) return;
-              
-              final List<Barcode> barcodes = capture.barcodes;
-              for (final barcode in barcodes) {
-                if (barcode.rawValue != null && !_isProcessing) {
-                  _isProcessing = true;
-                  cameraController.stop();
-                  Navigator.pop(context, barcode.rawValue);
-                  break;
-                }
-              }
-            },
+            onDetect: _onBarcodeDetected,
           ),
 
-          // Overlay with frame
+          // ── Scan frame overlay ─────────────────────────────────────────────
           CustomPaint(
             painter: QrScannerOverlayPainter(
               borderColor: Colors.white,
@@ -69,15 +186,15 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               borderWidth: 10,
               cutOutSize: MediaQuery.of(context).size.width * 0.8,
             ),
-            child: Container(),
+            child: const SizedBox.expand(),
           ),
 
-          // Instructions
+          // ── Top instructions ───────────────────────────────────────────────
           Positioned(
             top: 60,
             left: 0,
             right: 0,
-            child: Container(
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
@@ -100,14 +217,13 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
             ),
           ),
 
-          // Buttons Row at the bottom
+          // ── Bottom action buttons ──────────────────────────────────────────
           Positioned(
             bottom: 120,
             left: 50,
             right: 50,
             child: Row(
               children: [
-                // Receive Amount Button with Glass Effect
                 Expanded(
                   child: CustomGlassButtonWidget(
                     text: context.t.send.receive,
@@ -117,22 +233,19 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ReceiveScreen(),
+                          builder: (_) => ReceiveScreen(),
                         ),
                       );
                     },
                   ),
                 ),
-
-                SizedBox(width: 16),
-
-                // Gallery Button with Glass Effect
+                const SizedBox(width: 16),
                 Expanded(
                   child: CustomGlassButtonWidget(
                     text: context.t.send.gallery,
                     isDark: true,
                     icon: Assets.galleryIcon,
-                    onTap: () {},
+                    onTap: _pickAndScanQrFromGallery,
                   ),
                 ),
               ],
@@ -150,6 +263,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 }
 
+// ──────────────────────────────────────────────────────────────────────────────
+// Custom overlay painter
+// ──────────────────────────────────────────────────────────────────────────────
 class QrScannerOverlayPainter extends CustomPainter {
   final Color borderColor;
   final double borderWidth;
@@ -177,20 +293,18 @@ class QrScannerOverlayPainter extends CustomPainter {
     final cutOutWidth = cutOutSize;
     final cutOutHeight = cutOutSize;
 
-    // Semi-transparent overlay
     final backgroundPaint = Paint()
       ..color = overlayColor
       ..style = PaintingStyle.fill;
 
-    // Border paint
     final borderPaint = Paint()
       ..color = borderColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = borderWidth
       ..strokeCap = StrokeCap.round;
 
-    // Create the overlay path with cutout
-    final backgroundPath = Path()..addRect(Rect.fromLTWH(0, 0, width, height));
+    final backgroundPath =
+        Path()..addRect(Rect.fromLTWH(0, 0, width, height));
 
     final cutOutRect = Rect.fromLTWH(
       halfWidth - cutOutWidth / 2,
@@ -204,71 +318,61 @@ class QrScannerOverlayPainter extends CustomPainter {
         RRect.fromRectAndRadius(cutOutRect, Radius.circular(borderRadius)),
       );
 
-    // Draw overlay with cutout
     canvas.drawPath(
       Path.combine(PathOperation.difference, backgroundPath, cutOutPath),
       backgroundPaint,
     );
 
-    // Draw corner borders
     final cornerWidth = borderLength;
     final cornerHeight = borderLength;
 
-    // Top left corner
+    // Top-left
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.left, cutOutRect.top + cornerHeight)
         ..lineTo(cutOutRect.left, cutOutRect.top + borderRadius)
         ..quadraticBezierTo(
-          cutOutRect.left,
-          cutOutRect.top,
-          cutOutRect.left + borderRadius,
-          cutOutRect.top,
+          cutOutRect.left, cutOutRect.top,
+          cutOutRect.left + borderRadius, cutOutRect.top,
         )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.top),
       borderPaint,
     );
 
-    // Top right corner
+    // Top-right
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.top)
         ..lineTo(cutOutRect.right - borderRadius, cutOutRect.top)
         ..quadraticBezierTo(
-          cutOutRect.right,
-          cutOutRect.top,
-          cutOutRect.right,
-          cutOutRect.top + borderRadius,
+          cutOutRect.right, cutOutRect.top,
+          cutOutRect.right, cutOutRect.top + borderRadius,
         )
         ..lineTo(cutOutRect.right, cutOutRect.top + cornerHeight),
       borderPaint,
     );
 
-    // Bottom left corner
+    // Bottom-left
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.left, cutOutRect.bottom - cornerHeight)
         ..lineTo(cutOutRect.left, cutOutRect.bottom - borderRadius)
         ..quadraticBezierTo(
-          cutOutRect.left,
-          cutOutRect.bottom,
-          cutOutRect.left + borderRadius,
-          cutOutRect.bottom,
+          cutOutRect.left, cutOutRect.bottom,
+          cutOutRect.left + borderRadius, cutOutRect.bottom,
         )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.bottom),
       borderPaint,
     );
 
-    // Bottom right corner
+    // Bottom-right
     canvas.drawPath(
       Path()
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.bottom)
         ..lineTo(cutOutRect.right - borderRadius, cutOutRect.bottom)
         ..quadraticBezierTo(
-          cutOutRect.right,
-          cutOutRect.bottom,
-          cutOutRect.right,
-          cutOutRect.bottom - borderRadius,
+          cutOutRect.right, cutOutRect.bottom,
+          cutOutRect.right, cutOutRect.bottom - borderRadius,
         )
         ..lineTo(cutOutRect.right, cutOutRect.bottom - cornerHeight),
       borderPaint,
