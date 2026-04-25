@@ -18,8 +18,15 @@ class QRScannerScreen extends StatefulWidget {
 
 class _QRScannerScreenState extends State<QRScannerScreen> {
   final ImagePicker _picker = ImagePicker();
-  final MobileScannerController cameraController = MobileScannerController();
   bool _isProcessing = false;
+
+  late final MobileScannerController cameraController;
+
+  @override
+  void initState() {
+    super.initState();
+    cameraController = MobileScannerController(facing: CameraFacing.back);
+  }
 
   // ---------------------------------------------------------------------------
   // Validation
@@ -70,9 +77,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           Navigator.pop(context, raw);
         } else {
           // Resume scanning after showing the error
-          _showError(
-            'Invalid blockchain address scanned. Please try again.',
-          );
+          _showError('Invalid blockchain address scanned. Please try again.');
           Future.delayed(const Duration(seconds: 2), () {
             if (mounted) {
               _isProcessing = false;
@@ -90,14 +95,14 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   // ---------------------------------------------------------------------------
   Future<void> _pickAndScanQrFromGallery() async {
     // 1. Pick image from gallery
-    final XFile? image =
-        await _picker.pickImage(source: ImageSource.gallery);
+    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
 
     if (image == null) return; // user cancelled
 
     // 2. Analyse the image for QR / barcodes
-    final BarcodeCapture? capture =
-        await cameraController.analyzeImage(image.path);
+    final BarcodeCapture? capture = await cameraController.analyzeImage(
+      image.path,
+    );
 
     if (!mounted) return;
 
@@ -115,9 +120,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
 
     // 3. Validate blockchain address
     if (!_isValidBlockchainAddress(raw)) {
-      _showError(
-        'QR code does not contain a valid blockchain address.',
-      );
+      _showError('QR code does not contain a valid blockchain address.');
       return;
     }
 
@@ -147,7 +150,11 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
       appBar: AppBar(
         backgroundColor: kAppBGColor,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: kAppTextColor, size: 16),
+          icon: const Icon(
+            Icons.arrow_back_ios,
+            color: kAppTextColor,
+            size: 16,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
@@ -156,8 +163,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           ValueListenableBuilder(
             valueListenable: cameraController,
             builder: (context, state, child) {
-              final torchOn =
-                  state.torchState == TorchState.on;
+              final torchOn = state.torchState == TorchState.on;
               return IconButton(
                 icon: Icon(
                   torchOn ? Icons.flash_on : Icons.flash_off,
@@ -232,9 +238,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => ReceiveScreen(),
-                        ),
+                        MaterialPageRoute(builder: (_) => ReceiveScreen()),
                       );
                     },
                   ),
@@ -303,8 +307,7 @@ class QrScannerOverlayPainter extends CustomPainter {
       ..strokeWidth = borderWidth
       ..strokeCap = StrokeCap.round;
 
-    final backgroundPath =
-        Path()..addRect(Rect.fromLTWH(0, 0, width, height));
+    final backgroundPath = Path()..addRect(Rect.fromLTWH(0, 0, width, height));
 
     final cutOutRect = Rect.fromLTWH(
       halfWidth - cutOutWidth / 2,
@@ -332,8 +335,10 @@ class QrScannerOverlayPainter extends CustomPainter {
         ..moveTo(cutOutRect.left, cutOutRect.top + cornerHeight)
         ..lineTo(cutOutRect.left, cutOutRect.top + borderRadius)
         ..quadraticBezierTo(
-          cutOutRect.left, cutOutRect.top,
-          cutOutRect.left + borderRadius, cutOutRect.top,
+          cutOutRect.left,
+          cutOutRect.top,
+          cutOutRect.left + borderRadius,
+          cutOutRect.top,
         )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.top),
       borderPaint,
@@ -345,8 +350,10 @@ class QrScannerOverlayPainter extends CustomPainter {
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.top)
         ..lineTo(cutOutRect.right - borderRadius, cutOutRect.top)
         ..quadraticBezierTo(
-          cutOutRect.right, cutOutRect.top,
-          cutOutRect.right, cutOutRect.top + borderRadius,
+          cutOutRect.right,
+          cutOutRect.top,
+          cutOutRect.right,
+          cutOutRect.top + borderRadius,
         )
         ..lineTo(cutOutRect.right, cutOutRect.top + cornerHeight),
       borderPaint,
@@ -358,8 +365,10 @@ class QrScannerOverlayPainter extends CustomPainter {
         ..moveTo(cutOutRect.left, cutOutRect.bottom - cornerHeight)
         ..lineTo(cutOutRect.left, cutOutRect.bottom - borderRadius)
         ..quadraticBezierTo(
-          cutOutRect.left, cutOutRect.bottom,
-          cutOutRect.left + borderRadius, cutOutRect.bottom,
+          cutOutRect.left,
+          cutOutRect.bottom,
+          cutOutRect.left + borderRadius,
+          cutOutRect.bottom,
         )
         ..lineTo(cutOutRect.left + cornerWidth, cutOutRect.bottom),
       borderPaint,
@@ -371,8 +380,10 @@ class QrScannerOverlayPainter extends CustomPainter {
         ..moveTo(cutOutRect.right - cornerWidth, cutOutRect.bottom)
         ..lineTo(cutOutRect.right - borderRadius, cutOutRect.bottom)
         ..quadraticBezierTo(
-          cutOutRect.right, cutOutRect.bottom,
-          cutOutRect.right, cutOutRect.bottom - borderRadius,
+          cutOutRect.right,
+          cutOutRect.bottom,
+          cutOutRect.right,
+          cutOutRect.bottom - borderRadius,
         )
         ..lineTo(cutOutRect.right, cutOutRect.bottom - cornerHeight),
       borderPaint,
