@@ -81,7 +81,10 @@ class _VerificationBottomSheetState
                 ),
               ),
             ),
-            padding: EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(
+              top: 8,
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
             child: Stack(
               children: [
                 if (!verificationState.isLoading)

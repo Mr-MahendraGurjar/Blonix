@@ -209,6 +209,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
 
             Expanded(
               child: SingleChildScrollView(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Form(
                   key: _formKey,
                   child: Column(
