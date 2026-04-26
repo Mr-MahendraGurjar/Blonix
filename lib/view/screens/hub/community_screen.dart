@@ -55,28 +55,28 @@ class CommunityScreen extends StatelessWidget {
               child: Column(
                 children: [
                   // Twitter and Instagram Row
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _SocialButton(
-                          svgPath: Assets.twitterIcon,
-                          label: 'Twitter',
-                          onTap: () => _launchUrl('https://x.com/blonixpay'),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _SocialButton(
-                          svgPath: Assets.instagramIcon,
-                          label: 'Instagram',
-                          iconColor: const Color(0xFFE1306C),
-                          onTap: () => _launchUrl(
-                            'https://www.instagram.com/blonixpay/',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  // Row(
+                  //   children: [
+                  //     Expanded(
+                  //       child: _SocialButton(
+                  //         svgPath: Assets.twitterIcon,
+                  //         label: 'Twitter',
+                  //         onTap: () => _launchUrl('https://x.com/blonixpay'),
+                  //       ),
+                  //     ),
+                  //     const SizedBox(width: 12),
+                  //     Expanded(
+                  //       child: _SocialButton(
+                  //         svgPath: Assets.instagramIcon,
+                  //         label: 'Instagram',
+                  //         iconColor: const Color(0xFFE1306C),
+                  //         onTap: () => _launchUrl(
+                  //           'https://www.instagram.com/blonixpay/',
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                   const SizedBox(height: 12),
                   // Website Button
                   _SocialButton(
