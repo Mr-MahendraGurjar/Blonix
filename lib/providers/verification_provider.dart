@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:blonix/constant/verification_id_types.dart';
 import 'package:blonix/data/repository/verification_repository.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
@@ -52,6 +53,7 @@ class VerificationState {
     bool? isLoading,
     String? livenessUrl,
     String? verificationStatus,
+    bool clearVerificationStatus = false,
     String? idExpiryDate,
     bool? idHasNoExpiryDate,
   }) {
@@ -67,14 +69,111 @@ class VerificationState {
       idBackImage: idBackImage ?? this.idBackImage,
       isLoading: isLoading ?? this.isLoading,
       livenessUrl: livenessUrl ?? this.livenessUrl,
-      verificationStatus: verificationStatus ?? this.verificationStatus,
+      verificationStatus: clearVerificationStatus
+          ? null
+          : verificationStatus ?? this.verificationStatus,
       idExpiryDate: idExpiryDate ?? this.idExpiryDate,
       idHasNoExpiryDate: idHasNoExpiryDate ?? this.idHasNoExpiryDate,
     );
   }
 }
 
+class _KycStatusSnapshot {
+  final String kycStatus;
+  final String level2Status;
+  final bool level2Completed;
+
+  const _KycStatusSnapshot({
+    required this.kycStatus,
+    required this.level2Status,
+    required this.level2Completed,
+  });
+
+  factory _KycStatusSnapshot.fromResponse(dynamic response) {
+    final responseMap = _asMap(response);
+    final data = _asMap(responseMap?['data']) ?? responseMap ?? {};
+    final legacyLivenessData = _asMap(data['liveness']);
+
+    return _KycStatusSnapshot(
+      kycStatus: _stringValue(data['kycStatus'] ?? data['kyc']),
+      level2Status: _stringValue(
+        data['level2Status'] ?? legacyLivenessData?['status'],
+      ),
+      level2Completed: _boolValue(
+        data['level2Completed'] ?? legacyLivenessData?['completed'],
+      ),
+    );
+  }
+
+  String get normalizedKycStatus => _normalizeStatus(kycStatus);
+
+  String get normalizedLevel2Status => _normalizeStatus(level2Status);
+
+  bool get isApproved =>
+      normalizedKycStatus == 'APPROVED' || normalizedKycStatus == 'SUCCESS';
+
+  bool get isRejected =>
+      normalizedKycStatus == 'REJECTED' ||
+      normalizedKycStatus == 'FAILED' ||
+      normalizedKycStatus == 'FAILURE' ||
+      normalizedKycStatus == 'DECLINED';
+
+  bool get isNotSubmitted => normalizedKycStatus == 'NOT_SUBMITTED';
+
+  bool get isSubmitted => normalizedKycStatus == 'SUBMITTED';
+
+  bool get requiresLiveness => isSubmitted && !level2Completed;
+
+  bool get isLevel2Rejected =>
+      normalizedLevel2Status == 'REJECTED' ||
+      normalizedLevel2Status == 'FAILED' ||
+      normalizedLevel2Status == 'FAILURE' ||
+      normalizedLevel2Status == 'DECLINED';
+
+  bool get canApplyForCard => isApproved || (isSubmitted && level2Completed);
+
+  String? get verificationStatus {
+    if (isApproved) return 'SUCCESS';
+    if (isRejected) return 'REJECTED';
+    if (isNotSubmitted) return 'not_submitted';
+    if (!isSubmitted) return null;
+    if (isLevel2Rejected) return 'REJECTED';
+    if (normalizedLevel2Status.isNotEmpty) return normalizedLevel2Status;
+    return 'PENDING';
+  }
+
+  static Map<String, dynamic>? _asMap(dynamic value) {
+    if (value is Map<String, dynamic>) return value;
+    if (value is Map) {
+      return value.map((key, mapValue) => MapEntry(key.toString(), mapValue));
+    }
+    return null;
+  }
+
+  static String _stringValue(dynamic value) {
+    final text = value?.toString().trim();
+    return text == null || text.isEmpty ? '' : text;
+  }
+
+  static bool _boolValue(dynamic value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) {
+      final normalized = value.trim().toLowerCase();
+      return normalized == 'true' || normalized == '1' || normalized == 'yes';
+    }
+    return false;
+  }
+
+  static String _normalizeStatus(String value) {
+    return value.trim().toUpperCase().replaceAll('-', '_').replaceAll(' ', '_');
+  }
+}
+
 class VerificationNotifier extends Notifier<VerificationState> {
+  static const _livenessCompletedAtKey = 'kyc_liveness_completed_at';
+  static const _livenessCompletionGracePeriod = Duration(minutes: 30);
+
   final VerificationRepository _verificationRepository =
       VerificationRepository();
 
@@ -128,9 +227,21 @@ class VerificationNotifier extends Notifier<VerificationState> {
     state = VerificationState();
   }
 
+  /// API/repository errors are thrown as [Exception]; show the message to the user.
+  String _userFacingErrorMessage(Object e) {
+    final raw = e.toString();
+    if (raw.startsWith('Exception: ')) {
+      final msg = raw.substring('Exception: '.length).trim();
+      if (msg.isNotEmpty) return msg;
+    } else if (raw.trim().isNotEmpty) {
+      return raw.trim();
+    }
+    return t.apply_card.something_went_wrong;
+  }
+
   Future<bool> submitKyc(BuildContext context) async {
     // Check validation based on ID Type
-    bool isPassport = state.idType == 'Passport';
+    final isPassport = VerificationIdTypes.isPassport(state.idType);
 
     if (state.idFrontImage == null) {
       CustomSnackBar.showError(
@@ -164,7 +275,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
           ? state.nationality!
           : _mapCountryToCode(state.nationality ?? '');
       final cardHasNoExpiry =
-          state.idType == 'Identity Card / National ID' &&
+          VerificationIdTypes.allowsNoExpiry(state.idType) &&
           state.idHasNoExpiryDate;
 
       await _verificationRepository.submitKyc(
@@ -173,7 +284,7 @@ class VerificationNotifier extends Notifier<VerificationState> {
         firstNameEn: state.firstName ?? '',
         lastNameEn: state.lastName ?? '',
         birthday: state.dob ?? '',
-        identityCardType: _mapIdTypeToCode(state.idType ?? ''),
+        identityCardType: VerificationIdTypes.toTevauCode(state.idType),
         identityCard: state.idNumber ?? '',
         cardHasNoExpiry: cardHasNoExpiry,
         identityCardValidityTime: cardHasNoExpiry ? null : state.idExpiryDate,
@@ -192,11 +303,9 @@ class VerificationNotifier extends Notifier<VerificationState> {
         return true;
       }
     } catch (e) {
+      state = state.copyWith(isLoading: false);
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: t.apply_card.something_went_wrong,
-        );
+        CustomSnackBar.showError(context, message: _userFacingErrorMessage(e));
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -220,11 +329,9 @@ class VerificationNotifier extends Notifier<VerificationState> {
 
       state = state.copyWith(currentStep: 4);
     } catch (e) {
+      state = state.copyWith(isLoading: false);
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: t.apply_card.something_went_wrong,
-        );
+        CustomSnackBar.showError(context, message: _userFacingErrorMessage(e));
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -236,47 +343,61 @@ class VerificationNotifier extends Notifier<VerificationState> {
     await fetchLivenessUrl(context);
   }
 
+  void _setVerificationStatus(String? verificationStatus) {
+    state = state.copyWith(
+      verificationStatus: verificationStatus,
+      clearVerificationStatus: verificationStatus == null,
+    );
+  }
+
+  Future<_KycStatusSnapshot?> _fetchKycStatusSnapshot() async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token');
+    if (token == null) return null;
+
+    final response = await _verificationRepository.getKycStatus(token);
+    return _KycStatusSnapshot.fromResponse(response);
+  }
+
+  Future<void> _markLivenessCompletedLocally() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      _livenessCompletedAtKey,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+  }
+
+  Future<void> _clearLocalLivenessCompletion() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_livenessCompletedAtKey);
+  }
+
+  Future<bool> _hasRecentLocalLivenessCompletion() async {
+    final prefs = await SharedPreferences.getInstance();
+    final completedAtMillis = prefs.getInt(_livenessCompletedAtKey);
+    if (completedAtMillis == null) return false;
+
+    final completedAt = DateTime.fromMillisecondsSinceEpoch(completedAtMillis);
+    final isRecent =
+        DateTime.now().difference(completedAt) <=
+        _livenessCompletionGracePeriod;
+
+    if (!isRecent) {
+      await prefs.remove(_livenessCompletedAtKey);
+    }
+
+    return isRecent;
+  }
+
   Future<void> fetchVerificationStatusForProfile() async {
     // Check status silently without navigation
     state = state.copyWith(isLoading: true);
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
-      if (token == null) return;
-
-      final response = await _verificationRepository.getKycStatus(token);
-      final kycStatus = response['data']?['kycStatus'];
-
-      if (kycStatus == 'approved') {
-        state = state.copyWith(verificationStatus: 'SUCCESS');
-      } else if (kycStatus == 'submitted') {
-        try {
-          final livenessResponse = await _verificationRepository
-              .getLivenessStatus(token);
-          final livenessData = livenessResponse['data'];
-          final isCompleted = livenessData?['completed'] == true;
-          final status = livenessData?['status'] ?? 'Unknown';
-
-          if (isCompleted) {
-            // "PENDING", "SUCCESS", or "APPROVED"
-            state = state.copyWith(verificationStatus: status);
-          } else {
-            // KYC submitted but Liveness not done.
-            // Mark as PENDING so Profile shows "In Progress".
-            state = state.copyWith(verificationStatus: 'PENDING');
-          }
-        } catch (e) {
-          // If liveness check fails but KYC is submitted, still show In Progress
-          state = state.copyWith(verificationStatus: 'PENDING');
-        }
-      } else if (kycStatus == 'not_submitted') {
-        state = state.copyWith(verificationStatus: 'not_submitted');
-      } else if (kycStatus == 'rejected') {
-        state = state.copyWith(verificationStatus: 'REJECTED');
-      } else {
-        // Unknown or other status
-        state = state.copyWith(verificationStatus: null);
+      final snapshot = await _fetchKycStatusSnapshot();
+      if (snapshot != null && !snapshot.requiresLiveness) {
+        await _clearLocalLivenessCompletion();
       }
+      _setVerificationStatus(snapshot?.verificationStatus);
     } catch (e) {
       state = state.copyWith(verificationStatus: 'ERROR');
       // debugPrint("Error fetching profile status: $e");
@@ -289,21 +410,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
   /// Use before allowing card application.
   Future<bool> isKycCompletedForCardApplication() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
-      if (token == null) return false;
-
-      final response = await _verificationRepository.getKycStatus(token);
-      final kycStatus = response['data']?['kycStatus'];
-
-      if (kycStatus == 'approved') return true;
-      if (kycStatus != 'submitted') return false;
-
-      final livenessResponse = await _verificationRepository.getLivenessStatus(
-        token,
-      );
-      final livenessData = livenessResponse['data'];
-      return livenessData?['completed'] == true;
+      final snapshot = await _fetchKycStatusSnapshot();
+      return snapshot?.canApplyForCard ?? false;
     } catch (_) {
       return false;
     }
@@ -315,88 +423,58 @@ class VerificationNotifier extends Notifier<VerificationState> {
   }) async {
     state = state.copyWith(isLoading: true);
     try {
-      String? kycStatus;
-      Map<String, dynamic>? livenessData;
+      final snapshot = initialData != null
+          ? _KycStatusSnapshot.fromResponse(initialData)
+          : await _fetchKycStatusSnapshot();
 
-      if (initialData != null) {
-        kycStatus = initialData['kyc'];
-        livenessData = initialData['liveness'];
-      } else {
-        final prefs = await SharedPreferences.getInstance();
-        final token = prefs.getString('token');
-        if (token == null) return;
+      if (snapshot == null) return;
 
-        final response = await _verificationRepository.getKycStatus(token);
-        kycStatus = response['data']?['kycStatus'];
-
-        if (kycStatus == 'submitted') {
-          final livenessResponse = await _verificationRepository
-              .getLivenessStatus(token);
-          livenessData = livenessResponse['data'];
-        }
-      }
-
-      if (kycStatus == 'rejected') {
-        // KYC was rejected, show status screen with rejected status
+      if (snapshot.isRejected) {
+        await _clearLocalLivenessCompletion();
         state = state.copyWith(verificationStatus: 'REJECTED', currentStep: 5);
-      } else if (kycStatus == 'approved') {
+      } else if (snapshot.isApproved) {
+        await _clearLocalLivenessCompletion();
         state = state.copyWith(verificationStatus: 'SUCCESS', currentStep: 5);
-      } else if (kycStatus == 'submitted') {
-        // Step 2: Check Liveness Status
-        try {
-          final isCompleted = livenessData?['completed'] == true;
-          final status = livenessData?['status'] ?? 'Unknown';
+      } else if (snapshot.isSubmitted) {
+        if (snapshot.requiresLiveness) {
+          final hasRecentCompletion = await _hasRecentLocalLivenessCompletion();
 
-          if (isCompleted) {
-            // Already completed liveness, go to status screen
-            state = state.copyWith(verificationStatus: status, currentStep: 5);
-          } else {
-            // Not completed, go to liveness check
-            if (context.mounted) {
-              await jumpToLiveness(context);
-            }
-          }
-        } catch (e) {
-          if (context.mounted) {
+          if (hasRecentCompletion) {
+            state = state.copyWith(
+              verificationStatus: snapshot.verificationStatus ?? 'PENDING',
+              currentStep: 5,
+            );
+          } else if (context.mounted) {
             await jumpToLiveness(context);
           }
+        } else {
+          await _clearLocalLivenessCompletion();
+          state = state.copyWith(
+            verificationStatus: snapshot.verificationStatus ?? 'PENDING',
+            currentStep: 5,
+          );
         }
       }
       // If 'not_submitted', do nothing (stay on form step 0/1)
     } catch (e) {
+      state = state.copyWith(isLoading: false);
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: t.apply_card.something_went_wrong,
-        );
+        CustomSnackBar.showError(context, message: _userFacingErrorMessage(e));
       }
     } finally {
       state = state.copyWith(isLoading: false);
     }
   }
 
-  Future<void> checkLivenessStatus(BuildContext context) async {
+  Future<void> completeLivenessFlow(BuildContext context) async {
     state = state.copyWith(isLoading: true);
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('token');
-      if (token == null) throw Exception('Authentication token not found');
-
-      final response = await _verificationRepository.getLivenessStatus(token);
-      // User said "show inprogress or success".
-      // Assuming response has status field.
-      final status =
-          response['data']?['status'] ?? response['status'] ?? 'Unknown';
-
-      state = state.copyWith(verificationStatus: status);
-      // Move to Status Step (Step 5)
-      state = state.copyWith(currentStep: 5);
+      await _markLivenessCompletedLocally();
+      state = state.copyWith(verificationStatus: 'PENDING', currentStep: 5);
     } catch (e) {
+      state = state.copyWith(isLoading: false);
       if (context.mounted) {
-        CustomSnackBar.showError(
-          context,
-          message: t.apply_card.something_went_wrong,
-        );
+        CustomSnackBar.showError(context, message: _userFacingErrorMessage(e));
       }
     } finally {
       state = state.copyWith(isLoading: false);
@@ -430,27 +508,6 @@ class VerificationNotifier extends Notifier<VerificationState> {
         return 'UK';
       default:
         return 'IN'; // Default or handle error
-    }
-  }
-
-  String _mapIdTypeToCode(String idType) {
-    // 0 = Identity Card / National ID
-    // 1 = Passport
-    // 2 = Driver License
-    // 3 = Resident Permit
-    // 4 = Social Security / Tax ID
-    switch (idType) {
-      case 'Passport':
-        return '2';
-      case 'Driver License':
-        return '4';
-      case 'Resident Permit':
-        return '3';
-      case 'Social Security / Tax ID':
-        return '1'; // Assuming generic ID rules apply
-      case 'Identity Card / National ID':
-      default:
-        return '1';
     }
   }
 }

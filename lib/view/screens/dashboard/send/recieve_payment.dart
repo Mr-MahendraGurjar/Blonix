@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/providers/auth_provider.dart';
+import 'package:blonix/utils/payment_qr_parser.dart';
 import 'package:blonix/view/screens/dashboard/send/set_amount_screen.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
@@ -47,10 +48,11 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
   // Get QR code data with user email and optional amount
   String _getQrData(String? userEmail) {
     final email = userEmail ?? '';
-    if (amountValue != null && amountValue!.isNotEmpty && amountValue != '0') {
-      return 'blonix://pay?email=$email&amount=$amountValue&currency=$selectedCurrency';
-    }
-    return 'blonix://pay?email=$email';
+    return buildPaymentQrData(
+      email: email,
+      amount: amountValue,
+      currency: selectedCurrency,
+    );
   }
 
   // Navigate to Set Amount Screen and get the result
@@ -97,15 +99,15 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
           },
         ),
         centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: CommonImageView(svgPath: Assets.iconsRefresh),
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     onPressed: () {},
+        //     icon: CommonImageView(svgPath: Assets.iconsRefresh),
+        //   ),
+        // ],
       ),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 18.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,20 +213,20 @@ class _ReceiveScreenState extends ConsumerState<ReceiveScreen> {
                                   ),
                           ),
                           // Center Icon Overlay (only show if email is valid and not loading)
-                          if (hasValidEmail && !_isLoadingProfile)
-                            Container(
-                              width: 60,
-                              height: 60,
-                              decoration: BoxDecoration(
-                                // color: Color(0xFF00D9C8), // Turquoise color
-                                shape: BoxShape.circle,
-                              ),
-                              child: CommonImageView(
-                                svgPath: Assets.currencyCryptocurrencyColorUsdt,
-                                height: 35,
-                                width: 35,
-                              ),
-                            ),
+                          // if (hasValidEmail && !_isLoadingProfile)
+                          //   Container(
+                          //     width: 60,
+                          //     height: 60,
+                          //     decoration: BoxDecoration(
+                          //       // color: Color(0xFF00D9C8), // Turquoise color
+                          //       shape: BoxShape.circle,
+                          //     ),
+                          //     child: CommonImageView(
+                          //       svgPath: Assets.currencyCryptocurrencyColorUsdt,
+                          //       height: 35,
+                          //       width: 35,
+                          //     ),
+                          //   ),
                         ],
                       ),
 

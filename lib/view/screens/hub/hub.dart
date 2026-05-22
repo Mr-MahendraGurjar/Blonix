@@ -1,4 +1,5 @@
 import 'package:blonix/view/screens/dashboard/earn/withdraw_bottom_sheet.dart';
+import 'package:blonix/utils/payment_qr_parser.dart';
 import 'package:blonix/view/screens/hub/community_screen.dart';
 import 'package:blonix/view/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import '../dashboard/deposit/select_currency.dart';
 import '../dashboard/send/qr_scanner_screen.dart';
 import '../dashboard/send/recieve_payment.dart';
 import '../dashboard/send/send_bottom_sheet.dart';
+import '../dashboard/send/transfer_amount_screen.dart';
 import 'widgets/coming_soon_dialog.dart';
 import 'widgets/hub_card.dart';
 import 'package:blonix/i18n/strings.g.dart';
@@ -21,6 +23,32 @@ class Hub extends StatelessWidget {
 
   final ScrollController? controller;
   final Function(int)? onTabChange;
+
+  Future<void> _scanPaymentQr(BuildContext context) async {
+    final scannedCode = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (context) => const QRScannerScreen()),
+    );
+
+    if (!context.mounted || scannedCode == null || scannedCode.isEmpty) {
+      return;
+    }
+
+    final paymentQrData = parsePaymentQrData(scannedCode);
+    if (paymentQrData == null) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TransferAmountScreen(
+          toUniqueId: paymentQrData.email,
+          recipientType: 'Email',
+          initialAmount: paymentQrData.amount,
+          initialCurrency: paymentQrData.currency,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -262,12 +290,7 @@ class Hub extends StatelessWidget {
                         icon: Assets.iconsSc,
                         title: context.t.hub.items.scan,
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const QRScannerScreen(),
-                            ),
-                          );
+                          _scanPaymentQr(context);
                         },
                       ),
                     ],
@@ -281,12 +304,7 @@ class Hub extends StatelessWidget {
                         icon: Assets.iconsSc,
                         title: context.t.hub.items.scan,
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const QRScannerScreen(),
-                            ),
-                          );
+                          _scanPaymentQr(context);
                         },
                       ),
                       const SizedBox(width: 22),

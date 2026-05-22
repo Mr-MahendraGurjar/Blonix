@@ -1,6 +1,6 @@
 class ApiConstant {
   // static const String baseUrl = 'https://30sl2l7n-8180.inc1.devtunnels.ms/api/v1';
-    static const String baseUrl = 'https://api.blonix.io/api/v1';
+  static const String baseUrl = 'https://api.blonix.io/api/v1';
 
   // User Endpoints
   static const String checkUserExists = '/user/check-exists';
@@ -31,7 +31,6 @@ class ApiConstant {
   // KYC Endpoints
   static const String kycSubmit = '/kyc/submit';
   static const String livenessUrl = '/kyc/liveness-url';
-  static const String livenessStatus = '/kyc/liveness-status';
   static const String kycStatus = '/kyc/status';
 
   // Card Endpoints
@@ -55,9 +54,11 @@ class ApiConstant {
   static const String setSecurityPin = '/user/settings/security-pin/set';
   static const String securityPinStatus = '/user/settings/security-pin/status';
   static const String verifySecurityPin = '/user/settings/security-pin/verify';
-  static const String forgotSecurityPinSendOtp = '/user/settings/security-pin/forgot/send-otp';
-  static const String forgotSecurityPinReset = '/user/settings/security-pin/forgot/reset';
-  
+  static const String forgotSecurityPinSendOtp =
+      '/user/settings/security-pin/forgot/send-otp';
+  static const String forgotSecurityPinReset =
+      '/user/settings/security-pin/forgot/reset';
+
   // Phone Authentication Endpoints
   static const String phoneAuthStatus = '/user/settings/phone-auth';
   static const String phoneAuthSendOtp = '/user/settings/phone-auth/send-otp';
@@ -72,16 +73,18 @@ class ApiConstant {
   // Notification/FCM Endpoints
   static const String registerFcmToken = '/user/notifications/fcm-token';
   static const String notifications = '/user/notifications';
-  static const String notificationsUnreadCount = '/user/notifications/unread-count';
+  static const String notificationsUnreadCount =
+      '/user/notifications/unread-count';
   static const String notificationsStats = '/user/notifications/stats';
   static const String notificationRead = '/user/notifications/:id/read';
   static const String notificationsReadAll = '/user/notifications/read-all';
 
   // Transaction Endpoints (Crypto Base URL)
   static const String transactions = '/crypto/transactions';
-  
+
   // Wallet Endpoints
   static const String wallet = '/crypto/wallet';
+
   /// Aggregated balances + per-network addresses (replaces wallet for main balance / TRON).
   static const String cryptoBalance = '/crypto/balance';
   static const String withdraw = '/crypto/withdraw';
@@ -90,7 +93,7 @@ class ApiConstant {
   static const String transfer = '/crypto/transfer';
   static const String transfers = '/crypto/transfers';
   static const String withdrawalFee = '/crypto/withdrawal-fee';
-  
+
   // Commission Endpoints
   static const String commissionBalance = '/user/commissions/balance';
   static const String commissionClaim = '/user/commissions/claim';

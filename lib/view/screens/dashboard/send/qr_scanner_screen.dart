@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/utils/payment_qr_parser.dart';
 import 'package:blonix/view/widgets/custom_glass_button_widget.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
 import 'package:blonix/i18n/strings.g.dart';
@@ -9,8 +10,12 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'recieve_payment.dart';
 
+enum QRScannerMode { payment, raw }
+
 class QRScannerScreen extends StatefulWidget {
-  const QRScannerScreen({super.key});
+  const QRScannerScreen({super.key, this.scanMode = QRScannerMode.payment});
+
+  final QRScannerMode scanMode;
 
   @override
   State<QRScannerScreen> createState() => _QRScannerScreenState();
@@ -32,52 +37,40 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   // Validation
   // ---------------------------------------------------------------------------
 
-  /// Returns true if [address] looks like a valid blockchain address.
-  /// Supports:
-  ///   • Ethereum / EVM  — 0x + 40 hex chars  (total 42)
-  ///   • Bitcoin Base58  — 25-34 chars, starts with 1, 3, or bc1
-  ///   • Solana          — 32-44 Base58 chars (no 0x prefix)
-  bool _isValidBlockchainAddress(String address) {
-    final trimmed = address.trim();
+  bool _isValidScanValue(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) return false;
 
-    // Ethereum / EVM
-    if (trimmed.startsWith('0x')) {
-      return trimmed.length == 42 &&
-          RegExp(r'^0x[0-9a-fA-F]{40}$').hasMatch(trimmed);
-    }
+    return switch (widget.scanMode) {
+      QRScannerMode.payment => parsePaymentQrData(trimmed) != null,
+      QRScannerMode.raw => true,
+    };
+  }
 
-    // Bitcoin Legacy (P2PKH / P2SH) and SegWit bech32
-    if (trimmed.startsWith('1') ||
-        trimmed.startsWith('3') ||
-        trimmed.toLowerCase().startsWith('bc1')) {
-      return trimmed.length >= 25 && trimmed.length <= 62;
-    }
-
-    // Solana (Base58, 32–44 chars, no prefix)
-    if (RegExp(r'^[1-9A-HJ-NP-Za-km-z]{32,44}$').hasMatch(trimmed)) {
-      return true;
-    }
-
-    return false;
+  String get _invalidQrMessage {
+    return switch (widget.scanMode) {
+      QRScannerMode.payment =>
+        'QR code must contain a valid email or Blonix payment request.',
+      QRScannerMode.raw => 'Could not read QR code data. Please try again.',
+    };
   }
 
   // ---------------------------------------------------------------------------
-  // Camera scan handler — validates before popping
+  // Camera scan handler
   // ---------------------------------------------------------------------------
   void _onBarcodeDetected(BarcodeCapture capture) {
     if (_isProcessing) return;
 
     for (final barcode in capture.barcodes) {
-      final raw = barcode.rawValue;
-      if (raw != null) {
+      final raw = barcode.rawValue?.trim();
+      if (raw != null && raw.isNotEmpty) {
         _isProcessing = true;
         cameraController.stop();
 
-        if (_isValidBlockchainAddress(raw)) {
+        if (_isValidScanValue(raw)) {
           Navigator.pop(context, raw);
         } else {
-          // Resume scanning after showing the error
-          _showError('Invalid blockchain address scanned. Please try again.');
+          _showError(_invalidQrMessage);
           Future.delayed(const Duration(seconds: 2), () {
             if (mounted) {
               _isProcessing = false;
@@ -111,20 +104,18 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
       return;
     }
 
-    final raw = capture.barcodes.first.rawValue;
+    final raw = capture.barcodes.first.rawValue?.trim();
 
     if (raw == null || raw.isEmpty) {
       _showError('Could not read QR code data from the image.');
       return;
     }
 
-    // 3. Validate blockchain address
-    if (!_isValidBlockchainAddress(raw)) {
-      _showError('QR code does not contain a valid blockchain address.');
+    if (!_isValidScanValue(raw)) {
+      _showError(_invalidQrMessage);
       return;
     }
 
-    // 4. All good — return the address
     Navigator.pop(context, raw);
   }
 

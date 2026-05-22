@@ -34,7 +34,8 @@ class SocketService {
   
   // Socket URL
   static const String _socketUrl = 'https://api.blonix.io';
-  
+  // static const String _socketUrl = 'https://30sl2l7n-8180.inc1.devtunnels.ms';
+
   // Event callbacks - use Set to prevent duplicate function references
   final Map<String, List<Function>> _eventCallbacks = {};
   

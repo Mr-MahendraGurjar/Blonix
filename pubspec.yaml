@@ -1,8 +1,8 @@
 name: blonix
-description: "A new Flutter project sdk version is 3.32.2"
+description: "Blonix mobile app"
 publish_to: "none"
 
-version: 1.0.0+9
+version: 1.0.8+12
 
 environment:
   sdk: ^3.9.0

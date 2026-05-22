@@ -379,13 +379,6 @@ class _TransferAmountScreenState extends ConsumerState<TransferAmountScreen> wit
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
-                        MyText(
-                          text: "0 USD",
-                          size: 12,
-                          color: kAppGreyColor,
-                          fontFamily: "SFPRODISPLAY",
-                        ),
                         // Inline error message
                         if (_amountErrorMessage != null && _amountErrorMessage!.isNotEmpty) ...[
                           const SizedBox(height: 8),

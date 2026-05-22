@@ -36,10 +36,6 @@ class VerificationRepository {
     return await _apiService.getLivenessUrl(token);
   }
 
-  Future<dynamic> getLivenessStatus(String token) async {
-    return await _apiService.getLivenessStatus(token);
-  }
-
   Future<dynamic> getKycStatus(String token) async {
     return await _apiService.getKycStatus(token);
   }

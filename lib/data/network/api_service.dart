@@ -49,7 +49,9 @@ class ApiService {
 
     try {
       if (kDebugMode) {
-        debugPrint('🔐 Session expired (401 Unauthorized). Signing out and redirecting to login.');
+        debugPrint(
+          '🔐 Session expired (401 Unauthorized). Signing out and redirecting to login.',
+        );
       }
 
       final prefs = await SharedPreferences.getInstance();
@@ -95,10 +97,13 @@ class ApiService {
           if (topMsg != null && topMsg.isNotEmpty) {
             errorMessage = topMsg;
           }
-          if (responseData['errors'] != null && responseData['errors'] is List) {
+          if (responseData['errors'] != null &&
+              responseData['errors'] is List) {
             final errors = responseData['errors'] as List;
             if (errors.isNotEmpty && errors.first is Map) {
-              final firstMsg = (errors.first as Map)['message']?.toString().trim();
+              final firstMsg = (errors.first as Map)['message']
+                  ?.toString()
+                  .trim();
               if (firstMsg != null && firstMsg.isNotEmpty) {
                 errorMessage = firstMsg;
               }
@@ -329,22 +334,6 @@ class ApiService {
     }
   }
 
-  Future<dynamic> getLivenessStatus(String token) async {
-    if (kDebugMode) debugPrint('🔐 [API Service] Get Liveness Status');
-    try {
-      final response = await _dio.get(
-        ApiConstant.livenessStatus,
-        options: Options(headers: {'Cookie': 'blonixcard-token=$token'}),
-      );
-      return response.data;
-    } on DioException catch (e) {
-      if (e.response != null) {
-        throw Exception(e.response?.data['message'] ?? 'Failed to get status');
-      }
-      throw Exception('Failed to get status: ${e.message}');
-    }
-  }
-
   Future<dynamic> getKycStatus(String token) async {
     if (kDebugMode) debugPrint('🔐 [API Service] Get KYC Status');
     try {
@@ -570,10 +559,7 @@ class _UnauthorizedAwareLogger extends Interceptor {
   }
 
   @override
-  void onResponse(
-    Response response,
-    ResponseInterceptorHandler handler,
-  ) {
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
     if (response.statusCode == 401) return handler.next(response);
     _logger.onResponse(response, handler);
   }

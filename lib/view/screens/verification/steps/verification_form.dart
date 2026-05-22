@@ -1,5 +1,6 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/constant/excluded_countries.dart';
+import 'package:blonix/constant/verification_id_types.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/verification_provider.dart'; // Import provider
 import 'package:blonix/view/widgets/custom_drop_down.dart';
@@ -21,8 +22,6 @@ class VerificationForm extends ConsumerStatefulWidget {
 
 class _VerificationFormState extends ConsumerState<VerificationForm> {
   final _formKey = GlobalKey<FormState>();
-  static const String _nationalIdType = "Identity Card / National ID";
-
   // Controllers
   late TextEditingController _firstNameController;
   late TextEditingController _lastNameController;
@@ -36,7 +35,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
   bool _documentHasNoExpiryDate = false;
 
   bool get _hasSelectedIdType => _selectedIdType.isNotEmpty;
-  bool get _isNationalIdTypeSelected => _selectedIdType == _nationalIdType;
+  bool get _isIdCardTypeSelected =>
+      VerificationIdTypes.allowsNoExpiry(_selectedIdType);
 
   @override
   void initState() {
@@ -49,7 +49,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     _idNumberController = TextEditingController(text: state.idNumber);
     _expiryDateController = TextEditingController(text: state.idExpiryDate);
     _documentHasNoExpiryDate =
-        state.idHasNoExpiryDate && state.idType == _nationalIdType;
+        state.idHasNoExpiryDate &&
+        VerificationIdTypes.allowsNoExpiry(state.idType);
     if (_documentHasNoExpiryDate) {
       _expiryDateController.clear();
     }
@@ -59,7 +60,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
     _selectedNationalityCode = saved.isEmpty
         ? "HK"
         : (saved.length == 2 ? saved : _nameToCode(saved));
-    _selectedIdType = state.idType ?? "";
+    _selectedIdType = VerificationIdTypes.normalize(state.idType);
   }
 
   @override
@@ -94,7 +95,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
   }
 
   void _saveData() {
-    final hasNoExpiry = _isNationalIdTypeSelected && _documentHasNoExpiryDate;
+    final hasNoExpiry = _isIdCardTypeSelected && _documentHasNoExpiryDate;
     ref
         .read(verificationProvider.notifier)
         .updateFormData(
@@ -209,7 +210,8 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
 
             Expanded(
               child: SingleChildScrollView(
-                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -432,20 +434,14 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                           SizedBox(height: 4),
                           CustomDropDown(
                             hint: t.verification.form.hint.id_type,
-                            items: [
-                              _nationalIdType,
-                              "Passport",
-                              "Driver License",
-                              "Resident Permit",
-                              "Social Security / Tax ID",
-                            ],
+                            items: VerificationIdTypes.options,
                             selectedValue: _selectedIdType.isEmpty
                                 ? t.verification.form.hint.id_type
                                 : _selectedIdType,
                             onChanged: (val) {
                               setState(() {
                                 _selectedIdType = val.toString();
-                                if (!_isNationalIdTypeSelected) {
+                                if (!_isIdCardTypeSelected) {
                                   _documentHasNoExpiryDate = false;
                                 }
                               });
@@ -477,7 +473,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                             return null;
                           },
                         ),
-                        if (_isNationalIdTypeSelected)
+                        if (_isIdCardTypeSelected)
                           Padding(
                             padding: EdgeInsetsGeometry.zero,
                             child: CheckboxListTile(
@@ -508,8 +504,7 @@ class _VerificationFormState extends ConsumerState<VerificationForm> {
                               ),
                             ),
                           ),
-                        if (!_isNationalIdTypeSelected ||
-                            !_documentHasNoExpiryDate)
+                        if (!_isIdCardTypeSelected || !_documentHasNoExpiryDate)
                           MyTextField(
                             controller: _expiryDateController,
                             label: "ID Expiration Date",

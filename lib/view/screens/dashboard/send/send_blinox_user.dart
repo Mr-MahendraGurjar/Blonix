@@ -1,6 +1,7 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/data/repository/wallet_repository.dart';
 import 'package:blonix/view/screens/dashboard/send/transfer_amount_screen.dart';
+import 'package:blonix/utils/payment_qr_parser.dart';
 import 'package:blonix/view/widgets/custom_snackbar.dart';
 import 'package:blonix/view/widgets/my_button.dart';
 import 'package:blonix/view/widgets/my_text_field.dart';
@@ -79,7 +80,7 @@ class _SentToBlonixUserState extends State<SentToBlonixUser>
   }
 
   bool _isValidEmail(String email) {
-    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+    return isValidPaymentEmail(email);
   }
 
   bool _isValidPhone(String phone) {
@@ -485,23 +486,6 @@ class _SentToBlonixUserState extends State<SentToBlonixUser>
     );
   }
 
-  // Parse Blonix QR code format: blonix://pay?email=...&amount=...&currency=...
-  Map<String, String?> _parseBlonixQrCode(String qrData) {
-    if (qrData.startsWith('blonix://pay?')) {
-      try {
-        final uri = Uri.parse(qrData);
-        return {
-          'email': uri.queryParameters['email'],
-          'amount': uri.queryParameters['amount'],
-          'currency': uri.queryParameters['currency'],
-        };
-      } catch (e) {
-        return {};
-      }
-    }
-    return {};
-  }
-
   // Liquid Glass QR Button
   Widget _buildGlassQRButton() {
     return Stack(
@@ -533,86 +517,36 @@ class _SentToBlonixUserState extends State<SentToBlonixUser>
                   ),
                 );
                 if (scannedCode != null && scannedCode.isNotEmpty) {
-                  // Check if it's a Blonix QR code format
-                  if (scannedCode.startsWith('blonix://pay?')) {
-                    final parsedData = _parseBlonixQrCode(scannedCode);
-                    final email = parsedData['email'];
-                    final amount = parsedData['amount'];
-                    final currency = parsedData['currency'];
-
-                    // If it's a valid Blonix QR code with email
-                    if (email != null && email.isNotEmpty) {
-                      if (mounted) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => TransferAmountScreen(
-                              toUniqueId: email,
-                              recipientType: 'Email',
-                              initialAmount: amount,
-                              initialCurrency: currency,
-                            ),
-                          ),
-                        );
-                      }
-                    } else {
-                      // Blonix QR code but email is empty - show error
-                      if (mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Invalid QR code: recipient email is missing',
-                            ),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
-                      }
-                    }
-                    return;
-                  }
-
-                  // Not a Blonix QR code - validate based on current tab
-                  bool isValid = false;
-                  switch (selectedTabIndex) {
-                    case 0: // UID
-                      isValid = scannedCode.isNotEmpty;
-                      break;
-                    case 1: // Email
-                      isValid = _isValidEmail(scannedCode);
-                      break;
-                    case 2: // Phone
-                      isValid = _isValidPhone(scannedCode);
-                      break;
-                  }
-
-                  if (isValid) {
-                    // Navigate directly to transfer amount screen
+                  final paymentQrData = parsePaymentQrData(scannedCode);
+                  if (paymentQrData != null) {
                     if (mounted) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => TransferAmountScreen(
-                            toUniqueId: scannedCode,
-                            recipientType: tabs[selectedTabIndex],
+                            toUniqueId: paymentQrData.email,
+                            recipientType: 'Email',
+                            initialAmount: paymentQrData.amount,
+                            initialCurrency: paymentQrData.currency,
                           ),
                         ),
                       );
                     }
-                  } else {
-                    // If invalid, show error and set in text field for user to correct
-                    if (mounted) {
-                      setState(() {
-                        uidController.text = scannedCode;
-                      });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Invalid ${tabs[selectedTabIndex]} format',
-                          ),
-                          backgroundColor: Colors.red,
+                    return;
+                  }
+
+                  if (mounted) {
+                    setState(() {
+                      uidController.text = scannedCode.trim();
+                    });
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          'QR code must contain a valid email or Blonix payment request.',
                         ),
-                      );
-                    }
+                        backgroundColor: Colors.red,
+                      ),
+                    );
                   }
                 }
               },

@@ -23,10 +23,12 @@ class VerificationStatus extends StatelessWidget {
   Widget build(BuildContext context) {
     // Determine status
     // User said "show inprogress or success".
-    // "step=finish" -> checkLivenessStatus -> likely "inprogress" if manual review or "approved" if auto.
+    // "step=finish" means hosted liveness finished; backend review status can follow later.
     // The design shows "In Progress".
 
-    bool isSuccess = status.toLowerCase().contains('success') || status.toLowerCase().contains('approved');
+    bool isSuccess =
+        status.toLowerCase().contains('success') ||
+        status.toLowerCase().contains('approved');
     bool isRejected = status.toLowerCase().contains('rejected');
     bool isPending =
         status.toLowerCase().contains('inprogress') ||
@@ -62,21 +64,27 @@ class VerificationStatus extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: Color(0xFF6B4EFF).withValues(alpha: 0.2), // Light purple bg
+                color: Color(
+                  0xFF6B4EFF,
+                ).withValues(alpha: 0.2), // Light purple bg
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.access_time_filled, size: 40, color: Color(0xFFD482FF)),
+              child: Icon(
+                Icons.access_time_filled,
+                size: 40,
+                color: Color(0xFFD482FF),
+              ),
             ),
 
           SizedBox(height: 24),
 
           // Title
           MyText(
-            text: isSuccess 
-                ? context.t.verification.steps.verified 
-                : isRejected 
-                    ? context.t.verification.steps.rejected
-                    : context.t.verification.steps.in_progress,
+            text: isSuccess
+                ? context.t.verification.steps.verified
+                : isRejected
+                ? context.t.verification.steps.rejected
+                : context.t.verification.steps.in_progress,
             size: 28,
             weight: FontWeight.w700,
             textAlign: TextAlign.center,
@@ -90,8 +98,8 @@ class VerificationStatus extends StatelessWidget {
             text: isSuccess
                 ? context.t.verification.steps.verified_success
                 : isRejected
-                    ? context.t.verification.steps.verification_rejected
-                    : context.t.verification.steps.verification_under_process,
+                ? context.t.verification.steps.verification_rejected
+                : context.t.verification.steps.verification_under_process,
             size: 14,
             color: kAppGreyColor,
             textAlign: TextAlign.center,
@@ -99,7 +107,7 @@ class VerificationStatus extends StatelessWidget {
 
           SizedBox(height: 40),
 
-          (isSuccess || isRejected) ? Spacer() : SizedBox(height: 60),
+          Spacer(),
 
           // Buttons
           if (isRejected && onStartOver != null) ...[

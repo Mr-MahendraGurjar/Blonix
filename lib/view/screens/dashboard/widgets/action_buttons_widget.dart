@@ -1,11 +1,12 @@
 import 'package:blonix/constant/app_colors.dart';
 import 'package:blonix/generated/assets.dart';
+import 'package:blonix/utils/payment_qr_parser.dart';
 import 'package:blonix/view/screens/dashboard/deposit/select_currency.dart';
 import 'package:blonix/view/screens/dashboard/send/qr_scanner_screen.dart';
+import 'package:blonix/view/screens/dashboard/send/transfer_amount_screen.dart';
 import 'package:blonix/view/screens/hub/widgets/coming_soon_dialog.dart';
 import 'package:blonix/view/widgets/common_image.dart';
 import 'package:blonix/view/widgets/my_text_widget.dart';
-import 'package:blonix/view/widgets/my_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../i18n/strings.g.dart';
@@ -16,6 +17,32 @@ class ActionButtonsWidget extends ConsumerWidget {
   final Function(int)? onTabChange;
 
   const ActionButtonsWidget({super.key, this.onTabChange});
+
+  Future<void> _scanPaymentQr(BuildContext context) async {
+    final scannedCode = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (context) => const QRScannerScreen()),
+    );
+
+    if (!context.mounted || scannedCode == null || scannedCode.isEmpty) {
+      return;
+    }
+
+    final paymentQrData = parsePaymentQrData(scannedCode);
+    if (paymentQrData == null) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TransferAmountScreen(
+          toUniqueId: paymentQrData.email,
+          recipientType: 'Email',
+          initialAmount: paymentQrData.amount,
+          initialCurrency: paymentQrData.currency,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,12 +84,7 @@ class ActionButtonsWidget extends ConsumerWidget {
           label: context.t.buttons.scan,
           color: Colors.grey[800]!,
           onTapped: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const QRScannerScreen(),
-              ),
-            );
+            _scanPaymentQr(context);
           },
         ),
         _buildActionButton(

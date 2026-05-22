@@ -1,11 +1,11 @@
 {
-    "name": "blonix",
-    "short_name": "blonix",
+    "name": "Blonix",
+    "short_name": "Blonix",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project sdk version is 3.32.2",
+    "description": "Blonix mobile app",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

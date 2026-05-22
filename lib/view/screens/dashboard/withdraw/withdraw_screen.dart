@@ -162,7 +162,10 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen>
   Future<void> _scanQRCode() async {
     final scannedCode = await Navigator.push<String>(
       context,
-      MaterialPageRoute(builder: (context) => const QRScannerScreen()),
+      MaterialPageRoute(
+        builder: (context) =>
+            const QRScannerScreen(scanMode: QRScannerMode.raw),
+      ),
     );
     if (scannedCode != null && scannedCode.isNotEmpty) {
       setState(() {

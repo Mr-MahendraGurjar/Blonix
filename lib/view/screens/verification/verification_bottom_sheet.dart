@@ -1,6 +1,7 @@
 import 'dart:ui'; // Add import for ImageFilter
 
 import 'package:blonix/constant/app_colors.dart';
+import 'package:blonix/constant/verification_id_types.dart';
 import 'package:blonix/i18n/strings.g.dart';
 import 'package:blonix/providers/verification_provider.dart';
 import 'package:blonix/view/screens/bottom_bar/bottom_bar.dart';
@@ -112,7 +113,8 @@ class _VerificationBottomSheetState
                                 if (currentStep == 0) {
                                   // First screen: close bottom sheet
                                   Navigator.pop(context);
-                                } else if (currentStep == 5 || currentStep == 4) {
+                                } else if (currentStep == 5 ||
+                                    currentStep == 4) {
                                   if (widget.onDone != null) {
                                     widget.onDone!();
                                   } else {
@@ -190,11 +192,11 @@ class _VerificationBottomSheetState
           description: context.t.verification.scan.desc_id,
           stepName: context.t.verification.scan.step_front,
           onNext: () {
-            // Check if Passport, if so skip back scan and submit
-            final isPassport =
-                ref.read(verificationProvider).idType == 'Passport';
+            // Tevau type 2 (Passport) only needs the front image.
+            final isPassport = VerificationIdTypes.isPassport(
+              ref.read(verificationProvider).idType,
+            );
             if (isPassport) {
-              // Submit directly since Passport only needs front
               ref.read(verificationProvider.notifier).submitKyc(context);
             } else {
               ref.read(verificationProvider.notifier).nextStep();
@@ -205,8 +207,11 @@ class _VerificationBottomSheetState
         // Back Side Scan (Was Face Scan)
         return VerificationScan(
           key: ValueKey(currentStep),
-          title:
-              context.t.verification.scan.title_id, // Reuse ID title or add back title
+          title: context
+              .t
+              .verification
+              .scan
+              .title_id, // Reuse ID title or add back title
           description: context.t.verification.scan.desc_id,
           stepName: context.t.verification.scan.step_back,
           isBackScan: true,
@@ -229,7 +234,7 @@ class _VerificationBottomSheetState
           onNext: () {
             ref
                 .read(verificationProvider.notifier)
-                .checkLivenessStatus(context);
+                .completeLivenessFlow(context);
           },
         );
       case 5:
@@ -246,7 +251,9 @@ class _VerificationBottomSheetState
           onStartOver: () {
             // Reset verification state and go to form page (step 1)
             ref.read(verificationProvider.notifier).reset();
-            ref.read(verificationProvider.notifier).nextStep(); // Move to step 1 (form)
+            ref
+                .read(verificationProvider.notifier)
+                .nextStep(); // Move to step 1 (form)
           },
           onGoToHome: () {
             Navigator.pop(context); // Close bottom sheet first
@@ -260,7 +267,14 @@ class _VerificationBottomSheetState
           },
         );
       default:
-        return Center(child: MyText(text: context.t.verification.steps.step_coming_soon.replaceAll('{currentStep}', currentStep.toString())));
+        return Center(
+          child: MyText(
+            text: context.t.verification.steps.step_coming_soon.replaceAll(
+              '{currentStep}',
+              currentStep.toString(),
+            ),
+          ),
+        );
     }
   }
 }
