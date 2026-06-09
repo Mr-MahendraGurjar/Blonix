@@ -406,12 +406,19 @@ class _ChooseCardState extends ConsumerState<ChooseCard>
                                     .isKycCompletedForCardApplication();
                                 if (!context.mounted) return;
                                 if (!isKycCompleted) {
+                                  // Pass the cached KYC response to avoid a redundant
+                                  // second API call that may return inconsistent data.
+                                  final cachedKycData = ref
+                                      .read(verificationProvider.notifier)
+                                      .lastKycRawResponse;
                                   showModalBottomSheet<void>(
                                     context: context,
                                     isScrollControlled: true,
                                     backgroundColor: Colors.transparent,
                                     builder: (context) =>
-                                        const VerificationBottomSheet(),
+                                        VerificationBottomSheet(
+                                      initialStatus: cachedKycData,
+                                    ),
                                   );
                                   return;
                                 }

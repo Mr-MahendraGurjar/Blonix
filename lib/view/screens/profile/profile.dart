@@ -22,7 +22,8 @@ import '../../../i18n/strings.g.dart';
 import 'webview_screen.dart';
 
 /// URLs for legal pages (opened in-app WebView).
-const String _termsAndConditionsUrl = 'https://www.blonix.io/terms-and-conditions';
+const String _termsAndConditionsUrl =
+    'https://www.blonix.io/terms-and-conditions';
 const String _privacyPolicyUrl = 'https://www.blonix.io/privacy-policy';
 
 class Profile extends ConsumerStatefulWidget {
@@ -61,38 +62,38 @@ class _ProfileState extends ConsumerState<Profile> {
     // Watch verification status
     final verificationState = ref.watch(verificationProvider);
     final verificationStatus = verificationState.verificationStatus ?? '';
+    final normalizedVerificationStatus = verificationStatus.toUpperCase();
     final isLoading = verificationState.isLoading;
 
-    String statusText = t.apply_card.required;
-    Color statusColor = kAppPrimaryColor;
-    Color statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
+    final kycStatusName = verificationState.kycStatusName?.trim();
+    final statusText = kycStatusName != null && kycStatusName.isNotEmpty
+        ? kycStatusName
+        : '-';
+    Color statusColor = kAppGreyColor;
+    Color statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
 
-    if (verificationStatus.toUpperCase().contains('NOT_SUBMITTED')) {
-      statusText = t.apply_card.required;
+    if (normalizedVerificationStatus.contains('NOT_SUBMITTED')) {
       statusColor = kAppPrimaryColor;
       statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
-    } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
-        verificationStatus.toUpperCase().contains('APPROVED')) {
-      statusText = t.verification.steps.verified;
+    } else if (normalizedVerificationStatus.contains('SUCCESS') ||
+        normalizedVerificationStatus.contains('APPROVED')) {
       statusColor = Colors.green;
       statusBgColor = Colors.green.withValues(alpha: 0.2);
-    } else if (verificationStatus.toUpperCase().contains('PENDING') ||
-        verificationStatus.toUpperCase().contains('IN_PROGRESS') ||
-        verificationStatus.toUpperCase().contains('UNDER_REVIEW')) {
-      statusText = t.verification.steps.in_progress;
+    } else if (normalizedVerificationStatus.contains('PENDING') ||
+        normalizedVerificationStatus.contains('IN_PROGRESS') ||
+        normalizedVerificationStatus.contains('UNDER_REVIEW')) {
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
-    } else if (verificationStatus.toUpperCase().contains('REJECTED')) {
-      statusText = t.verification.steps.rejected;
+    } else if (normalizedVerificationStatus.contains('REJECTED')) {
       statusColor = Colors.red;
       statusBgColor = Colors.red.withValues(alpha: 0.2);
-    } else if (verificationStatus == 'ERROR') {
-      statusText = "-";
-      statusColor = kAppGreyColor;
-      statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
     }
 
-    final profilePic = ref.watch(authProvider).userProfile?['profilePic']?.toString().trim();
+    final profilePic = ref
+        .watch(authProvider)
+        .userProfile?['profilePic']
+        ?.toString()
+        .trim();
     final hasProfilePic = profilePic != null && profilePic.isNotEmpty;
 
     return Scaffold(
@@ -299,21 +300,22 @@ class _ProfileState extends ConsumerState<Profile> {
                           onTap: isLoading
                               ? null
                               : () async {
-                            if (verificationStatus == 'ERROR') return;
+                                  if (verificationStatus == 'ERROR') return;
 
-                            // Only allow opening if not verified, or allow anyway to see status?
-                            // Usually allow to see status.
-                            await showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (context) => VerificationBottomSheet(),
-                            );
-                            // Refresh status on close
-                            ref
-                                .read(verificationProvider.notifier)
-                                .fetchVerificationStatusForProfile();
-                          },
+                                  // Only allow opening if not verified, or allow anyway to see status?
+                                  // Usually allow to see status.
+                                  await showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    backgroundColor: Colors.transparent,
+                                    builder: (context) =>
+                                        VerificationBottomSheet(),
+                                  );
+                                  // Refresh status on close
+                                  ref
+                                      .read(verificationProvider.notifier)
+                                      .fetchVerificationStatusForProfile();
+                                },
                           borderRadius: BorderRadius.circular(8),
                           child: Container(
                             height: 56,
@@ -401,7 +403,6 @@ class _ProfileState extends ConsumerState<Profile> {
                         );
                       },
                     ),
-                 
 
                     SizedBox(height: 24),
 
@@ -457,8 +458,7 @@ class _ProfileState extends ConsumerState<Profile> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                const SupportCenterScreen(),
+                            builder: (context) => const SupportCenterScreen(),
                           ),
                         );
                       },

@@ -20,6 +20,7 @@ class VerificationState {
   final bool isLoading;
   final String? livenessUrl;
   final String? verificationStatus;
+  final String? kycStatusName;
   final String? idExpiryDate;
   final bool idHasNoExpiryDate;
 
@@ -36,6 +37,7 @@ class VerificationState {
     this.isLoading = false,
     this.livenessUrl,
     this.verificationStatus,
+    this.kycStatusName,
     this.idExpiryDate,
     this.idHasNoExpiryDate = false,
   });
@@ -54,6 +56,8 @@ class VerificationState {
     String? livenessUrl,
     String? verificationStatus,
     bool clearVerificationStatus = false,
+    String? kycStatusName,
+    bool clearKycStatusName = false,
     String? idExpiryDate,
     bool? idHasNoExpiryDate,
   }) {
@@ -72,6 +76,9 @@ class VerificationState {
       verificationStatus: clearVerificationStatus
           ? null
           : verificationStatus ?? this.verificationStatus,
+      kycStatusName: clearKycStatusName
+          ? null
+          : kycStatusName ?? this.kycStatusName,
       idExpiryDate: idExpiryDate ?? this.idExpiryDate,
       idHasNoExpiryDate: idHasNoExpiryDate ?? this.idHasNoExpiryDate,
     );
@@ -80,11 +87,13 @@ class VerificationState {
 
 class _KycStatusSnapshot {
   final String kycStatus;
+  final String kycStatusName;
   final String level2Status;
   final bool level2Completed;
 
   const _KycStatusSnapshot({
     required this.kycStatus,
+    required this.kycStatusName,
     required this.level2Status,
     required this.level2Completed,
   });
@@ -96,6 +105,7 @@ class _KycStatusSnapshot {
 
     return _KycStatusSnapshot(
       kycStatus: _stringValue(data['kycStatus'] ?? data['kyc']),
+      kycStatusName: _stringValue(data['kycStatusName']),
       level2Status: _stringValue(
         data['level2Status'] ?? legacyLivenessData?['status'],
       ),
@@ -130,7 +140,12 @@ class _KycStatusSnapshot {
       normalizedLevel2Status == 'FAILURE' ||
       normalizedLevel2Status == 'DECLINED';
 
-  bool get canApplyForCard => isApproved || (isSubmitted && level2Completed);
+  bool get isLevel2UnderReview =>
+      normalizedLevel2Status == 'UNDER_REVIEW' ||
+      normalizedLevel2Status == 'PENDING';
+
+  bool get canApplyForCard =>
+      isApproved || (isSubmitted && level2Completed && !isLevel2UnderReview);
 
   String? get verificationStatus {
     if (isApproved) return 'SUCCESS';
@@ -343,12 +358,25 @@ class VerificationNotifier extends Notifier<VerificationState> {
     await fetchLivenessUrl(context);
   }
 
-  void _setVerificationStatus(String? verificationStatus) {
+  void _setVerificationStatus(
+    String? verificationStatus, {
+    String? kycStatusName,
+  }) {
     state = state.copyWith(
       verificationStatus: verificationStatus,
       clearVerificationStatus: verificationStatus == null,
+      kycStatusName: kycStatusName,
+      clearKycStatusName: kycStatusName == null,
     );
   }
+
+  /// Cached raw response from the last KYC status fetch.
+  /// Used to pass to the verification bottomsheet so it doesn't re-fetch.
+  Map<String, dynamic>? _lastKycRawResponse;
+
+  /// Returns the raw KYC response from the most recent fetch.
+  /// Useful for passing as initialStatus to VerificationBottomSheet.
+  Map<String, dynamic>? get lastKycRawResponse => _lastKycRawResponse;
 
   Future<_KycStatusSnapshot?> _fetchKycStatusSnapshot() async {
     final prefs = await SharedPreferences.getInstance();
@@ -356,6 +384,14 @@ class VerificationNotifier extends Notifier<VerificationState> {
     if (token == null) return null;
 
     final response = await _verificationRepository.getKycStatus(token);
+    // Cache the raw response for reuse
+    if (response is Map<String, dynamic>) {
+      _lastKycRawResponse = response;
+    } else if (response is Map) {
+      _lastKycRawResponse = response.map(
+        (key, value) => MapEntry(key.toString(), value),
+      );
+    }
     return _KycStatusSnapshot.fromResponse(response);
   }
 
@@ -397,9 +433,15 @@ class VerificationNotifier extends Notifier<VerificationState> {
       if (snapshot != null && !snapshot.requiresLiveness) {
         await _clearLocalLivenessCompletion();
       }
-      _setVerificationStatus(snapshot?.verificationStatus);
+      _setVerificationStatus(
+        snapshot?.verificationStatus,
+        kycStatusName: snapshot?.kycStatusName,
+      );
     } catch (e) {
-      state = state.copyWith(verificationStatus: 'ERROR');
+      state = state.copyWith(
+        verificationStatus: 'ERROR',
+        clearKycStatusName: true,
+      );
       // debugPrint("Error fetching profile status: $e");
     } finally {
       state = state.copyWith(isLoading: false);
@@ -428,6 +470,8 @@ class VerificationNotifier extends Notifier<VerificationState> {
           : await _fetchKycStatusSnapshot();
 
       if (snapshot == null) return;
+
+      state = state.copyWith(kycStatusName: snapshot.kycStatusName);
 
       if (snapshot.isRejected) {
         await _clearLocalLivenessCompletion();

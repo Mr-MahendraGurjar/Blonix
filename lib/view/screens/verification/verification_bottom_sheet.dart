@@ -238,9 +238,10 @@ class _VerificationBottomSheetState
           },
         );
       case 5:
+        final verificationState = ref.watch(verificationProvider);
         return VerificationStatus(
-          status:
-              ref.watch(verificationProvider).verificationStatus ?? 'Unknown',
+          status: verificationState.verificationStatus ?? 'Unknown',
+          displayName: verificationState.kycStatusName,
           onDone: () {
             if (widget.onDone != null) {
               widget.onDone!();

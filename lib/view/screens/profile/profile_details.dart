@@ -134,35 +134,35 @@ class _ProfileDetailsState extends ConsumerState<ProfileDetails> {
     final userProfile = authState.userProfile;
     final verificationState = ref.watch(verificationProvider);
     final verificationStatus = verificationState.verificationStatus ?? '';
+    final normalizedVerificationStatus = verificationStatus.toUpperCase();
 
     // Update controller text only when not editing to keep sync with profile
     if (!_isEditingNickname && userProfile != null) {
       _nicknameController.text = userProfile['nickname'] ?? '';
     }
 
-    String statusText = t.apply_card.required;
-    Color statusColor = kAppPrimaryColor;
-    Color statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
+    final kycStatusName = verificationState.kycStatusName?.trim();
+    final statusText = kycStatusName != null && kycStatusName.isNotEmpty
+        ? kycStatusName
+        : '-';
+    Color statusColor = kAppGreyColor;
+    Color statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
 
-    if (verificationStatus.toUpperCase().contains('NOT_SUBMITTED')) {
-      statusText = t.apply_card.required;
+    if (normalizedVerificationStatus.contains('NOT_SUBMITTED')) {
       statusColor = kAppPrimaryColor;
       statusBgColor = kAppPrimaryColor.withValues(alpha: 0.2);
-    } else if (verificationStatus.toUpperCase().contains('SUCCESS') ||
-        verificationStatus.toUpperCase().contains('APPROVED')) {
-      statusText = t.common.approved;
+    } else if (normalizedVerificationStatus.contains('SUCCESS') ||
+        normalizedVerificationStatus.contains('APPROVED')) {
       statusColor = Colors.green;
       statusBgColor = Colors.green.withValues(alpha: 0.2);
-    } else if (verificationStatus.toUpperCase().contains('PENDING') ||
-        verificationStatus.toUpperCase().contains('IN_PROGRESS') ||
-        verificationStatus.toUpperCase().contains('UNDER_REVIEW')) {
-      statusText = t.verification.steps.in_progress;
+    } else if (normalizedVerificationStatus.contains('PENDING') ||
+        normalizedVerificationStatus.contains('IN_PROGRESS') ||
+        normalizedVerificationStatus.contains('UNDER_REVIEW')) {
       statusColor = Color(0xFFD482FF);
       statusBgColor = Color(0xFF6B4EFF).withValues(alpha: 0.2);
-    } else     if (verificationStatus == 'ERROR') {
-      statusText = "-";
-      statusColor = kAppGreyColor;
-      statusBgColor = kAppGreyColor.withValues(alpha: 0.2);
+    } else if (normalizedVerificationStatus.contains('REJECTED')) {
+      statusColor = Colors.red;
+      statusBgColor = Colors.red.withValues(alpha: 0.2);
     }
 
     final profilePic = userProfile?['profilePic']?.toString().trim();

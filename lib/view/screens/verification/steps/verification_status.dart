@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 class VerificationStatus extends StatelessWidget {
   final String status;
+  final String? displayName;
   final VoidCallback onDone;
   final VoidCallback? onStartOver;
   final VoidCallback? onGoToHome;
@@ -13,19 +14,14 @@ class VerificationStatus extends StatelessWidget {
   const VerificationStatus({
     super.key,
     required this.status,
+    this.displayName,
     required this.onDone,
     this.onStartOver,
     this.onGoToHome,
   });
 
   @override
-  @override
   Widget build(BuildContext context) {
-    // Determine status
-    // User said "show inprogress or success".
-    // "step=finish" means hosted liveness finished; backend review status can follow later.
-    // The design shows "In Progress".
-
     bool isSuccess =
         status.toLowerCase().contains('success') ||
         status.toLowerCase().contains('approved');
@@ -40,6 +36,15 @@ class VerificationStatus extends StatelessWidget {
     if (!isSuccess && !isPending && !isRejected) {
       isPending = true;
     }
+
+    final trimmedDisplayName = displayName?.trim();
+    final title = trimmedDisplayName != null && trimmedDisplayName.isNotEmpty
+        ? trimmedDisplayName
+        : isSuccess
+        ? context.t.verification.steps.verified
+        : isRejected
+        ? context.t.verification.steps.rejected
+        : context.t.verification.steps.in_progress;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -80,11 +85,7 @@ class VerificationStatus extends StatelessWidget {
 
           // Title
           MyText(
-            text: isSuccess
-                ? context.t.verification.steps.verified
-                : isRejected
-                ? context.t.verification.steps.rejected
-                : context.t.verification.steps.in_progress,
+            text: title,
             size: 28,
             weight: FontWeight.w700,
             textAlign: TextAlign.center,

@@ -9,8 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:upgrader/upgrader.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -26,11 +28,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   try {
-  await NotificationService().init();
-} on Exception catch (e) {
-  debugPrint(e.toString());
-}
-  
+    await NotificationService().init();
+  } on Exception catch (e) {
+    debugPrint(e.toString());
+  }
+
   // Load saved locale before running the app
   await _loadSavedLocale();
 
@@ -71,7 +73,7 @@ Future<void> _loadSavedLocale() async {
     final prefs = await SharedPreferences.getInstance();
     final savedLocale = prefs.getString('selected_locale');
     debugPrint('Loading saved locale: $savedLocale');
-    
+
     if (savedLocale != null && savedLocale.isNotEmpty) {
       // Map string to AppLocale
       AppLocale? locale;
@@ -138,19 +140,21 @@ void _initializeSocketService() async {
   try {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('token');
-    
+
     if (token != null && token.isNotEmpty) {
       debugPrint('🔌 [Main] Initializing Socket.IO service');
-      
+
       // Connect to socket
       await SocketService().connect(token: token);
-      
+
       // Note: 3DS event listener is setup in MyApp._setupSocketListener()
       // to have access to the provider ref and proper context
-      
+
       debugPrint('✅ [Main] Socket.IO service initialized successfully');
     } else {
-      debugPrint('⚠️ [Main] No authentication token found, skipping socket initialization');
+      debugPrint(
+        '⚠️ [Main] No authentication token found, skipping socket initialization',
+      );
     }
   } catch (e) {
     debugPrint('❌ [Main] Failed to initialize Socket.IO service: $e');
@@ -165,30 +169,42 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
+  // Forces every detected store update without maintaining a remote min version.
+  // Upgrader still skips the dialog when the installed version matches the store.
+  static const _forceUpdateMinVersion = '9999.0.0';
+
+  late final Upgrader _forceUpdateUpgrader;
+
   // Track if socket listener is already setup to prevent duplicate registration
   bool _socketListenerSetup = false;
-  
+
   // Store the callback reference so we can check for duplicates
   late final Function _socket3DSCallback;
-  
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    
+
+    _forceUpdateUpgrader = Upgrader(
+      durationUntilAlertAgain: Duration.zero,
+      minAppVersion: _forceUpdateMinVersion,
+    );
+
     // Initialize callback once
     _socket3DSCallback = (data) {
       if (mounted) {
         _handle3DSVerificationWithContext(data);
       }
     };
-    
+
     _setupSocketListener();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _forceUpdateUpgrader.dispose();
     // Remove the listener on dispose to prevent memory leaks
     SocketService().off('3ds_verification_required', _socket3DSCallback);
     super.dispose();
@@ -211,7 +227,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       return;
     }
     _socketListenerSetup = true;
-    
+
     // Setup 3DS event listener with context reference
     // Using the stored callback reference ensures we can check for duplicates
     SocketService().on('3ds_verification_required', _socket3DSCallback);
@@ -221,10 +237,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   void _handle3DSVerificationWithContext(dynamic data) {
     try {
       final verification = ThreeDSModel.fromJson(data);
-      
+
       // Update provider state
       ref.read(threeDSProvider.notifier).setVerification(verification);
-      
+
       // Show the 3DS verification screen using navigatorKey
       if (mounted && navigatorKey.currentState != null) {
         navigatorKey.currentState!.push(
@@ -233,10 +249,12 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             fullscreenDialog: true,
           ),
         );
-        
+
         debugPrint('✅ [MyApp] 3DS verification screen displayed');
       } else {
-        debugPrint('⚠️ [MyApp] Cannot show 3DS screen - Navigator not available');
+        debugPrint(
+          '⚠️ [MyApp] Cannot show 3DS screen - Navigator not available',
+        );
       }
     } catch (e) {
       debugPrint('❌ [MyApp] Error handling 3DS verification: $e');
@@ -248,7 +266,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       if (!SocketService().isConnected) {
         final prefs = await SharedPreferences.getInstance();
         final token = prefs.getString('token');
-        
+
         if (token != null && token.isNotEmpty) {
           debugPrint('🔄 [MyApp] Reconnecting socket...');
           await SocketService().connect(token: token);
@@ -306,14 +324,26 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       // and overrides MediaQuery so per-screen SafeArea does not double-pad.
       builder: (context, child) {
         if (child == null) return const SizedBox.shrink();
-        return SafeArea(
+        final appContent = SafeArea(
           child: MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              padding: EdgeInsets.zero,
-              viewPadding: EdgeInsets.zero,
-            ),
+            data: MediaQuery.of(
+              context,
+            ).copyWith(padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
             child: child,
           ),
+        );
+
+        if (!kReleaseMode) return appContent;
+
+        return UpgradeAlert(
+          upgrader: _forceUpdateUpgrader,
+          barrierDismissible: false,
+          navigatorKey: navigatorKey,
+          shouldPopScope: () => false,
+          showIgnore: false,
+          showLater: false,
+          showReleaseNotes: false,
+          child: appContent,
         );
       },
       home: const SplashScreen(),
